@@ -57,6 +57,7 @@
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
 import { openDataSheet } from '../utils/dataSheet'
+import { modelShots } from '../config/products'
 
 type Sheet = { models: string[]; hmodels: string[]; sections: [string, [string, string[]][]][]; notes: string[] }
 const props = defineProps<{ series: string; brochure?: string; num: string }>()
@@ -86,7 +87,7 @@ const total = computed(() => forKind.value.reduce((a, [, r]) => a + r.length, 0)
 const sheet = (c: number) => {
   const s = forKind.value
   openDataSheet({ series: props.series, brochure: props.brochure, sheet: {
-    code: code(c), model: short(code(c)), meaning: meaning(code(c)), image: `${location.origin}/p/et/hero.webp`,
+    code: code(c), model: short(code(c)), meaning: meaning(code(c)), image: location.origin + (modelShots[short(code(c))] ?? '/p/et/hero.webp'),
     sections: s.map(([t, rows]) => [t, rows.map(([l, v]) => [l, v[c] || 'On request'] as [string, string])] as [string, [string, string][]]).filter(([, r]) => r.length),
     notes: cur.value!.notes
   } })

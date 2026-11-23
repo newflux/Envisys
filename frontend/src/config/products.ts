@@ -36,7 +36,7 @@ const B = 'https://www.envisystech.com/wp-content/themes/tecobytes/media/brochur
 export const products: Product[] = [
   {
     hud: [['Temperature', '−70 – 180', '°C'], ['Humidity', '10 – 98', '% RH'], ['Volume', '150 – 3000', 'L'], ['Ramp', '3 – 20', '°C/min']],
-    slug: 'et', name: 'ET Chamber', code: 'ET', tier: 'main', group: 'Climatic & thermal', gallery: 4,
+    slug: 'et', name: 'ET Chamber', code: 'ET', tier: 'main', group: 'Climatic & thermal', gallery: 6,
     tagline: 'Climate, held exactly.',
     intro: 'ET-Series environmental test chambers simulate a wide range of temperature and relative humidity for components and assemblies of many sizes, with the features other makers sell as add-ons already included.',
     features: [
@@ -393,7 +393,7 @@ export const catalogue = products.filter((p) => p.tier === 'catalog')
 export const groups: Group[] = ['Climatic & thermal', 'Shock, altitude & vacuum', 'Vibration & mechanical', 'Ingress, corrosion & light', 'Energy & mobility']
 export const bySlug = (s: string) => products.find((p) => p.slug === s)
 // the few gallery pictures that are real scenes (not cut-outs): shown as photographs in a rounded frame, the rest stand free
-export const scenePhotos = new Set(['/p/eta/g3.webp', '/p/rain/g1.webp', '/p/temperature-forcing/g2.webp', '/p/temperature-forcing/g3.webp'])
+export const scenePhotos = new Set(['/p/et/g5.webp', '/p/et/g6.webp', '/p/eta/g3.webp', '/p/rain/g1.webp', '/p/temperature-forcing/g2.webp', '/p/temperature-forcing/g3.webp'])
 export const img = (p: Product, f: 'hero' | 'lines' | `g${number}`) => `/p/${p.slug}/${f}.webp`
 
 // the 3D model for each main chamber (phones load the `_m.glb` cut), dressed in Blender (tools/step_to_obj.py + tools/dress_step.py) and Draco-compressed.
@@ -404,7 +404,7 @@ export const models: Record<string, string> = { et: '/models/et950.glb', eta: '/
 // Families without one show 'Photograph to follow'.
 // a model's own photograph (cut out, from the product shoots in public/pics), keyed by the name its card shows
 export const modelShots: Record<string, string> = {
-  ET300: '/p/et/m-et300.webp', EM30: '/p/mini/m-em30.webp', EM64: '/p/mini/m-em64.webp', EM100: '/p/mini/m-em100.webp',
+  ET150: '/p/et/m-et150.webp', ET300: '/p/et/m-et300.webp', ET600: '/p/et/m-et600.webp', ET950: '/p/et/m-et950.webp', ET3000: '/p/et/m-et3000.webp', EM30: '/p/mini/m-em30.webp', EM64: '/p/mini/m-em64.webp', EM100: '/p/mini/m-em100.webp',
   'ETS-150': '/p/ets/m-ets-150.webp', 'ETS-900': '/p/ets/m-ets-900.webp', EO150: '/p/ovens-dryers/m-eo150.webp', EO300: '/p/ovens-dryers/m-eo300.webp',
   ETB950: '/p/battery/m-etb950.webp', 'EDC 1500': '/p/dust/m-edc-1500.webp', ETE300: '/p/e-motor/m-ete300.webp',
   'EMS-100': '/p/salt-spray/m-ems-100.webp', 'EBS/ECS 300': '/p/salt-spray/m-ebs-ecs-300.webp',

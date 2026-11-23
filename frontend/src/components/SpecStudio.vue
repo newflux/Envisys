@@ -56,6 +56,7 @@
       </div>
 
       <div class="ss-data">
+        <img v-if="modelShots[model.name]" class="ss-shot" :src="modelShots[model.name]" :alt="model.name" />
         <span class="ss-eye">{{ model.name }}</span>
         <dl class="ss-rows">
           <div><dt>{{ spaceName }}, W × D × H</dt><dd>{{ model.w }} × {{ model.d }} × {{ model.h }} mm</dd></div>
@@ -127,6 +128,7 @@ import { ref, reactive, computed, watch, onBeforeUnmount } from 'vue'
 import gsap from 'gsap'
 import LineChart from './LineChart.vue'
 import { PER_MODEL, pendingCards } from '../config/details'
+import { modelShots } from '../config/products'
 import type { Studio, Lineup } from '../config/details'
 import { openDataSheet } from '../utils/dataSheet'
 
@@ -232,6 +234,7 @@ const extraRows = computed(() => Object.entries(props.s.extra ?? {}).map(([k, v]
 .ss-data { display: flex; flex-direction: column; min-width: 0; padding: 24px 28px 24px 26px; border-left: 1px solid rgba(13, 35, 64, 0.12); }
 .ss-data .ss-eye { margin-bottom: 8px; font-family: var(--font-display); font-size: clamp(22px, 2vw, 32px); letter-spacing: -0.045em; text-transform: none; opacity: 1; }
 .ss-rows { margin: 0; }
+.ss-shot { display: block; width: 100%; height: 220px; margin-bottom: 16px; border-radius: 14px; object-fit: contain; background: #fff; }
 .ss-rows div { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr); gap: 1.4vw; padding: 9px 0; border-top: 1px solid rgba(13, 35, 64, 0.14); }
 .ss-rows dt { font-family: 'Geist', sans-serif; font-size: 14px; line-height: 1.4; opacity: 0.72; }
 .ss-rows dd { margin: 0; font-family: 'Geist', sans-serif; font-size: 16px; line-height: 1.4; }

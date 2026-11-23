@@ -76,7 +76,8 @@
 
       <!-- what it can do, as graphs anyone can read: text and graph alternate sides after Explore (picture left), one screen each -->
       <EnvelopeChart v-if="studio?.envelope" :e="studio.envelope" />
-      <RampChart v-if="studio?.ramp" :r="studio.ramp" flip />
+      <MeasuredChart v-if="studio?.measured" :m="studio.measured" flip />
+      <QualSection v-if="studio?.qual" :q="studio.qual" num="(QA)" />
 
       <!-- 3 · the specification, straight after what it is -->
       <SpecStudio v-if="studio" :s="studio" :lineup="detail?.lineup" :features="p.features" :group="p.group" :series="p.name" :brochure="p.brochure" :sel="sel" @pick="sel = $event" @ask="contact(ask())" />
@@ -146,7 +147,8 @@ import SheetCompare from '../components/SheetCompare.vue'
 import ProductFacts from '../components/ProductFacts.vue'
 import ProductFaq from '../components/ProductFaq.vue'
 import EnvelopeChart from '../components/EnvelopeChart.vue'
-import RampChart from '../components/RampChart.vue'
+import MeasuredChart from '../components/MeasuredChart.vue'
+import QualSection from '../components/QualSection.vue'
 import { products, bySlug, img, quotesFor, scenePhotos } from '../config/products'
 
 const slug = decodeURIComponent(location.pathname.replace(/\/+$/, '').split('/').pop() ?? '')

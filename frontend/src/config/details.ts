@@ -38,10 +38,14 @@ export interface Studio {
   downloads?: { kind: 'drawing' | 'manual' | 'other'; label: string; href: string }[]
   perModel?: Record<string, [string, string][]>                      // extra rows known for one model only (its technical sheet), by model name
   envelope?: Envelope                                                // the operating envelope, drawn from this series' own ranges
-  ramp?: Ramp                                                        // how long a temperature change takes at each rated ramp rate
+  measured?: Measured                                                // heating and cooling recorded on a delivered chamber (its qualification report)
+  qual?: Qual                                                        // how each chamber is qualified before it ships
 }
 /** A temperature change drawn at each rated ramp rate (straight lines from the rate: nominal, not measured curves). */
-export interface Ramp { from: number; to: number; rates: number[]; std: number; title: string; explain: string[]; note: string }
+/** Temperature against time, read from a qualification report: one line per run, [minutes, °C] points. */
+export interface Measured { title: string; explain: string[]; note: string; tabs: { name: string; runs: { label: string; loaded?: boolean; pts: [number, number][] }[] }[] }
+/** The qualification every chamber goes through, from a real report: the tests run, what was measured, what it is built from. */
+export interface Qual { title: string; intro: string; tests: [string, string][]; facts: [string, string][]; parts: [string, string][]; note: string }
 /** An operating envelope: what the chamber can hold, as regions on two real axes (nothing is drawn that is not in the spec). */
 export interface Envelope {
   x: { label: string; unit: string; min: number; max: number; ticks: number[] }
@@ -50,6 +54,8 @@ export interface Envelope {
   note?: string
   title?: string
   explain?: string[]                                     // plain words beside the graph: what it shows and how to read it
+  points?: [number, number][]                            // conditions held and recorded on a real chamber (x, y)
+  pointsLabel?: string
 }
 
 export interface Detail {
@@ -215,6 +221,8 @@ export const details: Record<string, Detail> = {
           { x0: 20, x1: 85, y0: 10, y1: 98, label: 'Humidity control (H models)', tone: 'main' }
         ],
         note: 'ET150 technical sheet: −40 / −70 to 180 °C; 10 to 98 % RH between 20 and 85 °C.',
+        points: [[20, 80], [20, 50], [50, 90], [85, 85], [85, 95], [60, 30], [65, 95], [60, 60], [45, 93], [30, 70], [40, 80], [25, 95], [50, 10], [80, 10]],
+        pointsLabel: 'Held and recorded on a delivered chamber',
         title: 'Where it can take your product',
         explain: [
           'Left to right is temperature, bottom to top is humidity. Every coloured box is a climate the chamber can hold.',
@@ -222,15 +230,42 @@ export const details: Record<string, Detail> = {
           'The orange box is humid air: from 10 to 98 % humidity, between 20 °C and 85 °C, on the H models. That is where damp-heat and tropical tests run.'
         ]
       },
-      ramp: {
-        from: 20, to: -40, rates: [3, 5, 10, 15, 20], std: 3,
-        title: 'How fast it gets cold',
+      // from a real qualification report (PQR ET/25-26/235, a 1500-litre ET1500-70H-5K, water-cooled, April 2026); customer name kept private
+      measured: {
+        title: 'Measured, not promised',
         explain: [
-          'Each line is the chamber cooling from room temperature, 20 °C, down to −40 °C. The steeper the line, the faster it gets there.',
-          'As standard it changes 3 °C every minute: <b>about 20 minutes</b> for this drop. Faster ramps of 5, 10, 15 or 20 °C a minute are options, down to <b>about 3 minutes</b>.',
-          'Faster changes mean shorter tests, and are what thermal-shock and IEC 60068-3-5 profiles ask for.'
+          'These lines are recorded readings from a delivered 1500-litre ET chamber (the 5 °C per minute, −70 °C humidity version), taken during its qualification before it shipped.',
+          'Empty, it cooled from 25 °C to <b>−45 °C in 18 minutes</b> and to −70 °C in 37 minutes, and heated from −70 °C to 180 °C in 34 minutes.',
+          'The dashed lines are the same chamber with <b>60 kg inside and a 1 kW heat load running</b>: still from 25 °C to −45 °C in 25 minutes.'
         ],
-        note: 'Times worked out from the rated ramp rates on the ET150 technical sheet, empty chamber. Measured curves with your load are sent on request.'
+        note: 'Ramp times from the qualification report of one delivered chamber (IEC 60068-3-5 method). Your model and load change the figures; the report for your chamber comes with it.',
+        tabs: [
+          { name: 'Cooling', runs: [
+            { label: 'Empty, from 25 °C', pts: [[0, 25], [4, 0], [9, -20], [14, -35], [18, -45], [37, -70]] },
+            { label: '60 kg + 1 kW load, from 25 °C', loaded: true, pts: [[0, 25], [5, 0], [8, -10], [12, -20], [17, -30], [25, -45]] }
+          ] },
+          { name: 'Heating', runs: [
+            { label: 'Empty, from −70 °C', pts: [[0, -70], [11, 30], [17, 70], [21, 100], [30, 160], [34, 180]] },
+            { label: '60 kg + 1 kW load, from −45 °C', loaded: true, pts: [[0, -45], [8, 25], [15, 70], [19, 100], [22, 125], [28, 155]] }
+          ] }
+        ]
+      },
+      qual: {
+        title: 'Tested before it ships',
+        intro: 'Every ET chamber is qualified at the factory before delivery, and the customer gets the report. This is what one recent report covers.',
+        tests: [
+          ['Temperature cycles', '−70 to 180 °C and back; −45 to 155 °C and back'],
+          ['Step cycle', '−70, 70, 140, 180 and back to −70 °C, holding at each step'],
+          ['Linear ramps', '3 °C per minute, 120 to −40 °C and 70 to −40 °C, both ways'],
+          ['Cold dwell', 'Long holds at −70 °C and −40 °C'],
+          ['Humidity', '14 held points, from 20 °C at 50 % to 85 °C at 95 % and 80 °C at 10 % RH'],
+          ['Customer profiles', 'Four of the customer’s own test cycles, run in full'],
+          ['Under load', '60 kg inside with a 1 kW heat load, −45 to 155 °C and back'],
+          ['Inspection', 'Every part checked against the drawing and bill of materials: size, materials, wiring, safety']
+        ],
+        facts: [['Noise, measured', '71.8 dB(A) at 1 m'], ['Over-temperature cut-out', '185 °C, independent of the controller'], ['Low-temperature cut-out', '−75 °C'], ['Safety thermostat', '200 °C'], ['Connection', 'Ethernet, with RS-485 and RS-232']],
+        parts: [['Compressors', 'Frascold'], ['Switchgear', 'Siemens'], ['Relays', 'Omron'], ['Humidity sensor', 'E+E'], ['Temperature sensor', 'Tempco'], ['Refrigeration valves', 'Saginomiya'], ['Air heaters', 'Inconel'], ['Interior', 'SS 304']],
+        note: 'From qualification report ET/25-26/235 (April 2026).'
       },
       common: [['Temperature', '−40 / −70 to 180 °C'], ['Control accuracy', '±1.2 °C up to 150 °C (±1 °C on the 10 to 20 °C/min models)'], ['Humidity', '10 to 98 % RH at 20 to 85 °C, ±3 % RH (H variants)'], ['Ramp rate', '3 °C per minute standard; 5, 10, 15 or 20 °C per minute versions'], ['Controller', '10-inch colour touch screen'], ['Supply', '415 V AC ±5 %, 3 phase + N + PE + instrumentation earth, 50/60 Hz; other voltages to suit the destination country']],
       extra: { shelves: '6 to 12 tray slots by model; one SS 304 square-tube tray supplied, more on request', ports: '115 mm on each side as standard, more on request', utilities: '1-inch BSP gravity drain; demineralised or RO water at 0.5 to 2 kg/cm² for humidity', ambient: '15 to 35 °C and 10 to 90 % RH, no condensation (above that it runs, but the ramp rate is not guaranteed)', heat: '35,000 to 90,000 Btu/hr on the air-cooled 3 °C/min models; far less on the water-cooled fast-ramp models' },

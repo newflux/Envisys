@@ -142,6 +142,7 @@
             <li class="Nav_search" @mouseenter="onItemEnter(6)">
               <button class="Nav_searchBtn" aria-label="Search products" @click="searchOpen = true">
                 <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.3"></circle><path d="M10.4 10.4L14 14" stroke="currentColor" stroke-width="1.3"></path></svg>
+                <span class="Nav_searchTxt">Search chambers or tests</span>
               </button>
             </li>
 
@@ -918,6 +919,7 @@ defineExpose({
 
 /* ── Company Dropdown Submenu Cards (Wide, Tall, Luxury Floating Cards) ── */
 .Nav_search { list-style: none; display: flex; align-items: center; }
+.Nav_searchTxt { display: none; }
 .Nav_searchBtn { width: 34px; height: 34px; margin: 0 4px 0 2px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: #fff; opacity: 0.7; cursor: pointer; transition: background 0.3s ease, opacity 0.3s ease; }
 .Nav_searchBtn:hover { background: rgba(255, 255, 255, 0.14); opacity: 1; }
 .Nav_scrim { position: fixed; inset: 0; z-index: 5; pointer-events: none; opacity: 0; background: radial-gradient(80% 100% at 80% 0%, rgba(2, 4, 8, 0.86), rgba(2, 4, 8, 0.7) 75%); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); transition: opacity 0.45s ease; }
@@ -1156,7 +1158,17 @@ defineExpose({
   .Header_header__qBw1J.is-mobile-open .Nav_label__EHdHO .line-mask,
   .Header_header__qBw1J.is-mobile-open .Nav_label__EHdHO .line { background: none !important; box-shadow: none !important; text-shadow: none !important; filter: none !important; }
   .Header_header__qBw1J.is-mobile-open .Nav_label__EHdHO .line { font-family: var(--font-display), sans-serif; font-size: 23px !important; line-height: 1.15 !important; letter-spacing: -0.03em; text-transform: capitalize; }
-  .Header_header__qBw1J.is-mobile-open .Nav_search { border-bottom: 0 !important; padding: 14px 0; }
+  /* the list starts under the logo (it was centred, and a tall list rose up behind the logo) */
+  .Header_header__qBw1J.is-mobile-open { align-items: flex-start !important; }
+  .Header_header__qBw1J.is-mobile-open .Nav_wrapper__EfAHX { height: auto !important; overflow: visible !important; }
+  /* search first, as a real field */
+  .Header_header__qBw1J.is-mobile-open .Nav_search { order: -1; border-bottom: 0 !important; padding: 0 0 14px; }
+  .Header_header__qBw1J.is-mobile-open .Nav_searchBtn { width: 100%; height: 50px; margin: 0; display: flex; align-items: center; gap: 12px; padding: 0 18px; border: 1px solid rgba(238, 243, 250, 0.22); border-radius: 30px; background: rgba(238, 243, 250, 0.06); opacity: 1; }
+  .Header_header__qBw1J.is-mobile-open .Nav_searchBtn svg { width: 17px; height: 17px; flex: none; }
+  .Header_header__qBw1J.is-mobile-open .Nav_searchTxt { display: block; white-space: nowrap; text-transform: none; letter-spacing: 0; font-family: 'Geist', sans-serif; font-size: 16px; color: rgba(238, 243, 250, 0.6); }
+  /* the live dot sits right after "In stock" */
+  .Header_header__qBw1J.is-mobile-open .Nav_link__Vx_8M:has(.nav-live) { justify-content: flex-start; gap: 12px; }
+  .Header_header__qBw1J.is-mobile-open .nav-live { position: relative; top: auto; right: auto; order: 2; width: 7px; height: 7px; }
   .Header_header__qBw1J.is-mobile-open .Nav_contact__H607i { border-bottom: 0 !important; margin-top: 22px !important; }
   .Header_header__qBw1J.is-mobile-open .Nav_contactBtn__pdvQU { display: inline-flex !important; width: auto !important; padding: 16px 26px !important; border-radius: 40px !important; min-height: 0 !important; }
   .Header_header__qBw1J.is-mobile-open .Nav_contactBtn__pdvQU .line { font-family: 'Geist Mono', monospace; font-size: 13px !important; text-transform: uppercase; letter-spacing: 0.1em; }

@@ -35,7 +35,8 @@
           <li v-for="(p, i) in mainProducts" :key="p.slug" :class="{ on: i === cur }" data-cursor="" @click="jump(i)"><span>0{{ i + 1 }}</span>{{ p.name }}</li>
         </ul>
 
-        <p class="hx-hint" :class="{ gone: dragged || !models[active.slug] }">Drag to turn</p>
+        <p v-if="phone" class="hx-hint hx-swipe">‹ {{ cur + 1 }} of {{ mainProducts.length }} · swipe ›</p>
+        <p v-else class="hx-hint" :class="{ gone: dragged || !models[active.slug] }">Drag to turn</p>
         <div class="hx-act">
           <a class="ps-pill" :href="`/products/${active.slug}`" data-cursor=""><span>View chamber</span><svg viewBox="0 0 10 10"><path d="M1 9L9 1M3 1h6v6" fill="none" stroke="currentColor" stroke-width="1.3" /></svg></a>
           <button data-cursor="" @click="contact()">Get a quote</button>
@@ -216,14 +217,17 @@ let chambers: ReturnType<typeof createChamberScene> | null = null
 let lean = 0, leanT = 0, px = 0, py = 0
 const onMove = (e: PointerEvent) => { leanT = e.clientX / window.innerWidth - 0.5; py = (e.clientY / window.innerHeight - 0.5) * 2 }
 // on the chambers: a drag turns the current one like a turntable, a click opens its page or brings another forward
-let down: { x: number; moved: boolean } | null = null, lastPick = 0
+let down: { x: number; x0: number; moved: boolean } | null = null, lastPick = 0
+// phone: a sideways swipe brings the next or the previous chamber (scrolling still works too)
+const phone = window.matchMedia('(max-width: 800px)').matches
 function onDown(e: PointerEvent) {
-  down = { x: e.clientX, moved: false }
+  down = { x: e.clientX, x0: e.clientX, moved: false }
   ;(e.target as HTMLElement).setPointerCapture(e.pointerId) // keep turning even when the pointer leaves the canvas
 }
 function onDrag(e: PointerEvent) {
   if (down) {
     const dx = e.clientX - down.x
+    if (phone) { if (Math.abs(e.clientX - down.x0) > 10) down.moved = true; return }
     if (down.moved || Math.abs(dx) > 4) { down.moved = true; dragged.value = true; chambers?.spin(cur.value, dx); down.x = e.clientX }
     return
   }
@@ -239,6 +243,11 @@ function onUp(e: PointerEvent) {
   const d = down
   down = null
   chambers?.release(cur.value)
+  if (phone && d?.moved) {
+    const t = e.clientX - d.x0
+    if (e.type === 'pointerup' && Math.abs(t) > 40) jump(Math.min(mainProducts.length - 1, Math.max(0, cur.value - Math.sign(t))))
+    return
+  }
   if (!d || d.moved || e.type !== 'pointerup' || !chambers) return
   const i = chambers.pick(e.clientX, e.clientY)
   if (i === cur.value) location.href = `/products/${active.value.slug}`
@@ -489,13 +498,16 @@ onUnmounted(() => { document.documentElement.classList.remove('hx-dark'); gsap.t
   .hx-card dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
   .hx-card dd { font-size: 15px; }
   .hx-ix, .hx-hint, .hx-grain { display: none; }
+  .hx-swipe { display: block; top: calc(11svh + 44px); left: 5vw; translate: none; opacity: 0.7; }
   .hx-poster { bottom: 30svh; height: 36svh; }
   .hx-q { left: 5vw; right: 5vw; bottom: 13svh; translate: none; }
   .hx-q figure { width: 100%; text-align: center; }
   .hx-q blockquote { font-size: 17px; }
   .hx-act { left: 5vw; right: 5vw; bottom: 4svh; flex-direction: row; align-items: center; justify-content: space-between; }
 
-  .ph { height: 80vh; } .ph-media { top: 0; height: 100%; }
+  /* phone: the film at its own 16:9 shape, so nothing of it is cut away */
+  .ph { height: auto; aspect-ratio: 16 / 9; } .ph-media { top: 0; height: 100%; transform: none !important; }
+  .ph p { left: 5vw; bottom: 14px; font-size: 26px; }
   .cl { height: 170vh; }
   .ty { padding: 18vh 5vw 18vh; } .ty-row { margin-top: 18vh; } .ty-h { margin-top: 7vh; }
   .ty-top { grid-template-columns: 14vw 1fr auto; }

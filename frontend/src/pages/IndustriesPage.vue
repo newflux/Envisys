@@ -152,9 +152,15 @@ onUnmounted(() => { gsap.ticker.remove(tick); document.documentElement.classList
   .id-open { padding: 20vh 5vw 10vh; min-height: 0; }
   .id-stack { height: auto !important; }
   .id-stage { position: static; height: auto; }
-  .id-panel { position: relative; height: 80svh; clip-path: none !important; }
-  .id-next { display: none; }
-  .id-card { opacity: 1; transform: none; left: 5vw; right: 5vw; width: auto; }
+  /* phone: the whole photo at its own shape, the words under it on black (a tall crop hid most of the picture behind the text) */
+  .id-panel { position: relative; height: auto; clip-path: none !important; padding-bottom: 9vh; }
+  .id-img { position: relative; aspect-ratio: 3 / 2; }
+  .id-img img { transform: none !important; }
+  .id-shade, .id-next { display: none; }
+  .id-card { position: static; opacity: 1; transform: none; width: auto; padding: 22px 5vw 0; }
+  .id-card b { font-size: 22px; }
+  .id-card p { font-size: 16px; opacity: 0.9; }
+  .id-credit { position: static; display: block; padding: 12px 5vw 0; font-size: 10px; }
   .id-tabs, .id-count { display: none; }
   .id-trust, .id-end { padding: 14vh 5vw 0; } .id-end { padding-bottom: 14vh; }
 }

@@ -185,6 +185,7 @@ const certs = [
 const ready = ref(false)
 const contactOpen = ref(false)
 const glowLight = ref(false)
+const phone = window.matchMedia('(max-width: 900px)').matches
 const scrollerRef = ref<HTMLElement | null>(null)
 const pageRef = ref<HTMLElement | null>(null)
 const navbarRef = ref<any>(null)
@@ -276,7 +277,9 @@ function tick() {
     glowFillRef.value!.style.opacity = smooth(clamp01((p - 0.56) / 0.16)).toFixed(3)
     const c = Math.round(lerp(243, 10, k))
     glowTxtRef.value!.style.color = `rgb(${c}, ${c}, ${Math.round(lerp(250, 12, k))})`
-    glowTxtRef.value!.style.opacity = (smooth(clamp01(p * 5)) * (1 - smooth(clamp01((p - 0.93) / 0.07)))).toFixed(3)
+    // phone: the words fade in while the section rises, so there is no empty black screen before them
+    const fadeIn = phone ? clamp01((H * 0.7 - gr.top) / (H * 0.7)) : clamp01(p * 5)
+    glowTxtRef.value!.style.opacity = (smooth(fadeIn) * (1 - smooth(clamp01((p - 0.93) / 0.07)))).toFixed(3)
     glowTxtRef.value!.style.textShadow = k > 0.5 ? '0 0 26px rgba(244,244,242,0.55)' : '0 0 26px rgba(0,0,0,0.45)'
     glowLight.value = k > 0.5
   }
@@ -543,5 +546,12 @@ onUnmounted(() => {
   .ab-statgrid { grid-template-columns: 1fr; }
   .ab-certs { grid-template-columns: 1fr 1fr; }
   .ab-frame { width: 80vw; }
+  /* phone: the hero fits the screen under the browser bar, and the black between the slogan and the glow is shorter */
+  .ab-hero { height: 100svh; }
+  .ab-h1 { right: 5vw; font-size: 20px; }
+  .ab-down { display: none; }
+  .ab-beat.dk { min-height: 70svh; }
+  .ab-glow { height: 200svh; }
+  .ab-glow-in { height: 100svh; }
 }
 </style>

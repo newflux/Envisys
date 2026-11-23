@@ -12,6 +12,7 @@
 
         <div class="vd-count"><b>{{ String(active + 1).padStart(2, '0') }}</b><span>/ 06</span></div>
         <p class="vd-hint">Scroll, or drag the dial</p>
+        <p class="vd-hint vd-hint-m">‹ Swipe the dial ›</p>
 
         <div class="vd-orbit">
           <a v-for="(v, k) in verticals" :key="v.id" class="vd-card" :class="{ on: k === active }" v-bind="attrs(v)" data-cursor=""
@@ -133,19 +134,27 @@ function goStep(k: number, immediate = false) { (window as any).lenisInstance?.s
 // a card that is not at the top turns the dial to it; the card at the top opens
 function pick(e: MouseEvent, k: number) { if (moved || k !== active.value) { e.preventDefault(); if (!moved) goStep(k) } }
 // drag the dial: sideways movement turns it, and on release it settles on the nearest card
-let sx = 0, s0 = 0, dragging = false, moved = false
+let sx = 0, s0 = 0, a0 = 0, lastDx = 0, dragging = false, moved = false
 function down(e: PointerEvent) {
-  dragging = true; moved = false; sx = e.clientX
+  dragging = true; moved = false; sx = e.clientX; a0 = active.value; lastDx = 0
   s0 = (document.querySelector('#scroller') as HTMLElement).scrollTop
-  window.addEventListener('pointermove', move); window.addEventListener('pointerup', up, { once: true })
+  window.addEventListener('pointermove', move); window.addEventListener('pointerup', up, { once: true }); window.addEventListener('pointercancel', up, { once: true })
 }
 function move(e: PointerEvent) {
   if (!dragging) return
-  const dx = e.clientX - sx
+  const dx = (lastDx = e.clientX - sx)
   if (Math.abs(dx) > 6) moved = true
   if (moved) (window as any).lenisInstance?.scrollTo(s0 - dx * (stepPx() / 200), { immediate: true })
 }
-function up() { dragging = false; window.removeEventListener('pointermove', move); if (moved) goStep(Math.round(target)); setTimeout(() => (moved = false), 0) }
+// a short flick still moves one card on (it used to round back to the card it started from)
+function up() {
+  if (!dragging) return
+  dragging = false; window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up)
+  let k = Math.round(target)
+  if (k === a0 && Math.abs(lastDx) > 40) k = a0 - Math.sign(lastDx)
+  if (moved) goStep(Math.min(5, Math.max(0, k)))
+  setTimeout(() => (moved = false), 0)
+}
 
 // ── the X-ray chamber: regions of the 816 × 1600 ET300 photograph, measured on it, as fractions [x0, y0, x1, y1] ──
 const calls = [
@@ -198,6 +207,7 @@ onUnmounted(() => { window.removeEventListener('resize', layout); gsap.ticker.re
 .vd-count { position: absolute; right: 5vw; top: 16vh; z-index: 20; display: flex; align-items: baseline; gap: 10px; font-family: 'Geist Mono', monospace; }
 .vd-count b { font-family: var(--font-display); font-weight: 400; font-size: clamp(44px, 4.4vw, 84px); letter-spacing: -0.06em; line-height: 1; }
 .vd-count span { font-size: 16px; opacity: 0.55; }
+.vd-hint-m { display: none; }
 .vd-hint { position: absolute; right: 5vw; top: calc(16vh + clamp(56px, 5.4vw, 100px)); z-index: 20; margin: 0; text-align: right; font-family: 'Geist Mono', monospace; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.55; }
 
 .vd-orbit { position: absolute; left: 50%; top: var(--cy); width: 0; height: 0; z-index: 10; }
@@ -278,6 +288,7 @@ onUnmounted(() => { window.removeEventListener('resize', layout); gsap.ticker.re
   .vd-head { top: 12vh; width: 56vw; } .vd-head h1 { font-size: 20px; }
   .vd-count { top: 12vh; } .vd-count b { font-size: 40px; }
   .vd-hint { display: none; }
+  .vd-hint-m { display: block; left: 5vw; right: auto; top: calc(12vh + 130px); text-align: left; font-size: 11px; }
   .vd-info { top: calc(var(--cy) - var(--r) + var(--r) * 0.22); width: 78vw; }
   .vd-chips { display: none; }
   .vd-cap b { font-size: 15px; } .vd-cap small { display: none; }

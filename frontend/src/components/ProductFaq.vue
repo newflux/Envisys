@@ -23,6 +23,7 @@ const props = defineProps<{ p: Product; num: string }>()
 const list = faqFor(props.p)
 let tag: HTMLScriptElement | null = null
 onMounted(() => {
+  if (document.querySelector('script[data-seo]')) return // the built page already carries it (seo.ts)
   tag = document.createElement('script'); tag.type = 'application/ld+json'
   tag.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: list.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })
   document.head.appendChild(tag)

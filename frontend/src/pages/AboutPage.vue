@@ -372,7 +372,7 @@ let io: IntersectionObserver | null = null
 const lenisTick = (time: number) => lenis?.raf(time * 1000)
 
 onMounted(() => {
-  document.title = 'About · Envisys Technologies'
+  if (!document.querySelector('link[rel=canonical]')) document.title = 'About · Envisys Technologies'
   lenis = new Lenis({ wrapper: scrollerRef.value!, content: pageRef.value!, eventsTarget: window, lerp: 0.075, smoothWheel: true })
   ;(window as any).lenisInstance = lenis
   gsap.ticker.add(lenisTick)

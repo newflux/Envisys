@@ -45,7 +45,7 @@ let io: IntersectionObserver | null = null
 const lenisTick = (t: number) => lenis?.raf(t * 1000)
 
 onMounted(async () => {
-  document.title = `${props.title} · Envisys Technologies`
+  if (!document.querySelector('link[rel=canonical]')) document.title = `${props.title} · Envisys Technologies`
   document.documentElement.classList.add('type-v2') // revision 1 type on every inner page (assets/tokens.css)
   lenis = new Lenis({ wrapper: scrollerRef.value!, content: pageRef.value!, eventsTarget: window, lerp: 0.085, smoothWheel: true })
   ;(window as any).lenisInstance = lenis

@@ -3,6 +3,7 @@ import { defineConfig } from 'vite'
 import { rmSync } from 'node:fs'
 import { PurgeCSS } from 'purgecss'
 import postcss from 'postcss'
+import { seoPlugin } from './seo'
 
 // Raw shoot folders / PDFs / CAD sit in public/ locally but must never ship.
 const keepOut = { name: 'keep-raw-out', closeBundle() { for (const f of ['pics', 'about us pics', 'videos/C0512.mp4', 'models/EA600-40T-A.STEP', 'models/ETS100-75T.SLDASM', 'Envisys Testimonials.pdf', 'Website Development - Product lists.pdf', 'Website Development - Product page .pdf', 'vS2 CII National Shining MSME Award 2026.pdf']) rmSync('dist/' + f, { recursive: true, force: true }); } }
@@ -37,7 +38,7 @@ if (scalePx('a 12px 1px -6.5px url(x12px)') !== 'a 12px 1px -6.5px url(x12px)' |
 // https://vite.dev/config/
 export default defineConfig({
   css: { postcss: { plugins: [deskScale] } },
-  plugins: [keepOut, purgeLegacy, deskScaleHtml, vue({
+  plugins: [keepOut, purgeLegacy, deskScaleHtml, seoPlugin, vue({
     template: {
       compilerOptions: {
         isCustomElement: tag => tag.startsWith('Tres') && tag !== 'TresCanvas' || tag === 'primitive',

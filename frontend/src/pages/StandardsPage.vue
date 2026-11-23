@@ -52,7 +52,7 @@ import { img } from '../config/products'
 const slug = location.pathname.replace(/\/+$/, '').split('/')[2] ?? ''
 const s = slug ? standardBySlug(slug) : undefined
 const list = s ? chambersFor(s.family) : []
-document.title = s ? `${s.family} test chambers · ${s.title} | Envisys` : 'Test standards and the chambers that run them | Envisys'
+if (!document.querySelector('link[rel=canonical]')) document.title = s ? `${s.family} test chambers · ${s.title} | Envisys` : 'Test standards and the chambers that run them | Envisys'
 </script>
 
 <style scoped>

@@ -33,4 +33,4 @@ html.type-v2 .ps-cover :is(h2, h3, .nu-t):not(.pd-giant, .cl-h, .ty-h) { font-fa
 html.type-v2 .ps-cover :is(h4, .pd-ex-list b, .pd-keys dd, .pd-spec dd, .ss-fig dd, .sd-head dd, .ss-list button b, .ss-bar-h b, .ss-data .ss-eye, .pd-q blockquote) { font-family: 'Rajdhani', sans-serif; font-weight: 700; letter-spacing: 0; }
 /* everything else that used the display face (card titles, step names, figures) reads in Rajdhani; titles and hero cards keep Monument */
 html.type-v2 .ps-cover { --font-display: 'Rajdhani', sans-serif; }
-html.type-v2 .ps-cover :is(h1, .pd-giant, .cl-h, .ty-h, .pd-card, .hx-card) { --font-display: 'Monument Extended', sans-serif; }
+html.type-v2 .ps-cover :is(h1, .pd-giant, .cl-h, .ty-h, .pd-card, .hx-card, .bx-name, .bx-cap b) { --font-display: 'Monument Extended', sans-serif; }

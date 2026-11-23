@@ -42,7 +42,7 @@ const missing = ref(false)
 const mins = computed(() => Math.max(1, Math.round((post.value?.html.replace(/<[^>]+>/g, ' ').split(/\s+/).length ?? 0) / 220)))
 fetch(`/blog/${encodeURIComponent(slug)}.json`).then((r) => (r.ok ? r.json() : Promise.reject())).then((p: Post) => {
   post.value = p
-  document.title = `${p.title} | Envisys`
+  if (!document.querySelector('link[rel=canonical]')) document.title = `${p.title} | Envisys`
   document.querySelector('meta[name="description"]')?.setAttribute('content', p.excerpt)
 }).catch(() => { missing.value = true })
 // three more: same topic first, then the newest

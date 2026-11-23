@@ -77,4 +77,4 @@ export const chambersFor = (family: string): { p: Product; parts: string[] }[] =
   products.flatMap((p) => { const parts = (p.standards ?? []).filter((s) => stdFamily(s) === family); return parts.length ? [{ p, parts }] : [] })
 
 // every family used in products.ts has a page (checked at build in dev)
-if (import.meta.env.DEV) for (const p of products) for (const s of p.standards ?? []) console.assert(standards.some((x) => x.family === stdFamily(s)), `No standards page for ${stdFamily(s)}`)
+if (import.meta.env?.DEV) for (const p of products) for (const s of p.standards ?? []) console.assert(standards.some((x) => x.family === stdFamily(s)), `No standards page for ${stdFamily(s)}`)

@@ -1,0 +1,17 @@
+# Deploys run from the repo root (the Vercel project builds frontend/). Upload frontend only, without its local raw material.
+/*
+!/frontend
+/frontend/node_modules
+/frontend/dist
+/frontend/dist-dbg
+/frontend/sources
+/frontend/tools
+/frontend/graphify-out
+/frontend/.env.local
+/frontend/.vercel
+/frontend/public/pics
+/frontend/public/about us pics
+/frontend/public/videos/C0512.mp4
+/frontend/public/*.pdf
+/frontend/public/models/*.STEP
+/frontend/public/models/*.SLDASM

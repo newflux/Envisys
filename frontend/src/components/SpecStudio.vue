@@ -212,7 +212,7 @@ const extraRows = computed(() => Object.entries(props.s.extra ?? {}).map(([k, v]
 .ss-views button { padding: 10px 22px; border: 0; border-radius: 999px; background: transparent; color: inherit; font-family: var(--font-body); font-size: 14px; letter-spacing: 0.04em; cursor: pointer; transition: background 0.25s ease, color 0.25s ease; }
 .ss-views button.on { background: #0d2340; color: #fff; }
 
-.ss-pick { display: grid; grid-template-columns: 240px minmax(0, 1.15fr) minmax(0, 1fr); height: min(76vh, 680px); min-height: 540px; margin-top: 3vh; border-radius: 22px; overflow: hidden; background: rgba(255, 255, 255, 0.55); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 30px 60px -40px rgba(13, 35, 64, 0.35); }
+.ss-pick { display: grid; grid-template-columns: 240px minmax(0, 1.15fr) minmax(0, 1fr); min-height: max(540px, min(76vh, 680px)); margin-top: 3vh; border-radius: 22px; overflow: hidden; background: rgba(255, 255, 255, 0.55); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 30px 60px -40px rgba(13, 35, 64, 0.35); }
 .ss-list { display: flex; flex-direction: column; padding: 24px 14px 18px; overflow-y: auto; border-right: 1px solid rgba(13, 35, 64, 0.12); }
 .ss-list .ss-eye { padding: 0 12px; }
 .ss-list button { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 14px 14px; border: 0; border-radius: 12px; background: transparent; color: inherit; text-align: left; cursor: pointer; transition: background 0.25s ease, color 0.25s ease; }
@@ -229,7 +229,7 @@ const extraRows = computed(() => Object.entries(props.s.extra ?? {}).map(([k, v]
 .ss-dim line { stroke: #0d2340; stroke-width: 1.2; opacity: 0.6; }
 .ss-lab text { font-family: var(--font-body); font-size: 16px; fill: #0d2340; }
 .ss-lab text.sm { font-size: 13px; opacity: 0.6; letter-spacing: 0.06em; text-transform: uppercase; }
-.ss-data { display: flex; flex-direction: column; min-width: 0; padding: 24px 28px 24px 26px; border-left: 1px solid rgba(13, 35, 64, 0.12); overflow-y: auto; }
+.ss-data { display: flex; flex-direction: column; min-width: 0; padding: 24px 28px 24px 26px; border-left: 1px solid rgba(13, 35, 64, 0.12); }
 .ss-data .ss-eye { margin-bottom: 8px; font-family: var(--font-display); font-size: clamp(22px, 2vw, 32px); letter-spacing: -0.045em; text-transform: none; opacity: 1; }
 .ss-rows { margin: 0; }
 .ss-rows div { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr); gap: 1.4vw; padding: 9px 0; border-top: 1px solid rgba(13, 35, 64, 0.14); }

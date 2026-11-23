@@ -184,15 +184,16 @@ export const details: Record<string, Detail> = {
       headline: [['Temperature', '−70 to 180', '°C'], ['Humidity', '10 to 95', '% RH'], ['Volume', '150 to 3000', 'L'], ['Ramp rate', '3 to 20', '°C/min, optional']],
       bars: [
         { label: 'Temperature', unit: '°C', min: -80, max: 200, from: -40, to: 180, ticks: [-80, -40, 0, 40, 80, 120, 160, 200], ext: [-70, -40], note: 'Down to −70 °C on the 70T and 70H variants.' },
-        { label: 'Humidity', unit: '% RH', min: 0, max: 100, from: 10, to: 95, ticks: [0, 20, 40, 60, 80, 100], note: 'Controlled humidity on the 40H and 70H variants.' }
+        { label: 'Humidity', unit: '% RH', min: 0, max: 100, from: 10, to: 98, ticks: [0, 20, 40, 60, 80, 100], note: 'Controlled humidity on the 40H and 70H variants.' }
       ],
+      // model figures: the standard 3 °C/min, −40 °C models (Revision 1 data sheets, src/data/et-specs.json); every variant is in Technical data
       models: [
-        { name: 'ET150', volume: '150 L', w: 550, d: 400, h: 700, weight: '530 kg (780 kg packed)', load: '6 kW or 7.5 kW (13 A / 19 A)' }, // ET150 technical sheet
-        { name: 'ET300', volume: '300 L', w: 650, d: 600, h: 800 },
-        { name: 'ET600', volume: '600 L', w: 800, d: 850, h: 900 },
-        { name: 'ET950', volume: '950 L', w: 1000, d: 1000, h: 950 },
-        { name: 'ET1400', volume: '1400 L', w: 1100, d: 1350, h: 950 },
-        { name: 'ET3000', volume: '3000 L', w: 1400, d: 1500, h: 1400 }
+        { name: 'ET150', volume: '150 L', w: 550, d: 400, h: 700, ext: '930 × 1650 × 1996 mm', weight: '530 kg (780 kg packed)', load: '6 kW / 13 A or 7.5 kW / 19 A', cooling: 'Air-cooled', noise: '72–75 dB(A) at 1 m' },
+        { name: 'ET300', volume: '300 L', w: 650, d: 600, h: 800, ext: '1010 × 1830 × 2100 mm', weight: '670 kg (960 kg packed)', load: '6 kW / 13 A or 7.5 kW / 20 A', cooling: 'Air-cooled', noise: '72–75 dB(A) at 1 m' },
+        { name: 'ET600', volume: '600 L', w: 800, d: 850, h: 900, ext: '1160 × 2090 × 2220 mm', weight: '850 kg (1180 kg packed)', load: '9 kW / 20 A or 10.5 kW / 25 A', cooling: 'Air-cooled', noise: '72–75 dB(A) at 1 m' },
+        { name: 'ET950', volume: '950 L', w: 1000, d: 1000, h: 950, ext: '1360 × 2230 × 2250 mm', weight: '980 kg (1360 kg packed)', load: '10 kW / 22 A or 12 kW / 28 A', cooling: 'Air-cooled', noise: '72–75 dB(A) at 1 m' },
+        { name: 'ET1400', volume: '1400 L', w: 1100, d: 1350, h: 950, ext: '1460 × 2695 × 2260 mm', weight: '1150 kg (1750 kg packed)', load: '13 kW / 26 A or 16 kW / 35 A', cooling: 'Air-cooled', noise: '72–75 dB(A) at 1 m' },
+        { name: 'ET3000', volume: '3000 L', w: 1400, d: 1500, h: 1400, ext: '1760 × 3440 × 2280 mm', weight: '1400 kg (2200 kg packed)', load: '16 kW / 35 A or 18 kW / 45 A', cooling: 'Air-cooled', noise: '72–75 dB(A) at 1 m' }
       ],
       perModel: {
         ET150: [
@@ -231,7 +232,8 @@ export const details: Record<string, Detail> = {
         ],
         note: 'Times worked out from the rated ramp rates on the ET150 technical sheet, empty chamber. Measured curves with your load are sent on request.'
       },
-      common: [['Temperature', '−40 / −70 to 180 °C'], ['Humidity', '10 to 98 % RH (H variants)'], ['Ramp rate', '3 to 20 °C per minute, optional'], ['Supply', '415 V AC, 3 phase, 50/60 Hz, changed to suit the destination country']]
+      common: [['Temperature', '−40 / −70 to 180 °C'], ['Control accuracy', '±1.2 °C up to 150 °C (±1 °C on the 10 to 20 °C/min models)'], ['Humidity', '10 to 98 % RH at 20 to 85 °C, ±3 % RH (H variants)'], ['Ramp rate', '3 °C per minute standard; 5, 10, 15 or 20 °C per minute versions'], ['Controller', '10-inch colour touch screen'], ['Supply', '415 V AC ±5 %, 3 phase + N + PE + instrumentation earth, 50/60 Hz; other voltages to suit the destination country']],
+      extra: { shelves: '6 to 12 tray slots by model; one SS 304 square-tube tray supplied, more on request', ports: '115 mm on each side as standard, more on request', utilities: '1-inch BSP gravity drain; demineralised or RO water at 0.5 to 2 kg/cm² for humidity', ambient: '15 to 35 °C and 10 to 90 % RH, no condensation (above that it runs, but the ramp rate is not guaranteed)', heat: '35,000 to 90,000 Btu/hr on the air-cooled 3 °C/min models; far less on the water-cooled fast-ramp models' },
     },
     lineup: [{
       title: 'ET series, models', cols: ['Model', 'Temperature', 'Humidity', 'Interior, W × D × H (mm)'],

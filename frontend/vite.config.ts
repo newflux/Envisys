@@ -2,6 +2,7 @@ import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vite'
 import { rmSync } from 'node:fs'
 import { PurgeCSS } from 'purgecss'
+import postcss from 'postcss'
 
 // Raw shoot folders / PDFs / CAD sit in public/ locally but must never ship.
 const keepOut = { name: 'keep-raw-out', closeBundle() { for (const f of ['pics', 'about us pics', 'videos/C0512.mp4', 'models/EA600-40T-A.STEP', 'models/ETS100-75T.SLDASM', 'Envisys Testimonials.pdf', 'Website Development - Product lists.pdf', 'Website Development - Product page .pdf', 'vS2 CII National Shining MSME Award 2026.pdf']) rmSync('dist/' + f, { recursive: true, force: true }); } }
@@ -17,9 +18,26 @@ const purgeLegacy = {
   },
 }
 
+// Desktop reads at 90%: the design was signed off at 90 % browser zoom. That zoom shrinks every fixed px size by 0.9 and leaves
+// vw / vh alone, so every px length in the CSS (Vue styles, global sheets and index.html's inline styles) becomes
+// calc(Npx * var(--dz)), with --dz = 0.9 on desktop and 1 on phones and tablets (tokens.css). Hairlines (<= 2px) and media queries stay as written.
+// (CSS `zoom` was tried first: it also shrinks 100vh sections to 90 % of the screen.)
+// already scaled values are left alone: PostCSS visits a declaration again after it changes
+const scalePx = (v: string) => v.includes('url(') || v.includes('var(--dz') ? v : v.replace(/(-?\d*\.?\d+)px\b/g, (m, n) => Math.abs(+n) <= 2 ? m : `calc(${m} * var(--dz, 1))`)
+const deskScale = { postcssPlugin: 'desk-scale', Declaration(d: { prop: string; value: string }) { if (!d.prop.startsWith('--dz')) d.value = scalePx(d.value) } }
+const deskScaleHtml = {
+  name: 'desk-scale-html',
+  transformIndexHtml: (html: string) => {
+    const blocks = [...html.matchAll(/(<style[^>]*>)([\s\S]*?)(<\/style>)/g)]
+    return Promise.all(blocks.map((m) => postcss([deskScale]).process(m[2], { from: undefined }).then((r) => r.css))).then((out) => { let i = 0; return html.replace(/(<style[^>]*>)([\s\S]*?)(<\/style>)/g, (_, a, __, c) => a + out[i++] + c) })
+  },
+}
+if (scalePx('a 12px 1px -6.5px url(x12px)') !== 'a 12px 1px -6.5px url(x12px)' || scalePx('12px 1px -6.5px') !== 'calc(12px * var(--dz, 1)) 1px calc(-6.5px * var(--dz, 1))' || scalePx(scalePx('12px')) !== scalePx('12px')) throw new Error('scalePx self-check failed')
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [keepOut, purgeLegacy, vue({
+  css: { postcss: { plugins: [deskScale] } },
+  plugins: [keepOut, purgeLegacy, deskScaleHtml, vue({
     template: {
       compilerOptions: {
         isCustomElement: tag => tag.startsWith('Tres') && tag !== 'TresCanvas' || tag === 'primitive',

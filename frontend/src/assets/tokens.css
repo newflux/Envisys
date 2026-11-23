@@ -13,6 +13,10 @@
 
 /* iPhone: keep text at its set size in landscape, and keep the header clear of the notch / Dynamic Island */
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* desktop is laid out as it looked at 90 % browser zoom: every px length is multiplied by --dz (vite.config.ts, desk-scale) */
+:root { --dz: 1; }
+html { font-size: calc(62.5% * var(--dz)); } /* rem sizes shrink with the zoom too */
+@media (min-width: 1025px) { :root { --dz: 0.9; } }
 html .Header_topBar__t3Nfy, html .Header_header__qBw1J { padding-top: max(24.7px, env(safe-area-inset-top)); }
 @media (max-width: 800px) { html .Header_topBar__t3Nfy::before { height: calc(78px + env(safe-area-inset-top)); } }
 

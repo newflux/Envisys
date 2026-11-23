@@ -20,7 +20,7 @@
         <g v-for="(r, i) in runs" :key="r.label" class="mc-run" :class="{ loaded: r.loaded }" :style="{ '--i': i }">
           <path :d="r.pts.map((p, k) => `${k ? 'L' : 'M'}${X(p[0])},${Y(p[1])}`).join(' ')" pathLength="1" />
           <circle v-for="p in r.pts" :key="p.join()" :cx="X(p[0])" :cy="Y(p[1])" r="5" />
-          <text :x="X(last(r)[0]) + (last(r)[0] > xMax * 0.8 ? -10 : 10)" :y="Y(last(r)[1]) + (i ? 26 : -14)" :text-anchor="last(r)[0] > xMax * 0.8 ? 'end' : 'start'">{{ last(r)[1] }} °C in {{ last(r)[0] }} min</text>
+          <text v-if="!(i && last(r).join() === last(runs[0]).join())" :x="X(last(r)[0]) + (last(r)[0] > xMax * 0.8 ? -10 : 10)" :y="Y(last(r)[1]) + (i ? 26 : -14)" :text-anchor="last(r)[0] > xMax * 0.8 ? 'end' : 'start'">{{ last(r)[1] }} °C in {{ last(r)[0] }} min</text>
         </g>
         <g class="mc-ax">
           <text v-for="t in xt" :key="'xl' + t" :x="X(t)" :y="H - B + 32" text-anchor="middle">{{ t }}</text>
@@ -47,10 +47,10 @@ const tab = ref(0)
 const W = 1000, H = 600, L = 90, R = 30, T = 50, B = 90
 const runs = computed(() => props.m.tabs[tab.value].runs)
 const all = computed(() => runs.value.flatMap((r) => r.pts))
-const xMax = computed(() => Math.ceil(Math.max(...all.value.map((p) => p[0])) / 5) * 5 + 5)
+const xMax = computed(() => { const m = Math.max(...all.value.map((p) => p[0])), st = m > 60 ? 15 : 5; return Math.ceil(m / st) * st + st })
 const yMin = computed(() => Math.floor(Math.min(...all.value.map((p) => p[1])) / 20) * 20 - 20)
 const yMax = computed(() => Math.ceil(Math.max(...all.value.map((p) => p[1])) / 20) * 20 + 20)
-const xt = computed(() => Array.from({ length: xMax.value / 5 + 1 }, (_, i) => i * 5))
+const xt = computed(() => { const st = xMax.value > 60 ? 15 : 5; return Array.from({ length: Math.floor(xMax.value / st) + 1 }, (_, i) => i * st) })
 const yt = computed(() => { const step = yMax.value - yMin.value > 160 ? 40 : 20; const out = []; for (let v = Math.ceil(yMin.value / step) * step; v <= yMax.value; v += step) out.push(v); return out })
 const X = (v: number) => L + (v / xMax.value) * (W - L - R)
 const Y = (v: number) => H - B - ((v - yMin.value) / (yMax.value - yMin.value)) * (H - T - B)

@@ -36,33 +36,42 @@
             <line :x1="fx - 16" :x2="fx - 16" :y1="ft" :y2="BASE" /><line :x1="fx - 22" :x2="fx - 10" :y1="ft" :y2="ft" /><line :x1="fx - 22" :x2="fx - 10" :y1="BASE" :y2="BASE" />
           </g>
           <rect class="ss-ft" :x="fx" :y="ft" :width="fw" :height="fh" />
-          <line v-for="n in 2" :key="'f' + n" class="ss-shelf" :x1="fx + 7" :x2="fx + fw - 7" :y1="ft + (fh * n) / 3" :y2="ft + (fh * n) / 3" />
           <rect class="ss-ft" :x="sx" :y="ft" :width="sw" :height="fh" />
-          <line v-for="n in 2" :key="'s' + n" class="ss-shelf" :x1="sx + 7" :x2="sx + sw - 7" :y1="ft + (fh * n) / 3" :y2="ft + (fh * n) / 3" />
+          <template v-if="useExt">
+            <rect class="ss-in" :x="ix" :y="it" :width="iw" :height="ih" />
+            <rect class="ss-in" :x="isx" :y="it" :width="isw" :height="ih" />
+          </template>
+          <line v-for="n in 2" :key="'f' + n" class="ss-shelf" :x1="ix + 5" :x2="ix + iw - 5" :y1="it + (ih * n) / 3" :y2="it + (ih * n) / 3" />
+          <line v-for="n in 2" :key="'s' + n" class="ss-shelf" :x1="isx + 5" :x2="isx + isw - 5" :y1="it + (ih * n) / 3" :y2="it + (ih * n) / 3" />
           <g v-if="person" :transform="`translate(${px} ${BASE}) scale(${K})`" class="ss-person">
             <circle cx="0" cy="-1640" r="112" /><rect x="-205" y="-1510" width="410" height="640" rx="130" /><rect x="-315" y="-1480" width="95" height="540" rx="47" /><rect x="220" y="-1480" width="95" height="540" rx="47" />
             <rect x="-175" y="-890" width="150" height="890" rx="40" /><rect x="25" y="-890" width="150" height="890" rx="40" />
           </g>
           <g class="ss-lab">
-            <text :x="fx + fw / 2" :y="BASE + 40" text-anchor="middle">{{ model.w }} mm</text>
-            <text :x="sx + sw / 2" :y="BASE + 40" text-anchor="middle">{{ model.d }} mm</text>
-            <text :transform="`translate(${fx - 28} ${(ft + BASE) / 2}) rotate(-90)`" text-anchor="middle">{{ model.h }} mm</text>
+            <text :x="fx + fw / 2" :y="BASE + 40" text-anchor="middle">{{ outer.w }} mm</text>
+            <text :x="sx + sw / 2" :y="BASE + 40" text-anchor="middle">{{ outer.d }} mm</text>
+            <text :transform="`translate(${fx - 28} ${(ft + BASE) / 2}) rotate(-90)`" text-anchor="middle">{{ outer.h }} mm</text>
             <text class="sm" :x="fx + fw / 2" :y="BASE + 62" text-anchor="middle">Front view</text>
             <text class="sm" :x="sx + sw / 2" :y="BASE + 62" text-anchor="middle">Side view</text>
+            <text v-if="useExt && iw > 70" class="in" :x="ix + iw / 2" :y="it + ih / 2 + 4" text-anchor="middle">{{ model.w }} × {{ model.h }}</text>
+            <text v-if="useExt && isw > 34" class="in" :x="isx + isw / 2" :y="it + ih / 2 + 4" text-anchor="middle">{{ model.d }}</text>
             <text v-if="person" class="sm" :x="px" :y="BASE + 40" text-anchor="middle">1.75 m</text>
             <text v-if="person" class="sm" :x="px" :y="BASE + 62" text-anchor="middle">for scale</text>
           </g>
         </svg>
+        <p v-if="useExt" class="ss-key"><i class="o"></i>Outside size <i class="t"></i>Test space ({{ spaceName.toLowerCase() }})</p>
       </div>
 
       <div class="ss-data">
-        <img v-if="modelShots[model.name]" class="ss-shot" :src="modelShots[model.name]" :alt="model.name" />
         <span class="ss-eye">{{ model.name }}</span>
         <dl class="ss-rows">
           <div><dt>{{ spaceName }}, W × D × H</dt><dd>{{ model.w }} × {{ model.d }} × {{ model.h }} mm</dd></div>
           <div><dt>Nominal volume</dt><dd>{{ model.volume }}</dd></div>
-          <div v-for="r in s.common" :key="r[0]"><dt>{{ r[0] }}</dt><dd>{{ r[1] }}</dd></div>
           <div v-for="r in PER_MODEL.filter((x) => x.must || model[x.key])" :key="r.key" :class="{ tbc: !model[r.key] }"><dt>{{ r.label }}</dt><dd>{{ model[r.key] || 'To come' }}</dd></div>
+        </dl>
+        <span class="ss-eye ss-eye2">Every {{ series }} model</span>
+        <dl class="ss-rows">
+          <div v-for="r in s.common" :key="r[0]"><dt>{{ r[0] }}</dt><dd>{{ r[1] }}</dd></div>
         </dl>
       </div>
     </div>
@@ -128,7 +137,6 @@ import { ref, reactive, computed, watch, onBeforeUnmount } from 'vue'
 import gsap from 'gsap'
 import LineChart from './LineChart.vue'
 import { PER_MODEL, pendingCards } from '../config/details'
-import { modelShots } from '../config/products'
 import type { Studio, Lineup } from '../config/details'
 import { openDataSheet } from '../utils/dataSheet'
 
@@ -157,18 +165,27 @@ const span = (b: Bar, a: number, z: number) => ({ left: pct(b, a) + '%', width: 
 
 // the working space, drawn to one fixed scale for the whole series so a bigger model visibly grows; a 1.75 m person stands
 // beside the drawing when the chambers are person-sized, which tells a non-engineer more than any number
-const maxW = Math.max(...props.s.models.map((m) => m.w)), maxD = Math.max(...props.s.models.map((m) => m.d)), maxH = Math.max(...props.s.models.map((m) => m.h))
+// outside size, when every model has one ('930 × 1650 × 1996 mm'): the drawing becomes the outline, with the test space inside it
+const extOf = (m: Studio['models'][number]) => { const n = m.ext?.match(/\d+/g)?.map(Number); return n && n.length >= 3 ? { w: n[0], d: n[1], h: n[2] } : null }
+const useExt = props.s.models.every((m) => extOf(m))
+const box = (m: Studio['models'][number]) => (useExt ? extOf(m)! : { w: m.w, d: m.d, h: m.h })
+const maxW = Math.max(...props.s.models.map((m) => box(m).w)), maxD = Math.max(...props.s.models.map((m) => box(m).d)), maxH = Math.max(...props.s.models.map((m) => box(m).h))
 const LEFT = 66, GAP = 64, BASE = 288
 const k1 = Math.min((560 - LEFT - GAP - 24) / (maxW + maxD), 230 / maxH)
 const person = 1750 * k1 <= 250
 const K = person ? Math.min((560 - LEFT - GAP - 96) / (maxW + maxD), 230 / maxH, 250 / 1750) : k1
-const dim = reactive({ w: model.value.w, d: model.value.d, h: model.value.h })
+const outer = computed(() => box(model.value))
+const dim = reactive({ ...box(model.value), iw: model.value.w, dp: model.value.d, ih: model.value.h })
 const fw = computed(() => dim.w * K), sw = computed(() => dim.d * K), fh = computed(() => dim.h * K), ft = computed(() => BASE - dim.h * K)
 const fx = computed(() => LEFT + (maxW * K - fw.value) / 2)
 const sx = computed(() => LEFT + maxW * K + GAP + (maxD * K - sw.value) / 2)
 const px = LEFT + maxW * K + GAP + maxD * K + 48
+// shortcut: the test space is drawn centred across and in the upper part (where ET chambers have it); exact position needs the drawing
+const iw = computed(() => (useExt ? dim.iw * K : fw.value)), isw = computed(() => (useExt ? dim.dp * K : sw.value)), ih = computed(() => (useExt ? dim.ih * K : fh.value))
+const ix = computed(() => fx.value + (fw.value - iw.value) / 2), isx = computed(() => sx.value + (sw.value - isw.value) * 0.35)
+const it = computed(() => (useExt ? ft.value + Math.min(fh.value * 0.1, fh.value - ih.value) : ft.value))
 let tw: gsap.core.Tween | null = null
-watch(cur, () => { tw?.kill(); tw = gsap.to(dim, { w: model.value.w, d: model.value.d, h: model.value.h, duration: 0.7, ease: 'power3.out' }) })
+watch(cur, () => { tw?.kill(); tw = gsap.to(dim, { ...box(model.value), iw: model.value.w, dp: model.value.d, ih: model.value.h, duration: 0.7, ease: 'power3.out' }) })
 // a quote started from the chips elsewhere on the page selects the same model here
 watch(() => props.sel, (n) => { const i = props.s.models.findIndex((m) => m.name === n); if (i >= 0) cur.value = i })
 onBeforeUnmount(() => tw?.kill())
@@ -234,7 +251,12 @@ const extraRows = computed(() => Object.entries(props.s.extra ?? {}).map(([k, v]
 .ss-data { display: flex; flex-direction: column; min-width: 0; padding: 24px 28px 24px 26px; border-left: 1px solid rgba(13, 35, 64, 0.12); }
 .ss-data .ss-eye { margin-bottom: 8px; font-family: var(--font-display); font-size: clamp(22px, 2vw, 32px); letter-spacing: -0.045em; text-transform: none; opacity: 1; }
 .ss-rows { margin: 0; }
-.ss-shot { display: block; width: 100%; height: 220px; margin-bottom: 16px; border-radius: 14px; object-fit: contain; background: #fff; }
+.ss-eye2 { display: block; margin-top: 26px; }
+.ss-in { fill: rgba(255, 106, 26, 0.07); stroke: #ff6a1a; stroke-width: 1.4; stroke-dasharray: 5 4; }
+.ss-lab .in { font-size: 11px; fill: #c94e0b; }
+.ss-key { display: flex; align-items: center; justify-content: center; gap: 8px 18px; flex-wrap: wrap; margin: 0; font: 13px 'Geist', sans-serif; opacity: 0.75; }
+.ss-key i { display: inline-block; width: 18px; height: 12px; margin-right: -10px; border-radius: 2px; }
+.ss-key i.o { border: 1.5px solid #0d2340; } .ss-key i.t { border: 1.5px dashed #ff6a1a; background: rgba(255, 106, 26, 0.07); }
 .ss-rows div { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr); gap: 1.4vw; padding: 9px 0; border-top: 1px solid rgba(13, 35, 64, 0.14); }
 .ss-rows dt { font-family: 'Geist', sans-serif; font-size: 14px; line-height: 1.4; opacity: 0.72; }
 .ss-rows dd { margin: 0; font-family: 'Geist', sans-serif; font-size: 16px; line-height: 1.4; }

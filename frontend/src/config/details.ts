@@ -187,7 +187,7 @@ export const details: Record<string, Detail> = {
   },
   et: {
     studio: {
-      headline: [['Temperature', '−70 to 180', '°C'], ['Humidity', '10 to 95', '% RH'], ['Volume', '150 to 3000', 'L'], ['Ramp rate', '3 to 20', '°C/min, optional']],
+      headline: [['Temperature', '−70 to 180', '°C'], ['Humidity', '10 to 98', '% RH'], ['Volume', '150 to 3000', 'L'], ['Ramp rate', '3 to 20', '°C/min, optional']],
       bars: [
         { label: 'Temperature', unit: '°C', min: -80, max: 200, from: -40, to: 180, ticks: [-80, -40, 0, 40, 80, 120, 160, 200], ext: [-70, -40], note: 'Down to −70 °C on the 70T and 70H variants.' },
         { label: 'Humidity', unit: '% RH', min: 0, max: 100, from: 10, to: 98, ticks: [0, 20, 40, 60, 80, 100], note: 'Controlled humidity on the 40H and 70H variants.' }
@@ -247,6 +247,11 @@ export const details: Record<string, Detail> = {
           { name: 'Heating', runs: [
             { label: 'Empty, from −70 °C', pts: [[0, -70], [11, 30], [17, 70], [21, 100], [30, 160], [34, 180]] },
             { label: '60 kg + 1 kW load, from −45 °C', loaded: true, pts: [[0, -45], [8, 25], [15, 70], [19, 100], [22, 125], [28, 155]] }
+          ] },
+          // the report's test 1, −70 → 180 → −70 °C, from its heating and cooling tables (30 min hold at 180 °C)
+          { name: 'Full cycle', runs: [
+            { label: 'Chamber air, measured', pts: [[0, -70], [11, 30], [17, 70], [21, 100], [30, 160], [34, 180], [64, 180], [85, 0], [90, -20], [95, -35], [99, -45], [118, -70]] },
+            { label: 'Set point', loaded: true, pts: [[0, -70], [0, 180], [64, 180], [64, -70], [118, -70]] }
           ] }
         ]
       },
@@ -282,7 +287,12 @@ export const details: Record<string, Detail> = {
       ],
       notes: ['Power supply: 415 V AC, 3 phase, 50/60 Hz, customisable to the destination country.', 'Temperature ramp rates are optional, from 3 °C to 20 °C per minute.']
     }],
-    build: [{ title: 'Construction', points: ['Robust block construction with stainless-steel interiors', 'Powder-coated outer panels', 'LED-lit viewing window and durable shelving', 'Double sealing, heavy-duty hinges and locks', 'Through-wall cable ports', 'Laid out around an easy-access control desk'] }]
+    // from the Revision 1 data sheets and the qualification report
+    build: [
+      { title: 'Body and door', points: ['Stainless-steel (SS 304) test space; powder-coated CRCS outer panels', 'Double silicone door seal with die-cast aluminium hinges and locks', 'Heated, LED-lit viewing window: 360 × 460 mm (ET150 to ET950), 460 × 660 mm (ET1400, ET3000)', 'Two 115 mm cable ports, one each side; more on request'] },
+      { title: 'Climate systems', points: ['Single-stage refrigeration on R-404A for −40 °C; cascade on R-449A and R-23 for −70 °C; low-GWP refrigerants on request', 'Air-cooled condenser on the 3 °C/min models, water-cooled on the fast-ramp models', 'Stainless-steel rod heaters (spring heater banks on the −70 °C fast-ramp models)', 'Humidity from a stainless-steel boiler on demineralised or RO water'] },
+      { title: 'Air and control', points: ['12 to 18-inch circulation fans, 450 to 1,200 CFM by model', '10-inch colour touch-screen controller with Ethernet, RS-485 and RS-232', 'Independent over- and under-temperature cut-outs and a safety thermostat', 'Square-tube SS 304 trays on 6 to 12 slots'] }
+    ]
   },
   'walk-in': {
     studio: {

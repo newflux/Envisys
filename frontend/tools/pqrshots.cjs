@@ -12,8 +12,10 @@ const out = process.argv[2], wait = (ms) => new Promise((r) => setTimeout(r, ms)
     await to(0); await g.screenshot({ path: `${out}/${k}_env.png` })
     await to(1); await g.screenshot({ path: `${out}/${k}_cool.png` })
     await g.evaluate(() => [...document.querySelectorAll('.mc-tabs button')][1].click()); await wait(2600); await g.screenshot({ path: `${out}/${k}_heat.png` })
+    await g.evaluate(() => [...document.querySelectorAll('.mc-tabs button')][2].click()); await wait(2600); await g.screenshot({ path: `${out}/${k}_full.png` })
     await to('.ql', -20); await g.screenshot({ path: `${out}/${k}_ql.png` })
-    if (!mob) { await to('.ss-pick', -60); await g.screenshot({ path: `${out}/${k}_spec.png` }) }
+    await to('.ss-pick', -60); await g.screenshot({ path: `${out}/${k}_spec.png` }); await g.evaluate(() => [...document.querySelectorAll('.ss-list button')][5]?.click()); await wait(1200); await g.screenshot({ path: `${out}/${k}_spec6.png` })
+    await to('#build', -40); await g.screenshot({ path: `${out}/${k}_build.png` })
     await g.close()
   }
   await b.close()

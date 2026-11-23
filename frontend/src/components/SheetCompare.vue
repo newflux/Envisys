@@ -12,6 +12,10 @@
         <span>Lowest temperature</span>
         <button v-for="l in ['-40', '-70']" :key="l" role="radio" :aria-checked="low === l" :class="{ on: low === l }" data-cursor="" @click="low = l">{{ l.replace('-', '−') }} °C</button>
       </div>
+      <div class="sc-seg" role="radiogroup" aria-label="Type">
+        <span>Type</span>
+        <button v-for="t in (['T', 'H'] as const)" :key="t" role="radio" :aria-checked="kind === t" :class="{ on: kind === t }" data-cursor="" @click="kind = t">{{ t === 'T' ? 'Temperature (T)' : 'Temperature + humidity (H)' }}</button>
+      </div>
     </div>
     <div v-if="cur" class="sc-wrap">
       <table :style="{ '--n': cols.length }">
@@ -22,7 +26,8 @@
               <label class="sc-pick"><span class="sr">Model {{ i + 1 }}</span>
                 <select v-model.number="cols[i]" data-cursor=""><option v-for="(m, k) in cur.models" :key="m" :value="k">{{ short(m) }}</option></select>
               </label>
-              <small class="sc-code">{{ cur.models[c] }}<template v-if="cur.hmodels[c]"> · {{ cur.hmodels[c] }}</template></small>
+              <small class="sc-code">{{ code(c) }}</small>
+              <small class="sc-mean">{{ meaning(code(c)) }}</small>
             </th>
           </tr>
         </thead>
@@ -58,19 +63,33 @@ const props = defineProps<{ series: string; brochure?: string; num: string }>()
 const data = ref<Record<string, Record<string, Sheet>> | null>(null)
 import('../data/et-specs.json').then((m) => (data.value = m.default as any)) // only the ET page loads the sheets
 const rates = computed(() => Object.keys(data.value ?? {}).sort((a, b) => +a - +b))
-const rate = ref('3'), low = ref('-40'), all = ref(false)
+const rate = ref('3'), low = ref('-40'), all = ref(false), kind = ref<'T' | 'H'>('H')
 const cur = computed(() => data.value?.[rate.value]?.[low.value])
 const n = matchMedia('(max-width: 640px)').matches ? 2 : 3   // phones compare two
 const cols = ref<number[]>([])
 watch(cur, (s) => { if (s) cols.value = s.models.slice(0, n).map((_, i) => i) }, { immediate: true })
 const short = (code: string) => code.split('-')[0]
+// the exact product: the T code, or the H code when the sheet lists one
+const code = (c: number) => (kind.value === 'H' && cur.value?.hmodels[c]) || cur.value!.models[c]
+// ET150-40H-5K -> "150 litres · down to −40 °C · temperature and humidity · 5 °C/min"
+function meaning(c: string) {
+  const m = c.match(/^ET(\d+)-(\d+)([TH])(?:-(\d+)K)?$/)
+  return m ? `${m[1]} litres · down to −${m[2]} °C · ${m[3] === 'H' ? 'temperature and humidity' : 'temperature only'} · ${m[4] ?? 3} °C/min` : ''
+}
+// humidity rows only belong to the H models
+const HUM = /humidity|water/i
 // key figures first; "show all" opens every section of the sheet
 const KEY = /^(Working Volume|Temperature Range|Control accuracy|Temperature Uniformity|Temperature (Heating|Cooling) Rate|Live load|Relative Humidity Range|Interior|Exterior|Chamber weight|Connected Load|Condenser|Max Noise)/i
-const shown = computed(() => (cur.value?.sections ?? []).map(([t, rows]) => [t, all.value ? rows : rows.filter(([l]) => KEY.test(l))] as [string, [string, string[]][]]).filter(([, r]) => r.length))
-const total = computed(() => (cur.value?.sections ?? []).reduce((a, [, r]) => a + r.length, 0))
+const forKind = computed(() => (cur.value?.sections ?? []).map(([t, rows]) => [t, kind.value === 'H' ? rows : rows.filter(([l]) => !HUM.test(t + ' ' + l))] as [string, [string, string[]][]]))
+const shown = computed(() => forKind.value.map(([t, rows]) => [t, all.value ? rows : rows.filter(([l]) => KEY.test(l))] as [string, [string, string[]][]]).filter(([, r]) => r.length))
+const total = computed(() => forKind.value.reduce((a, [, r]) => a + r.length, 0))
 const sheet = (c: number) => {
-  const s = cur.value!
-  openDataSheet({ series: props.series, brochure: props.brochure, sheet: { name: s.models[c] + (s.hmodels[c] ? ` / ${s.hmodels[c]}` : ''), rows: s.sections.flatMap(([, rows]) => rows.map(([l, v]) => [l, v[c] || 'On request'] as [string, string])), note: s.notes.join(' ') } })
+  const s = forKind.value
+  openDataSheet({ series: props.series, brochure: props.brochure, sheet: {
+    code: code(c), model: short(code(c)), meaning: meaning(code(c)), image: `${location.origin}/p/et/hero.webp`,
+    sections: s.map(([t, rows]) => [t, rows.map(([l, v]) => [l, v[c] || 'On request'] as [string, string])] as [string, [string, string][]]).filter(([, r]) => r.length),
+    notes: cur.value!.notes
+  } })
 }
 </script>
 
@@ -88,7 +107,8 @@ table { width: 100%; min-width: 720px; table-layout: fixed; border-collapse: col
 thead th { position: sticky; top: 0; padding: 16px 20px 12px; background: rgba(13, 35, 64, 0.06); text-align: left; vertical-align: top; }
 .sc-lab { width: 30%; }
 .sc-pick select { width: 100%; padding: 8px 34px 8px 0; border: 0; border-bottom: 1.5px solid #0d2340; background: transparent url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%230d2340' stroke-width='1.3'/></svg>") no-repeat right 4px center / 11px; color: #0d2340; font: 600 17px 'Geist', sans-serif; appearance: none; cursor: pointer; }
-.sc-code { display: block; margin-top: 8px; font: 12px 'Geist Mono', monospace; opacity: 0.6; }
+.sc-code { display: block; margin-top: 10px; font: 600 13px 'Geist Mono', monospace; color: #c94e0b; }
+.sc-mean { display: block; margin-top: 4px; font: 13px/1.4 'Geist', sans-serif; font-weight: 400; opacity: 0.65; }
 tbody th { padding: 11px 20px; font-weight: 400; font-size: 15px; text-align: left; opacity: 0.72; vertical-align: top; }
 tbody td { padding: 11px 20px; font-size: 15.5px; line-height: 1.45; vertical-align: top; }
 tbody tr + tr th, tbody tr + tr td { border-top: 1px solid rgba(13, 35, 64, 0.1); }

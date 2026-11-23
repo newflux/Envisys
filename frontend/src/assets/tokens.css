@@ -20,10 +20,13 @@ html .Header_topBar__t3Nfy, html .Header_header__qBw1J { padding-top: max(24.7px
 @media (max-width: 640px) { #app p { font-size: max(15px, 1em); line-height: 1.55; } }
 
 /* Type v2 (client revision 1): Monument stays on the main headings; section headings in Teko, smaller display text in Rajdhani.
-   On while a page sets html.type-v2 (the product page first; the rest follow once it is approved). */
+   Approved for every inner page (PageShell sets html.type-v2). Page titles (h1) and the big statement lines stay Monument. */
 @font-face { font-family: 'Teko'; src: url('/fonts/Teko-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
 @font-face { font-family: 'Teko'; src: url('/fonts/Teko-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
 @font-face { font-family: 'Rajdhani'; src: url('/fonts/Rajdhani-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
 @font-face { font-family: 'Rajdhani'; src: url('/fonts/Rajdhani-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
-html.type-v2 .ps-cover :is(h2, h3, .nu-t):not(.pd-giant) { font-family: 'Teko', sans-serif; font-weight: 600; letter-spacing: 0.01em; line-height: 0.98; font-size-adjust: 0.62; } /* Teko is condensed with a short x-height: scaled to read as large as the Monument it replaces */
+html.type-v2 .ps-cover :is(h2, h3, .nu-t):not(.pd-giant, .cl-h, .ty-h) { font-family: 'Teko', sans-serif; font-weight: 600; letter-spacing: 0.01em; line-height: 0.98; font-size-adjust: 0.62; } /* Teko is condensed with a short x-height: scaled to read as large as the Monument it replaces */
 html.type-v2 .ps-cover :is(h4, .pd-ex-list b, .pd-keys dd, .pd-spec dd, .ss-fig dd, .sd-head dd, .ss-list button b, .ss-bar-h b, .ss-data .ss-eye, .pd-q blockquote) { font-family: 'Rajdhani', sans-serif; font-weight: 700; letter-spacing: 0; }
+/* everything else that used the display face (card titles, step names, figures) reads in Rajdhani; titles and hero cards keep Monument */
+html.type-v2 .ps-cover { --font-display: 'Rajdhani', sans-serif; }
+html.type-v2 .ps-cover :is(h1, .pd-giant, .cl-h, .ty-h, .pd-card, .hx-card) { --font-display: 'Monument Extended', sans-serif; }

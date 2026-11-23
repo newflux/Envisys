@@ -13,7 +13,7 @@ const out = process.argv[2], wait = (ms) => new Promise((r) => setTimeout(r, ms)
     await g.evaluate(() => { const bs = [...document.querySelectorAll('.sc-seg button')]; bs.find((x) => x.textContent.startsWith('10'))?.click(); bs.find((x) => x.textContent.includes('70'))?.click() }); await wait(600); await to(); await g.screenshot({ path: `${out}/${k}_t2.png` })
     await g.evaluate(() => document.querySelector('.sc-more button').click()); await wait(800); await to()
     await g.evaluate(() => window.lenisInstance.scrollTo(window.lenisInstance.scroll + 800, { immediate: true })); await wait(1200); await g.screenshot({ path: `${out}/${k}_t3.png` })
-    if (!mob) { const [pop] = await Promise.all([new Promise((r) => b.once('targetcreated', (t) => r(t.page()))), g.evaluate(() => document.querySelector('.sc-dl').click())]); await wait(1500); await pop.setViewport({ width: 900, height: 1200 }); await pop.screenshot({ path: `${out}/sheet.png` }) }
+    if (!mob) { const [pop] = await Promise.all([new Promise((r) => b.once('targetcreated', (t) => r(t.page()))), g.evaluate(() => document.querySelector('.sc-dl').click())]); await wait(1500); await pop.setViewport({ width: 860, height: 1200 }); await pop.emulateMediaType('print'); await pop.screenshot({ path: `${out}/sheet.png`, fullPage: true }) }
     await g.close()
   }
   await b.close()

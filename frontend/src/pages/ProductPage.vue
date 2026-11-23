@@ -226,7 +226,6 @@ function tick() {
   }
 }
 onMounted(() => {
-  document.documentElement.classList.add('type-v2') // revision 1 headings (assets/tokens.css), product page first
   small = window.matchMedia('(max-width: 900px)').matches
   requestAnimationFrame(() => (ready.value = true))
   gsap.ticker.add(tick)

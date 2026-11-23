@@ -97,11 +97,11 @@ export const products: Product[] = [
   },
   {
     hud: [['Models', '14', ''], ['Bench', '2', 'models'], ['Floor', '12', 'models'], ['Sizes', '30 – 100', 'EM']],
-    slug: 'mini', name: 'Mini Environmental', code: 'EM', tier: 'main', group: 'Climatic & thermal', gallery: 4,
+    slug: 'mini', name: 'Mini Environmental', code: 'EM', tier: 'main', group: 'Climatic & thermal', gallery: 6,
     tagline: 'Full climate, on a bench.',
     intro: 'EM-Series mini chambers are made for table or floor use with a small footprint, for component-level testing in laboratories short on space.',
     features: ['Mono-block construction with a user-access control desk', 'Full-front opening door with view window and LED lighting', 'Colour touch programmer or single / dual-loop controllers', 'Single or two-stage refrigeration with eco-friendly refrigerants', 'Optional stand for bench models'],
-    specs: [['Formats', 'bench / desk and floor models'], ['Controller', 'programmable colour touch, or set-point controller']],
+    specs: [['Formats', 'bench / desk and floor models, 30 to 100 L'], ['Temperature', '−30 / −60 °C to 150 °C (bench: −30 to 100 °C), control ±0.5 to ±1 °C'], ['Relative humidity', '35% to 95%, ±3% (H floor models)'], ['Controller', '7-inch colour multitouch, 99 programs, Ethernet and Modbus']],
     models: [{ label: 'Bench / desk', items: ['EM30-30T-D', 'EM64-30T-D'] }, { label: 'Floor', items: ['EM64-30T', 'EM64-30H', 'EM64-60T', 'EM64-60H', 'EM80-30T', 'EM80-30H', 'EM80-60T', 'EM80-60H', 'EM100-30T', 'EM100-30H', 'EM100-60T', 'EM100-60H'] }],
     keywords: ['mini', 'bench', 'benchtop', 'tabletop', 'desk', 'small', 'compact', 'component', 'em series'],
     brochure: B + 'environmental-test-chambers-brochure.pdf'
@@ -325,9 +325,20 @@ const extras: Record<string, Pick<Product, 'standards' | 'uses' | 'options' | 'f
     standards: ['MIL-STD-810 Method 500 (low pressure)', 'MIL-STD-810 Method 520 (combined environments)', 'RTCA DO-160 Section 4', 'IEC 60068-2-13 (low air pressure)', 'IEC 60068-2-39 (combined temperature and low pressure)'],
     options: ['Humidity control (H variants)', 'Down to −70 °C (70T models)', 'Faster ramps: 3 to 20 °C per minute', 'Power supply to suit the destination country']
   },
+  // EM: standards as listed by the company in the EM-series brochures (low, high and changing temperature)
   mini: {
-    uses: ['Single components and small assemblies', 'R&D labs and quality checks beside the line', 'Sensors, small PCBs and connectors'],
-    standards: ['IEC 60068-2-1 (cold)', 'IEC 60068-2-2 (dry heat)', 'IEC 60068-2-14 (change of temperature)', 'IEC 60068-2-30 (damp heat, cyclic)', 'IEC 60068-2-78 (damp heat, steady)']
+    uses: ['Electronic components, PCBs and sensors', 'Automotive and electrical parts at component level', 'Semiconductor and defence parts', 'Test and certification labs, R&D and quality checks beside the line'],
+    standards: ['IEC 60068-2-1 (cold)', 'IEC 60068-2-2 (dry heat)', 'IEC 60068-2-14 (change of temperature)', 'ISO 16750-4 (climatic loads, road vehicles)', 'EN 300019-2-4 (telecom equipment, outdoor)', 'MIL-STD-810 (revision F)', 'MIL-STD-202 (revision F)', 'MIL-STD-883 (revision J)', 'MIL-STD-331 (revision C)', 'JESD22-A119 (low-temperature storage)', 'JESD22-A105 (power and temperature cycling)', 'JSS 55555', 'RTCA DO-160'],
+    options: ['Humidity control (H floor models)', 'Down to −60 °C (60T / 60H)', 'Extra mesh or rod trays', 'Extra cable ports', 'Trolley or castors for the bench models', 'Power supply to suit the destination country'],
+    faq: [
+      ['Bench or floor model?', 'The bench (desk) models, EM30 and EM64, run −30 to 100 °C on a 230 V single-phase supply and sit on a table or an optional trolley. The floor models, EM64, EM80 and EM100, reach 150 °C, come with humidity and −60 °C versions, and run on 415 V three-phase.'],
+      ['What comes with the chamber?', 'The operating and maintenance manual, a third-party NABL calibration certificate, a warranty certificate, drawings, the qualification test report, the unloading procedure and an installation guide.'],
+      ['What is the warranty?', '12 months from installation, or 30 days from supply if it is not installed, whichever is earlier, provided it is installed as the site requirements state.'],
+      ['How much can I put inside?', 'One SS 304 mesh tray comes as standard, with 3 or 4 tray slots. Each tray takes 1 to 2 kg spread evenly, and the floor 5 to 15 kg, by model. Powered products giving off up to 400 W (500 W on the 60 models) at 0 °C can run inside.'],
+      ['Does the room need air conditioning?', 'The chamber works in a room at 15 to 35 °C and 10 to 90 % RH without condensation. Above that it still runs, but the ramp rate is not guaranteed. It gives off 6,000 to 12,000 Btu/hr, so allow for ventilation.'],
+      ['What does the humidity version need?', 'A continuous demineralised or RO water supply at 0.5 to 2 kg/cm², using 8 to 12 litres a day, and a gravity drain.'],
+      ['Can I monitor it remotely, or connect it to our software?', 'Yes. The controller has two Ethernet ports, RS-232, RS-485 and RS-422, Modbus TCP/IP and RTU, and USB for data.']
+    ]
   },
   'walk-in': {
     uses: ['Whole vehicles, two-wheelers and large assemblies', 'Battery packs and racks', 'Solar inverters, telecom cabinets and panels', 'Many products tested at once'],
@@ -393,7 +404,7 @@ export const catalogue = products.filter((p) => p.tier === 'catalog')
 export const groups: Group[] = ['Climatic & thermal', 'Shock, altitude & vacuum', 'Vibration & mechanical', 'Ingress, corrosion & light', 'Energy & mobility']
 export const bySlug = (s: string) => products.find((p) => p.slug === s)
 // the few gallery pictures that are real scenes (not cut-outs): shown as photographs in a rounded frame, the rest stand free
-export const scenePhotos = new Set(['/p/et/g5.webp', '/p/et/g6.webp', '/p/eta/g3.webp', '/p/rain/g1.webp', '/p/temperature-forcing/g2.webp', '/p/temperature-forcing/g3.webp'])
+export const scenePhotos = new Set(['/p/mini/g5.webp', '/p/mini/g6.webp', '/p/et/g5.webp', '/p/et/g6.webp', '/p/eta/g3.webp', '/p/rain/g1.webp', '/p/temperature-forcing/g2.webp', '/p/temperature-forcing/g3.webp'])
 export const img = (p: Product, f: 'hero' | 'lines' | `g${number}`) => `/p/${p.slug}/${f}.webp`
 
 // the 3D model for each main chamber (phones load the `_m.glb` cut), dressed in Blender (tools/step_to_obj.py + tools/dress_step.py) and Draco-compressed.
@@ -404,7 +415,7 @@ export const models: Record<string, string> = { et: '/models/et950.glb', eta: '/
 // Families without one show 'Photograph to follow'.
 // a model's own photograph (cut out, from the product shoots in public/pics), keyed by the name its card shows
 export const modelShots: Record<string, string> = {
-  ET150: '/p/et/m-et150.webp', ET300: '/p/et/m-et300.webp', ET600: '/p/et/m-et600.webp', ET950: '/p/et/m-et950.webp', ET3000: '/p/et/m-et3000.webp', EM30: '/p/mini/m-em30.webp', EM64: '/p/mini/m-em64.webp', EM100: '/p/mini/m-em100.webp',
+  ET150: '/p/et/m-et150.webp', ET300: '/p/et/m-et300.webp', ET600: '/p/et/m-et600.webp', ET950: '/p/et/m-et950.webp', ET3000: '/p/et/m-et3000.webp', EM30: '/p/mini/m-em30.webp', EM64: '/p/mini/m-em64.webp', EM80: '/p/mini/m-em80.webp', EM100: '/p/mini/m-em100.webp',
   'ETS-150': '/p/ets/m-ets-150.webp', 'ETS-900': '/p/ets/m-ets-900.webp', EO150: '/p/ovens-dryers/m-eo150.webp', EO300: '/p/ovens-dryers/m-eo300.webp',
   ETB950: '/p/battery/m-etb950.webp', 'EDC 1500': '/p/dust/m-edc-1500.webp', ETE300: '/p/e-motor/m-ete300.webp',
   'EMS-100': '/p/salt-spray/m-ems-100.webp', 'EBS/ECS 300': '/p/salt-spray/m-ebs-ecs-300.webp',

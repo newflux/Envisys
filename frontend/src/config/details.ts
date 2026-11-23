@@ -147,19 +147,78 @@ export const details: Record<string, Detail> = {
 
   // ───────── from the Envisys brochure (2025): model ranges and construction, as printed ─────────
   mini: {
+    // from the EM-series model sheet and brochures, and qualification report ET/24-25/092 (EM100-60H, Aug 2025); customer names kept private
     studio: {
-      headline: [["Temperature", "−60 to 150", "°C"], ["Humidity", "35 to 95", "% RH"], ["Volume", "30 to 100", "L"], ["Formats", "Bench · Floor", ""]],
+      headline: [['Temperature', '−60 to 150', '°C'], ['Humidity', '35 to 95', '% RH'], ['Volume', '30 to 100', 'L'], ['Formats', 'Bench · Floor', '']],
       bars: [
-        {"label": "Temperature", "unit": "°C", "min": -80, "max": 200, "from": -30, "to": 150, "ticks": [-80, -40, 0, 40, 80, 120, 160, 200], "ext": [-60, -30], "note": "Down to −60 °C on the 60T and 60H floor models; the bench models run −30 to 100 °C."},
-        {"label": "Humidity", "unit": "% RH", "min": 0, "max": 100, "from": 35, "to": 95, "ticks": [0, 20, 40, 60, 80, 100], "note": "Controlled humidity on the H models."}
+        { label: 'Temperature', unit: '°C', min: -80, max: 200, from: -30, to: 150, ticks: [-80, -40, 0, 40, 80, 120, 160, 200], ext: [-60, -30], note: 'Down to −60 °C on the 60T and 60H floor models; the bench models run −30 to 100 °C.' },
+        { label: 'Humidity', unit: '% RH', min: 0, max: 100, from: 35, to: 95, ticks: [0, 20, 40, 60, 80, 100], note: 'Controlled humidity on the H floor models.' }
       ],
+      // model figures: EM30 bench model, EM64 / EM80 / EM100 floor models (−30 °C versions); every version is in Technical data
       models: [
-        { name: "EM30", volume: "30 L", w: 300, d: 300, h: 350 },
-        { name: "EM64", volume: "64 L", w: 400, d: 400, h: 400 },
-        { name: "EM80", volume: "80 L", w: 400, d: 400, h: 500 },
-        { name: "EM100", volume: "100 L", w: 500, d: 400, h: 500 }
+        { name: 'EM30', volume: '30 L', w: 300, d: 300, h: 350, ext: '450 × 1035 × 700 mm', weight: '130 kg (140 kg packed)', load: '2.5 kW / 11 A', cooling: 'Air-cooled', noise: '65 dB(A) at 1 m' },
+        { name: 'EM64', volume: '64 L', w: 400, d: 400, h: 400, ext: '650 × 1192 × 1580 mm', weight: '250 kg (260 kg packed)', load: '4 kW / 10 A (5 kW / 12 A in humidity mode)', cooling: 'Air-cooled', noise: '67 dB(A) at 1 m' },
+        { name: 'EM80', volume: '80 L', w: 400, d: 400, h: 500, ext: '650 × 1192 × 1680 mm', weight: '300 kg (310 kg packed)', load: '4 kW / 10 A (5 kW / 12 A in humidity mode)', cooling: 'Air-cooled', noise: '67 dB(A) at 1 m' },
+        { name: 'EM100', volume: '100 L', w: 500, d: 400, h: 500, ext: '750 × 1192 × 1680 mm', weight: '350 kg (360 kg packed)', load: '4 kW / 10 A (5 kW / 12 A in humidity mode)', cooling: 'Air-cooled', noise: '67 dB(A) at 1 m' }
       ],
-      common: [["Temperature", "−30 / −60 to 150 °C (bench: −30 to 100 °C)"], ["Humidity", "35 to 95 % RH (H models)"], ["Supply", "Bench: 230 V AC, 1 phase. Floor: 415 V AC, 3 phase. 50/60 Hz, changed to suit the destination country"]]
+      common: [['Temperature', '−30 to 150 °C; −60 to 150 °C on the 60 models; bench models −30 to 100 °C'], ['Control accuracy', '±1 °C up to 150 °C (bench: ±0.5 °C up to 100 °C)'], ['Uniformity', '±1.5 °C up to 125 °C (bench: ±1.0 °C up to 100 °C)'], ['Humidity', '35 to 95 % RH at 20 to 85 °C, ±3 % RH (H floor models)'], ['Controller', '7-inch colour multitouch, 99 programs, Ethernet, RS-232/485/422, Modbus TCP/IP'], ['Supply', 'Bench: 230 V AC, 1 phase. Floor: 415 V AC, 3 phase. 50/60 Hz; other voltages for the destination country']],
+      extra: { shelves: '3 or 4 tray slots by model; one SS 304 mesh tray supplied, more on request', ports: 'One 65 mm port on the right side, more on request', utilities: '1/2-inch BSP gravity drain; demineralised or RO water at 0.5 to 2 kg/cm² for humidity, 8 to 12 litres a day', ambient: '15 to 35 °C and 10 to 90 % RH, no condensation (above that it runs, but the ramp rate is not guaranteed)', heat: '6,000 Btu/hr (bench) to 12,000 Btu/hr (60 models)' },
+      envelope: {
+        x: { label: 'Temperature', unit: '°C', min: -80, max: 200, ticks: [-80, -40, 0, 40, 80, 120, 160, 200] },
+        y: { label: 'Relative humidity', unit: '% RH', min: 0, max: 100, ticks: [0, 20, 40, 60, 80, 100] },
+        regions: [
+          { x0: -60, x1: -30, y0: 0, y1: 6, label: '60T / 60H', tone: 'cold' },
+          { x0: -30, x1: 150, y0: 0, y1: 6, label: 'Temperature range', tone: 'ext' },
+          { x0: 20, x1: 85, y0: 35, y1: 95, label: 'Humidity control (H models)', tone: 'main' }
+        ],
+        points: [[25, 95], [25, 30], [25, 50], [35, 60], [40, 80], [50, 30], [50, 90], [85, 85], [65, 95], [45, 95], [30, 70], [35, 95], [50, 10], [60, 30], [60, 60], [85, 95]],
+        pointsLabel: 'Held and recorded on delivered chambers',
+        note: 'EM model sheet: −30 / −60 to 150 °C; 35 to 95 % RH between 20 and 85 °C. Points from two qualification reports.',
+        title: 'Where it can take your product',
+        explain: [
+          'Left to right is temperature, bottom to top is humidity. Every coloured box is a climate the chamber can hold.',
+          'The grey band: dry heat or cold from −30 °C to +150 °C on the floor models. The blue end reaches −60 °C on the 60T and 60H models.',
+          'The orange box is humid air: 35 to 95 % humidity between 20 °C and 85 °C, on the H models. The dots are conditions real chambers held during their qualification, some of them drier than the rated range.'
+        ]
+      },
+      measured: {
+        title: 'Measured, not promised',
+        explain: [
+          'These lines are recorded readings from a delivered EM100-60H, the 100-litre −60 °C humidity model, taken during its qualification before it shipped.',
+          'It is rated at 2.5 °C per minute. Measured, it heated at <b>5.0 °C per minute</b> and cooled at <b>4.1 °C per minute</b>: from 25 °C to −60 °C in 34 minutes, and from −60 °C to 150 °C in 42 minutes.',
+          'The full cycle, −60 °C to 150 °C and back, took a little over two hours including a half-hour hold at the top.'
+        ],
+        note: 'Ramp times from the qualification report of one delivered EM100-60H (empty chamber, 26 °C ambient). Your model and load change the figures; the report for your chamber comes with it.',
+        tabs: [
+          { name: 'Cooling', runs: [
+            { label: 'From 25 °C', pts: [[0, 25], [5, 0], [11, -20], [19, -40], [25, -50], [34, -60]] },
+            { label: 'From 150 °C', loaded: true, pts: [[0, 150], [22, 0], [28, -20], [36, -40], [42, -50], [51, -60]] }
+          ] },
+          { name: 'Heating', runs: [
+            { label: 'From −60 °C', pts: [[0, -60], [12, 25], [21, 70], [24, 85], [34, 125], [42, 150]] },
+            { label: 'From 0 °C', loaded: true, pts: [[0, 0], [4, 25], [13, 70], [16, 85], [26, 125], [34, 150]] }
+          ] },
+          { name: 'Full cycle', runs: [
+            { label: 'Chamber air, measured', pts: [[0, -60], [12, 25], [21, 70], [24, 85], [34, 125], [42, 150], [72, 150], [94, 0], [100, -20], [108, -40], [114, -50], [123, -60]] },
+            { label: 'Set point', loaded: true, pts: [[0, -60], [0, 150], [72, 150], [72, -60], [123, -60]] }
+          ] }
+        ]
+      },
+      qual: {
+        title: 'Tested before it ships',
+        intro: 'Every EM chamber is qualified at the factory and ships with its test report, a NABL calibration certificate, the manual, drawings and a warranty certificate. This is what one recent report covers.',
+        tests: [
+          ['Temperature cycles', '−60 to 150 °C and back; −40 to 120 °C (6 cycles) and −40 to 70 °C (7 cycles)'],
+          ['Step cycle', '25, −40, −60, 30, 70, 120 and 150 °C, holding at each step'],
+          ['Linear ramps', '2 °C per minute, up to 10 cycles each: −40 to 100 °C, −40 to 70 °C, −40 to 50 °C, −60 to 60 °C'],
+          ['Cold dwell', '3 hours at −40 °C and 48 hours at −60 °C'],
+          ['Humidity', '10 held points, from 25 °C at 30 % to 85 °C at 95 % RH, and 50 °C at 10 % RH'],
+          ['Inspection', 'Every part checked against the drawing and bill of materials: size, materials, wiring, safety settings']
+        ],
+        facts: [['Noise, measured', '69.9 dB(A) at 1 m'], ['Over-temperature cut-out', '155 °C, independent of the controller'], ['Low-temperature cut-out', '−65 °C'], ['Safety thermostat', '160 °C'], ['Warranty', '12 months from installation']],
+        parts: [['Compressors', 'Danfoss'], ['Switchgear', 'Schneider'], ['Humidity sensor', 'E+E'], ['Temperature sensor', 'Tempco PT-100'], ['Refrigeration valves', 'Sanhua · Danfoss'], ['Air heaters', 'Inconel'], ['Interior', 'SS 304']],
+        note: 'From qualification report ET/24-25/092 (August 2025) and the EM-series brochure.'
+      }
     },
     lineup: [{
       title: 'EM series, models', cols: ['Model', 'Power supply', 'Temperature', 'Humidity', 'Interior, W × D × H (mm)'],
@@ -183,7 +242,11 @@ export const details: Record<string, Detail> = {
       ],
       notes: ['Power supply can be customised to the electrical standards of the destination country.']
     }],
-    build: [{ title: 'Construction', points: ['Compact mono-block design with easy-access service sections', 'Standard temperature, with optional temperature and humidity ranges', 'Fits on a bench top, or on the optional floor stand', 'Side-mounted control console for comfortable operation'] }]
+    build: [
+      { title: 'Body and door', points: ['CRCS outer body (18 and 16 gauge), powder-coated; TIG-welded 18-gauge SS 304 test space', 'Heated silicone door seal to stop condensation at the gasket', 'Door opens 120 to 180°, with compression locks and a key interlock', 'Insulated viewing window with de-fog heaters and LED lighting (floor models); one 65 mm cable port'] },
+      { title: 'Climate systems', points: ['Single-stage refrigeration on R-404A for −30 °C; cascade on R-404A and R-23 for −60 °C', 'Hermetic or scroll compressors with an air-cooled condenser', 'Seamless stainless-steel air heaters on solid-state control, PT-100 Class A sensor', 'Self-pressurised humidity generator with auto purge, float switch and over-temperature cut-out; refrigeration-based dehumidification'] },
+      { title: 'Control and safety', points: ['7-inch multitouch controller: 99 programs, live graphs, alarm history, delayed start', 'Two Ethernet ports, RS-232/485/422, Modbus TCP/IP; USB for data', 'Independent over- and under-temperature cut-outs, door-open and compressor protection', 'Built to ISO 12100, IEC 60204, IEC 61000-6-2 and IEC 61000-6-4'] }
+    ]
   },
   et: {
     studio: {

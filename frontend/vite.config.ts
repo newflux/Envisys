@@ -12,7 +12,7 @@ const purgeLegacy = {
   name: 'purge-legacy-css', apply: 'build' as const, enforce: 'pre' as const,
   async transform(code: string, id: string) {
     if (!/assets[\/](icomat|style)\.css$/.test(id)) return
-    const [r] = await new PurgeCSS().purge({ content: ['src/**/*.vue', 'src/**/*.ts', 'index.html'], css: [{ raw: code }], keyframes: false, fontFace: false, variables: false })
+    const [r] = await new PurgeCSS().purge({ content: ['src/**/*.vue', 'src/**/*.ts', 'index.html'], css: [{ raw: code }], keyframes: false, fontFace: false, variables: false, safelist: [/^lenis/] }) // Lenis adds its classes at run time, so they are not in the source
     return { code: r.css, map: null }
   },
 }

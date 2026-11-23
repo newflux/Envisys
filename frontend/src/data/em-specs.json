@@ -1,0 +1,1208 @@
+{
+ "Floor": {
+  "-30": {
+   "models": [
+    "EM64-30T",
+    "EM80-30T",
+    "EM100-30T"
+   ],
+   "hmodels": [
+    "EM64-30H",
+    "EM80-30H",
+    "EM100-30H"
+   ],
+   "sections": [
+    [
+     "Overview",
+     [
+      [
+       "Working volume",
+       [
+        "64 litres (2.3 cu.ft)",
+        "80 litres (2.8 cu.ft)",
+        "100 litres (3.5 cu.ft)"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Performance",
+     [
+      [
+       "Temperature range",
+       [
+        "−30 to 150 °C (−22 to 302 °F)",
+        "−30 to 150 °C (−22 to 302 °F)",
+        "−30 to 150 °C (−22 to 302 °F)"
+       ]
+      ],
+      [
+       "Control accuracy",
+       [
+        "±1 °C (up to 150 °C)",
+        "±1 °C (up to 150 °C)",
+        "±1 °C (up to 150 °C)"
+       ]
+      ],
+      [
+       "Temperature uniformity",
+       [
+        "±1.5 °C (up to 125 °C)",
+        "±1.5 °C (up to 125 °C)",
+        "±1.5 °C (up to 125 °C)"
+       ]
+      ],
+      [
+       "Temperature heating rate",
+       [
+        "4 K/min",
+        "3 K/min",
+        "2.5 K/min"
+       ]
+      ],
+      [
+       "Temperature cooling rate",
+       [
+        "4 K/min",
+        "3 K/min",
+        "2.5 K/min"
+       ]
+      ],
+      [
+       "Live load compensation",
+       [
+        "400 W at 0 °C",
+        "400 W at 0 °C",
+        "400 W at 0 °C"
+       ]
+      ],
+      [
+       "Relative humidity range",
+       [
+        "35 to 95 % RH at 20 to 85 °C",
+        "35 to 95 % RH at 20 to 85 °C",
+        "35 to 95 % RH at 20 to 85 °C"
+       ]
+      ],
+      [
+       "Relative humidity accuracy",
+       [
+        "±3 % RH",
+        "±3 % RH",
+        "±3 % RH"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Dimensions",
+     [
+      [
+       "Interior dimensions (test space)",
+       [
+        "400 × 400 × 400 mm",
+        "400 × 400 × 500 mm",
+        "500 × 400 × 500 mm"
+       ]
+      ],
+      [
+       "Exterior dimensions",
+       [
+        "650 × 1192 × 1580 mm",
+        "650 × 1192 × 1680 mm",
+        "750 × 1192 × 1680 mm"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Mechanical parameters",
+     [
+      [
+       "Dead load on floor",
+       [
+        "8 kg",
+        "10 kg",
+        "15 kg"
+       ]
+      ],
+      [
+       "Dead load on trays",
+       [
+        "1 kg UDL",
+        "2 kg UDL",
+        "2 kg UDL"
+       ]
+      ],
+      [
+       "No. of tray slots",
+       [
+        "3",
+        "4",
+        "4"
+       ]
+      ],
+      [
+       "Tray type",
+       [
+        "SS 304 wire mesh (8 × 20) with 4 mm support rod",
+        "SS 304 wire mesh (8 × 20) with 6 mm support rod",
+        "SS 304 wire mesh (8 × 20) with 6 mm support rod"
+       ]
+      ],
+      [
+       "Trays supplied",
+       [
+        "One mesh tray as standard; more mesh or rod trays on request",
+        "One mesh tray as standard; more mesh or rod trays on request",
+        "One mesh tray as standard; more mesh or rod trays on request"
+       ]
+      ],
+      [
+       "Viewing window",
+       [
+        "200 × 300 mm (W × H)",
+        "200 × 300 mm (W × H)",
+        "200 × 300 mm (W × H)"
+       ]
+      ],
+      [
+       "Chamber air flow rate",
+       [
+        "12-inch fan, 1,200 CFM",
+        "12-inch fan, 1,200 CFM",
+        "12-inch fan, 1,200 CFM"
+       ]
+      ],
+      [
+       "Air flow motor",
+       [
+        "1/2 HP, 3 phase, 4 pole, 250 mm L shaft",
+        "1/2 HP, 3 phase, 4 pole, 250 mm L shaft",
+        "1/2 HP, 3 phase, 4 pole, 250 mm L shaft"
+       ]
+      ],
+      [
+       "Port holes",
+       [
+        "One 65 mm port on the right side as standard; more on request",
+        "One 65 mm port on the right side as standard; more on request",
+        "One 65 mm port on the right side as standard; more on request"
+       ]
+      ],
+      [
+       "Total weight",
+       [
+        "250 kg",
+        "300 kg",
+        "350 kg"
+       ]
+      ],
+      [
+       "Packing weight",
+       [
+        "260 kg",
+        "310 kg",
+        "360 kg"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Installation site requirements",
+     [
+      [
+       "Power supply",
+       [
+        "415 V AC ±5 %, 3 phase, 50/60 Hz, 4-wire + earth; other voltages for the destination country",
+        "415 V AC ±5 %, 3 phase, 50/60 Hz, 4-wire + earth; other voltages for the destination country",
+        "415 V AC ±5 %, 3 phase, 50/60 Hz, 4-wire + earth; other voltages for the destination country"
+       ]
+      ],
+      [
+       "Connected load / current (max)",
+       [
+        "4 kW / 10 A",
+        "4 kW / 10 A",
+        "4 kW / 10 A"
+       ]
+      ],
+      [
+       "Humidity mode peak current",
+       [
+        "5 kW / 12 A",
+        "5 kW / 12 A",
+        "5 kW / 12 A"
+       ]
+      ],
+      [
+       "Chamber drain",
+       [
+        "1/2-inch BSP female, gravity drain",
+        "1/2-inch BSP female, gravity drain",
+        "1/2-inch BSP female, gravity drain"
+       ]
+      ],
+      [
+       "Water supply for humidity",
+       [
+        "Continuous demineralised or RO water at 0.5 to 2 kg/cm²",
+        "Continuous demineralised or RO water at 0.5 to 2 kg/cm²",
+        "Continuous demineralised or RO water at 0.5 to 2 kg/cm²"
+       ]
+      ],
+      [
+       "Max water consumption",
+       [
+        "8 litres (2 US gal) per day",
+        "8 litres (2 US gal) per day",
+        "12 litres (3 US gal) per day"
+       ]
+      ],
+      [
+       "Condenser",
+       [
+        "Air-cooled condenser",
+        "Air-cooled condenser",
+        "Air-cooled condenser"
+       ]
+      ],
+      [
+       "Max heat dissipation",
+       [
+        "9,000 Btu/hr",
+        "9,000 Btu/hr",
+        "9,000 Btu/hr"
+       ]
+      ],
+      [
+       "Max noise level",
+       [
+        "67 dB(A)",
+        "67 dB(A)",
+        "67 dB(A)"
+       ]
+      ],
+      [
+       "Working ambient condition",
+       [
+        "15 to 35 °C and 10 to 90 % RH, no condensation",
+        "15 to 35 °C and 10 to 90 % RH, no condensation",
+        "15 to 35 °C and 10 to 90 % RH, no condensation"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Refrigeration system",
+     [
+      [
+       "Refrigeration system",
+       [
+        "Single-stage mechanical",
+        "Single-stage mechanical",
+        "Single-stage mechanical"
+       ]
+      ],
+      [
+       "Evaporator",
+       [
+        "Copper finned coil",
+        "Copper finned coil",
+        "Copper finned coil"
+       ]
+      ],
+      [
+       "Compressor type",
+       [
+        "Hermetically sealed / scroll (ZF11-KQE / NTZ 048-4), 1 no.",
+        "Hermetically sealed / scroll (ZF11-KQE / NTZ 048-4), 1 no.",
+        "Hermetically sealed / scroll (ZF11-KQE / NTZ 048-4), 1 no."
+       ]
+      ],
+      [
+       "Compressor capacity",
+       [
+        "2 kW / 0.9 kW",
+        "2 kW / 0.9 kW",
+        "2 kW / 0.9 kW"
+       ]
+      ],
+      [
+       "Running current, cooling",
+       [
+        "4 A",
+        "4 A",
+        "4 A"
+       ]
+      ],
+      [
+       "Refrigerants",
+       [
+        "R-404A",
+        "R-404A",
+        "R-404A"
+       ]
+      ],
+      [
+       "Refrigerant quantity",
+       [
+        "1.3 kg",
+        "1.5 kg",
+        "1.6 kg"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Heating system",
+     [
+      [
+       "Heater type",
+       [
+        "Stainless-steel rod heater",
+        "Stainless-steel rod heater",
+        "Stainless-steel rod heater"
+       ]
+      ],
+      [
+       "Heater capacity",
+       [
+        "0.5 kW × 4",
+        "0.5 kW × 4",
+        "0.5 kW × 4"
+       ]
+      ],
+      [
+       "Heater running current",
+       [
+        "5 A",
+        "5 A",
+        "5 A"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Humidity system",
+     [
+      [
+       "Humidity heater capacity",
+       [
+        "1 kW × 1",
+        "1 kW × 1",
+        "1 kW × 1"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Instrumentation",
+     [
+      [
+       "Controller",
+       [
+        "7-inch colour touch screen",
+        "7-inch colour touch screen",
+        "7-inch colour touch screen"
+       ]
+      ]
+     ]
+    ]
+   ],
+   "notes": [
+    "* Temperature ramp rate is for the full range of the model (empty chamber) at 22-25 °C ambient and rated voltage (230/415 V AC, 50 Hz).",
+    "** External dimensions exclude protruding components.",
+    "*** Measured 1 m in front of the chamber in a non-reverberating room.",
+    "**** The chamber works above the specified ambient condition, but the ramp rate is not guaranteed."
+   ]
+  },
+  "-60": {
+   "models": [
+    "EM64-60T",
+    "EM80-60T",
+    "EM100-60T"
+   ],
+   "hmodels": [
+    "EM64-60H",
+    "EM80-60H",
+    "EM100-60H"
+   ],
+   "sections": [
+    [
+     "Overview",
+     [
+      [
+       "Working volume",
+       [
+        "64 litres (2.3 cu.ft)",
+        "80 litres (2.8 cu.ft)",
+        "100 litres (3.5 cu.ft)"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Performance",
+     [
+      [
+       "Temperature range",
+       [
+        "−60 to 150 °C (−76 to 302 °F)",
+        "−60 to 150 °C (−76 to 302 °F)",
+        "−60 to 150 °C (−76 to 302 °F)"
+       ]
+      ],
+      [
+       "Control accuracy",
+       [
+        "±1 °C (up to 150 °C)",
+        "±1 °C (up to 150 °C)",
+        "±1 °C (up to 150 °C)"
+       ]
+      ],
+      [
+       "Temperature uniformity",
+       [
+        "±1.5 °C (up to 125 °C)",
+        "±1.5 °C (up to 125 °C)",
+        "±1.5 °C (up to 125 °C)"
+       ]
+      ],
+      [
+       "Temperature heating rate",
+       [
+        "4.2 K/min",
+        "3.2 K/min",
+        "2.5 K/min"
+       ]
+      ],
+      [
+       "Temperature cooling rate",
+       [
+        "4.2 K/min",
+        "3.2 K/min",
+        "2.5 K/min"
+       ]
+      ],
+      [
+       "Live load compensation",
+       [
+        "500 W at 0 °C",
+        "500 W at 0 °C",
+        "500 W at 0 °C"
+       ]
+      ],
+      [
+       "Relative humidity range",
+       [
+        "35 to 95 % RH at 20 to 85 °C",
+        "35 to 95 % RH at 20 to 85 °C",
+        "35 to 95 % RH at 20 to 85 °C"
+       ]
+      ],
+      [
+       "Relative humidity accuracy",
+       [
+        "±3 % RH",
+        "±3 % RH",
+        "±3 % RH"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Dimensions",
+     [
+      [
+       "Interior dimensions (test space)",
+       [
+        "400 × 400 × 400 mm",
+        "400 × 400 × 500 mm",
+        "500 × 400 × 500 mm"
+       ]
+      ],
+      [
+       "Exterior dimensions",
+       [
+        "650 × 1192 × 1580 mm",
+        "650 × 1192 × 1680 mm",
+        "750 × 1192 × 1680 mm"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Mechanical parameters",
+     [
+      [
+       "Dead load on floor",
+       [
+        "8 kg",
+        "10 kg",
+        "15 kg"
+       ]
+      ],
+      [
+       "Dead load on trays",
+       [
+        "1 kg UDL",
+        "2 kg UDL",
+        "2 kg UDL"
+       ]
+      ],
+      [
+       "No. of tray slots",
+       [
+        "3",
+        "4",
+        "4"
+       ]
+      ],
+      [
+       "Tray type",
+       [
+        "SS 304 wire mesh (8 × 20) with 4 mm support rod",
+        "SS 304 wire mesh (8 × 20) with 6 mm support rod",
+        "SS 304 wire mesh (8 × 20) with 6 mm support rod"
+       ]
+      ],
+      [
+       "Trays supplied",
+       [
+        "One mesh tray as standard; more mesh or rod trays on request",
+        "One mesh tray as standard; more mesh or rod trays on request",
+        "One mesh tray as standard; more mesh or rod trays on request"
+       ]
+      ],
+      [
+       "Viewing window",
+       [
+        "200 × 300 mm (W × H)",
+        "200 × 300 mm (W × H)",
+        "200 × 300 mm (W × H)"
+       ]
+      ],
+      [
+       "Chamber air flow rate",
+       [
+        "12-inch fan, 1,200 CFM",
+        "12-inch fan, 1,200 CFM",
+        "12-inch fan, 1,200 CFM"
+       ]
+      ],
+      [
+       "Air flow motor",
+       [
+        "1/2 HP, 3 phase, 4 pole, 250 mm L shaft",
+        "1/2 HP, 3 phase, 4 pole, 250 mm L shaft",
+        "1/2 HP, 3 phase, 4 pole, 250 mm L shaft"
+       ]
+      ],
+      [
+       "Port holes",
+       [
+        "One 65 mm port on the right side as standard; more on request",
+        "One 65 mm port on the right side as standard; more on request",
+        "One 65 mm port on the right side as standard; more on request"
+       ]
+      ],
+      [
+       "Total weight",
+       [
+        "270 kg",
+        "320 kg",
+        "370 kg"
+       ]
+      ],
+      [
+       "Packing weight",
+       [
+        "280 kg",
+        "330 kg",
+        "380 kg"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Installation site requirements",
+     [
+      [
+       "Power supply",
+       [
+        "415 V AC ±5 %, 3 phase, 50/60 Hz, 4-wire + earth; other voltages for the destination country",
+        "415 V AC ±5 %, 3 phase, 50/60 Hz, 4-wire + earth; other voltages for the destination country",
+        "415 V AC ±5 %, 3 phase, 50/60 Hz, 4-wire + earth; other voltages for the destination country"
+       ]
+      ],
+      [
+       "Connected load / current (max)",
+       [
+        "5 kW / 12 A",
+        "5 kW / 12 A",
+        "5 kW / 12 A"
+       ]
+      ],
+      [
+       "Humidity mode peak current",
+       [
+        "6 kW / 14 A",
+        "6 kW / 14 A",
+        "6 kW / 14 A"
+       ]
+      ],
+      [
+       "Chamber drain",
+       [
+        "1/2-inch BSP female, gravity drain",
+        "1/2-inch BSP female, gravity drain",
+        "1/2-inch BSP female, gravity drain"
+       ]
+      ],
+      [
+       "Water supply for humidity",
+       [
+        "Continuous demineralised or RO water at 0.5 to 2 kg/cm²",
+        "Continuous demineralised or RO water at 0.5 to 2 kg/cm²",
+        "Continuous demineralised or RO water at 0.5 to 2 kg/cm²"
+       ]
+      ],
+      [
+       "Max water consumption",
+       [
+        "8 litres (2 US gal) per day",
+        "8 litres (2 US gal) per day",
+        "12 litres (3 US gal) per day"
+       ]
+      ],
+      [
+       "Condenser",
+       [
+        "Air-cooled condenser",
+        "Air-cooled condenser",
+        "Air-cooled condenser"
+       ]
+      ],
+      [
+       "Max heat dissipation",
+       [
+        "12,000 Btu/hr",
+        "12,000 Btu/hr",
+        "12,000 Btu/hr"
+       ]
+      ],
+      [
+       "Max noise level",
+       [
+        "67 dB(A)",
+        "67 dB(A)",
+        "67 dB(A)"
+       ]
+      ],
+      [
+       "Working ambient condition",
+       [
+        "15 to 35 °C and 10 to 90 % RH, no condensation",
+        "15 to 35 °C and 10 to 90 % RH, no condensation",
+        "15 to 35 °C and 10 to 90 % RH, no condensation"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Refrigeration system",
+     [
+      [
+       "Refrigeration system",
+       [
+        "Cascade mechanical",
+        "Cascade mechanical",
+        "Cascade mechanical"
+       ]
+      ],
+      [
+       "Evaporator",
+       [
+        "Copper finned coil",
+        "Copper finned coil",
+        "Copper finned coil"
+       ]
+      ],
+      [
+       "Compressor type",
+       [
+        "Hermetically sealed / scroll (ZF11-KQE / NTZ 048-4), 2 no.",
+        "Hermetically sealed / scroll (ZF11-KQE / NTZ 048-4), 2 no.",
+        "Hermetically sealed / scroll (ZF11-KQE / NTZ 048-4), 2 no."
+       ]
+      ],
+      [
+       "Compressor capacity",
+       [
+        "0.9 kW × 2",
+        "0.9 kW × 2",
+        "0.9 kW × 2"
+       ]
+      ],
+      [
+       "Running current, cooling",
+       [
+        "4 A + 4 A",
+        "4 A + 4 A",
+        "4 A + 4 A"
+       ]
+      ],
+      [
+       "Refrigerants",
+       [
+        "R-404A and R-23",
+        "R-404A and R-23",
+        "R-404A and R-23"
+       ]
+      ],
+      [
+       "Refrigerant quantity",
+       [
+        "1.7 / 0.6 kg",
+        "1.8 / 0.7 kg",
+        "1.8 / 0.7 kg"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Heating system",
+     [
+      [
+       "Heater type",
+       [
+        "Stainless-steel rod heater",
+        "Stainless-steel rod heater",
+        "Stainless-steel rod heater"
+       ]
+      ],
+      [
+       "Heater capacity",
+       [
+        "0.5 kW × 4",
+        "0.5 kW × 4",
+        "0.5 kW × 4"
+       ]
+      ],
+      [
+       "Heater running current",
+       [
+        "5 A",
+        "5 A",
+        "5 A"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Humidity system",
+     [
+      [
+       "Humidity heater capacity",
+       [
+        "1 kW × 1",
+        "1 kW × 1",
+        "1 kW × 1"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Instrumentation",
+     [
+      [
+       "Controller",
+       [
+        "7-inch colour touch screen",
+        "7-inch colour touch screen",
+        "7-inch colour touch screen"
+       ]
+      ]
+     ]
+    ]
+   ],
+   "notes": [
+    "* Temperature ramp rate is for the full range of the model (empty chamber) at 22-25 °C ambient and rated voltage (230/415 V AC, 50 Hz).",
+    "** External dimensions exclude protruding components.",
+    "*** Measured 1 m in front of the chamber in a non-reverberating room.",
+    "**** The chamber works above the specified ambient condition, but the ramp rate is not guaranteed."
+   ]
+  }
+ },
+ "Bench top": {
+  "-30": {
+   "models": [
+    "EM30-30T-D",
+    "EM64-30T-D"
+   ],
+   "hmodels": [],
+   "sections": [
+    [
+     "Overview",
+     [
+      [
+       "Working volume",
+       [
+        "30 litres (1 cu.ft)",
+        "64 litres (2.3 cu.ft)"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Performance",
+     [
+      [
+       "Temperature range",
+       [
+        "−30 to 100 °C (−22 to 212 °F)",
+        "−30 to 100 °C (−22 to 212 °F)"
+       ]
+      ],
+      [
+       "Control accuracy",
+       [
+        "±0.5 °C (up to 100 °C)",
+        "±0.5 °C (up to 100 °C)"
+       ]
+      ],
+      [
+       "Temperature uniformity",
+       [
+        "±1.0 °C (up to 100 °C)",
+        "±1.0 °C (up to 100 °C)"
+       ]
+      ],
+      [
+       "Temperature heating rate",
+       [
+        "2.5 K/min",
+        "1.8 K/min"
+       ]
+      ],
+      [
+       "Temperature cooling rate",
+       [
+        "1.8 K/min",
+        "1.0 K/min"
+       ]
+      ],
+      [
+       "Live load compensation",
+       [
+        "100 W at 0 °C",
+        "100 W at 0 °C"
+       ]
+      ],
+      [
+       "Relative humidity range",
+       [
+        "N/A",
+        "N/A"
+       ]
+      ],
+      [
+       "Relative humidity accuracy",
+       [
+        "N/A",
+        "N/A"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Dimensions",
+     [
+      [
+       "Interior dimensions (test space)",
+       [
+        "300 × 300 × 350 mm",
+        "400 × 400 × 400 mm"
+       ]
+      ],
+      [
+       "Exterior dimensions",
+       [
+        "450 × 1035 × 700 mm",
+        "550 × 1135 × 750 mm"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Mechanical parameters",
+     [
+      [
+       "Dead load on floor",
+       [
+        "5 kg",
+        "8 kg"
+       ]
+      ],
+      [
+       "Dead load on trays",
+       [
+        "1 kg UDL",
+        "1 kg UDL"
+       ]
+      ],
+      [
+       "No. of tray slots",
+       [
+        "3",
+        "3"
+       ]
+      ],
+      [
+       "Tray type",
+       [
+        "SS 304 wire mesh (8 × 20) with 4 mm support rod",
+        "SS 304 wire mesh (8 × 20) with 4 mm support rod"
+       ]
+      ],
+      [
+       "Trays supplied",
+       [
+        "One mesh tray as standard; more mesh or rod trays on request",
+        "One mesh tray as standard; more mesh or rod trays on request"
+       ]
+      ],
+      [
+       "Viewing window",
+       [
+        "N/A",
+        "N/A"
+       ]
+      ],
+      [
+       "Chamber air flow rate",
+       [
+        "8-inch fan, 200 CFM",
+        "8-inch fan, 200 CFM"
+       ]
+      ],
+      [
+       "Air flow motor",
+       [
+        "1/10 HP, 1 phase, 4 pole, 200 mm L shaft",
+        "1/10 HP, 1 phase, 4 pole, 200 mm L shaft"
+       ]
+      ],
+      [
+       "Port holes",
+       [
+        "One 65 mm port on the right side as standard; more on request",
+        "One 65 mm port on the right side as standard; more on request"
+       ]
+      ],
+      [
+       "Total weight",
+       [
+        "130 kg",
+        "150 kg"
+       ]
+      ],
+      [
+       "Packing weight",
+       [
+        "140 kg",
+        "155 kg"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Installation site requirements",
+     [
+      [
+       "Power supply",
+       [
+        "230 V AC ±5 %, 1 phase, 50/60 Hz, 2-wire + earth; other voltages for the destination country",
+        "230 V AC ±5 %, 1 phase, 50/60 Hz, 2-wire + earth; other voltages for the destination country"
+       ]
+      ],
+      [
+       "Connected load / current (max)",
+       [
+        "2.5 kW / 11 A",
+        "2.5 kW / 11 A"
+       ]
+      ],
+      [
+       "Humidity mode peak current",
+       [
+        "N/A",
+        "N/A"
+       ]
+      ],
+      [
+       "Chamber drain",
+       [
+        "1/2-inch BSP female, gravity drain",
+        "1/2-inch BSP female, gravity drain"
+       ]
+      ],
+      [
+       "Water supply for humidity",
+       [
+        "N/A",
+        "N/A"
+       ]
+      ],
+      [
+       "Max water consumption",
+       [
+        "N/A",
+        "N/A"
+       ]
+      ],
+      [
+       "Condenser",
+       [
+        "Air-cooled condenser",
+        "Air-cooled condenser"
+       ]
+      ],
+      [
+       "Max heat dissipation",
+       [
+        "6,000 Btu/hr",
+        "6,000 Btu/hr"
+       ]
+      ],
+      [
+       "Max noise level",
+       [
+        "65 dB(A)",
+        "65 dB(A)"
+       ]
+      ],
+      [
+       "Working ambient condition",
+       [
+        "15 to 35 °C and 10 to 90 % RH, no condensation",
+        "15 to 35 °C and 10 to 90 % RH, no condensation"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Refrigeration system",
+     [
+      [
+       "Refrigeration system",
+       [
+        "Single-stage mechanical",
+        "Single-stage mechanical"
+       ]
+      ],
+      [
+       "Evaporator",
+       [
+        "Copper finned coil",
+        "Copper finned coil"
+       ]
+      ],
+      [
+       "Compressor type",
+       [
+        "Hermetically sealed (MS 34 FB)",
+        "Hermetically sealed (MS 34 FB)"
+       ]
+      ],
+      [
+       "Compressor capacity",
+       [
+        "0.75 kW",
+        "0.75 kW"
+       ]
+      ],
+      [
+       "Running current, cooling",
+       [
+        "8 A",
+        "8 A"
+       ]
+      ],
+      [
+       "Refrigerants",
+       [
+        "R-404A",
+        "R-404A"
+       ]
+      ],
+      [
+       "Refrigerant quantity",
+       [
+        "0.6 kg",
+        "0.7 kg"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Heating system",
+     [
+      [
+       "Heater type",
+       [
+        "Stainless-steel rod heater",
+        "Stainless-steel rod heater"
+       ]
+      ],
+      [
+       "Heater capacity",
+       [
+        "0.5 kW × 1",
+        "0.5 kW × 1"
+       ]
+      ],
+      [
+       "Heater running current",
+       [
+        "3 A",
+        "3 A"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Humidity system",
+     [
+      [
+       "Humidity heater capacity",
+       [
+        "N/A",
+        "N/A"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Instrumentation",
+     [
+      [
+       "Controller",
+       [
+        "7-inch colour touch screen",
+        "7-inch colour touch screen"
+       ]
+      ]
+     ]
+    ]
+   ],
+   "notes": [
+    "* Temperature ramp rate is for the full range of the model (empty chamber) at 22-25 °C ambient and rated voltage (230/415 V AC, 50 Hz).",
+    "** External dimensions exclude protruding components.",
+    "*** Measured 1 m in front of the chamber in a non-reverberating room.",
+    "**** The chamber works above the specified ambient condition, but the ramp rate is not guaranteed."
+   ]
+  }
+ }
+}

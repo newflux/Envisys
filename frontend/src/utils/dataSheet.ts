@@ -10,7 +10,7 @@ const esc = (v: string) => v.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
  * "On request" rather than being left out.
  */
 // sheet: rows taken straight from the company's own data sheet (ET series), used as they are instead of the brochure figures
-export type SheetData = { code: string; model: string; meaning: string; image?: string; sections: [string, [string, string][]][]; notes: string[] }
+export type SheetData = { code: string; model: string; meaning: string; image?: string; source?: string; sections: [string, [string, string][]][]; notes: string[] }
 
 export function openDataSheet(o: { series: string; s?: Studio; m?: StudioModel; brochure?: string; sheet?: SheetData }) {
   const { s, m } = o
@@ -69,9 +69,10 @@ function sheetHtml(series: string, d: SheetData, logo: string, brochure?: string
   const find = (re: RegExp) => d.sections.flatMap(([, r]) => r).find(([l]) => re.test(l))?.[1]
   const lead = (v?: string) => (v ?? '').replace(/\s*\(.*$/, '').replace(/\s+/g, ' ').trim()
   const tiles = ([['Working volume', lead(find(/^Working Volume/i))], ['Temperature range', lead(find(/^Temperature Range/i))], ['Humidity range', find(/^Relative Humidity Range/i)?.replace(/\s*@.*/, '') ?? ''],
-    ['Ramp rate', lead(find(/^Temperature (Heating|Cooling) Rate/i)).replace(/K\s*\/\s*min\.?/i, '°C/min')], ['Inside, W × D × H', find(/^Interior/i) ?? ''], ['Heat load it removes', find(/^Live load/i)?.replace('Watts', 'W') ?? '']] as [string, string][]).filter(([, v]) => v)
-  const m = d.code.match(/^ET(\d+)-(\d+)([TH])(?:-(\d+)K)?$/)
-  const key = m ? [['ET', 'Series'], [m[1], 'Volume, litres'], [`${m[2]}${m[3]}`, `Down to −${m[2]} °C, ${m[3] === 'H' ? 'temperature and humidity' : 'temperature only'}`], [m[4] ? `${m[4]}K` : '—', `Ramp rate, ${m[4] ?? 3} °C/min${m[4] ? '' : ' (standard)'}`]] : []
+    ['Ramp rate', lead(find(/^Temperature (Heating|Cooling) Rate/i)).replace(/K\s*\/\s*min\.?/i, '°C/min')], ['Inside, W × D × H', find(/^Interior/i) ?? ''], ['Heat load it removes', find(/^Live load/i)?.replace('Watts', 'W') ?? '']] as [string, string][]).filter(([, v]) => v && v !== 'N/A')
+  const m = d.code.match(/^E([TM])(\d+)-(\d+)([TH])(?:-(\d+)K)?(-D)?$/)
+  const last = !m ? [] : m[1] === 'T' ? [m[5] ? `${m[5]}K` : '—', `Ramp rate, ${m[5] ?? 3} °C/min${m[5] ? '' : ' (standard)'}`] : [m[6] ? 'D' : '—', m[6] ? 'Bench-top (desk) model' : 'Floor model']
+  const key = m ? [[`E${m[1]}`, 'Series'], [m[2], 'Volume, litres'], [`${m[3]}${m[4]}`, `Down to −${m[3]} °C, ${m[4] === 'H' ? 'temperature and humidity' : 'temperature only'}`], last] : []
   const notes = d.notes.join(' ').split(/\s(?=\*)/).filter(Boolean)
   const font = (f: string, w: number) => `@font-face{font-family:'${f.split('-')[0]}';src:url('${location.origin}/fonts/${f}.woff2') format('woff2');font-weight:${w}}`
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(d.code)} · data sheet · Envisys</title>
@@ -111,7 +112,7 @@ function sheetHtml(series: string, d: SheetData, logo: string, brochure?: string
 ${key.length ? `<div class="key">${key.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>` : ''}
 <div class="tiles">${tiles.map(([l, v]) => `<div><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join('')}</div>
 ${d.sections.map(([t, rows]) => `<h2>${esc(t)}</h2><table>${rows.map(([l, v]) => `<tr><td>${esc(l)}</td><td>${esc(v)}</td></tr>`).join('')}</table>`).join('')}
-<div class="notes">${notes.map((n) => `<p>${esc(n)}</p>`).join('')}<p>Figures from the Envisys ET-series data sheet, revision 1. Specifications may change; the quotation confirms the final figures.${brochure ? ` Brochure: ${esc(brochure)}` : ''}</p></div>
+<div class="notes">${notes.map((n) => `<p>${esc(n)}</p>`).join('')}<p>Figures from ${esc(d.source ?? 'the Envisys data sheet')}. Specifications may change; the quotation confirms the final figures.${brochure ? ` Brochure: ${esc(brochure)}` : ''}</p></div>
 <footer><span>Envisys Technologies Pvt. Ltd. · Peenya Industrial Estate, Bengaluru</span><span>enquiry@envisystech.com · +91 99000 14150</span></footer>
 </body></html>`
 }

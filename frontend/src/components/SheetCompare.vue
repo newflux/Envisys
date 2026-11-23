@@ -1,18 +1,18 @@
 <template>
-  <!-- Technical data from the company's own ET data sheets (src/data/et-specs.json, made by tools/et_sheets.py from the Revision
-       workbooks): choose the ramp rate and the lowest temperature, then compare up to three models, each with its data sheet. -->
+  <!-- Technical data from the company's own data sheets (src/data/<src>-specs.json: ET from tools/et_sheets.py, EM from tools/em_sheet.py):
+       choose the first option (ET: ramp rate, EM: format) and the lowest temperature, then compare up to three models, each with its data sheet. -->
   <section id="technical" class="sc">
-    <div class="sc-top rv"><span>{{ num }}</span><span>Technical data</span><span>Official data sheets · revision 1</span></div>
+    <div class="sc-top rv"><span>{{ num }}</span><span>Technical data</span><span>{{ src === 'et' ? 'Official data sheets · revision 1' : 'Official data sheet' }}</span></div>
     <div v-if="data" class="sc-ctl">
-      <div class="sc-seg" role="radiogroup" aria-label="Ramp rate">
-        <span>Ramp rate</span>
-        <button v-for="r in rates" :key="r" role="radio" :aria-checked="rate === r" :class="{ on: rate === r }" data-cursor="" @click="rate = r">{{ r }} °C/min</button>
+      <div class="sc-seg" role="radiogroup" :aria-label="axis">
+        <span>{{ axis }}</span>
+        <button v-for="r in rates" :key="r" role="radio" :aria-checked="rate === r" :class="{ on: rate === r }" data-cursor="" @click="rate = r">{{ src === 'et' ? `${r} °C/min` : r }}</button>
       </div>
       <div class="sc-seg" role="radiogroup" aria-label="Lowest temperature">
         <span>Lowest temperature</span>
-        <button v-for="l in ['-40', '-70']" :key="l" role="radio" :aria-checked="low === l" :class="{ on: low === l }" data-cursor="" @click="low = l">{{ l.replace('-', '−') }} °C</button>
+        <button v-for="l in lows" :key="l" role="radio" :aria-checked="low === l" :class="{ on: low === l }" data-cursor="" @click="low = l">{{ l.replace('-', '−') }} °C</button>
       </div>
-      <div class="sc-seg" role="radiogroup" aria-label="Type">
+      <div v-if="cur?.hmodels.length" class="sc-seg" role="radiogroup" aria-label="Type">
         <span>Type</span>
         <button v-for="t in (['T', 'H'] as const)" :key="t" role="radio" :aria-checked="kind === t" :class="{ on: kind === t }" data-cursor="" @click="kind = t">{{ t === 'T' ? 'Temperature (T)' : 'Temperature + humidity (H)' }}</button>
       </div>
@@ -60,34 +60,43 @@ import { openDataSheet } from '../utils/dataSheet'
 import { modelShots } from '../config/products'
 
 type Sheet = { models: string[]; hmodels: string[]; sections: [string, [string, string[]][]][]; notes: string[] }
-const props = defineProps<{ series: string; brochure?: string; num: string }>()
+const props = defineProps<{ src: 'et' | 'em'; series: string; brochure?: string; num: string }>()
 const data = ref<Record<string, Record<string, Sheet>> | null>(null)
-import('../data/et-specs.json').then((m) => (data.value = m.default as any)) // only the ET page loads the sheets
-const rates = computed(() => Object.keys(data.value ?? {}).sort((a, b) => +a - +b))
-const rate = ref('3'), low = ref('-40'), all = ref(false), kind = ref<'T' | 'H'>('H')
+// each series loads only its own sheets
+const files = { et: () => import('../data/et-specs.json'), em: () => import('../data/em-specs.json') }
+const axis = props.src === 'et' ? 'Ramp rate' : 'Format'
+const rate = ref(''), low = ref(''), all = ref(false), kind = ref<'T' | 'H'>('H')
+files[props.src]().then((m) => { data.value = m.default as any; rate.value = rates.value[0] })
+// ramp rates in number order; formats in the order the sheet gives them
+const rates = computed(() => { const k = Object.keys(data.value ?? {}); return k.every((x) => !isNaN(+x)) ? k.sort((a, b) => +a - +b) : k })
+const lows = computed(() => Object.keys(data.value?.[rate.value] ?? {}))
+watch(lows, (l) => { if (!l.includes(low.value)) low.value = l[0] })
 const cur = computed(() => data.value?.[rate.value]?.[low.value])
 const n = matchMedia('(max-width: 640px)').matches ? 2 : 3   // phones compare two
 const cols = ref<number[]>([])
 watch(cur, (s) => { if (s) cols.value = s.models.slice(0, n).map((_, i) => i) }, { immediate: true })
 const short = (code: string) => code.split('-')[0]
 // the exact product: the T code, or the H code when the sheet lists one
-const code = (c: number) => (kind.value === 'H' && cur.value?.hmodels[c]) || cur.value!.models[c]
-// ET150-40H-5K -> "150 litres · down to −40 °C · temperature and humidity · 5 °C/min"
+const isH = computed(() => kind.value === 'H' && !!cur.value?.hmodels.length)
+const code = (c: number) => (isH.value && cur.value?.hmodels[c]) || cur.value!.models[c]
+// ET150-40H-5K -> "150 litres · down to −40 °C · temperature and humidity · 5 °C/min"; EM64-30T-D -> "... · bench top"
 function meaning(c: string) {
-  const m = c.match(/^ET(\d+)-(\d+)([TH])(?:-(\d+)K)?$/)
-  return m ? `${m[1]} litres · down to −${m[2]} °C · ${m[3] === 'H' ? 'temperature and humidity' : 'temperature only'} · ${m[4] ?? 3} °C/min` : ''
+  const m = c.match(/^E([TM])(\d+)-(\d+)([TH])(?:-(\d+)K)?(-D)?$/)
+  if (!m) return ''
+  const tail = m[1] === 'T' ? `${m[5] ?? 3} °C/min` : m[6] ? 'bench top' : 'floor model'
+  return `${m[2]} litres · down to −${m[3]} °C · ${m[4] === 'H' ? 'temperature and humidity' : 'temperature only'} · ${tail}`
 }
 // humidity rows only belong to the H models
 const HUM = /humidity|water/i
 // key figures first; "show all" opens every section of the sheet
-const KEY = /^(Working Volume|Temperature Range|Control accuracy|Temperature Uniformity|Temperature (Heating|Cooling) Rate|Live load|Relative Humidity Range|Interior|Exterior|Chamber weight|Connected Load|Condenser|Max Noise)/i
-const forKind = computed(() => (cur.value?.sections ?? []).map(([t, rows]) => [t, kind.value === 'H' ? rows : rows.filter(([l]) => !HUM.test(t + ' ' + l))] as [string, [string, string[]][]]))
+const KEY = /^(Working Volume|Temperature Range|Control accuracy|Temperature Uniformity|Temperature (Heating|Cooling) Rate|Live load|Relative Humidity Range|Interior|Exterior|Chamber weight|Total weight|Connected Load|Condenser|Max Noise)/i
+const forKind = computed(() => (cur.value?.sections ?? []).map(([t, rows]) => [t, isH.value ? rows : rows.filter(([l]) => !HUM.test(t + ' ' + l))] as [string, [string, string[]][]]))
 const shown = computed(() => forKind.value.map(([t, rows]) => [t, all.value ? rows : rows.filter(([l]) => KEY.test(l))] as [string, [string, string[]][]]).filter(([, r]) => r.length))
 const total = computed(() => forKind.value.reduce((a, [, r]) => a + r.length, 0))
 const sheet = (c: number) => {
   const s = forKind.value
   openDataSheet({ series: props.series, brochure: props.brochure, sheet: {
-    code: code(c), model: short(code(c)), meaning: meaning(code(c)), image: location.origin + (modelShots[short(code(c))] ?? '/p/et/hero.webp'),
+    code: code(c), model: short(code(c)), meaning: meaning(code(c)), image: location.origin + (modelShots[short(code(c))] ?? `/p/${props.src === 'et' ? 'et' : 'mini'}/hero.webp`), source: props.src === 'et' ? 'the Envisys ET-series data sheet, revision 1' : 'the Envisys EM-series model sheet',
     sections: s.map(([t, rows]) => [t, rows.map(([l, v]) => [l, v[c] || 'On request'] as [string, string])] as [string, [string, string][]]).filter(([, r]) => r.length),
     notes: cur.value!.notes
   } })

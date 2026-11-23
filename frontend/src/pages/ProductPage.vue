@@ -101,7 +101,7 @@
         </div>
       </section>
 
-      <SheetCompare v-if="p.slug === 'et'" :series="p.name" :brochure="p.brochure" num="(03)" />
+      <SheetCompare v-if="p.slug === 'et' || p.slug === 'mini'" :src="p.slug === 'et' ? 'et' : 'em'" :series="p.name" :brochure="p.brochure" num="(03)" />
       <SpecCompare v-else-if="studio && studio.models.length > 1" :s="studio" :series="p.name" :brochure="p.brochure" num="03" />
       <SpecDetail v-if="detail" :d="detail" :brochure="p.brochure" @ask="contact(ask())" />
       <ProductFacts :p="p" :num="num(0)" />

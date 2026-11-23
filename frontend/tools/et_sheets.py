@@ -1,5 +1,5 @@
 """Read the company's ET-series data sheets (Revision folder, one workbook per ramp rate) into src/data/et-specs.json.
-usage: python tools/et_sheets.py "../Revision 1"   -> rerun when a new revision arrives
+usage: python tools/et_sheets.py ../company-data/ET/sheets   -> rerun when a new revision arrives
 
 Output: { "<rate>": { "<low>": { "models": [...T codes], "hmodels": [...H codes], "sections": [[title, [[label, [v per model]], ...]], ...],
           "notes": [...] } } }  rate in K/min (3, 5, 10, 15, 20), low = "-40" | "-70".

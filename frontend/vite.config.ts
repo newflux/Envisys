@@ -24,8 +24,16 @@ const purgeLegacy = {
 // calc(Npx * var(--dz)), with --dz = 0.9 on desktop and 1 on phones and tablets (tokens.css). Hairlines (<= 2px) and media queries stay as written.
 // (CSS `zoom` was tried first: it also shrinks 100vh sections to 90 % of the screen.)
 // already scaled values are left alone: PostCSS visits a declaration again after it changes
-const scalePx = (v: string) => v.includes('url(') || v.includes('var(--dz') ? v : v.replace(/(-?\d*\.?\d+)px\b/g, (m, n) => Math.abs(+n) <= 2 ? m : `calc(${m} * var(--dz, 1))`)
-const deskScale = { postcssPlugin: 'desk-scale', Declaration(d: { prop: string; value: string }) { if (!d.prop.startsWith('--dz')) d.value = scalePx(d.value) } }
+// text (font-size) never drops below 12px from the scaling, or below its own size if that is already smaller: readable for older eyes
+const scalePx = (v: string, text = false) => v.includes('url(') || v.includes('var(--dz') ? v : v.replace(/(-?\d*\.?\d+)px\b/g, (m, n) => Math.abs(+n) <= 2 ? m : text && +n > 0 ? `max(${Math.min(+n, 12)}px, calc(${m} * var(--dz, 1)))` : `calc(${m} * var(--dz, 1))`)
+const deskScale = {
+  postcssPlugin: 'desk-scale',
+  Declaration(d: any) {
+    if (!d.prop.startsWith('--dz')) d.value = scalePx(d.value, d.prop === 'font-size')
+    // the minifier keeps only the last of backdrop-filter / -webkit-backdrop-filter, so the prefixed one must come first (else Chrome loses the blur)
+    if (d.prop === '-webkit-backdrop-filter') { const u = d.parent?.nodes.find((n: any) => n.prop === 'backdrop-filter'); if (u && d.parent.index(u) < d.parent.index(d)) { d.remove(); u.before(d) } }
+  },
+}
 const deskScaleHtml = {
   name: 'desk-scale-html',
   transformIndexHtml: (html: string) => {
@@ -33,7 +41,7 @@ const deskScaleHtml = {
     return Promise.all(blocks.map((m) => postcss([deskScale]).process(m[2], { from: undefined }).then((r) => r.css))).then((out) => { let i = 0; return html.replace(/(<style[^>]*>)([\s\S]*?)(<\/style>)/g, (_, a, __, c) => a + out[i++] + c) })
   },
 }
-if (scalePx('a 12px 1px -6.5px url(x12px)') !== 'a 12px 1px -6.5px url(x12px)' || scalePx('12px 1px -6.5px') !== 'calc(12px * var(--dz, 1)) 1px calc(-6.5px * var(--dz, 1))' || scalePx(scalePx('12px')) !== scalePx('12px')) throw new Error('scalePx self-check failed')
+if (scalePx('a 12px 1px -6.5px url(x12px)') !== 'a 12px 1px -6.5px url(x12px)' || scalePx('12px 1px -6.5px') !== 'calc(12px * var(--dz, 1)) 1px calc(-6.5px * var(--dz, 1))' || scalePx(scalePx('12px')) !== scalePx('12px') || scalePx('11px 16px', true) !== 'max(11px, calc(11px * var(--dz, 1))) max(12px, calc(16px * var(--dz, 1)))') throw new Error('scalePx self-check failed')
 
 // https://vite.dev/config/
 export default defineConfig({

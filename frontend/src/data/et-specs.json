@@ -1,0 +1,5512 @@
+{
+ "10": {
+  "-40": {
+   "models": [
+    "ET300-40T-10K",
+    "ET600-40T-10K",
+    "ET950-40T-10K",
+    "ET1400-40T-10K",
+    "ET3000-40T-10K"
+   ],
+   "hmodels": [
+    "ET300-40H-10K",
+    "ET600-40H-10K",
+    "ET950-40H-10K",
+    "ET1400-40H-10K",
+    "ET3000-40H-10K"
+   ],
+   "sections": [
+    [
+     "Overview",
+     [
+      [
+       "Working Volume",
+       [
+        "300 liters (10 cu.ft)",
+        "600 liters (21 cu.ft)",
+        "950 liters(33 cu.ft)",
+        "1400 liters (52 cu.ft)",
+        "3000 liters (106 cu.ft)"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Performance",
+     [
+      [
+       "Temperature Range",
+       [
+        "-40°C to 180 °C (-40 deg F to 356 deg F)",
+        "-40°C to 180 °C (-40 deg F to 356 deg F)",
+        "-40°C to 180 °C (-40 deg F to 356 deg F)",
+        "-40°C to 180 °C (-40 deg F to 356 deg F)",
+        "-40°C to 180 °C (-40 deg F to 356 deg F)"
+       ]
+      ],
+      [
+       "Control accuracy",
+       [
+        "±1 °C (Up to 150 °C)",
+        "±1 °C (Up to 150 °C)",
+        "±1 °C (Up to 150 °C)",
+        "±1 °C (Up to 150 °C)",
+        "±1 °C (Up to 150 °C)"
+       ]
+      ],
+      [
+       "Temperature Uniformity",
+       [
+        "±2.0 °C (Up to 125 °C)",
+        "±2.0 °C (Up to 125 °C)",
+        "±2.0 °C (Up to 125 °C)",
+        "±2.0 °C (Up to 125 °C)",
+        "±2.0 °C (Up to 125 °C)"
+       ]
+      ],
+      [
+       "Temperature Heating Rate",
+       [
+        "10 K /min.",
+        "10 K /min.",
+        "10.0 K /min.",
+        "10 K /min.",
+        "10 K /min."
+       ]
+      ],
+      [
+       "Temperature Cooling Rate",
+       [
+        "10 K /min.",
+        "10 K /min.",
+        "10.0 K /min.",
+        "10 K /min.",
+        "10 K /min."
+       ]
+      ],
+      [
+       "Live load compensation",
+       [
+        "1800 Watts @ 0 °C",
+        "2000 Watts @ 0 °C",
+        "2000 Watts @ 0 °C",
+        "2200 Watts @ 0 °C",
+        "2200 Watts @ 0 °C"
+       ]
+      ],
+      [
+       "Relative Humidity Range",
+       [
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C"
+       ]
+      ],
+      [
+       "Relative Humidity accuracy",
+       [
+        "±3% RH",
+        "±3% RH",
+        "±3% RH",
+        "±3% RH",
+        "±3% RH"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Dimensions",
+     [
+      [
+       "Interior dimensions (Test Space)",
+       [
+        "650 × 600 × 800 mm",
+        "800 × 850 × 900 mm",
+        "1000 × 1000 × 950 mm",
+        "1100 × 1350 × 950 mm",
+        "1400 × 1500 × 1400 mm"
+       ]
+      ],
+      [
+       "Exterior dimensions",
+       [
+        "1010 × 2340 × 2220 mm",
+        "1160 × 2760 × 2420 mm",
+        "1360 × 2890 × 2410 mm",
+        "1460 × 2960 × 2330 mm",
+        "1840 × 3500 × 2300 mm"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Mechanical parameters",
+     [
+      [
+       "Dead load on floor UDL",
+       [
+        "70 kgs",
+        "100 kg",
+        "120 kg",
+        "160KG",
+        "200 Kgs"
+       ]
+      ],
+      [
+       "Dead load on trays UDL",
+       [
+        "30 kgs",
+        "50 kg",
+        "70kg",
+        "80",
+        "100 Kgs"
+       ]
+      ],
+      [
+       "No of Tray slots",
+       [
+        "7",
+        "7",
+        "8",
+        "8",
+        "10"
+       ]
+      ],
+      [
+       "Max loading capacity",
+       [
+        "70 kgs",
+        "100 kg",
+        "120 kg",
+        "160 kg",
+        "200 Kgs"
+       ]
+      ],
+      [
+       "Tray type",
+       [
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods."
+       ]
+      ],
+      [
+       "No of Trays-Default",
+       [
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)"
+       ]
+      ],
+      [
+       "Clear viewing window size",
+       [
+        "360 X 460 MM (WXH)",
+        "360 X 460 MM (WXH)",
+        "360 X 460 MM (WXH)",
+        "460 X 660 MM (WXH)",
+        "460 X 660 MM (WXH)"
+       ]
+      ],
+      [
+       "Chamber Air flow rate",
+       [
+        "15\" Size- 850 CFM X 1 Numbers",
+        "18\" Size- 1200 CFM X 1 Numbers",
+        "18\" Size- 1200 CFM X 1 Numbers",
+        "18\" Size- 1200 CFM X 1 Numbers",
+        "15\" Size- 850 CFM X 2 Numbers"
+       ]
+      ],
+      [
+       "Air flow motor details",
+       [
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft"
+       ]
+      ],
+      [
+       "Port holes",
+       [
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)"
+       ]
+      ],
+      [
+       "Chamber weight",
+       [
+        "800 kg",
+        "1200 kgs",
+        "1350kgs",
+        "1600kgs",
+        ""
+       ]
+      ],
+      [
+       "Packing box weight",
+       [
+        "300 kg",
+        "400 kgs",
+        "560 kgs",
+        "630kgs",
+        ""
+       ]
+      ],
+      [
+       "Packing weight including chamber",
+       [
+        "1100 kg",
+        "1400 kgs",
+        "1910 kgs",
+        "2230 kgs",
+        ""
+       ]
+      ],
+      [
+       "Packing box external dimension",
+       [
+        "49\"X100\"X100\"(WXDXH)",
+        "53\"X117\"X108\"(WXDXH)",
+        "63\"X119\"X108\" (WXDXH)",
+        "65\"X126\"X108\" (WXDXH)",
+        ""
+       ]
+      ]
+     ]
+    ],
+    [
+     "Installation Site Requirements",
+     [
+      [
+       "Power Supply requirement",
+       [
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site"
+       ]
+      ],
+      [
+       "Connected Load/current (Max)",
+       [
+        "18KW/33A or 17 KW/30A",
+        "23.5KW/40A",
+        "32KW/48A or 28KW/42A",
+        "36KW/65A or 30KW/52A",
+        "60KW/95A or 48KW/76A"
+       ]
+      ],
+      [
+       "Chamber Drain",
+       [
+        "1\" BSP Female Threaded provision (Gravity Drain)",
+        "1\" BSP Female Threaded provision (Gravity Drain)",
+        "1\" BSP Female Threaded provision (Gravity Drain)",
+        "1\" BSP Female Threaded provision (Gravity Drain)",
+        "1\" BSP Female Threaded provision (Gravity Drain)"
+       ]
+      ],
+      [
+       "Breathing provision",
+       [
+        "2 Way flop type",
+        "2 Way flop type",
+        "2 Way flop type",
+        "2 Way flop type",
+        "2 Way flop type"
+       ]
+      ],
+      [
+       "Water Supply for Humidity",
+       [
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2."
+       ]
+      ],
+      [
+       "Max Water Consumption",
+       [
+        "10-12 LITRES (3 US GALLON)/ DAY",
+        "12-15 LITRES (3.5 US GALLON)/ DAY",
+        "15-20 Litres (5 US Gallon)/ Day",
+        "25 Litres (6 US Gallon)/ Day",
+        "25 Litres (6 US Gallon)/ Day"
+       ]
+      ],
+      [
+       "Condenser",
+       [
+        "Water-cooled condenser",
+        "Water-cooled condenser",
+        "Water-cooled condenser",
+        "Water-cooled condenser",
+        "Water-cooled condenser"
+       ]
+      ],
+      [
+       "Max heat dissipation",
+       [
+        "4000 Btu/Hr.",
+        "5000 Btu/Hr.",
+        "8000 Btu/Hr.",
+        "8000 Btu/Hr.",
+        "12000 Btu/Hr."
+       ]
+      ],
+      [
+       "Max Noise Level (dbA)",
+       [
+        "72-75",
+        "72-75",
+        "72-75",
+        "72-75",
+        "72-75"
+       ]
+      ],
+      [
+       "Working Ambient Condition",
+       [
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Refrigeration system",
+     [
+      [
+       "Refrigeration system",
+       [
+        "Single stage Mechanical system for 40T/40H models",
+        "Single stage Mechanical system for 40T/40H models",
+        "Single stage Mechanical system for 40T/40H models",
+        "Single stage Mechanical system for 40T/40H models",
+        "Single stage Mechanical system for 40T/40H models"
+       ]
+      ],
+      [
+       "Evaporator",
+       [
+        "Copper finned coil",
+        "Copper finned coil",
+        "Copper finned coil",
+        "Copper finned coil",
+        "Copper finned coil"
+       ]
+      ],
+      [
+       "Compressor type",
+       [
+        "Hermetically sealed/Semi hermetic/ scroll compressor",
+        "Hermetically sealed/Semi hermetic/ scroll compressor",
+        "Hermetically sealed/Semi hermetic/ scroll compressor",
+        "Hermetically sealed/Semi hermetic/ scroll compressor",
+        "Hermetically sealed/Semi hermetic/ scroll compressor"
+       ]
+      ],
+      [
+       "Compressor capacity",
+       [
+        "5.5KWx 1 (S8-42Y)",
+        "7.5KWx 1 (S10-52Y)",
+        "11KWx 1 (S15)",
+        "11KWx 1 (V15-71Y)",
+        "22KWx 1 (Z30-126Y)"
+       ]
+      ],
+      [
+       "Running current - Cooling.",
+       [
+        "10A",
+        "14.5A",
+        "18A",
+        "22A",
+        "35A"
+       ]
+      ],
+      [
+       "Ambient Compressor capacity",
+       [
+        "3.2 KW (MTZ44-HJ)",
+        "3.2 KW (MTZ44-HJ)",
+        "3.2 KW (MTZ44-HJ)",
+        "3.2 KW (MTZ44-HJ)",
+        "3.6KW (MTZ50-HK)"
+       ]
+      ],
+      [
+       "Ambient - Running current - Cooling.",
+       [
+        "6A",
+        "6A",
+        "6A",
+        "6A",
+        "7.3A"
+       ]
+      ],
+      [
+       "Refrigerants",
+       [
+        "R-404A for 40T/40H",
+        "R-404A for 40T/40H",
+        "R-404A for 40T/40H",
+        "R-404A for 40T/40H",
+        "R-404A for 40T/40H"
+       ]
+      ],
+      [
+       "Optional refrigerants",
+       [
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements"
+       ]
+      ],
+      [
+       "Refrigerants quantity",
+       [
+        "3.6 Kgs",
+        "4.3 Kgs",
+        "5.2 Kgs",
+        "6.8 Kgs",
+        "8.6Kgs"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Heating system",
+     [
+      [
+       "Heater type",
+       [
+        "Stainless steel Rod heater",
+        "Stainless steel Rod heater",
+        "Stainless steel Rod heater",
+        "Stainless steel Rod heater",
+        "Stainless steel Rod heater"
+       ]
+      ],
+      [
+       "Heater capacity",
+       [
+        "1KW X 12 = 12kw",
+        "2KW X 6 & 1KW X 3 = 15kw",
+        "2KW X 9 = 18kw",
+        "2KW X 9 = 21kw & 1KW X3NO",
+        "3KW X 12 = 36kw"
+       ]
+      ],
+      [
+       "Heater running current.",
+       [
+        "17A/ Phase",
+        "22A/phase",
+        "26A/phase",
+        "32A/Phase",
+        "54A/Phase"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Humidity system",
+     [
+      [
+       "Humidity heater capacity",
+       [
+        "1kw x 2no",
+        "2 kw x 2no",
+        "2 kw x 2",
+        "2 kw x 2",
+        "2 kw x 3"
+       ]
+      ],
+      [
+       "Humidity mode peak running current.",
+       [
+        "30A/phase",
+        "40A",
+        "42A",
+        "53A",
+        "76A"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Instrumentation details",
+     [
+      [
+       "Controller",
+       [
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller"
+       ]
+      ]
+     ]
+    ]
+   ],
+   "notes": [
+    "* Temperature Ramp rate is as per IEC60068-2-5 standard (Empty Chamber) @ 22-25°C Ambient Room condition and Rated Voltage condition of 415VAC @ 50 Hz Power. ** External dimensions are including prodruding components. *** Measured @ 1 meter distance in front of the chamber in a non reverberating room . **** Chamber will work at above specified ambient condition but ramp rate will not be guaranteed."
+   ]
+  },
+  "-70": {
+   "models": [
+    "ET300-70T-10K",
+    "ET600-70T-10K",
+    "ET950-70T-10K",
+    "ET1400-70T-10K",
+    "ET3000-70T-10K"
+   ],
+   "hmodels": [
+    "ET300-70H-10K",
+    "ET600-70H-10K",
+    "ET950-70H-10K",
+    "ET1400-70H-10K",
+    "ET3000-70H-10K"
+   ],
+   "sections": [
+    [
+     "Overview",
+     [
+      [
+       "Working Volume",
+       [
+        "300 liters (10 cu.ft)",
+        "600 liters (21 cu.ft)",
+        "950 liters(33 cu.ft)",
+        "1400 liters (52 cu.ft)",
+        "3000 liters (106 cu.ft)"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Performance",
+     [
+      [
+       "Temperature Range",
+       [
+        "-70°C to 180 °C (-94 deg F to 356 deg F)",
+        "-70°C to 180 °C (-94 deg F to 356 deg F)",
+        "-70°C to 180 °C (-94 deg F to 356 deg F)",
+        "-70°C to 180 °C (-94 deg F to 356 deg F)",
+        "-70°C to 180 °C (-94 deg F to 356 deg F)"
+       ]
+      ],
+      [
+       "Control accuracy",
+       [
+        "±1 °C (Up to 150 °C)",
+        "±1 °C (Up to 150 °C)",
+        "±1 °C (Up to 150 °C)",
+        "±1 °C (Up to 150 °C)",
+        "±1 °C (Up to 150 °C)"
+       ]
+      ],
+      [
+       "Temperature Uniformity",
+       [
+        "±2.0 °C (Up to 125 °C)",
+        "±2.0 °C (Up to 125 °C)",
+        "±2.0 °C (Up to 125 °C)",
+        "±2.0 °C (Up to 125 °C)",
+        "±2.0 °C (Up to 125 °C)"
+       ]
+      ],
+      [
+       "Temperature Heating Rate",
+       [
+        "10 K /min.",
+        "10 K /min.",
+        "10.0 K /min.",
+        "10 K /min.",
+        "10 K /min."
+       ]
+      ],
+      [
+       "Temperature Cooling Rate",
+       [
+        "10 K /min.",
+        "10 K /min.",
+        "10.0 K /min.",
+        "10 K /min.",
+        "10 K /min."
+       ]
+      ],
+      [
+       "Live load compensation",
+       [
+        "1800 Watts @ 0 °C",
+        "2000 Watts @ 0 °C",
+        "2000 Watts @ 0 °C",
+        "2200 Watts @ 0 °C",
+        "2200 Watts @ 0 °C"
+       ]
+      ],
+      [
+       "Relative Humidity Range",
+       [
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C"
+       ]
+      ],
+      [
+       "Relative Humidity accuracy",
+       [
+        "±3% RH",
+        "±3% RH",
+        "±3% RH",
+        "±3% RH",
+        "±3% RH"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Dimensions",
+     [
+      [
+       "Interior dimensions (Test Space)",
+       [
+        "650 × 600 × 800 mm",
+        "800 × 850 × 900 mm",
+        "1000 × 1000 × 950 mm",
+        "1100 × 1350 × 950 mm",
+        "1400 × 1500 × 1400 mm"
+       ]
+      ],
+      [
+       "Exterior dimensions",
+       [
+        "1010 × 2340 × 2220 mm",
+        "1160 × 2760 × 2420 mm",
+        "1360 × 2890 × 2410 mm",
+        "1460 × 2960 × 2330 mm",
+        "1840 × 3500 × 2300 mm"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Mechanical parameters",
+     [
+      [
+       "Dead load on floor UDL",
+       [
+        "70 kgs",
+        "100 kg",
+        "120 kg",
+        "160KG",
+        "200 Kgs"
+       ]
+      ],
+      [
+       "Dead load on trays UDL",
+       [
+        "30 kgs",
+        "50 kg",
+        "70kg",
+        "80",
+        "100 Kgs"
+       ]
+      ],
+      [
+       "No of Tray slots",
+       [
+        "7",
+        "7",
+        "8",
+        "8",
+        "10"
+       ]
+      ],
+      [
+       "Max loading capacity",
+       [
+        "70 kgs",
+        "100 kg",
+        "120 kg",
+        "160 kg",
+        "200 Kgs"
+       ]
+      ],
+      [
+       "Tray type",
+       [
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods."
+       ]
+      ],
+      [
+       "No of Trays-Default",
+       [
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)"
+       ]
+      ],
+      [
+       "Viewing window",
+       [
+        "360 X 460 MM (WXH)",
+        "360 X 460 MM (WXH)",
+        "360 X 460 MM (WXH)",
+        "460 X 660 MM (WXH)",
+        "460 X 660 MM (WXH)"
+       ]
+      ],
+      [
+       "Chamber Air flow rate",
+       [
+        "15\" Size- 850 CFM X 1 Numbers",
+        "18\" Size- 1200 CFM X 1 Numbers",
+        "18\" Size- 1200 CFM X 1 Numbers",
+        "18\" Size- 1200 CFM X 1 Numbers",
+        "15\" Size- 850 CFM X 2 Numbers"
+       ]
+      ],
+      [
+       "Air flow motor details",
+       [
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft"
+       ]
+      ],
+      [
+       "Port holes",
+       [
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)"
+       ]
+      ],
+      [
+       "Chamber weight",
+       [
+        "850 kg",
+        "1250 kgs",
+        "1420kgs",
+        "1700kgs",
+        ""
+       ]
+      ],
+      [
+       "Packing box weight",
+       [
+        "300 kg",
+        "400 kgs",
+        "560 kgs",
+        "630kgs",
+        ""
+       ]
+      ],
+      [
+       "Packing weight including chamber",
+       [
+        "1150 kg",
+        "1450 kgs",
+        "1980 kgs",
+        "2330 kgs",
+        ""
+       ]
+      ],
+      [
+       "Packing box external dimension",
+       [
+        "49\"X100\"X100\"(WXDXH)",
+        "53\"X117\"X108\"(WXDXH)",
+        "63\"X119\"X108\" (WXDXH)",
+        "65\"X126\"X108\" (WXDXH)",
+        ""
+       ]
+      ]
+     ]
+    ],
+    [
+     "Installation Site Requirements",
+     [
+      [
+       "Power Supply requirement",
+       [
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site"
+       ]
+      ],
+      [
+       "Connected Load/current (Max)",
+       [
+        "23.5KW/43A or 17 KW/30A",
+        "31KW/55A or 23.5KW/40A",
+        "43KW/66A or 28KW/42A",
+        "47KW/87A or 30KW/52A",
+        "82KW/130A or 48KW/76A"
+       ]
+      ],
+      [
+       "Chamber Drain",
+       [
+        "1\" BSP Female Threaded provision (Gravity Drain)",
+        "1\" BSP Female Threaded provision (Gravity Drain)",
+        "1\" BSP Female Threaded provision (Gravity Drain)",
+        "1\" BSP Female Threaded provision (Gravity Drain)",
+        "1\" BSP Female Threaded provision (Gravity Drain)"
+       ]
+      ],
+      [
+       "Breathing provision",
+       [
+        "2 Way flop type",
+        "2 Way flop type",
+        "2 Way flop type",
+        "2 Way flop type",
+        "2 Way flop type"
+       ]
+      ],
+      [
+       "Water Supply for Humidity",
+       [
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2."
+       ]
+      ],
+      [
+       "Max Water Consumption",
+       [
+        "10-12 LITRES (3 US GALLON)/ DAY",
+        "12-15 LITRES (3.5 US GALLON)/ DAY",
+        "15-20 Litres (5 US Gallon)/ Day",
+        "25 Litres (6 US Gallon)/ Day",
+        "25 Litres (6 US Gallon)/ Day"
+       ]
+      ],
+      [
+       "Condenser",
+       [
+        "Water-cooled condenser",
+        "Water-cooled condenser",
+        "Water-cooled condenser",
+        "Water-cooled condenser",
+        "Water-cooled condenser"
+       ]
+      ],
+      [
+       "Max heat dissipation",
+       [
+        "4000 Btu/Hr.",
+        "5000 Btu/Hr.",
+        "8000 Btu/Hr.",
+        "8000 Btu/Hr.",
+        "12000 Btu/Hr."
+       ]
+      ],
+      [
+       "Max Noise Level (dbA)",
+       [
+        "72-75",
+        "72-75",
+        "72-75",
+        "72-75",
+        "72-75"
+       ]
+      ],
+      [
+       "Working Ambient Condition",
+       [
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Refrigeration system",
+     [
+      [
+       "Refrigeration system",
+       [
+        "Single stage Mechanical system for 40T/40H models",
+        "Single stage Mechanical system for 40T/40H models",
+        "Single stage Mechanical system for 40T/40H models",
+        "Single stage Mechanical system for 40T/40H models",
+        "Single stage Mechanical system for 40T/40H models"
+       ]
+      ],
+      [
+       "Evaporator",
+       [
+        "Copper finned coil",
+        "Copper finned coil",
+        "Copper finned coil",
+        "Copper finned coil",
+        "Copper finned coil"
+       ]
+      ],
+      [
+       "Compressor type",
+       [
+        "Hermetically sealed/Semi hermetic/ scroll compressor",
+        "Hermetically sealed/Semi hermetic/ scroll compressor",
+        "Hermetically sealed/Semi hermetic/ scroll compressor",
+        "Hermetically sealed/Semi hermetic/ scroll compressor",
+        "Hermetically sealed/Semi hermetic/ scroll compressor"
+       ]
+      ],
+      [
+       "Compressor capacity",
+       [
+        "5.5KWx 2 (S8-42Y)",
+        "7.5KWx 2 (S10-52Y)",
+        "11KWx 2 (S15)",
+        "11KWx 2 (V15-71Y)",
+        "22KWx 2 (Z30-126Y)"
+       ]
+      ],
+      [
+       "Running current - Cooling.",
+       [
+        "10A",
+        "14.5A",
+        "18A",
+        "22A",
+        "35A"
+       ]
+      ],
+      [
+       "Ambient Compressor capacity",
+       [
+        "3.2 KW (MTZ44-HJ)",
+        "3.2 KW (MTZ44-HJ)",
+        "3.2 KW (MTZ44-HJ)",
+        "3.2 KW (MTZ44-HJ)",
+        "3.6KW (MTZ50-HK)"
+       ]
+      ],
+      [
+       "Ambient Running current - Cooling.",
+       [
+        "6A",
+        "6A",
+        "6A",
+        "6A",
+        "7.3A"
+       ]
+      ],
+      [
+       "Refrigerants",
+       [
+        "R449A/R-23 for 70T/70H",
+        "R449A/R-23 for 70T/70H",
+        "R449A/R-23 for 70T/70H",
+        "R449A/R-23 for 70T/70H",
+        "R449A/R-23 for 70T/70H"
+       ]
+      ],
+      [
+       "Optional refrigerants",
+       [
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements"
+       ]
+      ],
+      [
+       "Refrigerants quantity",
+       [
+        "3.6/2.2 Kgs.",
+        "4.0/2.6 Kgs.",
+        "5.2/3.0 Kgs.",
+        "6.8/3.4 Kgs.",
+        "8.6/3.8 Kgs."
+       ]
+      ]
+     ]
+    ],
+    [
+     "Heating system",
+     [
+      [
+       "Heater type",
+       [
+        "SPRING TYPE HEATER BANK",
+        "SPRING TYPE HEATER BANK",
+        "SPRING TYPE HEATER BANK",
+        "SPRING TYPE HEATER BANK",
+        "SPRING TYPE HEATER BANK"
+       ]
+      ],
+      [
+       "Heater capacity",
+       [
+        "1KW X 12 = 12kw",
+        "2KW X 6 & 1KW X 3 = 15kw",
+        "2KW X 9 = 18kw",
+        "2KW X 9 = 21kw & 1KW X3NO",
+        "3KW X 12 = 36kw"
+       ]
+      ],
+      [
+       "Heater running current.",
+       [
+        "17A/ Phase",
+        "22A/phase",
+        "26A/phase",
+        "32A/Phase",
+        "54A/Phase"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Humidity system",
+     [
+      [
+       "Humidity heater capacity",
+       [
+        "1kw x 2no",
+        "2 kw x 2no",
+        "2 kw x 2",
+        "2 kw x 2",
+        "2 kw x 3"
+       ]
+      ],
+      [
+       "Humidity mode peak running current.",
+       [
+        "30A/phase",
+        "40A/Phase",
+        "42A/phase",
+        "53A/phase",
+        "76A/phase"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Instrumentation details",
+     [
+      [
+       "Controller",
+       [
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller"
+       ]
+      ]
+     ]
+    ]
+   ],
+   "notes": [
+    "* Temperature Ramp rate is as per IEC60068-2-5 standard (Empty Chamber) @ 22-25°C Ambient Room condition and Rated Voltage condition of 415VAC @ 50 Hz Power. ** External dimensions are excluding prodruding components. *** Measured @ 1 meter distance in front of the chamber in a non reverberating room . **** Chamber will work at above specified ambient condition but ramp rate will not be guaranteed."
+   ]
+  }
+ },
+ "15": {
+  "-40": {
+   "models": [
+    "ET600-40T-15K",
+    "ET950-40T-15K",
+    "ET1400-40T-15K",
+    "ET3000-40T-15K"
+   ],
+   "hmodels": [
+    "ET600-40H-15K",
+    "ET950-40H-15K",
+    "ET1400-40H-15K",
+    "ET3000-40H-15K"
+   ],
+   "sections": [
+    [
+     "Overview",
+     [
+      [
+       "Working Volume",
+       [
+        "600 liters (21 cu.ft)",
+        "950 liters(33 cu.ft)",
+        "1400 liters (52 cu.ft)",
+        "3000 liters (106 cu.ft)"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Performance",
+     [
+      [
+       "Temperature Range",
+       [
+        "-40°C to 180 °C(-40 deg F to 356 deg F)",
+        "-40°C to 180 °C(-40 deg F to 356 deg F)",
+        "-40°C to 180 °C(-40 deg F to 356 deg F)",
+        "-40°C to 180 °C(-40 deg F to 356 deg F)"
+       ]
+      ],
+      [
+       "Control accuracy",
+       [
+        "±1 °C (Up to 150 °C)",
+        "±1 °C (Up to 150 °C)",
+        "±1 °C (Up to 150 °C)",
+        "±1 °C (Up to 150 °C)"
+       ]
+      ],
+      [
+       "Temperature Uniformity",
+       [
+        "±2.0 °C (Up to 125 °C)",
+        "±2.0 °C (Up to 125 °C)",
+        "±2.0 °C (Up to 125 °C)",
+        "±2.0 °C (Up to 125 °C)"
+       ]
+      ],
+      [
+       "Temperature Heating Rate",
+       [
+        "15K / min.",
+        "15K / min.",
+        "15K / min.",
+        "15K / min."
+       ]
+      ],
+      [
+       "Temperature Cooling Rate",
+       [
+        "15K / min.",
+        "15K / min.",
+        "15K / min.",
+        "15K / min."
+       ]
+      ],
+      [
+       "Live load compensation",
+       [
+        "2200 Watts @ 0 °C",
+        "2200 Watts @ 0 °C",
+        "2400 Watts @ 0 °C",
+        "2400 Watts @ 0 °C"
+       ]
+      ],
+      [
+       "Relative Humidity Range",
+       [
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C"
+       ]
+      ],
+      [
+       "Relative Humidity accuracy",
+       [
+        "±3% RH",
+        "±3% RH",
+        "±3% RH",
+        "±3% RH"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Dimensions",
+     [
+      [
+       "Interior dimensions (Test Space)",
+       [
+        "800 × 850 × 900 mm",
+        "1000 × 1000 × 950 mm",
+        "1100 × 1350 × 950 mm",
+        "1400 × 1500 × 1400 mm"
+       ]
+      ],
+      [
+       "Exterior dimensions",
+       [
+        "1160 × 2760 × 2420 mm",
+        "1360 × 2890 × 2410 mm",
+        "1460 × 2960 × 2330 mm",
+        "1840 × 3500 × 2300 mm"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Mechanical parameters",
+     [
+      [
+       "Dead load on floor UDL",
+       [
+        "100 kg",
+        "120 kg",
+        "160KG",
+        "180 Kgs"
+       ]
+      ],
+      [
+       "Dead load on trays UDL",
+       [
+        "50 kg",
+        "60kg",
+        "80",
+        "100 Kgs"
+       ]
+      ],
+      [
+       "No of Tray slots",
+       [
+        "7",
+        "8",
+        "8",
+        "10"
+       ]
+      ],
+      [
+       "Max loading capacity",
+       [
+        "100 kg",
+        "120 kg",
+        "160 kg",
+        "180 Kgs"
+       ]
+      ],
+      [
+       "Tray type",
+       [
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods."
+       ]
+      ],
+      [
+       "No of Trays-Default",
+       [
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)"
+       ]
+      ],
+      [
+       "Viewing window",
+       [
+        "360 X 460 MM (WXH)",
+        "360 X 460 MM (WXH)",
+        "460 X 660 MM (WXH)",
+        "460 X 660 MM (WXH)"
+       ]
+      ],
+      [
+       "Chamber Air flow rate",
+       [
+        "18\" Size- 1200 CFM X 1 Numbers",
+        "18\" Size- 1200 CFM X 2 Numbers",
+        "18\" Size- 1200 CFM X 2 Numbers",
+        "18\" Size- 1200 CFM X 2 Numbers"
+       ]
+      ],
+      [
+       "Air flow motor details",
+       [
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft"
+       ]
+      ],
+      [
+       "Port holes",
+       [
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)"
+       ]
+      ],
+      [
+       "Chamber weight",
+       [
+        "1250 kgs",
+        "1350kgs",
+        "1600kgs",
+        ""
+       ]
+      ],
+      [
+       "Packing box weight",
+       [
+        "400 kgs",
+        "560 kgs",
+        "630kgs",
+        ""
+       ]
+      ],
+      [
+       "Packing weight including chamber",
+       [
+        "1450 kgs",
+        "1910 kgs",
+        "2230 kgs",
+        ""
+       ]
+      ],
+      [
+       "Packing box external dimension",
+       [
+        "53\"X117\"X108\"(WXDXH)",
+        "63\"X119\"X108\" (WXDXH)",
+        "65\"X126\"X108\" (WXDXH)",
+        "76\"X144\"X105\" (WXDXH)"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Installation Site Requirements",
+     [
+      [
+       "Power Supply requirement",
+       [
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site"
+       ]
+      ],
+      [
+       "Connected Load/current (Max)",
+       [
+        "34KW/58A or 29KW/45A",
+        "45KW/72A or 36KW/58A",
+        "60KW/95A or 44KW/70A",
+        "85KW/130A (Approx) or 58KW/98A (Approx)"
+       ]
+      ],
+      [
+       "Chamber Drain",
+       [
+        "1\" BSP Female Threaded provision (Gravity Drain)",
+        "1\" BSP Female Threaded provision (Gravity Drain)",
+        "1\" BSP Female Threaded provision (Gravity Drain)",
+        "1\" BSP Female Threaded provision (Gravity Drain)"
+       ]
+      ],
+      [
+       "Breathing provision",
+       [
+        "2 Way flop type",
+        "2 Way flop type",
+        "2 Way flop type",
+        "2 Way flop type"
+       ]
+      ],
+      [
+       "Water Supply for Humidity",
+       [
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2."
+       ]
+      ],
+      [
+       "Max Water Consumption",
+       [
+        "10-12 LITRES (3 US GALLON)/ DAY",
+        "12-15 LITRES (3.5 US GALLON)/ DAY",
+        "15-20 Litres (5 US Gallon)/ Day",
+        "25 Litres (6 US Gallon)/ Day"
+       ]
+      ],
+      [
+       "Condenser",
+       [
+        "Water-cooled condenser",
+        "Water-cooled condenser",
+        "Water-cooled condenser",
+        "Water-cooled condenser"
+       ]
+      ],
+      [
+       "Max heat dissipation",
+       [
+        "8000 Btu/Hr.",
+        "10000 Btu/Hr.",
+        "12000 Btu/Hr.",
+        "16500 Btu/Hr."
+       ]
+      ],
+      [
+       "Max Noise Level (dbA)",
+       [
+        "72-75",
+        "72-75",
+        "72-75",
+        "72-75"
+       ]
+      ],
+      [
+       "Working Ambient Condition",
+       [
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Refrigeration system",
+     [
+      [
+       "Refrigeration system",
+       [
+        "Single stage Mechanical system for 40T/40H models",
+        "Single stage Mechanical system for 40T/40H models",
+        "Single stage Mechanical system for 40T/40H models",
+        "Single stage Mechanical system for 40T/40H models"
+       ]
+      ],
+      [
+       "Evaporator",
+       [
+        "Copper finned coil",
+        "Copper finned coil",
+        "Copper finned coil",
+        "Copper finned coil"
+       ]
+      ],
+      [
+       "Compressor type",
+       [
+        "Hermetically sealed/Semi hermetic/ scroll compressor",
+        "Hermetically sealed/Semi hermetic/ scroll compressor",
+        "Hermetically sealed/Semi hermetic/ scroll compressor",
+        "Hermetically sealed/Semi hermetic/ scroll compressor"
+       ]
+      ],
+      [
+       "Compressor capacity",
+       [
+        "11KWx 2 (V15-71Y)",
+        "15KWx 1 (V20-84Y)",
+        "22KWx 1 (Z30-126Y)",
+        "30KWx 1 (Z40-154Y)"
+       ]
+      ],
+      [
+       "Running current - Cooling.",
+       [
+        "22A/phase",
+        "28A/phase",
+        "35A",
+        "44A"
+       ]
+      ],
+      [
+       "Ambient Compressor capacity",
+       [
+        "3.2 KW (MTZ44-HJ)",
+        "3.2 KW (MTZ44-HJ)",
+        "3.2 KW (MTZ44-HJ)",
+        "3.6KW (MTZ50-HK)"
+       ]
+      ],
+      [
+       "Ambient - Running current - Cooling.",
+       [
+        "5.6A",
+        "5.6A",
+        "5.6A",
+        "7.3A"
+       ]
+      ],
+      [
+       "Refrigerants",
+       [
+        "R-404A",
+        "R-404A",
+        "R-404A",
+        "R-404A"
+       ]
+      ],
+      [
+       "Optional refrigerants",
+       [
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements"
+       ]
+      ],
+      [
+       "Refrigerants quantity",
+       [
+        "4.6 Kgs",
+        "5.6 Kgs",
+        "7.4 Kgs",
+        "9.0Kgs"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Heating system",
+     [
+      [
+       "Heater type",
+       [
+        "Stainless steel Rod heater",
+        "Stainless steel Rod heater",
+        "Stainless steel Rod heater",
+        "Stainless steel Rod heater"
+       ]
+      ],
+      [
+       "Heater capacity",
+       [
+        "2KW X 9 = 18kw & 1KW X3NO",
+        "2kw-12= 24 KW & 1kw-3No's = 27KW",
+        "3KW X 12 = 36kw",
+        "3KW X 15 & 1KW X 1 = 48 KW"
+       ]
+      ],
+      [
+       "Heater running current.",
+       [
+        "32A/Phase",
+        "40A",
+        "54A/Phase",
+        "75A"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Humidity system",
+     [
+      [
+       "Humidity heater capacity",
+       [
+        "2 kw x 2",
+        "2 kw x 2",
+        "2kw x 2",
+        "2kw x 3"
+       ]
+      ],
+      [
+       "Humidity mode peak running current.",
+       [
+        "45A",
+        "58A",
+        "70A",
+        "98A"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Instrumentation details",
+     [
+      [
+       "Controller",
+       [
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller"
+       ]
+      ]
+     ]
+    ]
+   ],
+   "notes": [
+    "* Temperature Ramp rate is as per IEC60068-2-5 standard (Empty Chamber) @ 22-25°C Ambient Room condition and Rated Voltage condition of 415VAC @ 50 Hz Power. ** External dimensions are including prodruding components. *** Measured @ 1 meter distance in front of the chamber in a non reverberating room . **** Chamber will work at above specified ambient condition but ramp rate will not be guaranteed."
+   ]
+  },
+  "-70": {
+   "models": [
+    "ET600-70T-15K",
+    "ET950-70T-15K",
+    "ET1400-70T-15K",
+    "ET3000-70T-15K"
+   ],
+   "hmodels": [
+    "ET600-70H-15K",
+    "ET950-70H-15K",
+    "ET1400-70H-15K",
+    "ET3000-70H-15K"
+   ],
+   "sections": [
+    [
+     "Overview",
+     [
+      [
+       "Working Volume",
+       [
+        "600 liters (21 cu.ft)",
+        "950 liters(33 cu.ft)",
+        "1400 liters (52 cu.ft)",
+        "3000 liters (106 cu.ft)"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Performance",
+     [
+      [
+       "Temperature Range",
+       [
+        "-70°C to 180 °C (-94 deg F to 356 deg F)",
+        "-70°C to 180 °C (-94 deg F to 356 deg F)",
+        "-70°C to 180 °C (-94 deg F to 356 deg F)",
+        "-70°C to 180 °C (-94 deg F to 356 deg F)"
+       ]
+      ],
+      [
+       "Control accuracy",
+       [
+        "±1 °C (Up to 150 °C)",
+        "±1 °C (Up to 150 °C)",
+        "±1 °C (Up to 150 °C)",
+        "±1 °C (Up to 150 °C)"
+       ]
+      ],
+      [
+       "Temperature Uniformity",
+       [
+        "±2.0 °C (Up to 125 °C)",
+        "±2.0 °C (Up to 125 °C)",
+        "±2.0 °C (Up to 125 °C)",
+        "±2.0 °C (Up to 125 °C)"
+       ]
+      ],
+      [
+       "Temperature Heating Rate",
+       [
+        "15K / min.",
+        "15K / min.",
+        "15K / min.",
+        "15K / min."
+       ]
+      ],
+      [
+       "Temperature Cooling Rate",
+       [
+        "15K / min.",
+        "15K / min.",
+        "15K / min.",
+        "15K / min."
+       ]
+      ],
+      [
+       "Live load compensation",
+       [
+        "2200 Watts @ 0 °C",
+        "2200 Watts @ 0 °C",
+        "2400 Watts @ 0 °C",
+        "2400 Watts @ 0 °C"
+       ]
+      ],
+      [
+       "Relative Humidity Range",
+       [
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C"
+       ]
+      ],
+      [
+       "Relative Humidity accuracy",
+       [
+        "±3% RH",
+        "±3% RH",
+        "±3% RH",
+        "±3% RH"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Dimensions",
+     [
+      [
+       "Interior dimensions (Test Space)",
+       [
+        "800 × 850 × 900 mm",
+        "1000 × 1000 × 950 mm",
+        "1100 × 1350 × 950 mm",
+        "1400 × 1500 × 1400 mm"
+       ]
+      ],
+      [
+       "Exterior dimensions",
+       [
+        "1160 × 2760 × 2420 mm",
+        "1360 × 2890 × 2410 mm",
+        "1460 × 2960 × 2330 mm",
+        "1840 × 3500 × 2300 mm"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Mechanical parameters",
+     [
+      [
+       "Dead load on floor UDL",
+       [
+        "100 kg",
+        "120 kg",
+        "160KG",
+        "180 Kgs"
+       ]
+      ],
+      [
+       "Dead load on trays UDL",
+       [
+        "50 kg",
+        "60kg",
+        "80",
+        "100 Kgs"
+       ]
+      ],
+      [
+       "No of Tray slots",
+       [
+        "7",
+        "8",
+        "8",
+        "10"
+       ]
+      ],
+      [
+       "Max loading capacity",
+       [
+        "100 kg",
+        "120 kg",
+        "160 kg",
+        "180 Kgs"
+       ]
+      ],
+      [
+       "Tray type",
+       [
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods."
+       ]
+      ],
+      [
+       "No of Trays-Default",
+       [
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)"
+       ]
+      ],
+      [
+       "Viewing window",
+       [
+        "360 X 460 MM (WXH)",
+        "360 X 460 MM (WXH)",
+        "460 X 660 MM (WXH)",
+        "460 X 660 MM (WXH)"
+       ]
+      ],
+      [
+       "Chamber Air flow rate",
+       [
+        "18\" Size- 1200 CFM X 1 Numbers",
+        "18\" Size- 1200 CFM X 2 Numbers",
+        "18\" Size- 1200 CFM X 2 Numbers",
+        "18\" Size- 1200 CFM X 2 Numbers"
+       ]
+      ],
+      [
+       "Air flow motor details",
+       [
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft"
+       ]
+      ],
+      [
+       "Port holes",
+       [
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)"
+       ]
+      ],
+      [
+       "Chamber weight",
+       [
+        "1250 kgs",
+        "1350kgs",
+        "1600kgs",
+        ""
+       ]
+      ],
+      [
+       "Packing box weight",
+       [
+        "400 kgs",
+        "560 kgs",
+        "630kgs",
+        ""
+       ]
+      ],
+      [
+       "Packing weight including chamber",
+       [
+        "1450 kgs",
+        "1910 kgs",
+        "2230 kgs",
+        ""
+       ]
+      ],
+      [
+       "Packing box external dimension",
+       [
+        "53\"X117\"X108\"(WXDXH)",
+        "63\"X119\"X108\" (WXDXH)",
+        "65\"X126\"X108\" (WXDXH)",
+        "76\"X144\"X105\" (WXDXH)"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Installation Site Requirements",
+     [
+      [
+       "Power Supply requirement",
+       [
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site"
+       ]
+      ],
+      [
+       "Connected Load/current (Max)",
+       [
+        "45KW/80A or 29KW/45A",
+        "60KW/100A or 36KW/58A",
+        "82KW/130A or 44KW/70A",
+        "115KW/174A (Approx) or 58KW/98A (Approx)"
+       ]
+      ],
+      [
+       "Chamber Drain",
+       [
+        "1\" BSP Female Threaded provision (Gravity Drain)",
+        "1\" BSP Female Threaded provision (Gravity Drain)",
+        "1\" BSP Female Threaded provision (Gravity Drain)",
+        "1\" BSP Female Threaded provision (Gravity Drain)"
+       ]
+      ],
+      [
+       "Breather provision",
+       [
+        "2 Way flop type",
+        "2 Way flop type",
+        "2 Way flop type",
+        "2 Way flop type"
+       ]
+      ],
+      [
+       "Water Supply for Humidity",
+       [
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2."
+       ]
+      ],
+      [
+       "Max Water Consumption",
+       [
+        "10-12 LITRES (3 US GALLON)/ DAY",
+        "12-15 LITRES (3.5 US GALLON)/ DAY",
+        "15-20 Litres (5 US Gallon)/ Day",
+        "25 Litres (6 US Gallon)/ Day"
+       ]
+      ],
+      [
+       "Condenser",
+       [
+        "Water-cooled condenser",
+        "Water-cooled condenser",
+        "Water-cooled condenser",
+        "Water-cooled condenser"
+       ]
+      ],
+      [
+       "Max heat dissipation",
+       [
+        "8000 Btu/Hr.",
+        "10000 Btu/Hr.",
+        "12000 Btu/Hr.",
+        "16500 Btu/Hr."
+       ]
+      ],
+      [
+       "Max Noise Level (dbA)",
+       [
+        "72-75",
+        "72-75",
+        "72-75",
+        "72-75"
+       ]
+      ],
+      [
+       "Working Ambient Condition",
+       [
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Refrigeration system",
+     [
+      [
+       "Refrigeration system",
+       [
+        "Single stage Mechanical system for 40T/40H models",
+        "Single stage Mechanical system for 40T/40H models",
+        "Single stage Mechanical system for 40T/40H models",
+        "Single stage Mechanical system for 40T/40H models"
+       ]
+      ],
+      [
+       "Evaporator",
+       [
+        "Copper finned coil",
+        "Copper finned coil",
+        "Copper finned coil",
+        "Copper finned coil"
+       ]
+      ],
+      [
+       "Compressor type",
+       [
+        "Hermetically sealed/Semi hermetic/ scroll compressor",
+        "Hermetically sealed/Semi hermetic/ scroll compressor",
+        "Hermetically sealed/Semi hermetic/ scroll compressor",
+        "Hermetically sealed/Semi hermetic/ scroll compressor"
+       ]
+      ],
+      [
+       "Compressor capacity",
+       [
+        "11KWx 2 (V15-71Y)",
+        "15KWx 1 (V20-84Y)",
+        "22KWx 1 (Z30-126Y)",
+        "30KWx 1 (Z40-154Y)"
+       ]
+      ],
+      [
+       "Running current - Cooling.",
+       [
+        "22A/phase",
+        "28A/phase",
+        "35A",
+        "44A"
+       ]
+      ],
+      [
+       "Ambient Compressor capacity",
+       [
+        "3.2 KW (MTZ44-HJ)",
+        "3.2 KW (MTZ44-HJ)",
+        "3.2 KW (MTZ44-HJ)",
+        "3.6KW (MTZ50-HK)"
+       ]
+      ],
+      [
+       "Ambient - Running current - Cooling.",
+       [
+        "5.6A",
+        "5.6A",
+        "5.6A",
+        "7.3A"
+       ]
+      ],
+      [
+       "Refrigerants",
+       [
+        "R-404A",
+        "R-404A",
+        "R-404A",
+        "R-404A"
+       ]
+      ],
+      [
+       "Optional refrigerants",
+       [
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements"
+       ]
+      ],
+      [
+       "Refrigerants quantity",
+       [
+        "4.6 Kgs",
+        "5.6 Kgs",
+        "7.4 Kgs",
+        "9.0Kgs"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Heating system",
+     [
+      [
+       "Heater type",
+       [
+        "Stainless steel Rod heater",
+        "Stainless steel Rod heater",
+        "Stainless steel Rod heater",
+        "Stainless steel Rod heater"
+       ]
+      ],
+      [
+       "Heater capacity",
+       [
+        "2KW X 9 = 18kw & 1KW X3NO",
+        "2kw-12= 24 KW & 1kw-3No's = 27KW",
+        "3KW X 12 = 36kw",
+        "3KW X 15 & 1KW X 1 = 48 KW"
+       ]
+      ],
+      [
+       "Heater running current.",
+       [
+        "32A/Phase",
+        "40A",
+        "54A/Phase",
+        "75A"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Humidity system",
+     [
+      [
+       "Humidity heater capacity",
+       [
+        "2 kw x 2",
+        "2 kw x 2",
+        "2kw x 2",
+        "2kw x 3"
+       ]
+      ],
+      [
+       "Humidity mode peak running current.",
+       [
+        "45A",
+        "58A",
+        "70A",
+        "98A(Approx)"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Instrumentation details",
+     [
+      [
+       "Controller",
+       [
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller"
+       ]
+      ]
+     ]
+    ]
+   ],
+   "notes": [
+    "* Temperature Ramp rate is as per IEC60068-2-5 standard (Empty Chamber) @ 22-25°C Ambient Room condition and Rated Voltage condition of 415VAC @ 50 Hz Power. ** External dimensions are excluding prodruding components. *** Measured @ 1 meter distance in front of the chamber in a non reverberating room . **** Chamber will work at above specified ambient condition but ramp rate will not be guaranteed."
+   ]
+  }
+ },
+ "20": {
+  "-40": {
+   "models": [
+    "ET950-40T-20K",
+    "ET1400-40T-20K",
+    "ET3000-40T-20K"
+   ],
+   "hmodels": [
+    "ET950-40H-20K",
+    "ET1400-40H-20K",
+    "ET3000-40H-20K"
+   ],
+   "sections": [
+    [
+     "Overview",
+     [
+      [
+       "Working Volume",
+       [
+        "950 liters(33 cu.ft)",
+        "1400 liters (52 cu.ft)",
+        "3000 liters (106 cu.ft)"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Performance",
+     [
+      [
+       "Temperature Range",
+       [
+        "-40°C to 180 °C (-40 deg F to 356 deg F)",
+        "-40°C to 180 °C (-40 deg F to 356 deg F)",
+        "-40°C to 180 °C (-40 deg F to 356 deg F)"
+       ]
+      ],
+      [
+       "Control accuracy",
+       [
+        "±1 °C (Up to 150 °C)",
+        "±1 °C (Up to 150 °C)",
+        "±1 °C (Up to 150 °C)"
+       ]
+      ],
+      [
+       "Temperature Uniformity",
+       [
+        "±2.0 °C (Up to 125 °C)",
+        "±2.0 °C (Up to 125 °C)",
+        "±2.0 °C (Up to 125 °C)"
+       ]
+      ],
+      [
+       "Temperature Heating Rate",
+       [
+        "20 K /min.",
+        "20 K /min.",
+        "20 K /min."
+       ]
+      ],
+      [
+       "Temperature Cooling Rate",
+       [
+        "20 K /min.",
+        "20 K /min.",
+        "20 K /min."
+       ]
+      ],
+      [
+       "Live load compensation",
+       [
+        "2400 Watts @ 0 °C",
+        "2600 Watts @ 0 °C",
+        "2600 Watts @ 0 °C"
+       ]
+      ],
+      [
+       "Relative Humidity Range",
+       [
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C"
+       ]
+      ],
+      [
+       "Relative Humidity accuracy",
+       [
+        "±3% RH",
+        "±3% RH",
+        "±3% RH"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Dimensions",
+     [
+      [
+       "Interior dimensions (Test Space)",
+       [
+        "1000 × 1000 × 950 mm",
+        "1100 × 1350 × 950 mm",
+        "1400 × 1500 × 1400 mm"
+       ]
+      ],
+      [
+       "Exterior dimensions",
+       [
+        "1360 × 2925 × 2470 mm",
+        "1455 × 3100 × 2485 mm",
+        "2000 × 4100 × 2200 mm"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Mechanical parameters",
+     [
+      [
+       "Dead load on floor UDL",
+       [
+        "100 kg",
+        "120 Kgs",
+        "150 Kgs"
+       ]
+      ],
+      [
+       "Dead load on trays UDL",
+       [
+        "60kg",
+        "80 Kgs",
+        "100 Kgs"
+       ]
+      ],
+      [
+       "No of Tray slots",
+       [
+        "8 nos",
+        "8 nos",
+        "11 nos"
+       ]
+      ],
+      [
+       "Max loading capacity",
+       [
+        "100 kg",
+        "120 kgs",
+        "150 Kgs"
+       ]
+      ],
+      [
+       "Tray type",
+       [
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods."
+       ]
+      ],
+      [
+       "No of Trays-Default",
+       [
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)"
+       ]
+      ],
+      [
+       "Viewing window",
+       [
+        "360 X 460 MM (WXH)",
+        "360 X 460 MM (WXH)",
+        "360 X 460 MM (WXH)"
+       ]
+      ],
+      [
+       "Chamber Air flow rate",
+       [
+        "18\" Size- 1200 CFM X 2 Numbers",
+        "18\" Size- 1200 CFM X 2 Numbers",
+        "18\" Size- 1200 CFM X 2 Numbers"
+       ]
+      ],
+      [
+       "Air flow motor details",
+       [
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft"
+       ]
+      ],
+      [
+       "Port holes",
+       [
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)"
+       ]
+      ],
+      [
+       "Chamber weight",
+       [
+        "1400kgs (approx)",
+        "1700kgs (approx)",
+        ""
+       ]
+      ],
+      [
+       "Packing box weight",
+       [
+        "600 kgs (Approx)",
+        "800 kgs (Approx)",
+        ""
+       ]
+      ],
+      [
+       "Packing weight including chamber",
+       [
+        "2000 kgs (Approx)",
+        "2500 kgs (Approx)",
+        ""
+       ]
+      ],
+      [
+       "Packing box external dimension",
+       [
+        "58\"X122\"X108\"(WXDXH)",
+        "61\"X127\"X108\"(WXDXH)",
+        ""
+       ]
+      ]
+     ]
+    ],
+    [
+     "Installation Site Requirements",
+     [
+      [
+       "Power Supply requirement",
+       [
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site"
+       ]
+      ],
+      [
+       "Connected Load/current (Max)",
+       [
+        "60KW/95A or 44KW/70A",
+        "85KW/130A (Approx) or 58KW/98A (Approx)",
+        "116KW/174A or 71KW/112A"
+       ]
+      ],
+      [
+       "Chamber Drain",
+       [
+        "1\" BSP Female Threaded provision (Gravity Drain)",
+        "1\" BSP Female Threaded provision (Gravity Drain)",
+        "1\" BSP Female Threaded provision (Gravity Drain)"
+       ]
+      ],
+      [
+       "Breather provision",
+       [
+        "2 Way flop type",
+        "2 Way flop type",
+        "2 Way flop type"
+       ]
+      ],
+      [
+       "Water Supply for Humidity",
+       [
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2."
+       ]
+      ],
+      [
+       "Max Water Consumption",
+       [
+        "15-20 Litres (5 US Gallon)/ Day",
+        "15-20 Litres (5 US Gallon)/ Day",
+        "25 Litres (6 US Gallon)/ Day"
+       ]
+      ],
+      [
+       "Condenser",
+       [
+        "Water - cooled condenser",
+        "Water - cooled condenser",
+        "Water - cooled condenser"
+       ]
+      ],
+      [
+       "Max heat dissipation",
+       [
+        "12000 Btu/Hr.",
+        "16500 Btu/Hr.",
+        "28500 Btu/Hr."
+       ]
+      ],
+      [
+       "Max Noise Level (dbA)",
+       [
+        "72-75",
+        "72-75",
+        "72-75"
+       ]
+      ],
+      [
+       "Working Ambient Condition",
+       [
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Refrigeration system",
+     [
+      [
+       "Refrigeration system",
+       [
+        "Single stage Mechanical system for 40T/40H models",
+        "Single stage Mechanical system for 40T/40H models",
+        "Single stage Mechanical system for 40T/40H models"
+       ]
+      ],
+      [
+       "Evaporator",
+       [
+        "Copper finned coil",
+        "Copper finned coil",
+        "Copper finned coil"
+       ]
+      ],
+      [
+       "Compressor type",
+       [
+        "Semi-Hermatic compressors.",
+        "Semi-Hermatic compressors.",
+        "Semi-Hermatic compressors."
+       ]
+      ],
+      [
+       "Compressor capacity",
+       [
+        "22KWx 1 (Z30-126Y)",
+        "30KWx 1 (Z40-154Y)",
+        "52KW X 1 (W70-228Y)"
+       ]
+      ],
+      [
+       "Running current - Cooling.",
+       [
+        "35A",
+        "44A",
+        "75A"
+       ]
+      ],
+      [
+       "Ambient Compressor capacity",
+       [
+        "3.2 KW (MTZ44-HJ)",
+        "3.2 KW (MTZ44-HJ)",
+        "3.6KW (MTZ50-HK)"
+       ]
+      ],
+      [
+       "Ambient Running current - Cooling.",
+       [
+        "5.6A",
+        "5.6A",
+        "7.3A"
+       ]
+      ],
+      [
+       "Refrigerants",
+       [
+        "R-404A",
+        "R-404A",
+        "R-404A"
+       ]
+      ],
+      [
+       "Optional refrigerants",
+       [
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements"
+       ]
+      ],
+      [
+       "Refrigerants quantity",
+       [
+        "6.0 Kgs",
+        "8.0 Kgs",
+        "10.0Kgs"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Heating system",
+     [
+      [
+       "Heater type",
+       [
+        "Stainless steel Rod heater",
+        "Stainless steel Rod heater",
+        "Stainless steel Rod heater"
+       ]
+      ],
+      [
+       "Heater capacity",
+       [
+        "3KW X 12 = 36kw",
+        "3KW X 15 & 1KW X 1 = 48 KW",
+        "3KW X 21 = 63KW"
+       ]
+      ],
+      [
+       "Heater running current.",
+       [
+        "54A/Phase",
+        "75A",
+        "94.5"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Humidity system",
+     [
+      [
+       "Humidity heater capacity",
+       [
+        "2kw x 2",
+        "2kw x 3",
+        "2kw x 2"
+       ]
+      ],
+      [
+       "Humidity mode peak running current.",
+       [
+        "70A",
+        "98A",
+        "112A"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Instrumentation details",
+     [
+      [
+       "Controller",
+       [
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller"
+       ]
+      ]
+     ]
+    ]
+   ],
+   "notes": [
+    "* Temperature Ramp rate is for Full range as per the Models (Empty Chamber) @ 22-25°C Ambient Room condition and Rated Voltage condition of 230/415VAC @ 50 Hz Power. ** External dimensions are including prodruding components. *** Measured @ 1 meter distance in front of the chamber in a non reverberating room . **** Chamber will work at above specified ambient condition but ramp rate will not be guaranteed."
+   ]
+  },
+  "-70": {
+   "models": [
+    "ET950-70T-20K",
+    "ET1400-70T-20K",
+    "ET3000-70T-20K"
+   ],
+   "hmodels": [
+    "ET950-70H-20K",
+    "ET1400-70H-20K",
+    "ET3000-70H-20K"
+   ],
+   "sections": [
+    [
+     "Overview",
+     [
+      [
+       "Working Volume",
+       [
+        "950 liters(33 cu.ft)",
+        "1400 liters (52 cu.ft)",
+        "3000 liters (106 cu.ft)"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Performance",
+     [
+      [
+       "Temperature Range",
+       [
+        "-70°C to 180 °C (-94 deg F to 356 deg F)",
+        "-70°C to 180 °C (-94 deg F to 356 deg F)",
+        "-70°C to 180 °C (-94 deg F to 356 deg F)"
+       ]
+      ],
+      [
+       "Control accuracy",
+       [
+        "±1 °C (Up to 150 °C)",
+        "±1 °C (Up to 150 °C)",
+        "±1 °C (Up to 150 °C)"
+       ]
+      ],
+      [
+       "Temperature Uniformity",
+       [
+        "±2.0 °C (Up to 125 °C)",
+        "±2.0 °C (Up to 125 °C)",
+        "±2.0 °C (Up to 125 °C)"
+       ]
+      ],
+      [
+       "Temperature Heating Rate",
+       [
+        "20 K /min.",
+        "20 K /min.",
+        "20 K /min."
+       ]
+      ],
+      [
+       "Temperature Cooling Rate",
+       [
+        "20 K /min.",
+        "20 K /min.",
+        "20 K /min."
+       ]
+      ],
+      [
+       "Live load compensation",
+       [
+        "2400 Watts @ 0 °C",
+        "2600 Watts @ 0 °C",
+        "2600 Watts @ 0 °C"
+       ]
+      ],
+      [
+       "Relative Humidity Range",
+       [
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C"
+       ]
+      ],
+      [
+       "Relative Humidity accuracy",
+       [
+        "±3% RH",
+        "±3% RH",
+        "±3% RH"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Dimensions",
+     [
+      [
+       "Interior dimensions (Test Space)",
+       [
+        "1000 × 1000 × 950 mm",
+        "1100 × 1350 × 950 mm",
+        "1400 × 1500 × 1400 mm"
+       ]
+      ],
+      [
+       "Exterior dimensions",
+       [
+        "1360 × 2925 × 2470 mm",
+        "1455 × 3100 × 2485 mm",
+        "2000 × 4100 × 2200 mm"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Mechanical parameters",
+     [
+      [
+       "Dead load on floor UDL",
+       [
+        "100 kg",
+        "120 Kgs",
+        "150 Kgs"
+       ]
+      ],
+      [
+       "Dead load on trays UDL",
+       [
+        "60kg",
+        "80 Kgs",
+        "100 Kgs"
+       ]
+      ],
+      [
+       "No of Tray slots",
+       [
+        "8 nos",
+        "8 nos",
+        "11 nos"
+       ]
+      ],
+      [
+       "Max loading capacity",
+       [
+        "100 kg",
+        "120 kgs",
+        "150 Kgs"
+       ]
+      ],
+      [
+       "Tray type",
+       [
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods."
+       ]
+      ],
+      [
+       "No of Trays-Default",
+       [
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)"
+       ]
+      ],
+      [
+       "Viewing window",
+       [
+        "360 X 460 MM (WXH)",
+        "360 X 460 MM (WXH)",
+        "360 X 460 MM (WXH)"
+       ]
+      ],
+      [
+       "Chamber Air flow rate",
+       [
+        "18\" Size- 1200 CFM X 2 Numbers",
+        "18\" Size- 1200 CFM X 2 Numbers",
+        "18\" Size- 1200 CFM X 2 Numbers"
+       ]
+      ],
+      [
+       "Air flow motor details",
+       [
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft"
+       ]
+      ],
+      [
+       "Port holes",
+       [
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)"
+       ]
+      ],
+      [
+       "Chamber weight",
+       [
+        "1400kgs (approx)",
+        "1700kgs (approx)",
+        ""
+       ]
+      ],
+      [
+       "Packing box weight",
+       [
+        "600 kgs (Approx)",
+        "800 kgs (Approx)",
+        ""
+       ]
+      ],
+      [
+       "Packing weight including chamber",
+       [
+        "2000 kgs (Approx)",
+        "2500 kgs (Approx)",
+        ""
+       ]
+      ],
+      [
+       "Packing box external dimension",
+       [
+        "58\"X122\"X108\"(WXDXH)",
+        "61\"X127\"X108\"(WXDXH)",
+        ""
+       ]
+      ]
+     ]
+    ],
+    [
+     "Installation Site Requirements",
+     [
+      [
+       "Power Supply requirement",
+       [
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site"
+       ]
+      ],
+      [
+       "Connected Load/current (Max)",
+       [
+        "95KW/153A or 44KW/70A",
+        "140KW/213A or 58KW/98A (Approx)",
+        "168KW/250A or 71KW/112A"
+       ]
+      ],
+      [
+       "Chamber Drain",
+       [
+        "1\" BSP Female Threaded provision (Gravity Drain)",
+        "1\" BSP Female Threaded provision (Gravity Drain)",
+        "1\" BSP Female Threaded provision (Gravity Drain)"
+       ]
+      ],
+      [
+       "Breather provision",
+       [
+        "2 Way flop type",
+        "2 Way flop type",
+        "2 Way flop type"
+       ]
+      ],
+      [
+       "Water Supply for Humidity",
+       [
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2."
+       ]
+      ],
+      [
+       "Max Water Consumption",
+       [
+        "15-20 Litres (5 US Gallon)/ Day",
+        "15-20 Litres (5 US Gallon)/ Day",
+        "25 Litres (6 US Gallon)/ Day"
+       ]
+      ],
+      [
+       "Condenser",
+       [
+        "Water - cooled condenser",
+        "Water - cooled condenser",
+        "Water - cooled condenser"
+       ]
+      ],
+      [
+       "Max heat dissipation",
+       [
+        "12000 Btu/Hr.",
+        "16500 Btu/Hr.",
+        "114000 Btu/Hr."
+       ]
+      ],
+      [
+       "Max Noise Level (dbA)",
+       [
+        "72-75",
+        "72-75",
+        "70-72"
+       ]
+      ],
+      [
+       "Working Ambient Condition",
+       [
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Refrigeration system",
+     [
+      [
+       "Refrigeration system",
+       [
+        "Cascade Mechanical system for 70T/70H models",
+        "Cascade Mechanical system for 70T/70H models",
+        "Cascade Mechanical system for 70T/70H models"
+       ]
+      ],
+      [
+       "Evaporator",
+       [
+        "Copper finned coil",
+        "Copper finned coil",
+        "Copper finned coil"
+       ]
+      ],
+      [
+       "Compressor type",
+       [
+        "Semi-Hermatic compressors.",
+        "Semi-Hermatic compressors.",
+        "Semi-Hermatic compressors."
+       ]
+      ],
+      [
+       "Compressor capacity",
+       [
+        "22KWx 2 (Z30-126Y)",
+        "30KWx 2 (Z40-154Y)",
+        "52KW X 2 (W70-228Y)"
+       ]
+      ],
+      [
+       "Running current - Cooling.",
+       [
+        "70A",
+        "90A",
+        "75A"
+       ]
+      ],
+      [
+       "Ambient Compressor capacity",
+       [
+        "3.2 KW (MTZ44-HJ)",
+        "3.2 KW (MTZ44-HJ)",
+        "3.6KW (MTZ50-HK)"
+       ]
+      ],
+      [
+       "Ambient Running current - Cooling.",
+       [
+        "5.6A",
+        "5.6A",
+        "7.3A"
+       ]
+      ],
+      [
+       "Refrigerants",
+       [
+        "R-449A / R23",
+        "R-449A / R23",
+        "R-449A / R23"
+       ]
+      ],
+      [
+       "Optional refrigerants",
+       [
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements"
+       ]
+      ],
+      [
+       "Refrigerants quantity",
+       [
+        "6.0/4.0 Kgs.",
+        "8.0/4.5 Kgs.",
+        "10.0/5.0Kgs."
+       ]
+      ]
+     ]
+    ],
+    [
+     "Heating system",
+     [
+      [
+       "Heater type",
+       [
+        "Stainless steel Rod heater",
+        "Stainless steel Rod heater",
+        "Stainless steel Rod heater"
+       ]
+      ],
+      [
+       "Heater capacity",
+       [
+        "3KW X 12 = 36kw",
+        "3KW X 15 & 1KW X 1 = 48 KW",
+        "3KW X 21 = 63KW"
+       ]
+      ],
+      [
+       "Heater running current.",
+       [
+        "54A/Phase",
+        "75A",
+        "94.5"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Humidity system",
+     [
+      [
+       "Humidity heater capacity",
+       [
+        "2kw x 2",
+        "2kw x 3",
+        "2kw x 2"
+       ]
+      ],
+      [
+       "Humidity mode peak running current.",
+       [
+        "70A",
+        "98A",
+        "112A"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Instrumentation details",
+     [
+      [
+       "Controller",
+       [
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller"
+       ]
+      ]
+     ]
+    ]
+   ],
+   "notes": [
+    "* Temperature Ramp rate is for Full range as per the Models (Empty Chamber) @ 22-25°C Ambient Room condition and Rated Voltage condition of 230/415VAC @ 50 Hz Power. ** External dimensions are including prodruding components. *** Measured @ 1 meter distance in front of the chamber in a non reverberating room . **** Chamber will work at above specified ambient condition but ramp rate will not be guaranteed."
+   ]
+  }
+ },
+ "3": {
+  "-40": {
+   "models": [
+    "ET150-40T",
+    "ET300-40T",
+    "ET600-40T",
+    "ET950-40T",
+    "ET1400-40T",
+    "ET3000-40T"
+   ],
+   "hmodels": [
+    "ET150-40H",
+    "ET300-40H",
+    "ET600-40H",
+    "ET950-40H",
+    "ET1400-40H",
+    "ET3000-40H"
+   ],
+   "sections": [
+    [
+     "Overview",
+     [
+      [
+       "Working Volume",
+       [
+        "150 liters (5 cu.ft)",
+        "300 liters (10 cu.ft)",
+        "600 liters (21 cu.ft)",
+        "950 liters(33 cu.ft)",
+        "1400 liters (52 cu.ft)",
+        "3000 liters (106 cu.ft)"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Performance",
+     [
+      [
+       "Temperature Range",
+       [
+        "-40°C to 180 °C (-40 deg F to 356 deg F)",
+        "-40°C to 180 °C (-40 deg F to 356 deg F)",
+        "-40°C to 180 °C (-40 deg F to 356 deg F)",
+        "-40°C to 180 °C (-40 deg F to 356 deg F)",
+        "-40°C to 180 °C (-40 deg F to 356 deg F)",
+        "-40°C to 180 °C (-40 deg F to 356 deg F)"
+       ]
+      ],
+      [
+       "Control accuracy",
+       [
+        "±1.2 °C (Up to 150 °C)",
+        "±1.2 °C (Up to 150 °C)",
+        "±1.2 °C (Up to 150 °C)",
+        "±1.2 °C (Up to 150 °C)",
+        "±1.2 °C (Up to 150 °C)",
+        "±1.2 °C (Up to 150 °C)"
+       ]
+      ],
+      [
+       "Temperature Uniformity",
+       [
+        "≤1.5°C. (Up to 125 °C)",
+        "≤1.5°C. (Up to 125 °C)",
+        "≤1.5°C. (Up to 125 °C)",
+        "≤1.5°C. (Up to 125 °C)",
+        "≤2.0°C. (Up to 125 °C)",
+        "≤2.5°C. (Up to 125 °C)"
+       ]
+      ],
+      [
+       "Temperature Heating Rate",
+       [
+        "3.0 K/min",
+        "3.0 K/min",
+        "3.0 K/min",
+        "3.0 K/min",
+        "3.0 K/min",
+        "3.0 K/min"
+       ]
+      ],
+      [
+       "Temperature Cooling Rate",
+       [
+        "3.0 K/min",
+        "3.0 K/min",
+        "3.0 K/min",
+        "3.0 K/min",
+        "3.0 K/min",
+        "3.0 K/min"
+       ]
+      ],
+      [
+       "Live load compensation",
+       [
+        "1100 Watts @ 0 °C",
+        "1200 Watts @ 0 °C",
+        "1300 Watts @ 0 °C",
+        "2000 Watts @ 0 °C",
+        "2500 Watts @ 0 °C",
+        "2800 Watts @ 0 °C"
+       ]
+      ],
+      [
+       "Relative Humidity Range",
+       [
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C"
+       ]
+      ],
+      [
+       "Relative Humidity accuracy",
+       [
+        "±3% RH",
+        "±3% RH",
+        "±3% RH",
+        "±3% RH",
+        "±3% RH",
+        "±3% RH"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Dimensions",
+     [
+      [
+       "Interior dimensions (Test Space)",
+       [
+        "550 × 400 × 700 mm",
+        "650 × 600 × 800 mm",
+        "800 × 850 × 900 mm",
+        "1000 × 1000 × 950 mm",
+        "1100 × 1350 × 950 mm",
+        "1400 × 1500 × 1400 mm"
+       ]
+      ],
+      [
+       "Exterior dimensions",
+       [
+        "930 × 1650 × 1996 mm",
+        "1010 × 1830 × 2100 mm",
+        "1160 × 2090 × 2220 mm",
+        "1360 × 2230 × 2250 mm",
+        "1460 × 2695 × 2260 mm",
+        "1760 × 3440 × 2280 mm"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Mechanical parameters",
+     [
+      [
+       "Dead load on floor",
+       [
+        "50 Kgs UDL",
+        "60 Kgs UDL",
+        "80 Kgs",
+        "80 Kgs",
+        "100 Kgs",
+        "150 Kgs"
+       ]
+      ],
+      [
+       "Dead load on trays",
+       [
+        "20 Kg UDL",
+        "20 Kg UDL",
+        "30 Kg UDL",
+        "30 Kg UDL",
+        "60 Kg UDL",
+        "80 Kg UDL"
+       ]
+      ],
+      [
+       "No of Tray slots",
+       [
+        "6",
+        "6",
+        "8",
+        "8",
+        "8",
+        "12"
+       ]
+      ],
+      [
+       "Tray type",
+       [
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods."
+       ]
+      ],
+      [
+       "No of Trays-Default",
+       [
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)"
+       ]
+      ],
+      [
+       "Clear Viewing window size",
+       [
+        "360 X 460 MM (WXH)",
+        "360 X 460 MM (WXH)",
+        "360 X 460 MM (WXH)",
+        "360 X 460 MM (WXH)",
+        "460 X 660 MM (WXH)",
+        "460 X 660 MM (WXH)"
+       ]
+      ],
+      [
+       "Chamber Air flow rate",
+       [
+        "12\" Size- 450 CFM X 1 Numbers",
+        "12\" Size- 450 CFM X 1 Numbers",
+        "15\" size-850 CFMX1Numbers",
+        "12\" Size- 450 CFM X 2 Numbers",
+        "12\" Size- 450 CFM X 2 Numbers",
+        "15\" Size- 850 CFM X 2 Numbers"
+       ]
+      ],
+      [
+       "Air flow motor details",
+       [
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft"
+       ]
+      ],
+      [
+       "Port holes",
+       [
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)"
+       ]
+      ],
+      [
+       "Chamber weight",
+       [
+        "530 kg",
+        "670kg",
+        "850 kg",
+        "980 kg",
+        "1150 kg",
+        "1400 kg"
+       ]
+      ],
+      [
+       "Packing box weight",
+       [
+        "250 kg",
+        "290 KG",
+        "330KG",
+        "380 kg",
+        "600kg",
+        "800KG"
+       ]
+      ],
+      [
+       "Packing weight including chamber",
+       [
+        "780 kg",
+        "960 kg",
+        "1180 kg",
+        "1360 kg",
+        "1750 kg",
+        "2200 kg"
+       ]
+      ],
+      [
+       "Packing box external dimension",
+       [
+        "42\"X68\"X90\"(WXDXH)",
+        "48\"X76\"X95\" (WXDXH)",
+        "53\"X85\"X99\" (WXDXH)",
+        "60\"X92\"X102\" (WXDXH)",
+        "66\"X109\"X101\" (WXDXH)",
+        "75\"X135\"X89\" (WXDXH)"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Installation Site Requirements",
+     [
+      [
+       "Power Supply requirement",
+       [
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site"
+       ]
+      ],
+      [
+       "Connected Load/current (Max)",
+       [
+        "6KW/13A or 7.5KW/19A",
+        "6KW/13A or 7.5KW/20A",
+        "9KW/20A or 10.5KW/25A",
+        "10KW/22A or 12KW/28A",
+        "13KW/26A or 16KW/35A",
+        "16KW/35A or 18KW/45A"
+       ]
+      ],
+      [
+       "Chamber Drain",
+       [
+        "1\" BSP Female Threaded provision (Gravity Drain)",
+        "1\" BSP Female Threaded provision (Gravity Drain)",
+        "1\" BSP Female Threaded provision (Gravity Drain)",
+        "1\" BSP Female Threaded provision (Gravity Drain)",
+        "1\" BSP Female Threaded provision (Gravity Drain)",
+        "1\" BSP Female Threaded provision (Gravity Drain)"
+       ]
+      ],
+      [
+       "Pressure Breather",
+       [
+        "2 Way flop type",
+        "2 Way flop type",
+        "2 Way flop type",
+        "2 Way flop type",
+        "2 Way flop type",
+        "2 Way flop type"
+       ]
+      ],
+      [
+       "Water Supply for Humidity",
+       [
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2."
+       ]
+      ],
+      [
+       "Max Water Consumption",
+       [
+        "10-12 LITRES (2.5 to 3.2 US GALLON)/ DAY",
+        "10-12 LITRES (3 US GALLON)/ DAY",
+        "15-20 Litres (4 US Gallon)/ Day",
+        "20-25 Litres (5 US Gallon)/ Day",
+        "20-25 Litres (5 US Gallon)/ Day",
+        "25-30 Litres (6 US Gallon)/ Day"
+       ]
+      ],
+      [
+       "Condenser",
+       [
+        "Air-cooled condenser",
+        "Air-cooled condenser",
+        "Air-cooled condenser",
+        "Air-cooled condenser",
+        "Air-cooled condenser",
+        "Air-cooled condenser"
+       ]
+      ],
+      [
+       "Max heat dissipation",
+       [
+        "35000 Btu/Hr.",
+        "35000 Btu/Hr.",
+        "55000 Btu/Hr.",
+        "55000 Btu/Hr.",
+        "65000 Btu/Hr.",
+        "80000 Btu/Hr."
+       ]
+      ],
+      [
+       "Max Noise Level (dbA)",
+       [
+        "72-75",
+        "72-75",
+        "72-75",
+        "72-75",
+        "72-75",
+        "72-75"
+       ]
+      ],
+      [
+       "Working Ambient Condition",
+       [
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Refrigeration system",
+     [
+      [
+       "Refrigeration system",
+       [
+        "Single stage Mechanical system.",
+        "Single stage Mechanical system.",
+        "Single stage Mechanical system.",
+        "Single stage Mechanical system.",
+        "Single stage Mechanical system.",
+        "Single stage Mechanical system."
+       ]
+      ],
+      [
+       "Evaporator",
+       [
+        "Copper finned coil",
+        "Copper finned coil",
+        "Copper finned coil",
+        "Copper finned coil",
+        "Copper finned coil",
+        "Copper finned coil"
+       ]
+      ],
+      [
+       "Compressor type",
+       [
+        "Reciprocating/Scroll/Semi-hermetic compressor",
+        "Reciprocating/Scroll/Semi-hermetic compressor",
+        "Reciprocating/Scroll/Semi-hermetic compressor",
+        "Reciprocating/Scroll/Semi-hermetic compressor",
+        "Reciprocating/Scroll/Semi-hermetic compressor",
+        "Reciprocating/Scroll/Semi-hermetic compressor"
+       ]
+      ],
+      [
+       "Compressor capacity",
+       [
+        "1.7KWx 1",
+        "1.7KWx 1",
+        "2.8KWx 1",
+        "2.8KWx 1",
+        "3.7KWx 1",
+        "5.5KWx 1"
+       ]
+      ],
+      [
+       "Running current - Cooling.",
+       [
+        "4.8A",
+        "4.8A",
+        "8A",
+        "8A",
+        "10A",
+        "16A"
+       ]
+      ],
+      [
+       "Refrigerants",
+       [
+        "R-404A",
+        "R-404A",
+        "R-404A",
+        "R-404A",
+        "R-404A",
+        "R-404A"
+       ]
+      ],
+      [
+       "Optional refrigerants",
+       [
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements"
+       ]
+      ],
+      [
+       "Refrigerants quantity",
+       [
+        "1.8 Kgs",
+        "2.5 Kgs",
+        "3.2 Kgs",
+        "4.3 Kgs",
+        "4.8 Kgs",
+        "7.7 Kgs"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Heating system",
+     [
+      [
+       "Heater type",
+       [
+        "Stainless steel Rod heater",
+        "Stainless steel Rod heater",
+        "Stainless steel Rod heater",
+        "Stainless steel Rod heater",
+        "Stainless steel Rod heater",
+        "Stainless steel Rod heater"
+       ]
+      ],
+      [
+       "Heater capacity",
+       [
+        "1KW X 3",
+        "1KW X 4",
+        "1.5KW X 3",
+        "2.0KW X 3",
+        "1.5KW X 3 & 1KW X 3",
+        "2KW X 3 & 1KW X 3"
+       ]
+      ],
+      [
+       "Heater running current.",
+       [
+        "4 A/phase",
+        "4A/phase",
+        "6.5 A",
+        "8.2A",
+        "10A",
+        "13A"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Humidity system",
+     [
+      [
+       "Humidity heater capacity",
+       [
+        "1 kw x 2",
+        "1 kw x 2",
+        "1 kw x 2",
+        "2 kw x 2",
+        "2 kw x 2",
+        "2 kw x 2"
+       ]
+      ],
+      [
+       "Humidity mode peak running current.",
+       [
+        "18A/Phase",
+        "20A/Phase",
+        "25A/Phase",
+        "28A/Phase",
+        "35A",
+        "45A"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Instrumentation details",
+     [
+      [
+       "Controller",
+       [
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller"
+       ]
+      ]
+     ]
+    ]
+   ],
+   "notes": [
+    "* Temperature Ramp rate is as per IEC60068-2-5 standard (Empty Chamber) @ 22-25°C Ambient Room condition and Rated Voltage condition of 415VAC @ 50 Hz Power. ** External dimensions are including prodruding components. *** Measured @ 1 meter distance in front of the chamber in a non reverberating room . **** Chamber will work at above specified ambient condition but ramp rate will not be guaranteed."
+   ]
+  },
+  "-70": {
+   "models": [
+    "ET150-70T",
+    "ET300-70T",
+    "ET600-70T",
+    "ET950-70T",
+    "ET1400-70T",
+    "ET3000-70T"
+   ],
+   "hmodels": [
+    "ET150-70H",
+    "ET300-70H",
+    "ET600-70H",
+    "ET950-70H",
+    "ET1400-70H",
+    "ET3000-70H"
+   ],
+   "sections": [
+    [
+     "Overview",
+     [
+      [
+       "Working Volume",
+       [
+        "150 liters (5 cu.ft)",
+        "300 liters (10 cu.ft)",
+        "600 liters (21 cu.ft)",
+        "950 liters(33 cu.ft)",
+        "1400 liters (52 cu.ft)",
+        "3000 liters (106 cu.ft)"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Performance",
+     [
+      [
+       "Temperature Range",
+       [
+        "-70°C to 180 °C (-94 deg F to 356 deg F)",
+        "-70°C to 180 °C (-94 deg F to 356 deg F)",
+        "-70°C to 180 °C (-94 deg F to 356 deg F)",
+        "-70°C to 180 °C (-94 deg F to 356 deg F)",
+        "-70°C to 180 °C (-94 deg F to 356 deg F)",
+        "-70°C to 180 °C (-94 deg F to 356 deg F)"
+       ]
+      ],
+      [
+       "Control accuracy",
+       [
+        "±1.2 °C (Up to 150 °C)",
+        "±1.2 °C (Up to 150 °C)",
+        "±1.2 °C (Up to 150 °C)",
+        "±1.2 °C (Up to 150 °C)",
+        "±1.2 °C (Up to 150 °C)",
+        "±1.2 °C (Up to 150 °C)"
+       ]
+      ],
+      [
+       "Temperature Uniformity",
+       [
+        "≤1.5°C. (Up to 125 °C)",
+        "≤1.5°C. (Up to 125 °C)",
+        "≤1.5°C. (Up to 125 °C)",
+        "≤1.5°C. (Up to 125 °C)",
+        "≤2.0°C. (Up to 125 °C)",
+        "≤2.5°C. (Up to 125 °C)"
+       ]
+      ],
+      [
+       "Temperature Heating Rate",
+       [
+        "3.0 K/min",
+        "3.0 K/min",
+        "3.0 K/min",
+        "3.0 K/min",
+        "3.0 K/min",
+        "3.0 K/min"
+       ]
+      ],
+      [
+       "Temperature Cooling Rate",
+       [
+        "3.0 K/min",
+        "3.0 K/min",
+        "3.0 K/min",
+        "3.0 K/min",
+        "3.0 K/min",
+        "3.0 K/min"
+       ]
+      ],
+      [
+       "Live load compensation",
+       [
+        "1100 Watts @ 0 °C",
+        "1200 Watts @ 0 °C",
+        "1300 Watts @ 0 °C",
+        "2000 Watts @ 0 °C",
+        "2500 Watts @ 0 °C",
+        "2800 Watts @ 0 °C"
+       ]
+      ],
+      [
+       "Relative Humidity Range",
+       [
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C"
+       ]
+      ],
+      [
+       "Relative Humidity accuracy",
+       [
+        "±3% RH",
+        "±3% RH",
+        "±3% RH",
+        "±3% RH",
+        "±3% RH",
+        "±3% RH"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Dimensions",
+     [
+      [
+       "Interior dimensions (Test Space)",
+       [
+        "550 × 400 × 700 mm",
+        "650 × 600 × 800 mm",
+        "800 × 850 × 900 mm",
+        "1000 × 1000 × 950 mm",
+        "1100 × 1350 × 950 mm",
+        "1400 × 1500 × 1400 mm"
+       ]
+      ],
+      [
+       "Exterior dimensions",
+       [
+        "930 × 1650 × 1996 mm",
+        "1010 × 1830 × 2100 mm",
+        "1160 × 2090 × 2220 mm",
+        "1360 × 2230 × 2250 mm",
+        "1460 × 2695 × 2260 mm",
+        "1760 × 3440 × 2280 mm"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Mechanical parameters",
+     [
+      [
+       "Dead load on floor",
+       [
+        "50 Kgs UDL",
+        "70 Kgs UDL",
+        "80 Kgs",
+        "80 Kgs",
+        "100 Kgs",
+        "150 Kgs"
+       ]
+      ],
+      [
+       "Dead load on trays",
+       [
+        "20 Kg UDL",
+        "20 Kg UDL",
+        "30 Kg UDL",
+        "30 Kg UDL",
+        "60 Kg UDL",
+        "80 Kg UDL"
+       ]
+      ],
+      [
+       "No of Tray slots",
+       [
+        "6",
+        "6",
+        "8",
+        "8",
+        "8",
+        "12"
+       ]
+      ],
+      [
+       "Tray type",
+       [
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods."
+       ]
+      ],
+      [
+       "No of Trays-Default",
+       [
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)"
+       ]
+      ],
+      [
+       "Viewing window",
+       [
+        "360 X 460 MM (WXH)",
+        "360 X 460 MM (WXH)",
+        "360 X 460 MM (WXH)",
+        "360 X 460 MM (WXH)",
+        "460 X 660 MM (WXH)",
+        "460 X 660 MM (WXH)"
+       ]
+      ],
+      [
+       "Chamber Air flow rate",
+       [
+        "12\" Size- 450 CFM X 1 Numbers",
+        "12\" Size- 450 CFM X 1 Numbers",
+        "15\" size-850 CFMX1Numbers",
+        "12\" Size- 450 CFM X 2 Numbers",
+        "12\" Size- 450 CFM X 2 Numbers",
+        "15\" Size- 850 CFM X 2 Numbers"
+       ]
+      ],
+      [
+       "Air flow motor details",
+       [
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft"
+       ]
+      ],
+      [
+       "Port holes",
+       [
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)"
+       ]
+      ],
+      [
+       "Chamber weight",
+       [
+        "560 kg",
+        "700kg",
+        "880 kg",
+        "1020 kg",
+        "1200 kg",
+        "1480 kg"
+       ]
+      ],
+      [
+       "Packing box weight",
+       [
+        "250 kg",
+        "290 KG",
+        "330KG",
+        "400 kg",
+        "600kg",
+        "800KG"
+       ]
+      ],
+      [
+       "Packing weight including chamber",
+       [
+        "810 kg",
+        "990 kg",
+        "1210 kg",
+        "1420 kg",
+        "1800 kg",
+        "2280 kg"
+       ]
+      ],
+      [
+       "Packing box external dimension",
+       [
+        "42\"X68\"X90\"(WXDXH)",
+        "48\"X76\"X95\" (WXDXH)",
+        "53\"X85\"X99\" (WXDXH)",
+        "60\"X92\"X102\" (WXDXH)",
+        "66\"X109\"X101\" (WXDXH)",
+        "75\"X135\"X89\" (WXDXH)"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Installation Site Requirements",
+     [
+      [
+       "Power Supply requirement",
+       [
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site"
+       ]
+      ],
+      [
+       "Connected Load/current (Max)",
+       [
+        "8KW/16A or 10KW/22A",
+        "8KW/16A or 10KW/22A",
+        "9KW/25A or 12KW/32A",
+        "12KW/32A or 15KW/40A",
+        "15KW/36A or 19KW/48A",
+        "18.5KW/52A or 24KW/65A"
+       ]
+      ],
+      [
+       "Chamber Drain",
+       [
+        "1\" BSP Female Threaded provision (Gravity Drain)",
+        "1\" BSP Female Threaded provision (Gravity Drain)",
+        "1\" BSP Female Threaded provision (Gravity Drain)",
+        "1\" BSP Female Threaded provision (Gravity Drain)",
+        "1\" BSP Female Threaded provision (Gravity Drain)",
+        "1\" BSP Female Threaded provision (Gravity Drain)"
+       ]
+      ],
+      [
+       "Pressure Breather",
+       [
+        "2 Way flop type",
+        "2 Way flop type",
+        "2 Way flop type",
+        "2 Way flop type",
+        "2 Way flop type",
+        "2 Way flop type"
+       ]
+      ],
+      [
+       "Water Supply for Humidity",
+       [
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2."
+       ]
+      ],
+      [
+       "Max Water Consumption",
+       [
+        "10-12 LITRES (2.5 to 3.2 US GALLON)/ DAY",
+        "10-12 LITRES (3 US GALLON)/ DAY",
+        "15-20 Litres (4 US Gallon)/ Day",
+        "20-25 Litres (5 US Gallon)/ Day",
+        "20-25 Litres (5 US Gallon)/ Day",
+        "25-30 Litres (6 US Gallon)/ Day"
+       ]
+      ],
+      [
+       "Condenser",
+       [
+        "Air-cooled condenser",
+        "Air-cooled condenser",
+        "Air-cooled condenser",
+        "Air-cooled condenser",
+        "Air-cooled condenser",
+        "Air-cooled condenser"
+       ]
+      ],
+      [
+       "Max heat dissipation",
+       [
+        "35000 Btu/Hr.",
+        "35000 Btu/Hr.",
+        "45000 Btu/Hr.",
+        "65000 Btu/Hr.",
+        "80000 Btu/Hr.",
+        "90000 Btu/Hr."
+       ]
+      ],
+      [
+       "Max Noise Level (dbA)",
+       [
+        "72-75",
+        "72-75",
+        "72-75",
+        "72-75",
+        "72-75",
+        "72-75"
+       ]
+      ],
+      [
+       "Working Ambient Condition",
+       [
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Refrigeration system",
+     [
+      [
+       "Refrigeration system",
+       [
+        "Cascade Mechanical system.",
+        "Cascade Mechanical system.",
+        "Cascade Mechanical system.",
+        "Cascade Mechanical system.",
+        "Cascade Mechanical system.",
+        "Cascade Mechanical system."
+       ]
+      ],
+      [
+       "Evaporator",
+       [
+        "Copper finned coil",
+        "Copper finned coil",
+        "Copper finned coil",
+        "Copper finned coil",
+        "Copper finned coil",
+        "Copper finned coil"
+       ]
+      ],
+      [
+       "Compressor type",
+       [
+        "Reciprocating/Scroll/Semi-hermetic compressor",
+        "Reciprocating/Scroll/Semi-hermetic compressor",
+        "Reciprocating/Scroll/Semi-hermetic compressor",
+        "Reciprocating/Scroll/Semi-hermetic compressor",
+        "Reciprocating/Scroll/Semi-hermetic compressor",
+        "Reciprocating/Scroll/Semi-hermetic compressor"
+       ]
+      ],
+      [
+       "Compressor capacity",
+       [
+        "1.7KWx 2",
+        "1.7KWx 2",
+        "2.8KWx 2",
+        "2.8KWx 2",
+        "3.7KWx 2",
+        "5.5KWx 2"
+       ]
+      ],
+      [
+       "Running current - Cooling.",
+       [
+        "10A",
+        "10A",
+        "16A",
+        "16A",
+        "20 A",
+        "32A"
+       ]
+      ],
+      [
+       "Refrigerants",
+       [
+        "High stage-R-449A / low stage-R-23",
+        "High stage-R-449A / low stage-R-23",
+        "High stage-R-449A / low stage-R-23",
+        "High stage-R-449A / low stage-R-23",
+        "High stage-R-449A / low stage-R-23",
+        "High stage-R-449A / low stage-R-23"
+       ]
+      ],
+      [
+       "Optional refrigerants",
+       [
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements"
+       ]
+      ],
+      [
+       "Refrigerants quantity",
+       [
+        "1.8/1.2 Kgs",
+        "1.8/1.2 Kgs",
+        "3.5/1.6 Kgs",
+        "3.5/1.6 Kgs",
+        "4.8kg/1.8Kgs.",
+        "7.7/2.2 Kgs."
+       ]
+      ]
+     ]
+    ],
+    [
+     "Heating system",
+     [
+      [
+       "Heater type",
+       [
+        "Stainless steel Rod heater",
+        "Stainless steel Rod heater",
+        "Stainless steel Rod heater",
+        "Stainless steel Rod heater",
+        "Stainless steel Rod heater",
+        "Stainless steel Rod heater"
+       ]
+      ],
+      [
+       "Heater capacity",
+       [
+        "1KW X 3",
+        "1KW X 4",
+        "1.5KW X 3",
+        "2.0KW X 3",
+        "1.5KW X 3 & 1KW X 3",
+        "2KW X 3 & 1KW X 3"
+       ]
+      ],
+      [
+       "Heater running current.",
+       [
+        "4 A/phase",
+        "4A/phase",
+        "6.5 A",
+        "8.2A",
+        "10A",
+        "13A"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Humidity system",
+     [
+      [
+       "Humidity heater capacity",
+       [
+        "1 kw x 2",
+        "1 kw x 2",
+        "1 kw x 2",
+        "2 kw x 2",
+        "2 kw x 2",
+        "2 kw x 2"
+       ]
+      ],
+      [
+       "Humidity mode peak running current.",
+       [
+        "22A/Phase",
+        "22A/Phase",
+        "32A/Phase",
+        "40A",
+        "48A",
+        "65A"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Instrumentation details",
+     [
+      [
+       "Controller",
+       [
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller"
+       ]
+      ]
+     ]
+    ]
+   ],
+   "notes": [
+    "* Temperature Ramp rate is as per IEC60068-2-5 standard (Empty Chamber) @ 22-25°C Ambient Room condition and Rated Voltage condition of 415VAC @ 50 Hz Power. ** External dimensions are excluding prodruding components. *** Measured @ 1 meter distance in front of the chamber in a non reverberating room . **** Chamber will work at above specified ambient condition but ramp rate will not be guaranteed."
+   ]
+  }
+ },
+ "5": {
+  "-40": {
+   "models": [
+    "ET150-40T-5K",
+    "ET300-40T-5K",
+    "ET600-40T-5K",
+    "ET950-40T-5K",
+    "ET1400-40T-5K",
+    "ET3000-40T-5K"
+   ],
+   "hmodels": [
+    "ET150-40H-5K",
+    "ET300-40H-5K",
+    "ET600-40H-5K",
+    "ET950-40H-5K",
+    "ET1400-40H-5K",
+    "ET3000-40H-5K"
+   ],
+   "sections": [
+    [
+     "Overview",
+     [
+      [
+       "Working Volume",
+       [
+        "150 liters (5 cu.ft)",
+        "300 liters (10 cu.ft)",
+        "600 liters (21 cu.ft)",
+        "950 liters(33 cu.ft)",
+        "1400 liters (52 cu.ft)",
+        "3000 liters (106 cu.ft)"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Performance",
+     [
+      [
+       "Temperature Range",
+       [
+        "-40°C to 180 °C (-40 deg F to 356 deg F)",
+        "-40°C to 180 °C (-40 deg F to 356 deg F)",
+        "-40°C to 180 °C (-40 deg F to 356 deg F)",
+        "-40°C to 180 °C (-40 deg F to 356 deg F)",
+        "-40°C to 180 °C (-40 deg F to 356 deg F)",
+        "-40°C to 180 °C (-40 deg F to 356 deg F)"
+       ]
+      ],
+      [
+       "Control accuracy",
+       [
+        "±1.2 °C (Up to 150 °C)",
+        "±1.2 °C (Up to 150 °C)",
+        "±1.2 °C (Up to 150 °C)",
+        "±1.2 °C (Up to 150 °C)",
+        "±1.2 °C (Up to 150 °C)",
+        "±1.2 °C (Up to 150 °C)"
+       ]
+      ],
+      [
+       "Temperature Uniformity",
+       [
+        "≤1.5°C. (Up to 125 °C)",
+        "≤1.5°C. (Up to 125 °C)",
+        "≤1.5°C. (Up to 125 °C)",
+        "≤1.5°C. (Up to 125 °C)",
+        "≤2.0°C. (Up to 125 °C)",
+        "≤2.5°C. (Up to 125 °C)"
+       ]
+      ],
+      [
+       "Temperature Heating Rate",
+       [
+        "5 K /min.",
+        "5 K /min.",
+        "5 K /min.",
+        "5 K /min.",
+        "5 K /min.",
+        "5 K /min."
+       ]
+      ],
+      [
+       "Temperature Cooling Rate",
+       [
+        "5 K /min.",
+        "5 K /min.",
+        "5 K /min.",
+        "5 K /min.",
+        "5 K /min.",
+        "5 K /min."
+       ]
+      ],
+      [
+       "Live load compensation",
+       [
+        "1200 Watts @ 0 °C",
+        "1600 Watts @ 0 °C",
+        "1800 Watts @ 0 °C",
+        "2500 Watts @ 0 °C",
+        "3000 Watts @ 0 °C",
+        "3500 Watts @ 0 °C"
+       ]
+      ],
+      [
+       "Relative Humidity Range",
+       [
+        "10%RH to 98%RH @ 10°C to 85 °C",
+        "10%RH to 98%RH @ 10°C to 85 °C",
+        "10%RH to 98%RH @ 10°C to 85 °C",
+        "10%RH to 98%RH @ 10°C to 85 °C",
+        "10%RH to 98%RH @ 10°C to 85 °C",
+        "10%RH to 98%RH @ 10°C to 85 °C"
+       ]
+      ],
+      [
+       "Relative Humidity accuracy",
+       [
+        "±3% RH",
+        "±3% RH",
+        "±3% RH",
+        "±3% RH",
+        "±3% RH",
+        "±3% RH"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Dimensions",
+     [
+      [
+       "Interior dimensions (Test Space)",
+       [
+        "550 × 400 × 700 mm",
+        "650 × 600 × 800 mm",
+        "800 × 850 × 900 mm",
+        "1000 × 1000 × 950 mm",
+        "1100 × 1350 × 950 mm",
+        "1400 × 1500 × 1400 mm"
+       ]
+      ],
+      [
+       "Exterior dimensions",
+       [
+        "930 × 1650 × 1996 mm",
+        "1010 × 1830 × 2100 mm",
+        "1160 × 2090 × 2220 mm",
+        "1360 × 2230 × 2250 mm",
+        "1460 × 2695 × 2260 mm",
+        "1760 × 3440 × 2280 mm"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Mechanical parameters",
+     [
+      [
+       "Dead load on floor",
+       [
+        "50 Kgs UDL",
+        "70 Kgs UDL",
+        "80 Kgs",
+        "80 Kgs",
+        "100 Kgs",
+        "150 Kgs"
+       ]
+      ],
+      [
+       "Dead load on trays",
+       [
+        "20 Kg UDL",
+        "20 Kg UDL",
+        "30 Kg UDL",
+        "30 Kg UDL",
+        "60 Kg UDL",
+        "80 Kg UDL"
+       ]
+      ],
+      [
+       "No of Tray slots",
+       [
+        "6",
+        "6",
+        "8",
+        "8",
+        "8",
+        "12"
+       ]
+      ],
+      [
+       "Tray type",
+       [
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods."
+       ]
+      ],
+      [
+       "No of Trays-Default",
+       [
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)"
+       ]
+      ],
+      [
+       "Viewing window",
+       [
+        "360 X 460 MM (WXH)",
+        "360 X 460 MM (WXH)",
+        "360 X 460 MM (WXH)",
+        "360 X 460 MM (WXH)",
+        "460 X 660 MM (WXH)",
+        "460 X 660 MM (WXH)"
+       ]
+      ],
+      [
+       "Chamber Air flow rate",
+       [
+        "12\" Size- 450 CFM X 1 Numbers",
+        "12\" Size- 450 CFM X 1 Numbers",
+        "15\" size-850 CFMX1Numbers",
+        "12\" Size- 450 CFM X 2 Numbers",
+        "12\" Size- 450 CFM X 2 Numbers",
+        "15\" Size- 850 CFM X 2 Numbers"
+       ]
+      ],
+      [
+       "Air flow motor details",
+       [
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft"
+       ]
+      ],
+      [
+       "Port holes",
+       [
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)"
+       ]
+      ],
+      [
+       "Chamber weight",
+       [
+        "520 kg",
+        "690kg",
+        "870 kg",
+        "1000 kg",
+        "1200 kg",
+        "1470 kg"
+       ]
+      ],
+      [
+       "Packing box weight",
+       [
+        "250 kg",
+        "290 KG",
+        "330KG",
+        "380 kg",
+        "600kg",
+        "800KG"
+       ]
+      ],
+      [
+       "Packing weight including chamber",
+       [
+        "800 kg",
+        "980 kg",
+        "1200 kg",
+        "1380 kg",
+        "1800 kg",
+        "2270 kg"
+       ]
+      ],
+      [
+       "Packing box external dimension",
+       [
+        "42\"X68\"X90\"(WXDXH)",
+        "48\"X76\"X95\" (WXDXH)",
+        "53\"X85\"X99\" (WXDXH)",
+        "60\"X92\"X102\" (WXDXH)",
+        "66\"X109\"X101\" (WXDXH)",
+        "75\"X135\"X89\" (WXDXH)"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Installation Site Requirements",
+     [
+      [
+       "Power Supply requirement",
+       [
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site"
+       ]
+      ],
+      [
+       "Connected Load/current (Max)",
+       [
+        "5KW/11A or 7KW/16A",
+        "6KW/12A or 8KW/19A",
+        "8KW/20A or 11KW/26A",
+        "12KW/24A or 14KW/32A",
+        "15KW/35A or 20KW/45A",
+        "18KW/45A or 25KW/55A"
+       ]
+      ],
+      [
+       "Chamber Drain",
+       [
+        "1\" BSP Female Threaded provision (Gravity Drain) · 2 Way flop type",
+        "1\" BSP Female Threaded provision (Gravity Drain) · 2 Way flop type",
+        "1\" BSP Female Threaded provision (Gravity Drain) · 2 Way flop type",
+        "1\" BSP Female Threaded provision (Gravity Drain) · 2 Way flop type",
+        "1\" BSP Female Threaded provision (Gravity Drain) · 2 Way flop type",
+        "1\" BSP Female Threaded provision (Gravity Drain) · 2 Way flop type"
+       ]
+      ],
+      [
+       "Water Supply for Humidity",
+       [
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2."
+       ]
+      ],
+      [
+       "Max Water Consumption",
+       [
+        "10-12 LITRES (2.5 to 3.2 US GALLON)/ DAY",
+        "10-12 LITRES (3 US GALLON)/ DAY",
+        "15-20 Litres (4 US Gallon)/ Day",
+        "20-25 Litres (5 US Gallon)/ Day",
+        "25-30 Litres (6 US Gallon)/ Day",
+        "25-30 Litres (6 US Gallon)/ Day"
+       ]
+      ],
+      [
+       "Condenser",
+       [
+        "Air-cooled condenser",
+        "Air-cooled condenser",
+        "Air-cooled condenser",
+        "Air-cooled condenser",
+        "Water-cooled condenser",
+        "Water-cooled condenser"
+       ]
+      ],
+      [
+       "Max heat dissipation",
+       [
+        "35000 Btu/Hr.",
+        "35000 Btu/Hr.",
+        "45000 Btu/Hr.",
+        "80000 Btu/Hr.",
+        "5000 Btu/Hr.",
+        "8000 Btu/Hr."
+       ]
+      ],
+      [
+       "Max Noise Level (dbA)",
+       [
+        "72-75",
+        "72-75",
+        "72-75",
+        "72-75",
+        "72-75",
+        "72-75"
+       ]
+      ],
+      [
+       "Working Ambient Condition",
+       [
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Refrigeration system",
+     [
+      [
+       "Refrigeration system",
+       [
+        "Single stage Mechanical system",
+        "Single stage Mechanical system",
+        "Single stage Mechanical system",
+        "Single stage Mechanical system",
+        "Single stage Mechanical system",
+        "Single stage Mechanical system"
+       ]
+      ],
+      [
+       "Evaporator",
+       [
+        "Copper finned coil",
+        "Copper finned coil",
+        "Copper finned coil",
+        "Copper finned coil",
+        "Copper finned coil",
+        "Copper finned coil"
+       ]
+      ],
+      [
+       "Compressor type",
+       [
+        "Reciprocating/Scroll/Semi-hermetic compressor",
+        "Reciprocating/Scroll/Semi-hermetic compressor",
+        "Reciprocating/Scroll/Semi-hermetic compressor",
+        "Reciprocating/Scroll/Semi-hermetic compressor",
+        "Reciprocating/Scroll/Semi-hermetic compressor",
+        "Reciprocating/Scroll/Semi-hermetic compressor"
+       ]
+      ],
+      [
+       "Compressor capacity",
+       [
+        "1.7KWx 1",
+        "1.7KWx 1",
+        "2.8KWx 1",
+        "3.7KWx 1",
+        "5.5KWx 1",
+        "6.5 KW"
+       ]
+      ],
+      [
+       "Running current - Cooling.",
+       [
+        "4.8A",
+        "4.8A",
+        "8A",
+        "10A",
+        "16A",
+        "20A"
+       ]
+      ],
+      [
+       "Refrigerants",
+       [
+        "R-404A",
+        "R-404A",
+        "R-404A",
+        "R-404A",
+        "R-404A",
+        "R-404A"
+       ]
+      ],
+      [
+       "Optional refrigerants",
+       [
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements"
+       ]
+      ],
+      [
+       "Refrigerants quantity",
+       [
+        "1.8 Kgs",
+        "2.5 Kgs",
+        "3.2 Kgs",
+        "4.8 Kgs",
+        "4.8kg",
+        "5.2KGS"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Heating system",
+     [
+      [
+       "Heater type",
+       [
+        "Stainless steel Rod heater",
+        "Stainless steel Rod heater",
+        "Stainless steel Rod heater",
+        "Stainless steel Rod heater",
+        "Stainless steel Rod heater",
+        "Stainless steel Rod heater"
+       ]
+      ],
+      [
+       "Heater capacity",
+       [
+        "1KW X 3",
+        "1KW X 4",
+        "2.0KW X 3",
+        "1.5KW X 3 & 1KW X 3",
+        "2KW X 3 & 1KW X 3",
+        "2KW X 6"
+       ]
+      ],
+      [
+       "Heater running current.",
+       [
+        "4 A/phase",
+        "4A/phase",
+        "8.2A",
+        "10A",
+        "13A/phase",
+        "17/phase"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Humidity system",
+     [
+      [
+       "Humidity heater capacity",
+       [
+        "1 kw x 2",
+        "1 kw x 2",
+        "1 kw x 2",
+        "1 kw x 2",
+        "2 kw x 2",
+        "2 kw x 2"
+       ]
+      ],
+      [
+       "Humidity mode peak running current.",
+       [
+        "16A/Phase",
+        "19A/Phase",
+        "26A/Phase",
+        "32A",
+        "45A",
+        "55A"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Instrumentation details",
+     [
+      [
+       "Controller",
+       [
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller"
+       ]
+      ]
+     ]
+    ]
+   ],
+   "notes": [
+    "* Temperature Ramp rate is as per IEC60068-3-5 standard (Empty Chamber) @ 22-25°C Ambient Room condition and Rated Voltage condition of 415VAC @ 50 Hz Power. ** External dimensions are excluding prodruding components. *** Measured @ 1 meter distance in front of the chamber in a non reverberating room . **** Chamber will work at above specified ambient condition but ramp rate will not be guaranteed."
+   ]
+  },
+  "-70": {
+   "models": [
+    "ET150-70T-5K",
+    "ET300-70T-5K",
+    "ET600-70T-5K",
+    "ET950-70T-5K",
+    "ET1400-70T-5K",
+    "ET3000-70T-5K"
+   ],
+   "hmodels": [
+    "ET150-70H-5K",
+    "ET300-70H-5K",
+    "ET600-70H-5K",
+    "ET950-70H-5K",
+    "ET1400-70H-5K",
+    "ET3000-70H-5K"
+   ],
+   "sections": [
+    [
+     "Overview",
+     [
+      [
+       "Working Volume",
+       [
+        "150 liters (5 cu.ft)",
+        "300 liters (10 cu.ft)",
+        "600 liters (21 cu.ft)",
+        "950 liters(33 cu.ft)",
+        "1400 liters (52 cu.ft)",
+        "3000 liters (106 cu.ft)"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Performance",
+     [
+      [
+       "Temperature Range",
+       [
+        "-70°C to 180 °C (-94 deg F to 356 deg F)",
+        "-70°C to 180 °C (-94 deg F to 356 deg F)",
+        "-70°C to 180 °C (-94 deg F to 356 deg F)",
+        "-70°C to 180 °C (-94 deg F to 356 deg F)",
+        "-70°C to 180 °C (-94 deg F to 356 deg F)",
+        "-70°C to 180 °C (-94 deg F to 356 deg F)"
+       ]
+      ],
+      [
+       "Control accuracy",
+       [
+        "±1.2 °C (Up to 150 °C)",
+        "±1.2 °C (Up to 150 °C)",
+        "±1.2 °C (Up to 150 °C)",
+        "±1.2 °C (Up to 150 °C)",
+        "±1.2 °C (Up to 150 °C)",
+        "±1.2 °C (Up to 150 °C)"
+       ]
+      ],
+      [
+       "Temperature Uniformity",
+       [
+        "≤1.5°C. (Up to 125 °C)",
+        "≤1.5°C. (Up to 125 °C)",
+        "≤1.5°C. (Up to 125 °C)",
+        "≤1.5°C. (Up to 125 °C)",
+        "≤2.0°C. (Up to 125 °C)",
+        "≤2.5°C. (Up to 125 °C)"
+       ]
+      ],
+      [
+       "Temperature Heating Rate",
+       [
+        "5 K /min.",
+        "5 K /min.",
+        "5 K /min.",
+        "5 K /min.",
+        "5 K /min.",
+        "5 K /min."
+       ]
+      ],
+      [
+       "Temperature Cooling Rate",
+       [
+        "5 K /min.",
+        "5 K /min.",
+        "5 K /min.",
+        "5 K /min.",
+        "5 K /min.",
+        "5 K /min."
+       ]
+      ],
+      [
+       "Live load compensation",
+       [
+        "1200 Watts @ 0 °C",
+        "1600 Watts @ 0 °C",
+        "1800 Watts @ 0 °C",
+        "2500 Watts @ 0 °C",
+        "3000 Watts @ 0 °C",
+        "3500 Watts @ 0 °C"
+       ]
+      ],
+      [
+       "Relative Humidity Range",
+       [
+        "10%RH to 98%RH @ 10°C to 85 °C",
+        "10%RH to 98%RH @ 10°C to 85 °C",
+        "10%RH to 98%RH @ 10°C to 85 °C",
+        "10%RH to 98%RH @ 10°C to 85 °C",
+        "10%RH to 98%RH @ 10°C to 85 °C",
+        "10%RH to 98%RH @ 10°C to 85 °C"
+       ]
+      ],
+      [
+       "Relative Humidity accuracy",
+       [
+        "±3% RH",
+        "±3% RH",
+        "±3% RH",
+        "±3% RH",
+        "±3% RH",
+        "±3% RH"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Dimensions",
+     [
+      [
+       "Interior dimensions (Test Space)",
+       [
+        "550 × 400 × 700 mm",
+        "650 × 600 × 800 mm",
+        "800 × 850 × 900 mm",
+        "1000 × 1000 × 950 mm",
+        "1100 × 1350 × 950 mm",
+        "1400 × 1500 × 1400 mm"
+       ]
+      ],
+      [
+       "Exterior dimensions",
+       [
+        "930 × 1650 × 1996 mm",
+        "1010 × 1830 × 2100 mm",
+        "1160 × 2090 × 2220 mm",
+        "1360 × 2230 × 2250 mm",
+        "1460 × 2695 × 2260 mm",
+        "1760 × 3440 × 2280 mm"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Mechanical parameters",
+     [
+      [
+       "Dead load on floor",
+       [
+        "50 Kgs UDL",
+        "70 Kgs UDL",
+        "80 Kgs",
+        "80 Kgs",
+        "100 Kgs",
+        "150 Kgs"
+       ]
+      ],
+      [
+       "Dead load on trays",
+       [
+        "20 Kg UDL",
+        "20 Kg UDL",
+        "30 Kg UDL",
+        "30 Kg UDL",
+        "60 Kg UDL",
+        "80 Kg UDL"
+       ]
+      ],
+      [
+       "No of Tray slots",
+       [
+        "6",
+        "6",
+        "8",
+        "8",
+        "8",
+        "12"
+       ]
+      ],
+      [
+       "Tray type",
+       [
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods.",
+        "Square tube Tray will be made with using SS 304 grade heavy gauge rods."
+       ]
+      ],
+      [
+       "No of Trays-Default",
+       [
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)",
+        "By Default 1 Number of square tube tray will be provided, (Optionally we can provide additional trays as well square tube type trays as per requirements at additional cost)"
+       ]
+      ],
+      [
+       "Viewing window",
+       [
+        "360 X 460 MM (WXH)",
+        "360 X 460 MM (WXH)",
+        "360 X 460 MM (WXH)",
+        "360 X 460 MM (WXH)",
+        "460 X 660 MM (WXH)",
+        "460 X 660 MM (WXH)"
+       ]
+      ],
+      [
+       "Chamber Air flow rate",
+       [
+        "12\" Size- 450 CFM X 1 Numbers",
+        "12\" Size- 450 CFM X 1 Numbers",
+        "15\" size-850 CFMX1Numbers",
+        "12\" Size- 450 CFM X 2 Numbers",
+        "12\" Size- 450 CFM X 2 Numbers",
+        "15\" Size- 850 CFM X 2 Numbers"
+       ]
+      ],
+      [
+       "Air flow motor details",
+       [
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft",
+        "1/2 HP 3P-4 Pole 400MM L Shaft"
+       ]
+      ],
+      [
+       "Port holes",
+       [
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
+        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)"
+       ]
+      ],
+      [
+       "Chamber weight",
+       [
+        "520 kg",
+        "690kg",
+        "870 kg",
+        "1000 kg",
+        "1200 kg",
+        "1470 kg"
+       ]
+      ],
+      [
+       "Packing box weight",
+       [
+        "250 kg",
+        "290 KG",
+        "330KG",
+        "380 kg",
+        "600kg",
+        "800KG"
+       ]
+      ],
+      [
+       "Packing weight including chamber",
+       [
+        "800 kg",
+        "980 kg",
+        "1200 kg",
+        "1380 kg",
+        "1800 kg",
+        "2270 kg"
+       ]
+      ],
+      [
+       "Packing box external dimension",
+       [
+        "42\"X68\"X90\"(WXDXH)",
+        "48\"X76\"X95\" (WXDXH)",
+        "53\"X85\"X99\" (WXDXH)",
+        "60\"X92\"X102\" (WXDXH)",
+        "66\"X109\"X101\" (WXDXH)",
+        "75\"X135\"X89\" (WXDXH)"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Installation Site Requirements",
+     [
+      [
+       "Power Supply requirement",
+       [
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site"
+       ]
+      ],
+      [
+       "Connected Load/current (Max)",
+       [
+        "6.5KW/16A or 8.5KW/22A",
+        "7.5KW/17A or 9.5KW/25A",
+        "3KW/28A or 14KW/34A",
+        "16KW/34A or 18KW/42A",
+        "21KW/52A or 26KW/62A",
+        "25KW/65A or 32KW/75A"
+       ]
+      ],
+      [
+       "Chamber Drain",
+       [
+        "1\" BSP Female Threaded provision (Gravity Drain) · 2 Way flop type",
+        "1\" BSP Female Threaded provision (Gravity Drain) · 2 Way flop type",
+        "1\" BSP Female Threaded provision (Gravity Drain) · 2 Way flop type",
+        "1\" BSP Female Threaded provision (Gravity Drain) · 2 Way flop type",
+        "1\" BSP Female Threaded provision (Gravity Drain) · 2 Way flop type",
+        "1\" BSP Female Threaded provision (Gravity Drain) · 2 Way flop type"
+       ]
+      ],
+      [
+       "Water Supply for Humidity",
+       [
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2.",
+        "Continuous demineralised/RO water supply connection 0.5 to 2 Kg/cm2."
+       ]
+      ],
+      [
+       "Max Water Consumption",
+       [
+        "10-12 LITRES (2.5 to 3.2 US GALLON)/ DAY",
+        "10-12 LITRES (3 US GALLON)/ DAY",
+        "15-20 Litres (4 US Gallon)/ Day",
+        "20-25 Litres (5 US Gallon)/ Day",
+        "25-30 Litres (6 US Gallon)/ Day",
+        "25-30 Litres (6 US Gallon)/ Day"
+       ]
+      ],
+      [
+       "Condenser",
+       [
+        "Air-cooled condenser",
+        "Air-cooled condenser",
+        "Air-cooled condenser",
+        "Air-cooled condenser",
+        "Water-cooled condenser",
+        "Water-cooled condenser"
+       ]
+      ],
+      [
+       "Max heat dissipation",
+       [
+        "35000 Btu/Hr.",
+        "35000 Btu/Hr.",
+        "45000 Btu/Hr.",
+        "80000 Btu/Hr.",
+        "5000 Btu/Hr.",
+        "8000 Btu/Hr."
+       ]
+      ],
+      [
+       "Max Noise Level (dbA)",
+       [
+        "72-75",
+        "72-75",
+        "72-75",
+        "72-75",
+        "72-75",
+        "72-75"
+       ]
+      ],
+      [
+       "Working Ambient Condition",
+       [
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)",
+        "15°C to 35°C and 10%RH to 90%RH (Condensation Free)"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Refrigeration system",
+     [
+      [
+       "Refrigeration system",
+       [
+        "Cascade Mechanical system",
+        "Cascade Mechanical system",
+        "Cascade Mechanical system",
+        "Cascade Mechanical system",
+        "Cascade Mechanical system",
+        "Cascade Mechanical system"
+       ]
+      ],
+      [
+       "Evaporator",
+       [
+        "Copper finned coil",
+        "Copper finned coil",
+        "Copper finned coil",
+        "Copper finned coil",
+        "Copper finned coil",
+        "Copper finned coil"
+       ]
+      ],
+      [
+       "Compressor type",
+       [
+        "Reciprocating/Scroll/Semi-hermetic compressor",
+        "Reciprocating/Scroll/Semi-hermetic compressor",
+        "Reciprocating/Scroll/Semi-hermetic compressor",
+        "Reciprocating/Scroll/Semi-hermetic compressor",
+        "Reciprocating/Scroll/Semi-hermetic compressor",
+        "Reciprocating/Scroll/Semi-hermetic compressor"
+       ]
+      ],
+      [
+       "Compressor capacity",
+       [
+        "1.7KWx 1",
+        "1.7KWx 1",
+        "2.8KWx 1",
+        "3.7KWx 1",
+        "5.5KWx 1",
+        "6.5 KW"
+       ]
+      ],
+      [
+       "Running current - Cooling.",
+       [
+        "4.8A",
+        "4.8A",
+        "8A",
+        "10A",
+        "16A",
+        "20A"
+       ]
+      ],
+      [
+       "Refrigerants",
+       [
+        "R-449A/R-23",
+        "R-449A/R-23",
+        "R-449A/R-23",
+        "R-449A/R-23",
+        "R-449A/R-23",
+        "R-449A/R-23"
+       ]
+      ],
+      [
+       "Optional refrigerants",
+       [
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements",
+        "Low GWP alternate refrigerents will be supplied based on the customer requirements"
+       ]
+      ],
+      [
+       "Refrigerants quantity",
+       [
+        "1.8/1.3 Kgs",
+        "2.5/1.6 Kgs",
+        "3.2/1.8Kgs",
+        "4.8/2.0 Kgs",
+        "4.8kg/3.2Kgs.",
+        "5.2/3.5 Kgs."
+       ]
+      ]
+     ]
+    ],
+    [
+     "Heating system",
+     [
+      [
+       "Heater type",
+       [
+        "Stainless steel Rod heater",
+        "Stainless steel Rod heater",
+        "Stainless steel Rod heater",
+        "Stainless steel Rod heater",
+        "Stainless steel Rod heater",
+        "Stainless steel Rod heater"
+       ]
+      ],
+      [
+       "Heater capacity",
+       [
+        "1KW X 3",
+        "1KW X 4",
+        "2.0KW X 3",
+        "1.5KW X 3 & 1KW X 3",
+        "2KW X 3 & 1KW X 3",
+        "2KW X 6"
+       ]
+      ],
+      [
+       "Heater running current.",
+       [
+        "4 A/phase",
+        "4A/phase",
+        "8.2A",
+        "10A",
+        "13A/phase",
+        "17/phase"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Humidity system",
+     [
+      [
+       "Humidity heater capacity",
+       [
+        "1 kw x 2",
+        "1 kw x 2",
+        "1 kw x 2",
+        "1 kw x 2",
+        "2 kw x 2",
+        "2 kw x 2"
+       ]
+      ],
+      [
+       "Humidity mode peak running current.",
+       [
+        "22A/Phase",
+        "25A/Phase",
+        "34A/Phase",
+        "42A",
+        "62A",
+        "75A"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Instrumentation details",
+     [
+      [
+       "Controller",
+       [
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller",
+        "10\" Color touch screen controller"
+       ]
+      ]
+     ]
+    ]
+   ],
+   "notes": [
+    "* Temperature Ramp rate is as per IEC60068-3-5 standard (Empty Chamber) @ 22-25°C Ambient Room condition and Rated Voltage condition of 415VAC @ 50 Hz Power. ** External dimensions are excluding prodruding components. *** Measured @ 1 meter distance in front of the chamber in a non reverberating room . **** Chamber will work at above specified ambient condition but ramp rate will not be guaranteed."
+   ]
+  }
+ }
+}

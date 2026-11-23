@@ -27,6 +27,7 @@ export interface Product {
   hotspots?: [number, number, string, string][] // points on the hero photo: [x %, y %, title, text] (chambers with a 3D model first)
   standards?: string[]       // test standards it runs (set in `extras` below)
   uses?: string[]            // what it is used for
+  faq?: [string, string][]   // questions answered from the series' own data sheet (shown first)
   options?: string[]         // options and accessories, by name
 }
 
@@ -34,7 +35,7 @@ const B = 'https://www.envisystech.com/wp-content/themes/tecobytes/media/brochur
 
 export const products: Product[] = [
   {
-    hud: [['Temperature', '−70 – 180', '°C'], ['Humidity', '10 – 95', '% RH'], ['Volume', '150 – 3000', 'L'], ['Ramp', '3 – 20', '°C/min']],
+    hud: [['Temperature', '−70 – 180', '°C'], ['Humidity', '10 – 98', '% RH'], ['Volume', '150 – 3000', 'L'], ['Ramp', '3 – 20', '°C/min']],
     slug: 'et', name: 'ET Chamber', code: 'ET', tier: 'main', group: 'Climatic & thermal', gallery: 4,
     tagline: 'Climate, held exactly.',
     intro: 'ET-Series environmental test chambers simulate a wide range of temperature and relative humidity for components and assemblies of many sizes, with the features other makers sell as add-ons already included.',
@@ -46,7 +47,7 @@ export const products: Product[] = [
       'Door-handle HMI for front-access operation',
       'Controller with RS-232, RS-485, USB and Ethernet, 99 programs, graphical programming and a built-in web server for remote monitoring'
     ],
-    specs: [['Standard volumes', '150, 300, 600, 950, 1400 and 3000 L'], ['Temperature', '−40 / −70 °C to 180 °C, ±1 °C'], ['Relative humidity', '10% to 95%, ±3%'], ['Ramp rate', '3 °C/min standard; 5, 10, 15 or 20 °C/min optional']],
+    specs: [['Standard volumes', '150, 300, 600, 950, 1400 and 3000 L'], ['Temperature', '−40 / −70 °C to 180 °C, control ±1 to ±1.2 °C'], ['Relative humidity', '10% to 98%, ±3%'], ['Ramp rate', '3 °C/min standard; 5, 10, 15 or 20 °C/min optional']],
     models: [{ label: 'Models', items: ['ET150', 'ET300', 'ET600', 'ET950', 'ET1400', 'ET3000'] }, { label: 'Variants', items: ['40T / 70T (temperature)', '40H / 70H (temperature and humidity)'] }],
     keywords: ['climatic', 'temperature', 'humidity', 'rh', 'thermal cycling', 'cold', 'hot', 'reach-in', 'et series', 'environmental'],
     brochure: B + 'environmental-test-chambers-brochure.pdf',
@@ -299,11 +300,21 @@ export const products: Product[] = [
 
 // What each series is used for, the test standards it runs, and its options. Standards are the ones this type of chamber is
 // built to run; the company confirms the exact list (data-needed sheet, tab 6). Options only where the brochure or a sheet names them.
-const extras: Record<string, Pick<Product, 'standards' | 'uses' | 'options'>> = {
+const extras: Record<string, Pick<Product, 'standards' | 'uses' | 'options' | 'faq'>> = {
   et: {
     uses: ['Automotive electronics: ECUs, sensors, lamps, connectors', 'Defence and aerospace parts, qualified to MIL and IEC climates', 'Consumer electronics and PCBs: cold start, heat soak, damp heat', 'Materials and plastics ageing'],
     standards: ['IEC 60068-2-1 (cold)', 'IEC 60068-2-2 (dry heat)', 'IEC 60068-2-14 (change of temperature)', 'IEC 60068-2-30 (damp heat, cyclic)', 'IEC 60068-2-78 (damp heat, steady)', 'IEC 60068-3-5 (chamber performance)', 'MIL-STD-810 Methods 501, 502, 507'],
-    options: ['Faster ramps: 5, 10, 15 or 20 °C per minute', 'Humidity control (40H / 70H)', 'Down to −70 °C (70T / 70H)', 'Extra trays (6 slots on the ET150)', 'Extra access ports', 'Power supply to suit the destination country']
+    options: ['Faster ramps: 5, 10, 15 or 20 °C per minute', 'Humidity control (40H / 70H)', 'Down to −70 °C (70T / 70H)', 'Extra trays (6 to 12 slots, by model)', 'Extra access ports', 'Low-GWP refrigerants on request', 'Power supply to suit the destination country'],
+    // answers from the ET data sheets (Revision 1); the questions are the company's own FAQ list
+    faq: [
+      ['Can I test powered products that give off heat?', 'Yes. Each model removes a rated amount of heat from the products inside (live load compensation): from 1,100 W on the ET150 to 2,800 W on the ET3000 at 0 °C at 3 °C per minute, and up to 2,600 W on the fast-ramp models. The technical data lists it model by model.'],
+      ['How many trays come with it, and how much can they hold?', 'One SS 304 square-tube tray comes as standard, with 6 to 12 tray slots depending on the model; more trays are available. Each tray takes 20 kg (ET150) up to 80 to 100 kg on the larger models, spread evenly, and the floor takes 50 to 200 kg.'],
+      ['Does the room need air conditioning?', 'The chamber works in a room at 15 to 35 °C and 10 to 90 % RH without condensation. It still runs above that, but the ramp rate is no longer guaranteed. The 3 °C per minute models are air-cooled and release their heat into the room, so plan for ventilation or air conditioning.'],
+      ['Air-cooled or water-cooled?', 'The 3 °C per minute models are air-cooled. The 10, 15 and 20 °C per minute models, and the larger 5 °C per minute models, use a water-cooled condenser, which puts far less heat into the room.'],
+      ['How loud is it?', '72 to 75 dB(A), measured 1 metre in front of the chamber.'],
+      ['Does it need a separate earth?', 'Yes. Besides the protective earth it needs an instrumentation earth (IE). Supply is 415 V AC, 3 phase, 50/60 Hz; other voltages and frequencies are available for the destination country.'],
+      ['Can I monitor it remotely, or connect it to our software?', 'Yes. The 10-inch touch-screen controller has a built-in web server for remote monitoring, and RS-232, RS-485, USB and Ethernet for logging and integration.']
+    ]
   },
   ets: {
     uses: ['Solder joints and PCB assemblies', 'Semiconductors and electronic modules', 'Automotive and EV components', 'Materials with different expansion rates bonded together'],
@@ -366,7 +377,7 @@ export const stdFamilies = [...new Set(products.flatMap((p) => (p.standards ?? [
 
 /** Questions buyers ask, answered only from what the site already states for this series (no promised lead times or prices). */
 export function faqFor(p: Product): [string, string][] {
-  const f: [string, string][] = []
+  const f: [string, string][] = [...(p.faq ?? [])]
   const temp = p.specs.find(([k]) => /temperature/i.test(k))
   if (temp) f.push([`What temperature range does the ${p.name} cover?`, `${temp[1]}. The exact range depends on the model and variant; the technical data and data sheet give it model by model.`])
   if (p.standards?.length) f.push(['Which test standards can it run?', `It is built for tests such as ${p.standards.slice(0, 4).join(', ')}${p.standards.length > 4 ? ' and more' : ''}. Tell us your standard and clause and we will confirm the set-up.`])

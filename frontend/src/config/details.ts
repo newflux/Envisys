@@ -191,7 +191,7 @@ export const details: Record<string, Detail> = {
         { name: 'ET300', volume: '300 L', w: 650, d: 600, h: 800 },
         { name: 'ET600', volume: '600 L', w: 800, d: 850, h: 900 },
         { name: 'ET950', volume: '950 L', w: 1000, d: 1000, h: 950 },
-        { name: 'ET1400', volume: '1400 L', w: 1400, d: 1350, h: 950 },
+        { name: 'ET1400', volume: '1400 L', w: 1100, d: 1350, h: 950 },
         { name: 'ET3000', volume: '3000 L', w: 1400, d: 1500, h: 1400 }
       ],
       perModel: {
@@ -231,17 +231,17 @@ export const details: Record<string, Detail> = {
         ],
         note: 'Times worked out from the rated ramp rates on the ET150 technical sheet, empty chamber. Measured curves with your load are sent on request.'
       },
-      common: [['Temperature', '−40 / −70 to 180 °C'], ['Humidity', '10 to 95 % RH (H variants)'], ['Ramp rate', '3 to 20 °C per minute, optional'], ['Supply', '415 V AC, 3 phase, 50/60 Hz, changed to suit the destination country']]
+      common: [['Temperature', '−40 / −70 to 180 °C'], ['Humidity', '10 to 98 % RH (H variants)'], ['Ramp rate', '3 to 20 °C per minute, optional'], ['Supply', '415 V AC, 3 phase, 50/60 Hz, changed to suit the destination country']]
     },
     lineup: [{
       title: 'ET series, models', cols: ['Model', 'Temperature', 'Humidity', 'Interior, W × D × H (mm)'],
       rows: [
         ['ET150-40T/70T & 40H/70H', '−40 / −70 to 180 °C', '10 to 98 % RH', '550 × 400 × 700'],
-        ['ET300-40T/70T & 40H/70H', '−40 / −70 to 180 °C', '10 to 95 % RH', '650 × 600 × 800'],
-        ['ET600-40T/70T & 40H/70H', '−40 / −70 to 180 °C', '10 to 95 % RH', '800 × 850 × 900'],
-        ['ET950-40T/70T & 40H/70H', '−40 / −70 to 180 °C', '10 to 95 % RH', '1000 × 1000 × 950'],
-        ['ET1400-40T/70T & 40H/70H', '−40 / −70 to 180 °C', '10 to 95 % RH', '1400 × 1350 × 950'],
-        ['ET3000-40T/70T & 40H/70H', '−40 / −70 to 180 °C', '10 to 95 % RH', '1400 × 1500 × 1400']
+        ['ET300-40T/70T & 40H/70H', '−40 / −70 to 180 °C', '10 to 98 % RH', '650 × 600 × 800'],
+        ['ET600-40T/70T & 40H/70H', '−40 / −70 to 180 °C', '10 to 98 % RH', '800 × 850 × 900'],
+        ['ET950-40T/70T & 40H/70H', '−40 / −70 to 180 °C', '10 to 98 % RH', '1000 × 1000 × 950'],
+        ['ET1400-40T/70T & 40H/70H', '−40 / −70 to 180 °C', '10 to 98 % RH', '1100 × 1350 × 950'],
+        ['ET3000-40T/70T & 40H/70H', '−40 / −70 to 180 °C', '10 to 98 % RH', '1400 × 1500 × 1400']
       ],
       notes: ['Power supply: 415 V AC, 3 phase, 50/60 Hz, customisable to the destination country.', 'Temperature ramp rates are optional, from 3 °C to 20 °C per minute.']
     }],

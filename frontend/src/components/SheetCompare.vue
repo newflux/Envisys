@@ -1,0 +1,117 @@
+<template>
+  <!-- Technical data from the company's own ET data sheets (src/data/et-specs.json, made by tools/et_sheets.py from the Revision
+       workbooks): choose the ramp rate and the lowest temperature, then compare up to three models, each with its data sheet. -->
+  <section id="technical" class="sc">
+    <div class="sc-top rv"><span>{{ num }}</span><span>Technical data</span><span>Official data sheets · revision 1</span></div>
+    <div v-if="data" class="sc-ctl">
+      <div class="sc-seg" role="radiogroup" aria-label="Ramp rate">
+        <span>Ramp rate</span>
+        <button v-for="r in rates" :key="r" role="radio" :aria-checked="rate === r" :class="{ on: rate === r }" data-cursor="" @click="rate = r">{{ r }} °C/min</button>
+      </div>
+      <div class="sc-seg" role="radiogroup" aria-label="Lowest temperature">
+        <span>Lowest temperature</span>
+        <button v-for="l in ['-40', '-70']" :key="l" role="radio" :aria-checked="low === l" :class="{ on: low === l }" data-cursor="" @click="low = l">{{ l.replace('-', '−') }} °C</button>
+      </div>
+    </div>
+    <div v-if="cur" class="sc-wrap">
+      <table :style="{ '--n': cols.length }">
+        <thead>
+          <tr>
+            <th class="sc-lab" scope="col"><span class="sr">Specification</span></th>
+            <th v-for="(c, i) in cols" :key="i" scope="col">
+              <label class="sc-pick"><span class="sr">Model {{ i + 1 }}</span>
+                <select v-model.number="cols[i]" data-cursor=""><option v-for="(m, k) in cur.models" :key="m" :value="k">{{ short(m) }}</option></select>
+              </label>
+              <small class="sc-code">{{ cur.models[c] }}<template v-if="cur.hmodels[c]"> · {{ cur.hmodels[c] }}</template></small>
+            </th>
+          </tr>
+        </thead>
+        <tbody v-for="[title, rows] in shown" :key="title">
+          <tr v-if="all" class="sc-sec"><th :colspan="cols.length + 1" scope="rowgroup">{{ title }}</th></tr>
+          <tr v-for="[label, vals] in rows" :key="label">
+            <th scope="row">{{ label }}</th>
+            <td v-for="(c, i) in cols" :key="i" :class="{ na: !vals[c] }">{{ vals[c] || 'On request' }}</td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr class="sc-more">
+            <th scope="row"></th>
+            <td :colspan="cols.length"><button data-cursor="" :aria-expanded="all" @click="all = !all">{{ all ? 'Show the key figures only' : `Show all ${total} specifications` }}</button></td>
+          </tr>
+          <tr class="sc-act">
+            <th scope="row"></th>
+            <td v-for="(c, i) in cols" :key="i"><button class="sc-dl" data-cursor="" @click="sheet(c)">Data sheet <svg viewBox="0 0 10 10"><path d="M5 1v7M2 5.5L5 8.5 8 5.5" fill="none" stroke="currentColor" stroke-width="1.2" /></svg></button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p v-if="cur" class="sc-note">{{ cur.notes.join(' ') }}</p>
+  </section>
+</template>
+
+<script setup lang="ts">
+import { ref, computed, watch } from 'vue'
+import { openDataSheet } from '../utils/dataSheet'
+
+type Sheet = { models: string[]; hmodels: string[]; sections: [string, [string, string[]][]][]; notes: string[] }
+const props = defineProps<{ series: string; brochure?: string; num: string }>()
+const data = ref<Record<string, Record<string, Sheet>> | null>(null)
+import('../data/et-specs.json').then((m) => (data.value = m.default as any)) // only the ET page loads the sheets
+const rates = computed(() => Object.keys(data.value ?? {}).sort((a, b) => +a - +b))
+const rate = ref('3'), low = ref('-40'), all = ref(false)
+const cur = computed(() => data.value?.[rate.value]?.[low.value])
+const n = matchMedia('(max-width: 640px)').matches ? 2 : 3   // phones compare two
+const cols = ref<number[]>([])
+watch(cur, (s) => { if (s) cols.value = s.models.slice(0, n).map((_, i) => i) }, { immediate: true })
+const short = (code: string) => code.split('-')[0]
+// key figures first; "show all" opens every section of the sheet
+const KEY = /^(Working Volume|Temperature Range|Control accuracy|Temperature Uniformity|Temperature (Heating|Cooling) Rate|Live load|Relative Humidity Range|Interior|Exterior|Chamber weight|Connected Load|Condenser|Max Noise)/i
+const shown = computed(() => (cur.value?.sections ?? []).map(([t, rows]) => [t, all.value ? rows : rows.filter(([l]) => KEY.test(l))] as [string, [string, string[]][]]).filter(([, r]) => r.length))
+const total = computed(() => (cur.value?.sections ?? []).reduce((a, [, r]) => a + r.length, 0))
+const sheet = (c: number) => {
+  const s = cur.value!
+  openDataSheet({ series: props.series, brochure: props.brochure, sheet: { name: s.models[c] + (s.hmodels[c] ? ` / ${s.hmodels[c]}` : ''), rows: s.sections.flatMap(([, rows]) => rows.map(([l, v]) => [l, v[c] || 'On request'] as [string, string])), note: s.notes.join(' ') } })
+}
+</script>
+
+<style scoped>
+.sc { padding: 12vh 2.2vw 6vh; color: #0d2340; }
+.sc-top { position: relative; display: grid; grid-template-columns: 8.333vw 1fr auto; gap: 2vw; padding-top: 14px; font-family: var(--font-body); font-size: 13px; letter-spacing: 0.08em; opacity: 0.7; }
+.sc-top::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: currentColor; opacity: 0.35; }
+.sc-ctl { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: 4vh; }
+.sc-seg { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sc-seg span { margin-right: 6px; font-family: 'Geist', sans-serif; font-size: 14px; opacity: 0.65; }
+.sc-seg button { padding: 9px 15px; border: 1px solid rgba(13, 35, 64, 0.25); border-radius: 40px; background: rgba(255, 255, 255, 0.5); color: #0d2340; font: 500 15px 'Geist', sans-serif; cursor: pointer; transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
+.sc-seg button.on { background: #0d2340; border-color: #0d2340; color: #fff; }
+.sc-wrap { margin-top: 3vh; overflow-x: auto; border-radius: 22px; background: rgba(255, 255, 255, 0.6); }
+table { width: 100%; min-width: 720px; table-layout: fixed; border-collapse: collapse; font-family: 'Geist', sans-serif; }
+thead th { position: sticky; top: 0; padding: 16px 20px 12px; background: rgba(13, 35, 64, 0.06); text-align: left; vertical-align: top; }
+.sc-lab { width: 30%; }
+.sc-pick select { width: 100%; padding: 8px 34px 8px 0; border: 0; border-bottom: 1.5px solid #0d2340; background: transparent url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%230d2340' stroke-width='1.3'/></svg>") no-repeat right 4px center / 11px; color: #0d2340; font: 600 17px 'Geist', sans-serif; appearance: none; cursor: pointer; }
+.sc-code { display: block; margin-top: 8px; font: 12px 'Geist Mono', monospace; opacity: 0.6; }
+tbody th { padding: 11px 20px; font-weight: 400; font-size: 15px; text-align: left; opacity: 0.72; vertical-align: top; }
+tbody td { padding: 11px 20px; font-size: 15.5px; line-height: 1.45; vertical-align: top; }
+tbody tr + tr th, tbody tr + tr td { border-top: 1px solid rgba(13, 35, 64, 0.1); }
+.sc-sec th { padding-top: 22px; font-weight: 600; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.9; color: #c94e0b; }
+td.na { opacity: 0.45; }
+.sc-more button { padding: 0; border: 0; background: none; color: #c94e0b; font: 600 15px 'Geist', sans-serif; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.sc-act td { padding-top: 18px; padding-bottom: 22px; }
+.sc-dl { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border: 0; border-radius: 40px; background: #0d2340; color: #fff; font: 13px 'Geist Mono', monospace; letter-spacing: 0.06em; cursor: pointer; }
+.sc-dl:hover { background: #ff6a1a; }
+.sc-dl svg { width: 10px; height: 10px; }
+.sc-note { margin: 2.4vh 0 0; max-width: 70em; font: 13px/1.6 'Geist', sans-serif; opacity: 0.6; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (max-width: 640px) {
+  .sc { padding: 9vh 4vw 4vh; } .sc-top { grid-template-columns: 14vw 1fr; } .sc-top span:nth-child(3) { display: none; }
+  table { min-width: 0; }
+  tr { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+  thead th.sc-lab, .sc-act th, .sc-more th { display: none; }
+  tbody th { grid-column: 1 / -1; padding: 14px 16px 0; font-size: 14px; }
+  .sc-sec th { padding-top: 24px; }
+  thead th, tbody td { padding: 6px 16px 14px; font-size: 16px; }
+  thead th { padding-top: 16px; }
+  tbody tr + tr td { border-top: 0; }
+  .sc-more td { grid-column: 1 / -1; }
+  .sc-dl { padding: 11px 14px; }
+}
+</style>

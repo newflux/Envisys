@@ -100,7 +100,8 @@
         </div>
       </section>
 
-      <SpecCompare v-if="studio && studio.models.length > 1" :s="studio" :series="p.name" :brochure="p.brochure" num="03" />
+      <SheetCompare v-if="p.slug === 'et'" :series="p.name" :brochure="p.brochure" num="(03)" />
+      <SpecCompare v-else-if="studio && studio.models.length > 1" :s="studio" :series="p.name" :brochure="p.brochure" num="03" />
       <SpecDetail v-if="detail" :d="detail" :brochure="p.brochure" @ask="contact(ask())" />
       <ProductFacts :p="p" :num="num(0)" />
 
@@ -141,6 +142,7 @@ import SpecDetail from '../components/SpecDetail.vue'
 import SpecStudio from '../components/SpecStudio.vue'
 import { details } from '../config/details'
 import SpecCompare from '../components/SpecCompare.vue'
+import SheetCompare from '../components/SheetCompare.vue'
 import ProductFacts from '../components/ProductFacts.vue'
 import ProductFaq from '../components/ProductFaq.vue'
 import EnvelopeChart from '../components/EnvelopeChart.vue'
@@ -224,6 +226,7 @@ function tick() {
   }
 }
 onMounted(() => {
+  document.documentElement.classList.add('type-v2') // revision 1 headings (assets/tokens.css), product page first
   small = window.matchMedia('(max-width: 900px)').matches
   requestAnimationFrame(() => (ready.value = true))
   gsap.ticker.add(tick)

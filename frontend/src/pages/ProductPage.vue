@@ -76,7 +76,7 @@
 
       <!-- what it can do, as graphs anyone can read: text and graph alternate sides after Explore (picture left), one screen each -->
       <EnvelopeChart v-if="studio?.envelope" :e="studio.envelope" />
-      <MeasuredChart v-if="studio?.measured" :m="studio.measured" flip />
+      <MeasuredChart v-if="studio?.measured ?? detail?.measured" :m="(studio?.measured ?? detail?.measured)!" flip />
       <QualSection v-if="studio?.qual" :q="studio.qual" num="(QA)" />
 
       <!-- 3 · the specification, straight after what it is -->
@@ -101,9 +101,9 @@
         </div>
       </section>
 
-      <SheetCompare v-if="p.slug === 'et' || p.slug === 'mini'" :src="p.slug === 'et' ? 'et' : 'em'" :series="p.name" :brochure="p.brochure" num="(03)" />
+      <SheetCompare v-if="sheetSrc" :src="sheetSrc" :series="p.name" :brochure="p.brochure" num="(03)" />
       <SpecCompare v-else-if="studio && studio.models.length > 1" :s="studio" :series="p.name" :brochure="p.brochure" num="03" />
-      <SpecDetail v-if="detail" :d="detail" :brochure="p.brochure" @ask="contact(ask())" />
+      <SpecDetail v-if="detail" :d="detail" :brochure="p.brochure" :start="sheetSrc ? 4 : 3" @ask="contact(ask())" />
       <ProductFacts :p="p" :num="num(0)" />
 
       <!-- last · the photographs (after the specification, which is what buyers come for): the section pins and slides them sideways as you scroll, each moving a little inside its
@@ -169,10 +169,12 @@ const ask = () => (p ? `Quote for the ${sel.value ? `${sel.value} (${p.name})` :
 const hs = ref(0) // the highlighted point in Explore
 const detail = p ? details[p.slug] : undefined // the full technical file, where the series has one
 const studio = detail?.studio // the redesigned specification (ET first); the rest still use the plain list
-const navs = [{ id: 'overview', t: 'Overview' }, { id: 'specification', t: 'Specification' }, ...(detail?.headline || detail?.chart ? [{ id: 'performance', t: 'Performance' }] : []), ...(detail?.lineup ? [{ id: 'models', t: 'Models' }] : []), ...(detail?.tables ? [{ id: 'technical', t: 'Data' }] : []), ...(detail?.build ? [{ id: 'build', t: 'Build' }] : []), ...(shots.length > 1 ? [{ id: 'photographs', t: 'Photographs' }] : []), { id: 'faq', t: 'FAQ' }]
+// the series with an official model table from the company's data sheets (src/data/<src>-specs.json)
+const sheetSrc = ({ et: 'et', mini: 'em', 'vibration-shakers': 'vib', 'temperature-forcing': 'etfs' } as Record<string, 'et' | 'em' | 'vib' | 'etfs' | undefined>)[p?.slug ?? '']
+const navs = [{ id: 'overview', t: 'Overview' }, { id: 'specification', t: 'Specification' }, ...(sheetSrc === 'vib' || sheetSrc === 'etfs' ? [{ id: 'official', t: 'Models' }] : []), ...(detail?.headline || detail?.chart ? [{ id: 'performance', t: 'Performance' }] : []), ...(detail?.lineup ? [{ id: 'models', t: 'Models' }] : []), ...(detail?.tables ? [{ id: 'technical', t: 'Data' }] : []), ...(detail?.build ? [{ id: 'build', t: 'Build' }] : []), ...(shots.length > 1 ? [{ id: 'photographs', t: 'Photographs' }] : []), { id: 'faq', t: 'FAQ' }]
 // the photographs come last, numbered after the technical sections
 // sections after the specification count on from it: uses and standards, photographs, questions
-const num = (k: number) => `(${String(3 + k + (detail ? [detail.headline || detail.chart, detail.lineup, detail.tables, detail.build].filter(Boolean).length : 0)).padStart(2, '0')})`
+const num = (k: number) => `(${String(3 + k + (sheetSrc ? 1 : 0) + (detail ? [detail.headline || detail.chart, detail.lineup, detail.tables, detail.build].filter(Boolean).length : 0)).padStart(2, '0')})`
 const photoNum = num(1)
 const navAt = ref('')
 const navOn = ref(false)

@@ -64,12 +64,12 @@ import { computed } from 'vue'
 import type { Detail } from '../config/details'
 import LineChart from './LineChart.vue'
 
-const props = defineProps<{ d: Detail; brochure?: string }>()
+const props = defineProps<{ d: Detail; brochure?: string; start?: number }>() // start: the number of its first section (after the official table, if any)
 const emit = defineEmits<{ (e: 'ask'): void }>()
 const c = computed(() => props.d.chart)
 // the sections this series has, numbered on from the page's own three
 const parts = computed(() => [(props.d.headline || props.d.chart) && 'performance', props.d.lineup && !props.d.studio && 'models', props.d.tables && 'technical', props.d.build && 'build'].filter(Boolean) as string[])
-const num = (id: string) => `(${String(3 + parts.value.indexOf(id)).padStart(2, '0')})`
+const num = (id: string) => `(${String((props.start ?? 3) + parts.value.indexOf(id)).padStart(2, '0')})`
 </script>
 
 <style scoped>

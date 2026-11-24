@@ -61,18 +61,20 @@ export const products: Product[] = [
     ]
   },
   {
-    hud: [['Hot zone', '200', '°C'], ['Cold zone', '−70', '°C'], ['Transfer', '< 10', 's'], ['Accuracy', '± 1', '°C']],
+    hud: [['Hot zone', '210', '°C'], ['Cold zone', '−75', '°C'], ['Transfer', '< 10', 's'], ['Fluctuation', '± 1', '°C']],
     slug: 'ets', name: 'ETS Thermal Shock', code: 'ETS', tier: 'main', group: 'Shock, altitude & vacuum', gallery: 4,
     tagline: 'Hot to cold in seconds.',
-    intro: 'Thermal shock chambers move a product between a hot zone and a cold zone to find the point where materials and joints fail. A carrier basket transfers the test item between the two zones.',
+    intro: 'ETS-Series thermal shock chambers move the test specimen between a hot zone and a cold zone in under 10 seconds, with a compressed-air free electro-pneumatic basket, vertical or horizontal, to find the point where materials and joints fail.',
     features: [
-      'Two zones, hot and cold, with a product carrier basket between them',
-      'Horizontal or vertical layouts',
-      'Short temperature recovery with excellent uniformity',
-      'Fixtures and configuration to meet the test specification'
+      'Basket from −65 °C to +200 °C; zones pre-cool to −75 °C and pre-heat to +210 °C',
+      'Compressed-air free electro-pneumatic basket: vertical (ETS100–300) or horizontal (ETS600, ETS900)',
+      'Under 10 s transfer, under 5 min recovery, ±1 °C fluctuation',
+      'Single-line silicone basket seal, so no air leaks between the zones',
+      'Auto-defrost on the cold zone for long-duration runs',
+      '10.1″ multi-touch controller, PDF reports, Ethernet and VNC remote control'
     ],
-    specs: [['Temperature', '−40 / −70 °C to 200 °C, ±1 °C'], ['Basket transition', 'under 10 s']],
-    models: [{ label: 'Models', items: ['ETS-50', 'ETS-100', 'ETS-150', 'ETS-300', 'ETS-600', 'ETS-900'] }],
+    specs: [['Basket temperature', '−65 °C to +200 °C, ±1 °C'], ['Zone limits', '−75 °C cold, +210 °C hot'], ['Basket transfer', 'Under 10 s'], ['Recovery', 'Under 5 min'], ['Volume', '100 to 900 L']],
+    models: [{ label: 'Vertical basket', items: ['ETS100', 'ETS150', 'ETS300'] }, { label: 'Horizontal basket', items: ['ETS600', 'ETS900'] }],
     keywords: ['thermal shock', 'shock', 'ess', 'stress screening', 'basket', 'two zone', 'cycling', 'rapid'],
     brochure: B + 'thermal-shock-chambers-brochure.pdf'
   },
@@ -150,12 +152,21 @@ export const products: Product[] = [
     brochure: B + 'rain-chambers-brochure.pdf'
   },
   {
-    slug: 'vibration-shakers', name: 'Vibration Shakers', code: 'EVS', tier: 'catalog', group: 'Vibration & mechanical', gallery: 1,
-    tagline: 'Shakers, low to high force.',
-    intro: 'Electrodynamic vibration shaker systems, in low, medium and high-force ranges.',
-    features: [],
-    specs: [['Force classes', 'low, medium and high']],
-    models: [{ label: 'Low force', items: ['EVS-006-180', 'EVS-010-240'] }, { label: 'Medium force', items: ['EVS-020-300', 'EVS-030-360', 'EVS-040-450', 'EVS-050-450', 'EVS-060-450'] }, { label: 'High force', items: ['EVS-090-450-W', 'EVS-120-480-W', 'EVS-160-590-W', 'EVS-200-590-W'] }],
+    // from the EVS leaflet and technical specification (company-data/VIB/specs)
+    slug: 'vibration-shakers', name: 'Vibration Shakers', code: 'EVS', tier: 'catalog', group: 'Vibration & mechanical', gallery: 7,
+    tagline: 'From 6 kN to 200 kN, sine, random and shock.',
+    intro: 'EVS electrodynamic vibration shakers: a voice coil in a strong magnetic field drives the armature with precise, repeatable force, to find structural weaknesses and prove products against ISO and MIL-STD vibration and shock tests. Each system is a shaker matched with its own DSA power amplifier, from 6 kN air-cooled to 200 kN water-cooled.',
+    features: [
+      'Sine, random, shock, sine-on-random, random-on-random and resonance search, track and dwell',
+      'Each shaker matched with its DSA Class D amplifier: over 90 % efficient, signal-to-noise over 70 dB',
+      'Trunnion-mounted for vertical and horizontal testing; slip table, head expanders and combo base to order',
+      'Magnesium-alloy armature, self-lubricating central guidance bearing',
+      'Pneumatic auto-centring of the armature and air-bellow body isolation',
+      'Air-cooled up to 60 kN; water-cooled from 90 kN with a dedicated distilled-water system',
+      'Built for CE: EMC, Low Voltage and Machinery Directives'
+    ],
+    specs: [['Sine force', '6 – 200 kN'], ['Acceleration', 'Up to 100 g'], ['Frequency', 'DC – 3500 Hz'], ['Displacement', '38 – 63 mm'], ['Internal load', 'Up to 2000 kg'], ['Cooling', 'Air to 60 kN, water from 90 kN']],
+    models: [{ label: 'Low force', items: ['EVS-006-180', 'EVS-010-240', 'EVS-015-240'] }, { label: 'Medium force', items: ['EVS-020-300', 'EVS-025-300', 'EVS-030-360', 'EVS-035-360', 'EVS-040-450', 'EVS-050-450', 'EVS-060-450'] }, { label: 'High force', items: ['EVS-090-450-W', 'EVS-120-480-W', 'EVS-160-590-W', 'EVS-200-590-W'] }],
     keywords: ['vibration', 'shaker', 'electrodynamic', 'force', 'sine', 'random', 'evs']
   },
   {
@@ -218,12 +229,12 @@ export const products: Product[] = [
     brochure: B + 'industrial-ovens-brochure.pdf'
   },
   {
-    slug: 'temperature-forcing', name: 'Chip Coolers & Temperature Forcing', code: 'ETFS', tier: 'catalog', group: 'Climatic & thermal', gallery: 3,
-    tagline: 'Hot and cold air straight onto the device.',
-    intro: 'Temperature forcing systems drive a controlled temperature directly onto a chip or component through a flexible hose and cooling head, for GPU characterisation and workload profiling without a chamber.',
-    features: ['Closed-loop temperature mapping from the chip to the main unit', 'Two-phase cold plate heads take away extreme heat loads', 'Maintenance-free cascade refrigeration with low-GWP R-449A and R-508B', 'Removable conduction heaters in the head for positive temperatures', '2 – 2.5 m flexible thermal head, sealed against condensation', 'Built-in touchscreen controller; fits under a work table'],
-    specs: [['Temperature', '−40 °C to +125 °C'], ['Cooling capability', '1500 W at 0 °C (2800 W with the 2-phase head)'], ['Transition time', '100 – 120 s'], ['System size', '700 × 900 × 1040 mm (W × D × H)'], ['Power classes', '200, 400, 750, 1500 and 3000 W']],
-    models: [{ label: 'Power', items: ['200 W', '400 W', '750 W', '1500 W', '3000 W'] }],
+    slug: 'temperature-forcing', name: 'Chip Coolers & Temperature Forcing', code: 'ETFS', tier: 'catalog', group: 'Climatic & thermal', gallery: 6,
+    tagline: 'Cold, straight onto the chip.',
+    intro: 'ETFS temperature forcing systems press a copper heat-transfer head directly onto a chip or board, on a 2.5 m flexible line from a unit that fits under the table, to simulate working temperatures for CPU, GPU and semiconductor testing without a chamber. The V1 range runs −40 °C to +50 °C at 300, 700 or 1500 W; the V2 adds a heating head to +125 °C.',
+    features: ['Compact mono-block unit that fits under the work table', 'Copper heat-transfer head on a 2.5 m flexible line, with two board pitches (63.25 and 70.5 mm) and interchangeable flanges', 'Dry-air or GN2 purge slots in the head against icing at the chip', 'Cascade refrigeration to take the chip’s heat load', 'Touchscreen with data logging; RS-485, Ethernet (FTP) and VNC remote monitoring', 'V2: heating head to +125 °C and a 2-phase cold plate up to 2800 W'],
+    specs: [['Temperature, V1', '−40 to +50 °C'], ['Temperature, V2', '−40 to +125 °C'], ['Cooling power', '300 – 2800 W at 0 °C'], ['Transition time', '60 – 220 s'], ['Accuracy', '±2.5 to 3 °C']],
+    models: [{ label: 'V1, −40 to +50 °C', items: ['ETFS300', 'ETFS700', 'ETFS1500'] }, { label: 'V2, to +125 °C', items: ['ETFS-40T-1500W-3P-V2'] }],
     keywords: ['chip', 'cooler', 'temperature forcing', 'etfs', 'probe', 'thermal head', 'semiconductor', 'ic', 'device', 'forcing'],
     brochure: B + 'temperature-forcing-chambers-brochure.pdf'
   },
@@ -357,7 +368,8 @@ const extras: Record<string, Pick<Product, 'standards' | 'uses' | 'options' | 'f
     standards: ['IEC 60529 (IPX1 to IPX8)', 'ISO 20653 (IPX9K)', 'DIN 40050-9']
   },
   'vibration-shakers': {
-    uses: ['Automotive components and assemblies', 'Defence and aerospace qualification', 'Packaging and transport testing'],
+    uses: ['Automotive electronics, ECUs and sensors (resonance dwell, fatigue)', 'Aerospace and defence qualification: avionics, satellite subsystems', 'PCB assemblies and connectors to MIL-STD-810', 'EV batteries and parts under transport vibration', 'Medical devices and consumer products: durability and transport simulation'],
+    options: ['Horizontal slip table on a trunnion, with drive bar', 'Combo base for multi-axis testing on hydrostatic bearings', 'Square and circular head expanders, sized to the armature', 'L, T and cube fixtures', 'Air isolation mounts between base and ground', 'PC-based amplifier remote', 'Integration with an environmental chamber (vibration chamber)', 'Vibration controller and accelerometers'],
     standards: ['IEC 60068-2-6 (sine vibration)', 'IEC 60068-2-27 (shock)', 'IEC 60068-2-64 (random vibration)', 'MIL-STD-810 Method 514', 'ISO 16750-3']
   },
   dust: {
@@ -416,7 +428,7 @@ export const models: Record<string, string> = { et: '/models/et950.glb', eta: '/
 // a model's own photograph (cut out, from the product shoots in public/pics), keyed by the name its card shows
 export const modelShots: Record<string, string> = {
   ET150: '/p/et/m-et150.webp', ET300: '/p/et/m-et300.webp', ET600: '/p/et/m-et600.webp', ET950: '/p/et/m-et950.webp', ET3000: '/p/et/m-et3000.webp', EM30: '/p/mini/m-em30.webp', EM64: '/p/mini/m-em64.webp', EM80: '/p/mini/m-em80.webp', EM100: '/p/mini/m-em100.webp',
-  'ETS-150': '/p/ets/m-ets-150.webp', 'ETS-900': '/p/ets/m-ets-900.webp', EO150: '/p/ovens-dryers/m-eo150.webp', EO300: '/p/ovens-dryers/m-eo300.webp',
+  ETS150: '/p/ets/m-ets-150.webp', ETS900: '/p/ets/m-ets-900.webp', ETFS300: '/p/temperature-forcing/g4.webp', ETFS700: '/p/temperature-forcing/g5.webp', ETFS1500: '/p/temperature-forcing/g5.webp', EO150: '/p/ovens-dryers/m-eo150.webp', EO300: '/p/ovens-dryers/m-eo300.webp',
   ETB950: '/p/battery/m-etb950.webp', 'EDC 1500': '/p/dust/m-edc-1500.webp', ETE300: '/p/e-motor/m-ete300.webp',
   'EMS-100': '/p/salt-spray/m-ems-100.webp', 'EBS/ECS 300': '/p/salt-spray/m-ebs-ecs-300.webp',
   'Thermomechanical chamber': '/p/thermomechanical/m-thermomechanical-chamber.webp', 'Vacuum de-gassing chamber': '/p/vacuum/m-vacuum-de-gassing-chamber.webp',

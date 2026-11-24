@@ -1,14 +1,15 @@
 <template>
-  <!-- Technical data from the company's own data sheets (src/data/<src>-specs.json: ET from tools/et_sheets.py, EM from tools/em_sheet.py):
-       choose the first option (ET: ramp rate, EM: format) and the lowest temperature, then compare up to three models, each with its data sheet. -->
-  <section id="technical" class="sc">
-    <div class="sc-top rv"><span>{{ num }}</span><span>Technical data</span><span>{{ src === 'et' ? 'Official data sheets · revision 1' : 'Official data sheet' }}</span></div>
+  <!-- Technical data from the company's own data sheets (src/data/<src>-specs.json, each made by tools/<src>_sheet(s).py):
+       choose the first option (ET: ramp rate, EM: format, vibration: force range, ETFS: condenser) and, where there is a choice, the lowest
+       temperature, then compare up to three models, each with its data sheet. -->
+  <section :id="src === 'et' || src === 'em' ? 'technical' : 'official'" class="sc">
+    <div class="sc-top rv"><span>{{ num }}</span><span>Technical data</span><span>{{ cfg.tag }}</span></div>
     <div v-if="data" class="sc-ctl">
       <div class="sc-seg" role="radiogroup" :aria-label="axis">
         <span>{{ axis }}</span>
-        <button v-for="r in rates" :key="r" role="radio" :aria-checked="rate === r" :class="{ on: rate === r }" data-cursor="" @click="rate = r">{{ src === 'et' ? `${r} °C/min` : r }}</button>
+        <button v-for="r in rates" :key="r" role="radio" :aria-checked="rate === r" :class="{ on: rate === r }" data-cursor="" @click="rate = r">{{ r + cfg.unit }}</button>
       </div>
-      <div class="sc-seg" role="radiogroup" aria-label="Lowest temperature">
+      <div v-if="lows.length > 1" class="sc-seg" role="radiogroup" aria-label="Lowest temperature">
         <span>Lowest temperature</span>
         <button v-for="l in lows" :key="l" role="radio" :aria-checked="low === l" :class="{ on: low === l }" data-cursor="" @click="low = l">{{ l.replace('-', '−') }} °C</button>
       </div>
@@ -26,7 +27,7 @@
               <label class="sc-pick"><span class="sr">Model {{ i + 1 }}</span>
                 <select v-model.number="cols[i]" data-cursor=""><option v-for="(m, k) in cur.models" :key="m" :value="k">{{ short(m) }}</option></select>
               </label>
-              <small class="sc-code">{{ code(c) }}</small>
+              <small v-if="code(c) !== short(code(c))" class="sc-code">{{ code(c) }}</small>
               <small class="sc-mean">{{ meaning(code(c)) }}</small>
             </th>
           </tr>
@@ -60,13 +61,19 @@ import { openDataSheet } from '../utils/dataSheet'
 import { modelShots } from '../config/products'
 
 type Sheet = { models: string[]; hmodels: string[]; sections: [string, [string, string[]][]][]; notes: string[] }
-const props = defineProps<{ src: 'et' | 'em'; series: string; brochure?: string; num: string }>()
+const props = defineProps<{ src: 'et' | 'em' | 'vib' | 'etfs'; series: string; brochure?: string; num: string }>()
 const data = ref<Record<string, Record<string, Sheet>> | null>(null)
 // each series loads only its own sheets
-const files = { et: () => import('../data/et-specs.json'), em: () => import('../data/em-specs.json') }
-const axis = props.src === 'et' ? 'Ramp rate' : 'Format'
+const SRC = {
+  et: { file: () => import('../data/et-specs.json'), axis: 'Ramp rate', unit: ' °C/min', tag: 'Official data sheets · revision 1', source: 'the Envisys ET-series data sheet, revision 1', img: '/p/et/hero.webp' },
+  em: { file: () => import('../data/em-specs.json'), axis: 'Format', unit: '', tag: 'Official data sheet', source: 'the Envisys EM-series model sheet', img: '/p/mini/hero.webp' },
+  vib: { file: () => import('../data/vib-specs.json'), axis: 'Force range', unit: '', tag: 'Official technical specification', source: 'the Envisys electrodynamic vibration shaker technical specification', img: '/p/vibration-shakers/hero.webp' },
+  etfs: { file: () => import('../data/etfs-specs.json'), axis: 'Condenser', unit: '', tag: 'Official technical offer · V1 revision 2', source: 'the Envisys ETFS V1 technical offer, revision 2', img: '/p/temperature-forcing/hero.webp' },
+}
+const cfg = SRC[props.src]
+const axis = cfg.axis
 const rate = ref(''), low = ref(''), all = ref(false), kind = ref<'T' | 'H'>('H')
-files[props.src]().then((m) => { data.value = m.default as any; rate.value = rates.value[0] })
+cfg.file().then((m) => { data.value = m.default as any; rate.value = rates.value[0] })
 // ramp rates in number order; formats in the order the sheet gives them
 const rates = computed(() => { const k = Object.keys(data.value ?? {}); return k.every((x) => !isNaN(+x)) ? k.sort((a, b) => +a - +b) : k })
 const lows = computed(() => Object.keys(data.value?.[rate.value] ?? {}))
@@ -75,12 +82,16 @@ const cur = computed(() => data.value?.[rate.value]?.[low.value])
 const n = matchMedia('(max-width: 640px)').matches ? 2 : 3   // phones compare two
 const cols = ref<number[]>([])
 watch(cur, (s) => { if (s) cols.value = s.models.slice(0, n).map((_, i) => i) }, { immediate: true })
-const short = (code: string) => code.split('-')[0]
+const short = (code: string) => (/^E[TM]\d/.test(code) ? code.split('-')[0] : code) // ET150-40H -> ET150; shaker systems keep their full code
 // the exact product: the T code, or the H code when the sheet lists one
 const isH = computed(() => kind.value === 'H' && !!cur.value?.hmodels.length)
 const code = (c: number) => (isH.value && cur.value?.hmodels[c]) || cur.value!.models[c]
 // ET150-40H-5K -> "150 litres · down to −40 °C · temperature and humidity · 5 °C/min"; EM64-30T-D -> "... · bench top"
 function meaning(c: string) {
+  const v = c.match(/^EVS-(\d{3})-(\d{3})(-W)?/) // EVS-090-450-W-96K -> "90 kN sine force · 450 mm armature · water-cooled"
+  if (v) return `${+v[1]} kN sine force · ${v[2]} mm armature · ${v[3] ? 'water' : 'air'}-cooled`
+  const f = c.match(/^ETFS(\d+)$/)
+  if (f) return `${f[1]} W cooling at 0 °C · +50 to −40 °C at the chip`
   const m = c.match(/^E([TM])(\d+)-(\d+)([TH])(?:-(\d+)K)?(-D)?$/)
   if (!m) return ''
   const tail = m[1] === 'T' ? `${m[5] ?? 3} °C/min` : m[6] ? 'bench top' : 'floor model'
@@ -89,14 +100,14 @@ function meaning(c: string) {
 // humidity rows only belong to the H models
 const HUM = /humidity|water/i
 // key figures first; "show all" opens every section of the sheet
-const KEY = /^(Working Volume|Temperature Range|Control accuracy|Temperature Uniformity|Temperature (Heating|Cooling) Rate|Live load|Relative Humidity Range|Interior|Exterior|Chamber weight|Total weight|Connected Load|Condenser|Max Noise)/i
-const forKind = computed(() => (cur.value?.sections ?? []).map(([t, rows]) => [t, isH.value ? rows : rows.filter(([l]) => !HUM.test(t + ' ' + l))] as [string, [string, string[]][]]))
+const KEY = /^(Working Volume|Temperature Range|Control accuracy|Temperature Uniformity|Temperature (Heating|Cooling) Rate|Live load|Relative Humidity Range|Interior|Exterior|Chamber weight|Total weight|Connected Load|Condenser|Max Noise|Armature|Sine force|Random force|Shock force|Acceleration|Velocity|Displacement|Useful frequency|Moving element|Internal load|Amplifier power|Shaker body|Shaker dimensions|Cooling power|Thermal head|External dimensions|Net weight|Temperature transition|Maximum power)/i
+const forKind = computed(() => (cur.value?.sections ?? []).map(([t, rows]) => [t, isH.value || !(props.src === 'et' || props.src === 'em') ? rows : rows.filter(([l]) => !HUM.test(t + ' ' + l))] as [string, [string, string[]][]]))
 const shown = computed(() => forKind.value.map(([t, rows]) => [t, all.value ? rows : rows.filter(([l]) => KEY.test(l))] as [string, [string, string[]][]]).filter(([, r]) => r.length))
 const total = computed(() => forKind.value.reduce((a, [, r]) => a + r.length, 0))
 const sheet = (c: number) => {
   const s = forKind.value
   openDataSheet({ series: props.series, brochure: props.brochure, sheet: {
-    code: code(c), model: short(code(c)), meaning: meaning(code(c)), image: location.origin + (modelShots[short(code(c))] ?? `/p/${props.src === 'et' ? 'et' : 'mini'}/hero.webp`), source: props.src === 'et' ? 'the Envisys ET-series data sheet, revision 1' : 'the Envisys EM-series model sheet',
+    code: code(c), model: short(code(c)), meaning: meaning(code(c)), image: location.origin + (modelShots[short(code(c))] ?? cfg.img), source: cfg.source,
     sections: s.map(([t, rows]) => [t, rows.map(([l, v]) => [l, v[c] || 'On request'] as [string, string])] as [string, [string, string][]]).filter(([, r]) => r.length),
     notes: cur.value!.notes
   } })

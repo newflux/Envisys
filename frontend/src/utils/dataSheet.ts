@@ -69,7 +69,10 @@ function sheetHtml(series: string, d: SheetData, logo: string, brochure?: string
   const find = (re: RegExp) => d.sections.flatMap(([, r]) => r).find(([l]) => re.test(l))?.[1]
   const lead = (v?: string) => (v ?? '').replace(/\s*\(.*$/, '').replace(/\s+/g, ' ').trim()
   const tiles = ([['Working volume', lead(find(/^Working Volume/i))], ['Temperature range', lead(find(/^Temperature Range/i))], ['Humidity range', find(/^Relative Humidity Range/i)?.replace(/\s*@.*/, '') ?? ''],
-    ['Ramp rate', lead(find(/^Temperature (Heating|Cooling) Rate/i)).replace(/K\s*\/\s*min\.?/i, '°C/min')], ['Inside, W × D × H', find(/^Interior/i) ?? ''], ['Heat load it removes', find(/^Live load/i)?.replace('Watts', 'W') ?? '']] as [string, string][]).filter(([, v]) => v && v !== 'N/A')
+    ['Ramp rate', lead(find(/^Temperature (Heating|Cooling) Rate/i)).replace(/K\s*\/\s*min\.?/i, '°C/min')], ['Inside, W × D × H', find(/^Interior/i) ?? ''], ['Heat load it removes', find(/^Live load/i)?.replace('Watts', 'W') ?? ''],
+    // shakers and temperature forcing systems (rows other series do not have)
+    ['Sine force', find(/^Sine force/i) ?? ''], ['Acceleration', find(/^Acceleration/i) ?? ''], ['Displacement', find(/^Displacement/i) ?? ''], ['Frequency range', find(/^Useful frequency/i) ?? ''],
+    ['Cooling power', find(/^Cooling power/i) ?? ''], ['Transition time', find(/^Temperature transition/i) ?? '']] as [string, string][]).filter(([, v]) => v && v !== 'N/A')
   const m = d.code.match(/^E([TM])(\d+)-(\d+)([TH])(?:-(\d+)K)?(-D)?$/)
   const last = !m ? [] : m[1] === 'T' ? [m[5] ? `${m[5]}K` : '—', `Ramp rate, ${m[5] ?? 3} °C/min${m[5] ? '' : ' (standard)'}`] : [m[6] ? 'D' : '—', m[6] ? 'Bench-top (desk) model' : 'Floor model']
   const key = m ? [[`E${m[1]}`, 'Series'], [m[2], 'Volume, litres'], [`${m[3]}${m[4]}`, `Down to −${m[3]} °C, ${m[4] === 'H' ? 'temperature and humidity' : 'temperature only'}`], last] : []

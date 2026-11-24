@@ -43,7 +43,7 @@ export interface Studio {
 }
 /** A temperature change drawn at each rated ramp rate (straight lines from the rate: nominal, not measured curves). */
 /** Temperature against time, read from a qualification report: one line per run, [minutes, °C] points. */
-export interface Measured { title: string; explain: string[]; note: string; tabs: { name: string; runs: { label: string; loaded?: boolean; pts: [number, number][] }[] }[] }
+export interface Measured { title: string; explain: string[]; note: string; x?: string; xu?: string; tabs: { name: string; runs: { label: string; loaded?: boolean; pts: [number, number][] }[] }[] }
 /** The qualification every chamber goes through, from a real report: the tests run, what was measured, what it is built from. */
 export interface Qual { title: string; intro: string; tests: [string, string][]; facts: [string, string][]; parts: [string, string][]; note: string }
 /** An operating envelope: what the chamber can hold, as regions on two real axes (nothing is drawn that is not in the spec). */
@@ -63,6 +63,7 @@ export interface Detail {
   model?: string                                  // the model the performance figures belong to
   headline?: [string, string, string][]           // the big figures: label, value, unit
   chart?: Chart
+  measured?: Measured                             // measured curves with tabs (series without a studio)
   lineup?: Lineup[]                               // the model range, as in the brochure (the Table view of the specification)
   tables?: { title: string; rows: [string, string][]; groups?: { title: string; rows: [string, string][] }[] }[]
   build?: { title: string; points: string[] }[]   // how it is built, one card per subsystem
@@ -80,12 +81,17 @@ export const details: Record<string, Detail> = {
       ['Accuracy', '±2.5 to 3', '°C, varies with load'],
       ['Thermal hose', '2 – 2.5', 'm, flexible']
     ],
-    chart: {
-      title: 'Lowest temperature at the head against heat load',
-      x: { label: 'Heat load', unit: 'W', min: 0, max: 1600, step: 200 },
-      y: { label: 'Temperature', unit: '°C', min: -70, max: 20, step: 10 },
-      points: [[200, -56.2], [400, -47.2], [600, -38.4], [800, -29.9], [1000, -21.4], [1200, -13.9], [1400, -6.3], [1500, -0.8]],
-      note: 'Measured on the ETFS 1500 W unit.'
+    // the head temperature each unit holds against the chip's heat load: V1 from the charts in the ETFS-40T-V1-R2 offer, V2 from its own offer
+    measured: {
+      title: 'How cold the head holds under the chip’s load',
+      explain: ['The more power the chip gives off, the warmer the head runs. Each line is the lowest temperature the cooling head held at a given chip load.', 'Pick the unit whose curve stays below your test temperature at your chip’s power.'],
+      note: 'V1 curves at 25 °C and 60 % RH ambient, from the ETFS-40T-V1-R2 offer; V2 measured on the ETFS 1500 W V2 unit.',
+      x: 'Chip heat load, W', xu: 'W',
+      tabs: [
+        { name: 'ETFS1500 · V1', runs: [{ label: 'Head temperature', pts: [[200, -49.5], [400, -40.5], [600, -32.9], [800, -26.5], [1000, -19.9], [1200, -12.5], [1400, -6.5], [1500, -1.1]] }] },
+        { name: 'ETFS700 · V1', runs: [{ label: 'Head temperature', pts: [[200, -13.4], [400, -7.5], [700, -2.2]] }] },
+        { name: 'ETFS1500 · V2', runs: [{ label: 'Head temperature', pts: [[200, -56.2], [400, -47.2], [600, -38.4], [800, -29.9], [1000, -21.4], [1200, -13.9], [1400, -6.3], [1500, -0.8]] }] }
+      ]
     },
     tables: [
       {
@@ -388,37 +394,58 @@ export const details: Record<string, Detail> = {
     }],
     build: [{ title: 'Construction', points: ['Mono-block or pre-fabricated panel construction', 'Integrated or remote refrigeration sections and control panel', 'Water- or air-cooled refrigeration', 'Stainless interiors, view windows and cable ports', 'Robust multi-point door locking'] }]
   },
+  // from the ETS-series model sheet (ETS-SERIES FINAL) and the ETS150-75T-A / ETS600-75T-W technical offers (company-data/ETS/specs)
   ets: {
     studio: {
-      headline: [["Temperature", "−70 to 200", "°C"], ["Basket transition", "Under 10", "s"], ["Volume", "50 to 900", "L"], ["Recovery", "Under 5", "min"]],
+      headline: [['Zone limits', '−75 to +210', '°C'], ['Basket transfer', 'Under 10', 's'], ['Volume', '100 to 900', 'L'], ['Recovery', 'Under 5', 'min']],
       bars: [
-        {"label": "Temperature", "unit": "°C", "min": -80, "max": 220, "from": -70, "to": 200, "ticks": [-80, -40, 0, 40, 80, 120, 160, 200], "note": "Cold zone to −70 °C, hot zone to 200 °C."}
+        { label: 'Temperature', unit: '°C', min: -80, max: 220, from: -65, to: 200, ticks: [-80, -40, 0, 40, 80, 120, 160, 200], ext: [-75, -65], note: 'The basket runs from −65 °C to +200 °C; the cold zone pre-cools to −75 °C and the hot zone pre-heats to +210 °C.' }
       ],
       models: [
-        { name: "ETS-50", volume: "50 L", w: 500, d: 350, h: 300 },
-        { name: "ETS-100", volume: "100 L", w: 500, d: 500, h: 400 },
-        { name: "ETS-150", volume: "150 L", w: 600, d: 500, h: 500 },
-        { name: "ETS-300", volume: "300 L", w: 800, d: 750, h: 500 },
-        { name: "ETS-600", volume: "600 L", w: 900, d: 900, h: 750 },
-        { name: "ETS-900", volume: "900 L", w: 1000, d: 1000, h: 900 }
+        { name: 'ETS100', volume: '100 L', w: 500, d: 500, h: 400, ext: '1055 × 2260 × 2700 mm' },
+        { name: 'ETS150', volume: '150 L', w: 600, d: 500, h: 500, ext: '1160 × 2340 × 2995 mm', cooling: 'Air-cooled' },
+        { name: 'ETS300', volume: '300 L', w: 800, d: 750, h: 500, ext: '1355 × 2510 × 2975 mm' },
+        { name: 'ETS600', volume: '600 L', w: 900, d: 900, h: 750, ext: '2840 × 2160 × 2280 mm', cooling: 'Water-cooled (chilled water from the site, or an Envisys chiller)' },
+        { name: 'ETS900', volume: '900 L', w: 1000, d: 1000, h: 900, ext: '3020 × 3095 × 1847 mm', cooling: 'Water-cooled' }
       ],
-      common: [["Temperature", "−70 to 200 °C"], ["Basket transition", "Under 10 seconds"], ["Recovery", "Under 5 minutes at 150 °C and −40 °C, subject to conditions"], ["Supply", "415 V AC, 3 phase, 50/60 Hz, changed to suit the destination country"]],
-      space: "Each zone",
-      na: ["envelope"]
+      perModel: {
+        ETS100: [['Basket movement', 'Vertical'], ['Hot zone inside, W × D × H', '700 × 800 × 580 mm'], ['Cold zone inside, W × D × H', '700 × 800 × 565 mm']],
+        ETS150: [['Basket movement', 'Vertical, electro-pneumatic'], ['Basket load', '20–25 kg'], ['Hot zone inside, W × D × H', '800 × 800 × 680 mm'], ['Cold zone inside, W × D × H', '800 × 800 × 680 mm'], ['Calibrated at', '−40 °C cold, +125 °C hot']],
+        ETS300: [['Basket movement', 'Vertical'], ['Hot zone inside, W × D × H', '1000 × 1050 × 680 mm'], ['Cold zone inside, W × D × H', '1000 × 1050 × 680 mm']],
+        ETS600: [['Basket movement', 'Horizontal, electro-pneumatic'], ['Basket load', '50 kg'], ['Hot zone inside, W × D × H', '1080 × 1150 × 1150 mm'], ['Cold zone inside, W × D × H', '1080 × 1150 × 1150 mm'], ['Water', 'DM water required']],
+        ETS900: [['Basket movement', 'Horizontal'], ['Hot zone inside, W × D × H', '1180 × 1225 × 1177 mm'], ['Cold zone inside, W × D × H', '1180 × 1225 × 1177 mm']]
+      },
+      common: [
+        ['Basket, hot', '+70 °C to +200 °C'], ['Basket, cold', '+60 °C (0 °C on the horizontal models) to −65 °C'],
+        ['Hot zone pre-heat', 'Up to +210 °C'], ['Cold zone pre-cool', 'Down to −75 °C'], ['Fluctuation', '±1 °C'],
+        ['Basket transfer', 'Under 10 seconds, compressed-air free'], ['Recovery', 'Under 5 minutes, with a 10–15 °C pre-set offset and an empty basket (longer with a heavy load)'],
+        ['Dwell', 'Figures quoted for a minimum dwell of 30 minutes'], ['Refrigeration', 'Mechanical cascade, R-449A / R-404A with R-23'],
+        ['Controller', '10.1″ multi-touch, 50 programs of 49 segments, PDF reports, Ethernet, USB, RS-232/485, VNC remote'],
+        ['Supply', '415 V AC ±5 %, 3 phase, 50/60 Hz, 4 wire + E'], ['Drain', '1″ BSP'], ['Ambient', 'Up to 35 °C']
+      ],
+      extra: { ambient: 'Up to 35 °C', utilities: 'Drain 1″ BSP; DM water and chilled water on the water-cooled models' },
+      space: 'Basket',
+      na: ['envelope']
     },
     lineup: [{
-      title: 'ETS series, models', cols: ['Model', 'Temperature', 'Basket transition', 'Interior, W × D × H (mm)'],
+      title: 'ETS series, models', cols: ['Model', 'Basket, W × D × H (mm)', 'Basket movement', 'Outside, W × D × H (mm)'],
       rows: [
-        ['ETS-50', '−70 to 200 °C', '< 10 s', '500 × 350 × 300'],
-        ['ETS-100', '−70 to 200 °C', '< 10 s', '500 × 500 × 400'],
-        ['ETS-150', '−70 to 200 °C', '< 10 s', '600 × 500 × 500'],
-        ['ETS-300', '−70 to 200 °C', '< 10 s', '800 × 750 × 500'],
-        ['ETS-600', '−70 to 200 °C', '< 10 s', '900 × 900 × 750'],
-        ['ETS-900', '−70 to 200 °C', '< 10 s', '1000 × 1000 × 900']
+        ['ETS100', '500 × 500 × 400', 'Vertical', '1055 × 2260 × 2700'],
+        ['ETS150', '600 × 500 × 500', 'Vertical', '1160 × 2340 × 2995'],
+        ['ETS300', '800 × 750 × 500', 'Vertical', '1355 × 2510 × 2975'],
+        ['ETS600', '900 × 900 × 750', 'Horizontal', '2840 × 2160 × 2280'],
+        ['ETS900', '1000 × 1000 × 900', 'Horizontal', '3020 × 3095 × 1847']
       ],
-      notes: ['Recovery: under 5 minutes at 150 °C and −40 °C, subject to conditions.', 'Power supply: 415 V AC, 3 phase, 50/60 Hz, customisable to the destination country.']
+      notes: ['Every model: basket −65 °C to +200 °C, zones −75 °C to +210 °C, transfer under 10 s, recovery under 5 min (10–15 °C pre-set, empty).', 'Outside sizes have a tolerance of ±5–10 mm.']
     }],
-    build: [{ title: 'Construction', points: ['Air-to-air and liquid-to-liquid thermal shock', 'Horizontal or vertical basket transfer between independent hot and cold zones', 'Mono-block construction; stainless-steel interiors, CRCS powder-coated exteriors', 'A rigid, stable basket mechanism for repeated cycles', 'Maintenance sections and control desk easy to reach'] }]
+    build: [
+      { title: 'Construction', points: ['Mono-block body on an I-section base frame, thermally isolated blocks between hot and cold', 'Exterior 2 mm CRCS, powder coated; interior 18 SWG brushed stainless steel with a reinforced floor', 'Mineral-wool insulation, no air pockets', 'Diagonally joined, multi-level silicone seals on the door', 'Multi-pane, condensation-free window on the hot-zone door, LED lighting', '4″ heavy-duty castors with levelling pads, die-cast hinges'] },
+      { title: 'Basket transfer', points: ['Electro-pneumatic basket carriage, no compressed air needed', 'Vertical on ETS100–300, horizontal on ETS600 and ETS900', 'Single-line silicone gasket on the basket, so no air leaks between zones', 'Under 10 seconds from zone to zone'] },
+      { title: 'Conditioning and heating', points: ['Easy-to-reach conditioning plenum: heat exchangers, fan and heaters as one module', 'Moulded high-flow co-axial fan on a stainless-steel extended shaft', 'Inconel-sheathed or bare nichrome heaters, out of sight of the specimen', 'Heaters switched through zero-crossing relays or thyristors', 'Auto-defrost on the cold zone for long runs'] },
+      { title: 'Refrigeration', points: ['Mechanical cascade with hermetic or semi-hermetic compressors on two-stage suspension', 'Air-cooled (ETS150) or water-cooled (ETS600, with site chilled water or an Envisys chiller)', 'R-449A / R-404A and R-23, non-CFC', 'Bypass control on suction pressure and temperature; oil-return management'] },
+      { title: 'Control', points: ['10.1″ 1280 × 800 multi-touch, Linux, quad-core', '50 programs × 49 segments, 4 loop-back cycles, delayed start', 'Live compressor pressures and temperatures on screen', 'Automatic PDF reports; export over FTP and USB', 'Two Ethernet ports, USB, RS-232/485/422, CAN; VNC remote control', 'Multi-user access with passwords'] },
+      { title: 'Safety', points: ['EMI filter and surge protection on the incoming supply', 'Phase loss, reversal, under- and over-voltage protection', 'Mechanical and software high/low temperature cut-outs', 'Heater over-temperature protection', 'Mechanical and software high/low refrigerant pressure trips', 'Compressor winding, oil-level and discharge-temperature protection'] }
+    ]
   },
   'vibration-chambers': {
     studio: {
@@ -603,7 +630,18 @@ export const details: Record<string, Detail> = {
   'e-motor': { tables: [{ title: 'Key figures', rows: [['Motor power', '10 kW to 200 kW'], ['Refrigeration', 'Common water-cooled remote unit'], ['Air delivery', 'Conditioned air through insulated flexible ducts'], ['Set-up', 'Standalone environmental chamber, several test volumes']] }] },
   'drop-test': { tables: [{ title: 'Key figures', rows: [['Drop height', 'Adjustable, up to 1800 mm'], ['Load capacity', 'Up to 80 kg'], ['Height adjustment', 'Motorised, by gear motor'], ['Test', 'Controlled free fall, quick specimen handling']] }] },
   vacuum: { tables: [{ title: 'Key figures', rows: [['Temperature', '50 °C to 120 °C'], ['Vacuum', 'Down to 1 × 10⁻⁶ Torr'], ['Purpose', 'Reduce material outgassing under controlled heat and ultra-low pressure']] }] },
-  'vibration-shakers': { tables: [{ title: 'Key figures', rows: [['Air-cooled models', '600 kgf to 6,000 kgf'], ['Water-cooled models', '7,000 kgf to 20,000 kgf'], ['Tests', 'Sinusoidal, random and shock vibration']] }] }
+  // from the EVS leaflet and technical specification; the model figures are in the official table (src/data/vib-specs.json)
+  'vibration-shakers': {
+    headline: [['Sine force', '6 – 200', 'kN'], ['Acceleration', 'Up to 100', 'g'], ['Frequency', 'DC – 3500', 'Hz'], ['Displacement', '38 – 63', 'mm pk-pk'], ['Internal load', 'Up to 2000', 'kg'], ['Amplifiers', '6 – 280', 'kVA']],
+    build: [
+      { title: 'Shaker', points: ['Field and armature coils in a dual-coil magnetic circuit for stable force', 'Magnesium-alloy armature; self-lubricating central guidance bearing', 'Pneumatic auto-centring of the armature head', 'Body isolated on air bellows; trunnion-mounted for vertical or horizontal use'] },
+      { title: 'Power amplifier (DSA)', points: ['Class D full-bridge (H-bridge) design, over 90 % efficient', 'Input over 10 kΩ, 4 Vrms: works with every standard controller', 'Signal-to-noise over 70 dB, distortion typically 0.5 %', 'Modular and rack-mounted, air-cooled, with current protection'] },
+      { title: 'Cooling', points: ['Air-cooled shakers up to 60 kN, with a blower that can be routed outside the lab for less noise', 'Water-cooled from 90 kN: a dedicated system stores, circulates and cools distilled water'] },
+      { title: 'Vibration controller', points: ['Sine, random and classical shock', 'Sine-on-random and random-on-random for real-world mixed profiles', 'Resonance search, track and dwell (RSTD)', 'Live run status, channel indication and reports'] },
+      { title: 'Fixturing and motion', points: ['Horizontal slip table on a gear-driven trunnion, with drive bar', 'Combo base: multi-axis testing without separate seismic blocks, on hydrostatic bearings', 'Square and circular head expanders to the armature size', 'L, T and cube fixtures; triaxial accelerometers'] },
+      { title: 'Protection', points: ['Mains over and under voltage, over current, phase loss', 'Over temperature on amplifier and shaker, field fail, cooling failure', 'User safety interlock on request', 'Complies with CE and CSA safety requirements'] }
+    ]
+  }
 }
 
 /** Everything a buyer might want on a chamber's page, by topic. `id` is what a series can mark not-applicable with `na`.

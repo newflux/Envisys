@@ -137,7 +137,7 @@ const stages = [
   { t: 'Packed and on the way', d: 'Dispatched from Bengaluru' },
   { t: 'Installed at your lab', d: 'Set up, and your team trained' }
 ]
-const demos = [{ model: 'ET300', city: 'To Pune' }, { model: 'EM64-30T-D', city: 'To Hyderabad' }, { model: 'ETS-100', city: 'To Faridabad' }]
+const demos = [{ model: 'ET300', city: 'To Pune' }, { model: 'EM64-30T-D', city: 'To Hyderabad' }, { model: 'ETS100', city: 'To Faridabad' }]
 const stage = ref(0), di = ref(0)
 const demo = computed(() => demos[di.value])
 let timer = 0

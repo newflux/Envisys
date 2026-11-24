@@ -1,0 +1,496 @@
+{
+ "Air-cooled": {
+  "-40": {
+   "models": [
+    "ETFS300"
+   ],
+   "hmodels": [],
+   "sections": [
+    [
+     "General",
+     [
+      [
+       "Cooling power",
+       [
+        "300 W at 0 °C"
+       ]
+      ],
+      [
+       "Thermal head",
+       [
+        "40 mm, circular"
+       ]
+      ],
+      [
+       "External dimensions (W × D × H)",
+       [
+        "500 × 680 × 630 mm"
+       ]
+      ],
+      [
+       "Net weight",
+       [
+        "95 kg"
+       ]
+      ],
+      [
+       "Type of cooling",
+       [
+        "Conduction cooling"
+       ]
+      ],
+      [
+       "Condenser",
+       [
+        "Air-cooled heat exchanger"
+       ]
+      ],
+      [
+       "Heat rejection from the condenser",
+       [
+        "6000 Btu/hr"
+       ]
+      ],
+      [
+       "Board mounting pitch",
+       [
+        "63.25 mm and 70.5 mm (other pitches to order)"
+       ]
+      ],
+      [
+       "Thermal head distance from the cooler",
+       [
+        "2.5 m"
+       ]
+      ],
+      [
+       "Noise level",
+       [
+        "65–68 dB(A)"
+       ]
+      ],
+      [
+       "Exterior",
+       [
+        "2 mm CRCA, powder-coated panels"
+       ]
+      ],
+      [
+       "Wheels",
+       [
+        "4 heavy-duty castors with levelling pads"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Temperature",
+     [
+      [
+       "Temperature range",
+       [
+        "+50 °C to −40 °C"
+       ]
+      ],
+      [
+       "Temperature transition time",
+       [
+        "180–220 s"
+       ]
+      ],
+      [
+       "Temperature accuracy",
+       [
+        "±2.5 to 3 °C (varies with the dynamic load)"
+       ]
+      ],
+      [
+       "Temperature sensor",
+       [
+        "High-accuracy T-type thermocouple"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Instrumentation and control",
+     [
+      [
+       "Temperature controller",
+       [
+        "Microprocessor-based single set-point PID controller"
+       ]
+      ],
+      [
+       "Touch screen",
+       [
+        "4″ TFT, for the safety parameters"
+       ]
+      ],
+      [
+       "Communication",
+       [
+        "RS-485 Modbus and Ethernet: data export (FTP server) and remote monitoring through VNC viewer"
+       ]
+      ],
+      [
+       "Data recording",
+       [
+        "Yes"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Refrigeration",
+     [
+      [
+       "Refrigeration system",
+       [
+        "Cascade refrigeration"
+       ]
+      ],
+      [
+       "Compressor",
+       [
+        "Reciprocating, hermetically sealed"
+       ]
+      ],
+      [
+       "Refrigerant",
+       [
+        "R-404A / R-449A / R-452 and R-23"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Electrical",
+     [
+      [
+       "Power supply",
+       [
+        "1 phase, 180–240 V AC + E + N, 50/60 Hz (other voltages for the destination country)"
+       ]
+      ],
+      [
+       "Maximum power rating",
+       [
+        "1.5 kW"
+       ]
+      ],
+      [
+       "Maximum current rating",
+       [
+        "7 A"
+       ]
+      ],
+      [
+       "Power supply cable",
+       [
+        "5 m"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Site",
+     [
+      [
+       "Ambient temperature",
+       [
+        "15 to 30 °C"
+       ]
+      ],
+      [
+       "Ambient humidity",
+       [
+        "20–80 % RH"
+       ]
+      ],
+      [
+       "Dry air / GN2 connection",
+       [
+        "G ¼″ female, 1–2 bar (supplied by the customer)"
+       ]
+      ],
+      [
+       "Condensate drain",
+       [
+        "G ½″, at the rear"
+       ]
+      ]
+     ]
+    ]
+   ],
+   "notes": [
+    "Dimensions may vary slightly at the design stage; the dimensional drawing is sent once the design is complete.",
+    "Board mounting pitches are standard and can be changed when ordering.",
+    "Dry air or GN2 is supplied by the customer and purged around the head against icing."
+   ]
+  }
+ },
+ "Water-cooled": {
+  "-40": {
+   "models": [
+    "ETFS700",
+    "ETFS1500"
+   ],
+   "hmodels": [],
+   "sections": [
+    [
+     "General",
+     [
+      [
+       "Cooling power",
+       [
+        "700 W at 0 °C",
+        "1500 W at 0 °C"
+       ]
+      ],
+      [
+       "Thermal head",
+       [
+        "60.5 × 60.5 mm, interchangeable front flange to the chip size",
+        "60.5 × 60.5 mm, interchangeable front flange to the chip size"
+       ]
+      ],
+      [
+       "External dimensions (W × D × H)",
+       [
+        "680 × 880 × 760 mm",
+        "780 × 800 × 1050 mm"
+       ]
+      ],
+      [
+       "Net weight",
+       [
+        "165 kg",
+        "200 kg"
+       ]
+      ],
+      [
+       "Type of cooling",
+       [
+        "Conduction cooling",
+        "Conduction cooling"
+       ]
+      ],
+      [
+       "Condenser",
+       [
+        "Water-cooled heat exchanger",
+        "Water-cooled heat exchanger"
+       ]
+      ],
+      [
+       "Board mounting pitch",
+       [
+        "63.25 mm and 70.5 mm (other pitches to order)",
+        "63.25 mm and 70.5 mm (other pitches to order)"
+       ]
+      ],
+      [
+       "Thermal head distance from the cooler",
+       [
+        "2.5 m",
+        "2.5 m"
+       ]
+      ],
+      [
+       "Noise level",
+       [
+        "65–68 dB(A)",
+        "65–68 dB(A)"
+       ]
+      ],
+      [
+       "Exterior",
+       [
+        "2 mm CRCA, powder-coated panels",
+        "2 mm CRCA, powder-coated panels"
+       ]
+      ],
+      [
+       "Wheels",
+       [
+        "4 heavy-duty castors with levelling pads",
+        "4 heavy-duty castors with levelling pads"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Temperature",
+     [
+      [
+       "Temperature range",
+       [
+        "+50 °C to −40 °C",
+        "+50 °C to −40 °C"
+       ]
+      ],
+      [
+       "Temperature transition time",
+       [
+        "150–180 s",
+        "60–80 s"
+       ]
+      ],
+      [
+       "Temperature accuracy",
+       [
+        "±2.5 to 3 °C (varies with the dynamic load)",
+        "±2.5 to 3 °C (varies with the dynamic load)"
+       ]
+      ],
+      [
+       "Temperature sensor",
+       [
+        "High-accuracy T-type thermocouple",
+        "High-accuracy T-type thermocouple"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Instrumentation and control",
+     [
+      [
+       "Temperature controller",
+       [
+        "Microprocessor-based single set-point PID controller",
+        "Microprocessor-based single set-point PID controller"
+       ]
+      ],
+      [
+       "Touch screen",
+       [
+        "4″ TFT, for the safety parameters",
+        "4″ TFT, for the safety parameters"
+       ]
+      ],
+      [
+       "Communication",
+       [
+        "RS-485 Modbus and Ethernet: data export (FTP server) and remote monitoring through VNC viewer",
+        "RS-485 Modbus and Ethernet: data export (FTP server) and remote monitoring through VNC viewer"
+       ]
+      ],
+      [
+       "Data recording",
+       [
+        "Yes",
+        "Yes"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Refrigeration",
+     [
+      [
+       "Refrigeration system",
+       [
+        "Cascade refrigeration",
+        "Cascade refrigeration"
+       ]
+      ],
+      [
+       "Compressor",
+       [
+        "Reciprocating, hermetic",
+        "Reciprocating, hermetic"
+       ]
+      ],
+      [
+       "Refrigerant",
+       [
+        "R-404A / R-449A / R-452 and R-23",
+        "R-404A / R-449A / R-452 and R-23"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Electrical",
+     [
+      [
+       "Power supply",
+       [
+        "3 phase, 380–440 V AC + E + N, 50/60 Hz (other voltages for the destination country)",
+        "3 phase, 380–440 V AC + E + N, 50/60 Hz (other voltages for the destination country)"
+       ]
+      ],
+      [
+       "Maximum power rating",
+       [
+        "4 kW",
+        "8 kW"
+       ]
+      ],
+      [
+       "Maximum current rating",
+       [
+        "6 A",
+        "12 A"
+       ]
+      ],
+      [
+       "Power supply cable",
+       [
+        "5 m",
+        "5 m"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Site",
+     [
+      [
+       "Ambient temperature",
+       [
+        "15 to 30 °C",
+        "15 to 30 °C"
+       ]
+      ],
+      [
+       "Ambient humidity",
+       [
+        "20–80 % RH",
+        "20–80 % RH"
+       ]
+      ],
+      [
+       "Dry air / GN2 connection",
+       [
+        "G ¼″ female, 1–2 bar (supplied by the customer)",
+        "G ¼″ female, 1–2 bar (supplied by the customer)"
+       ]
+      ],
+      [
+       "Chilled water",
+       [
+        "Supply and pipe line from the chiller supplied by the customer",
+        "Supply and pipe line from the chiller supplied by the customer"
+       ]
+      ],
+      [
+       "Condensate drain",
+       [
+        "G ½″, at the rear",
+        "G ½″, at the rear"
+       ]
+      ]
+     ]
+    ]
+   ],
+   "notes": [
+    "Dimensions may vary slightly at the design stage; the dimensional drawing is sent once the design is complete.",
+    "Board mounting pitches are standard and can be changed when ordering.",
+    "Dry air or GN2 is supplied by the customer and purged around the head against icing."
+   ]
+  }
+ }
+}

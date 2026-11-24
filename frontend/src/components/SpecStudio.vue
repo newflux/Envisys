@@ -67,7 +67,7 @@
         <dl class="ss-rows">
           <div><dt>{{ spaceName }}, W × D × H</dt><dd>{{ model.w }} × {{ model.d }} × {{ model.h }} mm</dd></div>
           <div><dt>Nominal volume</dt><dd>{{ model.volume }}</dd></div>
-          <div v-for="r in PER_MODEL.filter((x) => x.must || model[x.key])" :key="r.key" :class="{ tbc: !model[r.key] }"><dt>{{ r.label }}</dt><dd>{{ model[r.key] || 'To come' }}</dd></div>
+          <div v-for="r in PER_MODEL.filter((x) => model[x.key])" :key="r.key"><dt>{{ r.label }}</dt><dd>{{ model[r.key] }}</dd></div>
         </dl>
         <span class="ss-eye ss-eye2">Every {{ series }} model</span>
         <dl class="ss-rows">

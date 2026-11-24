@@ -1,0 +1,775 @@
+{
+ "Low force": {
+  "all": {
+   "models": [
+    "EVS-006-180",
+    "EVS-010-240-12K",
+    "EVS-015-240-12K"
+   ],
+   "hmodels": [],
+   "sections": [
+    [
+     "Performance",
+     [
+      [
+       "Armature diameter",
+       [
+        "180 mm",
+        "240 mm",
+        "240 mm"
+       ]
+      ],
+      [
+       "Sine force (peak)",
+       [
+        "600 kgf (6 kN)",
+        "1000 kgf (10 kN)",
+        "1500 kgf (15 kN)"
+       ]
+      ],
+      [
+       "Random force (rms)",
+       [
+        "420 kgf (4.2 kN)",
+        "1000 kgf (10 kN)",
+        "1500 kgf (15 kN)"
+       ]
+      ],
+      [
+       "Shock force (rms)",
+       [
+        "1200 kgf (12 kN)",
+        "2000 kgf (20 kN)",
+        "3000 kgf (30 kN)"
+       ]
+      ],
+      [
+       "Acceleration (sine)",
+       [
+        "75 g",
+        "75 g",
+        "90 g"
+       ]
+      ],
+      [
+       "Velocity (sine peak)",
+       [
+        "1.6 m/s",
+        "1.6 m/s",
+        "1.7 m/s"
+       ]
+      ],
+      [
+       "Displacement (pk-pk)",
+       [
+        "38 mm (1.5 in)",
+        "38 mm (1.5 in)",
+        "38 mm/51 mm* (1.5 in/2 in*)"
+       ]
+      ],
+      [
+       "Axial resonance (±5 %)",
+       [
+        "3200 Hz",
+        "3200 Hz",
+        "2800 Hz"
+       ]
+      ],
+      [
+       "Useful frequency range",
+       [
+        "DC to 3500 Hz",
+        "DC to 3500 Hz",
+        "DC to 3200 Hz"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Shaker",
+     [
+      [
+       "Moving element mass",
+       [
+        "8 kg",
+        "13 kg",
+        "17 kg"
+       ]
+      ],
+      [
+       "Internal load capability",
+       [
+        "150 kg",
+        "240 kg",
+        "260 kg"
+       ]
+      ],
+      [
+       "Suspension axial stiffness",
+       [
+        "3.2 kg/mm",
+        "5 kg/mm",
+        "5 kg/mm"
+       ]
+      ],
+      [
+       "Suspension cross-axial stiffness",
+       [
+        "250 kg/mm",
+        "300 kg/mm",
+        "300 kg/mm"
+       ]
+      ],
+      [
+       "Stray magnetic field (150 mm above the armature)",
+       [
+        "< 2.0 mT (20 gauss)",
+        "< 1.5 mT (15 gauss)",
+        "<1.5 mT (15 gauss)"
+       ]
+      ],
+      [
+       "Cooling air flow",
+       [
+        "700 cfm",
+        "1000 cfm",
+        "1200 cfm"
+       ]
+      ],
+      [
+       "Compressed air (from the site)",
+       [
+        "4 bar (58 psi)",
+        "6 bar (87 psi)",
+        "6 bar (87 psi)"
+       ]
+      ],
+      [
+       "Shaker body mass",
+       [
+        "850 kg",
+        "1400 kg",
+        "1500 kg"
+       ]
+      ],
+      [
+       "Shaker dimensions, L × W × H",
+       [
+        "725 × 500 × 795 mm",
+        "1000 × 660 × 880 mm",
+        "1000 × 660 × 880 mm"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Amplifier",
+     [
+      [
+       "Amplifier power output",
+       [
+        "6 kVA",
+        "10 kVA",
+        "15 kVA"
+       ]
+      ],
+      [
+       "Total harmonic distortion",
+       [
+        "Typically 0.5%",
+        "Typically 0.5%",
+        "Typically 0.5%"
+       ]
+      ],
+      [
+       "Input impedance",
+       [
+        "> 10 kΩ",
+        "> 10 kΩ",
+        "> 10 kΩ"
+       ]
+      ],
+      [
+       "Input sensitivity",
+       [
+        "4 Vrms, Compatible with all standard controllers",
+        "4 Vrms, Compatible with all standard controllers",
+        "4 Vrms, Compatible with all standard controllers"
+       ]
+      ],
+      [
+       "Signal-to-noise ratio",
+       [
+        "> 70 dB",
+        "> 70 dB",
+        "> 70 dB"
+       ]
+      ],
+      [
+       "Power efficiency",
+       [
+        "> 90%",
+        "> 90%",
+        "> 90%"
+       ]
+      ]
+     ]
+    ]
+   ],
+   "notes": [
+    "Shock force is for transient shock operation; the higher displacement figure applies to transient shock.",
+    "Compressed air is supplied by the customer at the installation site. Amplifier distortion is measured on a pure resistive load.",
+    "Shakers up to 60 kN are air-cooled; 90 kN and above are water-cooled, with a dedicated distilled-water cooling system.",
+    "Specifications may be tailored on request. Contact Envisys for the optimum system for your test."
+   ]
+  }
+ },
+ "Medium force": {
+  "all": {
+   "models": [
+    "EVS-020-300-16K",
+    "EVS-025-300-24K",
+    "EVS-030-360-28K",
+    "EVS-035-360-32K",
+    "EVS-040-450-40K",
+    "EVS-050-450-48K",
+    "EVS-060-450-52K"
+   ],
+   "hmodels": [],
+   "sections": [
+    [
+     "Performance",
+     [
+      [
+       "Armature diameter",
+       [
+        "300 mm",
+        "300 mm",
+        "360 mm",
+        "360 mm",
+        "450 mm",
+        "450 mm",
+        "450 mm"
+       ]
+      ],
+      [
+       "Sine force (peak)",
+       [
+        "2000 kgf (4400 lbf, 20 kN)",
+        "2500 kgf (5500 lbf, 25 kN)",
+        "3000 kgf (30 kN)",
+        "3500 kgf (35 kN)",
+        "4000 kgf (40 kN)",
+        "5000 kgf (50 kN)",
+        "6000 kgf (60 kN)"
+       ]
+      ],
+      [
+       "Random force (rms)",
+       [
+        "2000 kgf (4400 lbf, 20 kN)",
+        "2500 kgf (5500 lbf, 25 kN)",
+        "3000 kgf (30 kN)",
+        "3500 kgf (35 kN)",
+        "4000 kgf (40 kN)",
+        "5000 kgf (50 kN)",
+        "6000 kgf (60 kN)"
+       ]
+      ],
+      [
+       "Shock force (rms)",
+       [
+        "4000 kgf (8800 lbf, 40 kN)",
+        "5000 kgf (11000 lbf, 50 kN)",
+        "6000 kgf (60 kN)",
+        "7000 kgf (70 kN)",
+        "8000 kgf (80 kN)",
+        "10000 kgf (100 kN)",
+        "12000 kgf (120 kN)"
+       ]
+      ],
+      [
+       "Acceleration (sine)",
+       [
+        "80 g",
+        "100 g",
+        "85 g",
+        "100 g",
+        "80 g",
+        "100 g",
+        "100 g"
+       ]
+      ],
+      [
+       "Velocity (sine peak)",
+       [
+        "1.8 m/s",
+        "1.8 m/s",
+        "1.8 m/s",
+        "1.8 m/s",
+        "1.8 m/s",
+        "1.8 m/s",
+        "1.8 m/s"
+       ]
+      ],
+      [
+       "Displacement (pk-pk)",
+       [
+        "51 mm/63 mm* (2 in/2.5 in*)",
+        "51 mm/63 mm* (2 in/2.5 in*)",
+        "51 mm/63 mm* (2 in/2.5 in*)",
+        "51 mm/63 mm* (2 in/2.5 in*)",
+        "51 mm/63 mm* (2 in/2.5 in*)",
+        "51 mm/63 mm* (2 in/2.5 in*)",
+        "51 mm/63 mm*(2 in/2.5 in*)"
+       ]
+      ],
+      [
+       "Axial resonance (±5 %)",
+       [
+        "2700 Hz",
+        "2700 Hz",
+        "2600 Hz",
+        "2600 Hz",
+        "2100 Hz",
+        "2100 Hz",
+        "2000 Hz"
+       ]
+      ],
+      [
+       "Useful frequency range",
+       [
+        "DC to 3000 Hz",
+        "DC to 3000 Hz",
+        "DC to 2800 Hz",
+        "DC to 2800 Hz",
+        "DC to 2400 Hz",
+        "DC to 2300 Hz",
+        "DC to 2000 Hz"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Shaker",
+     [
+      [
+       "Moving element mass",
+       [
+        "25 kg",
+        "25 kg",
+        "35 kg",
+        "35 kg",
+        "50 kg",
+        "50 kg",
+        "60 kg"
+       ]
+      ],
+      [
+       "Internal load capability",
+       [
+        "350 kg",
+        "350 kg",
+        "350 kg",
+        "350 kg",
+        "550 kg",
+        "550 kg",
+        "550 kg"
+       ]
+      ],
+      [
+       "Suspension axial stiffness",
+       [
+        "8 kg/mm",
+        "8 kg/mm",
+        "8 kg/mm",
+        "8 kg/mm",
+        "15 kg/mm",
+        "15 kg/mm",
+        "15 kg/mm"
+       ]
+      ],
+      [
+       "Suspension cross-axial stiffness",
+       [
+        "400 kg/mm",
+        "400 kg/mm",
+        "400 kg/mm",
+        "400 kg/mm",
+        "500 kg/mm",
+        "500 kg/mm",
+        "500 kg/mm"
+       ]
+      ],
+      [
+       "Stray magnetic field (150 mm above the armature)",
+       [
+        "< 1 mT (10 gauss)",
+        "< 1 mT (10 gauss)",
+        "< 1 mT (10 gauss)",
+        "< 1 mT (10 gauss)",
+        "< 1 mT (10 gauss)",
+        "< 1 mT (10 gauss)",
+        "< 1 mT (10 gauss)"
+       ]
+      ],
+      [
+       "Cooling air flow",
+       [
+        "1400 cfm",
+        "1600 cfm",
+        "1600 cfm",
+        "1800 cfm",
+        "2000 cfm",
+        "2500 cfm",
+        "3000 cfm"
+       ]
+      ],
+      [
+       "Compressed air (from the site)",
+       [
+        "6 bar (87 psi)",
+        "6 bar (87 psi)",
+        "6 bar (87 psi)",
+        "6 bar (87 psi)",
+        "6 bar (87 psi)",
+        "6 bar (87 psi)",
+        "6 bar (87 psi)"
+       ]
+      ],
+      [
+       "Shaker body mass",
+       [
+        "3100 kg",
+        "3250 kg",
+        "3500 kg",
+        "3600 kg",
+        "5000 kg",
+        "5500 kg",
+        "6000 kg"
+       ]
+      ],
+      [
+       "Shaker dimensions, L × W × H",
+       [
+        "1360 × 825 × 1100 mm",
+        "1360 × 825 × 1100 mm",
+        "1420 × 885 × 1165 mm",
+        "1420 × 885 × 1165 mm",
+        "1605 × 985 × 1245 mm",
+        "1605 × 985 × 1245 mm",
+        "1700 × 1080 × 1345 mm"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Amplifier",
+     [
+      [
+       "Amplifier power output",
+       [
+        "24 kVA",
+        "32 kVA",
+        "36 kVA",
+        "45 kVA",
+        "48 kVA",
+        "60 kVA",
+        "60 kVA"
+       ]
+      ],
+      [
+       "Total harmonic distortion",
+       [
+        "Typically 0.5%",
+        "Typically 0.5%",
+        "Typically 0.5%",
+        "Typically 0.5%",
+        "Typically 0.5%",
+        "Typically 0.5%",
+        "Typically 0.5%"
+       ]
+      ],
+      [
+       "Input impedance",
+       [
+        "> 10 kΩ",
+        "> 10 kΩ",
+        "> 10 kΩ",
+        "> 10 kΩ",
+        "> 10 kΩ",
+        "> 10 kΩ",
+        "> 10 kΩ"
+       ]
+      ],
+      [
+       "Input sensitivity",
+       [
+        "4 Vrms, Compatible with all standard controllers",
+        "4 Vrms, Compatible with all standard controllers",
+        "4 Vrms, Compatible with all standard controllers",
+        "4 Vrms, Compatible with all standard controllers",
+        "4 Vrms, Compatible with all standard controllers",
+        "4 Vrms, Compatible with all standard controllers",
+        "4 Vrms, Compatible with all standard controllers"
+       ]
+      ],
+      [
+       "Signal-to-noise ratio",
+       [
+        "> 70 dB",
+        "> 70 dB",
+        "> 70 dB",
+        "> 70 dB",
+        "> 70 dB",
+        "> 70 dB",
+        "> 70 dB"
+       ]
+      ],
+      [
+       "Power efficiency",
+       [
+        "> 90%",
+        "> 90%",
+        "> 90%",
+        "> 90%",
+        "> 90%",
+        "> 90%",
+        "> 90%"
+       ]
+      ]
+     ]
+    ]
+   ],
+   "notes": [
+    "Shock force is for transient shock operation; the higher displacement figure applies to transient shock.",
+    "Compressed air is supplied by the customer at the installation site. Amplifier distortion is measured on a pure resistive load.",
+    "Shakers up to 60 kN are air-cooled; 90 kN and above are water-cooled, with a dedicated distilled-water cooling system.",
+    "Specifications may be tailored on request. Contact Envisys for the optimum system for your test."
+   ]
+  }
+ },
+ "High force": {
+  "all": {
+   "models": [
+    "EVS-090-450-W-96K",
+    "EVS-120-480-W-112K",
+    "EVS-160-590-W-144K",
+    "EVS-200-590-W"
+   ],
+   "hmodels": [],
+   "sections": [
+    [
+     "Performance",
+     [
+      [
+       "Armature diameter",
+       [
+        "450 mm",
+        "480 mm",
+        "590 mm",
+        "590 mm"
+       ]
+      ],
+      [
+       "Sine force (peak)",
+       [
+        "9000 kgf (90 kN)",
+        "12000 kgf (120 kN)",
+        "16000 kgf (160 kN)",
+        "20000 kgf (200 kN)"
+       ]
+      ],
+      [
+       "Random force (rms)",
+       [
+        "9000 kgf (90 kN)",
+        "12000 kgf (120 kN)",
+        "16000 kgf (160 kN)",
+        "20000 kgf (200 kN)"
+       ]
+      ],
+      [
+       "Shock force (rms)",
+       [
+        "18000 kgf (180 kN)",
+        "24000 kgf (240 kN)",
+        "32000 kgf (320 kN)",
+        "40000 kgf (400 kN)"
+       ]
+      ],
+      [
+       "Acceleration (sine)",
+       [
+        "100 g",
+        "100 g",
+        "100 g",
+        ""
+       ]
+      ],
+      [
+       "Velocity (sine peak)",
+       [
+        "1.8 m/s",
+        "2.0 m/s",
+        "2.0 m/s",
+        ""
+       ]
+      ],
+      [
+       "Displacement (pk-pk)",
+       [
+        "38 mm/51 mm* (1.5 in/2 in*)",
+        "38 mm/51 mm* (1.5 in/2 in*)",
+        "38 mm/51 mm* (1.5 in/2 in*)",
+        "38 mm / 51 mm"
+       ]
+      ],
+      [
+       "Axial resonance (±5 %)",
+       [
+        "2000 Hz",
+        "1900 Hz",
+        "1700 Hz",
+        ""
+       ]
+      ],
+      [
+       "Useful frequency range",
+       [
+        "DC to 2000 Hz",
+        "DC to 2000 Hz",
+        "DC to 2000 Hz",
+        ""
+       ]
+      ]
+     ]
+    ],
+    [
+     "Shaker",
+     [
+      [
+       "Moving element mass",
+       [
+        "90 kg",
+        "120 kg",
+        "160 kg",
+        "200 kg"
+       ]
+      ],
+      [
+       "Internal load capability",
+       [
+        "800 kg",
+        "350 kg",
+        "2000 kg",
+        "1000 kg"
+       ]
+      ],
+      [
+       "Suspension axial stiffness",
+       [
+        "8 kg/mm",
+        "8 kg/mm",
+        "10 kg/mm",
+        ""
+       ]
+      ],
+      [
+       "Suspension cross-axial stiffness",
+       [
+        "2000 kg/mm",
+        "400 kg/mm",
+        "3200 kg/mm",
+        ""
+       ]
+      ],
+      [
+       "Stray magnetic field (150 mm above the armature)",
+       [
+        "< 1 mT (10 gauss)",
+        "< 1 mT (10 gauss)",
+        "< 1 mT (10 gauss)",
+        ""
+       ]
+      ],
+      [
+       "Compressed air (from the site)",
+       [
+        "6 bar (87 psi)",
+        "6 bar (87 psi)",
+        "7 bar (87 psi)",
+        "6–7 bar"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Amplifier",
+     [
+      [
+       "Amplifier power output",
+       [
+        "120 kVA",
+        "160 kVA",
+        "240 kVA",
+        "280 kVA"
+       ]
+      ],
+      [
+       "Total harmonic distortion",
+       [
+        "Typically 0.5%",
+        "Typically 0.5%",
+        "Typically 0.5%",
+        ""
+       ]
+      ],
+      [
+       "Input impedance",
+       [
+        "> 10 kΩ",
+        "> 10 kΩ",
+        "> 10 kΩ",
+        ""
+       ]
+      ],
+      [
+       "Input sensitivity",
+       [
+        "4 Vrms, Compatible with all standard controllers",
+        "4 Vrms, Compatible with all standard controllers",
+        "4 Vrms, Compatible with all standard controllers",
+        ""
+       ]
+      ],
+      [
+       "Signal-to-noise ratio",
+       [
+        "> 70 dB",
+        "> 70 dB",
+        "> 70 dB",
+        ""
+       ]
+      ],
+      [
+       "Power efficiency",
+       [
+        "> 90%",
+        "> 90%",
+        "> 90%",
+        ""
+       ]
+      ]
+     ]
+    ]
+   ],
+   "notes": [
+    "Shock force is for transient shock operation; the higher displacement figure applies to transient shock.",
+    "Compressed air is supplied by the customer at the installation site. Amplifier distortion is measured on a pure resistive load.",
+    "Shakers up to 60 kN are air-cooled; 90 kN and above are water-cooled, with a dedicated distilled-water cooling system.",
+    "Specifications may be tailored on request. Contact Envisys for the optimum system for your test."
+   ]
+  }
+ }
+}

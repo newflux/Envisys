@@ -71,7 +71,7 @@ const tests = [
   { t: 'Corrosion', s: ['salt-spray'] },
   { t: 'Vibration and drops', s: ['vibration-chambers', 'vibration-shakers', 'drop-test'] },
   { t: 'Batteries and EVs', s: ['battery', 'e-motor'] },
-  { t: 'Sunlight and UV', s: ['solar-radiation', 'uv'] }
+  { t: 'Sunlight and UV', s: ['solar-radiation', 'uv', 'xenon'] }
 ]
 const test = ref('')
 const std = ref('')

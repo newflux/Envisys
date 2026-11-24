@@ -180,12 +180,12 @@ export const products: Product[] = [
     brochure: B + 'dust-chambers-brochure.pdf'
   },
   {
-    slug: 'salt-spray', name: 'Salt Spray Chambers', code: 'ECS', tier: 'catalog', group: 'Ingress, corrosion & light', gallery: 4,
+    slug: 'salt-spray', name: 'Salt Spray Chambers', code: 'ECS', tier: 'catalog', group: 'Ingress, corrosion & light', gallery: 6,
     tagline: 'Corrosion, accelerated.',
-    intro: 'Salt spray (salt fog) chambers test the corrosion resistance of materials and coatings through accelerated exposure, in basic and cyclic versions.',
-    features: ['Basic and cyclic versions', 'Single set-point PID controller or colour touch programmer', 'Microprocessor-based PID temperature control', 'Mini, standard and walk-in sizes'],
-    specs: [['Test standards', 'ASTM B-117, ISO 9227, MIL-810 and others']],
-    models: [{ label: 'Mini', items: ['EMS-100'] }, { label: 'EBS / ECS', items: ['EBS/ECS 300', 'EBS/ECS 600', 'EBS/ECS 900', 'EBS/ECS 1500'] }],
+    intro: 'Salt spray (salt fog) chambers test how well metals, platings and coatings resist corrosion. The basic EBS runs salt fog to ASTM B117; the cyclic ECS adds wet, controlled-humidity, dry and dwell phases for cyclic corrosion tests. From the 100 L bench-top EMS to 1400 L.',
+    features: ['Salt fog with an acrylic saturator tower and a centre- or side-mounted fine-fog atomiser', 'ECS: wet cycle, controlled humidity 25–70 °C at 30–95 % RH, dry cycle to 70 °C and dwell, in one program', 'Fall-out adjustable from 0.5 to 3 ml/h, checked with collectors before delivery', 'FRP body and test space; pneumatic canopy lid with an air-purge interlock', 'FRP hanging rods and slotted angle racks set at 15°', 'Touch-screen programmer; separate salt solution reservoir on castors'],
+    specs: [['Chamber', 'Ambient to 50 °C'], ['Saturator', 'Up to 65 °C'], ['Fall-out', '0.5 to 3 ml/h'], ['Volume', '100 to 1400 L']],
+    models: [{ label: 'Mini', items: ['EMS-100'] }, { label: 'EBS basic / ECS cyclic', items: ['EBS/ECS 300', 'EBS/ECS 600', 'EBS/ECS 900', 'EBS/ECS 1400'] }],
     keywords: ['salt', 'spray', 'fog', 'corrosion', 'rust', 'astm b117', 'cyclic', 'coating', 'ems', 'ebs', 'ecs'],
     brochure: B + 'salt-spray-chambers-brochure.pdf'
   },
@@ -193,9 +193,9 @@ export const products: Product[] = [
     slug: 'sub-zero', name: 'Sub-Zero & Razor Blade Treatment', code: 'ESC', tier: 'catalog', group: 'Climatic & thermal', gallery: 4,
     tagline: 'Deep cold, for blades.',
     intro: 'Sub-zero chambers use a cascade water-cooled refrigeration system with a high-efficiency plate heat exchanger. They are used for the sub-zero treatment of razor blades and for heat-treatment applications on automotive components.',
-    features: ['Cascade water-cooled refrigeration', 'Vertical sub-zero chambers for automotive components', 'Sub-zero treatment chambers for razor blades'],
-    specs: [],
-    models: [{ label: 'Models', items: ['ESC150-80-T', 'ESC300-80-T', 'ESC600-80-T', 'ESC950-80-T', 'ESC950-80-F', 'ESC1800-80-F', 'ESC2500-80-F'] }],
+    features: ['Cascade refrigeration with a water-cooled condenser, down to −80 °C', 'Optional LN2 cooling to −175 °C', 'High-efficiency PUF insulation for low thermal loss', 'Programmable Eurotherm controller', 'Strip-cooled versions for the sub-zero treatment of razor blades'],
+    specs: [['Temperature', '−35 to −80 °C (LN2 option: −175 °C)'], ['Volume', '150 to 2500 L'], ['Cooling capacity', '25 to 300 kg/h']],
+    models: [{ label: 'Models', items: ['ESC150-80-T', 'ESC300-80-T', 'ESC600-80-T', 'ESC950-80-T', 'ESC1800-80-F', 'ESC2500-80-F'] }],
     keywords: ['sub zero', 'subzero', 'cryo', 'cryogenic', 'razor', 'razer', 'blade', 'treatment', 'freezing', 'cold', 'heat treatment', 'strip cooler']
   },
   {
@@ -249,11 +249,11 @@ export const products: Product[] = [
     brochure: B + 'utm-chambers-brochure.pdf'
   },
   {
-    slug: 'drop-test', name: 'Drop Test Machine', code: 'DTM', tier: 'catalog', group: 'Vibration & mechanical', gallery: 0,
-    tagline: 'Repeatable drops, up to 1800 mm.',
-    intro: 'A drop test machine with adjustable drop heights and a maximum load capacity of 80 kg.',
-    features: [],
-    specs: [['Drop height', 'adjustable, up to 1800 mm'], ['Maximum load', '80 kg']],
+    slug: 'drop-test', name: 'Drop Test Machine', code: 'DTM', tier: 'catalog', group: 'Vibration & mechanical', gallery: 1,
+    tagline: 'Repeatable drops, up to 2000 mm.',
+    intro: 'A semi-automatic drop testing machine for packages and products: face, edge and corner drops from up to 2 metres, within ±10 mm, with loads up to 80 kg. Built to the standard you test to, or to your own requirement.',
+    features: ['Face, edge and corner drops', 'Motorised height setting by gear motor, with a digital display', 'Drop arms release the specimen for a clean free fall', 'Fence and photoelectric sensor for operator safety', 'Base plate in stainless steel, painted mild steel or wood'],
+    specs: [['Drop height', 'Up to 2000 mm, ±10 mm'], ['Load', '0 to 80 kg'], ['Largest specimen', '900 × 500 × 900 mm']],
     models: [{ label: 'Series', items: ['Drop test machine'] }],
     keywords: ['drop', 'impact', 'shock', 'free fall', 'packaging', 'transport', 'mechanical']
   },
@@ -300,12 +300,22 @@ export const products: Product[] = [
     keywords: ['vacuum', 'degassing', 'de-gassing', 'degas', 'bubble', 'resin', 'casting']
   },
   {
-    slug: 'uv', name: 'UV Chambers', code: 'EUV', tier: 'catalog', group: 'Ingress, corrosion & light', gallery: 0, photo: true,
-    tagline: 'Ultraviolet ageing of materials.',
-    intro: 'UV chambers expose materials to ultraviolet light to test how they age. Specifications on request.',
-    features: [], specs: [],
-    models: [{ label: 'Series', items: ['UV chamber'] }],
-    keywords: ['uv', 'ultraviolet', 'weathering', 'ageing', 'aging', 'light', 'fade']
+    slug: 'uv', name: 'UV Weathering Chambers', code: 'EUV', tier: 'catalog', group: 'Ingress, corrosion & light', gallery: 2,
+    tagline: 'Months outdoors, in days.',
+    intro: 'Fluorescent UV weathering chambers alternate UV light with condensation and water spray, to reproduce what sunlight, dew and rain do to paints, plastics and coatings in days or weeks instead of months or years outdoors. Two versions: the panel tester, with 48 panels facing the lamps, and the cabinet chamber, with samples on a shelf.',
+    features: ['UVA-340 or UVB-313 lamps, 8 × 40 W, rated for 6000 hours', 'Closed-loop irradiance control, 0.3 to 1.77 W/m², corrected automatically as the lamps age', 'Condensation at 100 % RH from a heated water tray, plus water spray for thermal shock and rain', 'Black panel temperature from room +10 °C to 80 °C, on a PT100 sensor', 'Siemens PLC with a 7″ touch screen; logs every minute, Excel export by USB, Ethernet', 'Alarms for low water, over-temperature, leakage and heater overload'],
+    specs: [['Lamps', 'UVA-340 or UVB-313, 8 × 40 W'], ['Irradiance', '0.3 to 1.77 W/m²'], ['Black panel', 'Room +10 °C to 80 °C'], ['Exposure area', '5175 cm²']],
+    models: [{ label: 'Models', items: ['Panel UV tester', 'Cabinet UV chamber'] }],
+    keywords: ['uv', 'ultraviolet', 'weathering', 'ageing', 'aging', 'light', 'fade', 'uva', 'uvb', 'condensation', 'astm g154', 'iso 4892']
+  },
+  {
+    slug: 'xenon', name: 'Xenon Arc Test Chamber', code: 'SX', tier: 'catalog', group: 'Ingress, corrosion & light', gallery: 0,
+    tagline: 'Full-spectrum sunlight, around the clock.',
+    intro: 'The xenon arc chamber reproduces the full spectrum of sunlight, from ultraviolet through visible to infrared, with heat, humidity and water spray, so paints, plastics, textiles and car parts show in days or weeks the fading and ageing of months or years outdoors.',
+    features: ['6.5 kW water-cooled long-arc xenon lamp, borosilicate inner and quartz outer filters', 'Irradiance controlled at 340 nm, 420 nm, 300–400 nm or 300–800 nm, and topped up as the lamp ages', 'Rotating drum sample holder, 1 to 7 rpm, for even exposure of 63 to 65 panels', 'Black panel, black standard or chamber air temperature as the control target', 'Humidity 10 to 75 % in light, 50 to 95 % in dark or spray; front and back water spray', 'Siemens PLC with a 10″ touch screen: 9 programs of 10 segments plus 6 standard presets'],
+    specs: [['Lamp', '6.5 kW xenon'], ['Exposure area', '6500 cm²'], ['Black panel', '50 to 100 °C in light'], ['Humidity', '10 to 95 % RH']],
+    models: [{ label: 'Model', items: ['SX-6500-H'] }],
+    keywords: ['xenon', 'xenon arc', 'arc lamp', 'sunlight', 'weathering', 'light fastness', 'colour fastness', 'fade', 'astm g155', 'iso 4892', 'iso 11341', 'sx']
   }
 ]
 
@@ -378,7 +388,7 @@ const extras: Record<string, Pick<Product, 'standards' | 'uses' | 'options' | 'f
   },
   'salt-spray': {
     uses: ['Coatings, plating and painted parts', 'Automotive body and chassis parts', 'Fasteners and marine hardware'],
-    standards: ['ASTM B117', 'ISO 9227', 'IEC 60068-2-11 (salt mist)', 'IEC 60068-2-52 (salt mist, cyclic)', 'MIL-STD-810 Method 509'],
+    standards: ['ASTM B117', 'ASTM G85 A1', 'ISO 9227', 'IEC 60068-2-11 (salt mist)', 'IEC 60068-2-52 (salt mist, cyclic)', 'MIL-STD-202G', 'MIL-STD-810 Method 509'],
     options: ['Remote refrigeration unit', 'Vertical down-spray header cycle', 'Immersion cycle for dipping components', 'Wall-wash and SO₂ gas dosing', 'De-humidifier', 'Multi-solution salt spray system', 'Drain treatment unit']
   },
   'solar-pv': {
@@ -387,7 +397,8 @@ const extras: Record<string, Pick<Product, 'standards' | 'uses' | 'options' | 'f
   },
   'drop-test': { uses: ['Packaged products and shipping cartons', 'Handheld electronics'], standards: ['IEC 60068-2-31 (rough handling)', 'ISTA 1A', 'ASTM D5276'] },
   'solar-radiation': { uses: ['Automotive interiors and exterior parts', 'Outdoor equipment and materials'], standards: ['IEC 60068-2-5 (solar radiation)', 'MIL-STD-810 Method 505', 'DIN 75220'] },
-  uv: { uses: ['Paints, coatings and plastics', 'Outdoor materials and textiles'], standards: ['ISO 4892-3', 'ASTM G154', 'ASTM D4329'] }
+  uv: { uses: ['Paints, varnishes and powder coatings', 'Plastics and rubber', 'Wood coatings and coil coatings', 'Automotive exterior materials', 'Adhesives and roofing materials'], standards: ['ISO 4892-3', 'ISO 11507', 'ASTM G154', 'ASTM D4329', 'ASTM D4587', 'ASTM D5894', 'SAE J2020'] },
+  xenon: { uses: ['Paints and coatings, including marine and automotive', 'Plastics, rubber and wood products', 'Textiles: colour fastness to light', 'Automotive interior and exterior parts', 'Adhesives and building materials'], standards: ['ISO 4892-2', 'ISO 11341', 'ASTM G155', 'ASTM G151', 'ASTM D6695', 'JIS K 5600-7-7', 'GB/T 1865', 'GB/T 2423.24'] }
 }
 for (const p of products) Object.assign(p, extras[p.slug])
 
@@ -416,7 +427,7 @@ export const catalogue = products.filter((p) => p.tier === 'catalog')
 export const groups: Group[] = ['Climatic & thermal', 'Shock, altitude & vacuum', 'Vibration & mechanical', 'Ingress, corrosion & light', 'Energy & mobility']
 export const bySlug = (s: string) => products.find((p) => p.slug === s)
 // the few gallery pictures that are real scenes (not cut-outs): shown as photographs in a rounded frame, the rest stand free
-export const scenePhotos = new Set(['/p/mini/g5.webp', '/p/mini/g6.webp', '/p/et/g5.webp', '/p/et/g6.webp', '/p/eta/g3.webp', '/p/rain/g1.webp', '/p/temperature-forcing/g2.webp', '/p/temperature-forcing/g3.webp'])
+export const scenePhotos = new Set(['/p/uv/g2.webp', '/p/salt-spray/g6.webp', '/p/mini/g5.webp', '/p/mini/g6.webp', '/p/et/g5.webp', '/p/et/g6.webp', '/p/eta/g3.webp', '/p/rain/g1.webp', '/p/temperature-forcing/g2.webp', '/p/temperature-forcing/g3.webp'])
 export const img = (p: Product, f: 'hero' | 'lines' | `g${number}`) => `/p/${p.slug}/${f}.webp`
 
 // the 3D model for each main chamber (phones load the `_m.glb` cut), dressed in Blender (tools/step_to_obj.py + tools/dress_step.py) and Draco-compressed.
@@ -430,7 +441,7 @@ export const modelShots: Record<string, string> = {
   ET150: '/p/et/m-et150.webp', ET300: '/p/et/m-et300.webp', ET600: '/p/et/m-et600.webp', ET950: '/p/et/m-et950.webp', ET3000: '/p/et/m-et3000.webp', EM30: '/p/mini/m-em30.webp', EM64: '/p/mini/m-em64.webp', EM80: '/p/mini/m-em80.webp', EM100: '/p/mini/m-em100.webp',
   ETS150: '/p/ets/m-ets-150.webp', ETS900: '/p/ets/m-ets-900.webp', ETFS300: '/p/temperature-forcing/g4.webp', ETFS700: '/p/temperature-forcing/g5.webp', ETFS1500: '/p/temperature-forcing/g5.webp', EO150: '/p/ovens-dryers/m-eo150.webp', EO300: '/p/ovens-dryers/m-eo300.webp',
   ETB950: '/p/battery/m-etb950.webp', 'EDC 1500': '/p/dust/m-edc-1500.webp', ETE300: '/p/e-motor/m-ete300.webp',
-  'EMS-100': '/p/salt-spray/m-ems-100.webp', 'EBS/ECS 300': '/p/salt-spray/m-ebs-ecs-300.webp',
+  'EMS-100': '/p/salt-spray/m-ems-100.webp', 'EBS/ECS 300': '/p/salt-spray/m-ebs-ecs-300.webp', 'EBS/ECS 600': '/p/salt-spray/g5.webp',
   'Thermomechanical chamber': '/p/thermomechanical/m-thermomechanical-chamber.webp', 'Vacuum de-gassing chamber': '/p/vacuum/m-vacuum-de-gassing-chamber.webp',
   'Solar radiation chamber': '/p/solar-radiation/m-solar-radiation-chamber.webp', 'Drop test machine': '/p/drop-test/m-drop-test-machine.webp', 'ET series': '/p/solar-pv/m-et-series.webp'
 }

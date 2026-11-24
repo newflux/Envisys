@@ -15,7 +15,8 @@
           <line v-for="t in e.y.ticks" :key="'y' + t" :x1="L" :x2="W - R" :y1="Y(t)" :y2="Y(t)" />
         </g>
         <g v-for="(r, i) in e.regions" :key="r.label" class="ev-r" :class="r.tone" :style="{ '--i': i }">
-          <rect :x="X(r.x0)" :y="Y(r.y1)" :width="X(r.x1) - X(r.x0)" :height="Y(r.y0) - Y(r.y1)" rx="5" />
+          <polygon v-if="r.poly" :points="r.poly.map(([x, y]) => `${X(x)},${Y(y)}`).join(' ')" stroke-linejoin="round" />
+          <rect v-else :x="X(r.x0)" :y="Y(r.y1)" :width="X(r.x1) - X(r.x0)" :height="Y(r.y0) - Y(r.y1)" rx="5" />
         </g>
         <g v-if="e.points" class="ev-pts">
           <circle v-for="(p, i) in e.points" :key="p.join()" :cx="X(p[0])" :cy="Y(p[1])" r="7" :style="{ '--j': i }"><title>{{ p[0] }} °C, {{ p[1] }} % RH</title></circle>
@@ -55,11 +56,12 @@ const Y = (v: number) => {
 .ev-grid line { stroke: rgba(13, 35, 64, 0.1); stroke-width: 1; }
 .ev-ax text { font-family: 'Geist Mono', monospace; font-size: 17px; fill: rgba(13, 35, 64, 0.72); }
 .ev-ax .ev-u { font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; fill: rgba(13, 35, 64, 0.55); }
-.ev-r rect { stroke-width: 2; transform-box: fill-box; transform-origin: left bottom; transform: scale(0.001, 0.001); transition: transform 1.1s cubic-bezier(0.2, 0.9, 0.2, 1) calc(0.2s + var(--i) * 0.25s); }
-.go .ev-r rect { transform: none; }
-.ev-r.main rect { fill: rgba(255, 106, 26, 0.18); stroke: #ff6a1a; }
-.ev-r.ext rect { fill: rgba(13, 35, 64, 0.12); stroke: rgba(13, 35, 64, 0.55); }
-.ev-r.cold rect { fill: rgba(80, 160, 230, 0.24); stroke: #4a96dc; }
+.ev-r :is(rect, polygon) { stroke-width: 2; transform-box: fill-box; transform-origin: left bottom; transform: scale(0.001, 0.001); transition: transform 1.1s cubic-bezier(0.2, 0.9, 0.2, 1) calc(0.2s + var(--i) * 0.25s); }
+.go .ev-r :is(rect, polygon) { transform: none; }
+.ev-r.main :is(rect, polygon) { fill: rgba(255, 106, 26, 0.18); stroke: #ff6a1a; }
+.ev-r.ext :is(rect, polygon) { fill: rgba(13, 35, 64, 0.12); stroke: rgba(13, 35, 64, 0.55); }
+.ev-r.cold :is(rect, polygon) { fill: rgba(80, 160, 230, 0.24); stroke: #4a96dc; }
+.ev-r.opt :is(rect, polygon) { fill: rgba(255, 106, 26, 0.07); stroke: #ff6a1a; stroke-dasharray: 7 5; }
 .ev-pts circle { fill: #0d2340; stroke: #fff; stroke-width: 2.5; transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) calc(1.3s + var(--j) * 0.05s); }
 .go .ev-pts circle { transform: none; }
 .ev-key .pt i { width: 11px; height: 11px; border-radius: 50%; background: #0d2340; border: 2px solid #fff; box-shadow: 0 0 0 1px #0d2340; }
@@ -68,5 +70,6 @@ const Y = (v: number) => {
 .ev-key .main i { background: rgba(255, 106, 26, 0.35); border: 1.5px solid #ff6a1a; }
 .ev-key .ext i { background: rgba(13, 35, 64, 0.15); border: 1.5px solid rgba(13, 35, 64, 0.55); }
 .ev-key .cold i { background: rgba(80, 160, 230, 0.3); border: 1.5px solid #4a96dc; }
+.ev-key .opt i { background: rgba(255, 106, 26, 0.1); border: 1.5px dashed #ff6a1a; }
 @media (max-width: 800px) { .ev-ax text { font-size: 24px; } .ev-ax .ev-u { font-size: 20px; } }
 </style>

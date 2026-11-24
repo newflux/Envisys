@@ -47,7 +47,7 @@ const tab = ref(0)
 const W = 1000, H = 600, L = 90, R = 30, T = 50, B = 90
 const runs = computed(() => props.m.tabs[tab.value].runs)
 const all = computed(() => runs.value.flatMap((r) => r.pts))
-const stepOf = (m: number) => (m > 600 ? 200 : m > 60 ? 15 : 5) // minutes step by 5 or 15; a load axis in watts by 200
+const stepOf = (m: number) => (m > 600 ? 200 : m > 240 ? 60 : m > 60 ? 15 : 5) // minutes step by 5, 15 or 60 (runs over 4 h); a load axis in watts by 200
 const xMax = computed(() => { const m = Math.max(...all.value.map((p) => p[0])), st = stepOf(m); return Math.ceil(m / st) * st + st })
 const yMin = computed(() => Math.floor(Math.min(...all.value.map((p) => p[1])) / 20) * 20 - 20)
 const yMax = computed(() => Math.ceil(Math.max(...all.value.map((p) => p[1])) / 20) * 20 + 20)

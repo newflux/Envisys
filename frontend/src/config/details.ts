@@ -51,7 +51,7 @@ export interface Qual { title: string; intro: string; tests: [string, string][];
 export interface Envelope {
   x: { label: string; unit: string; min: number; max: number; ticks: number[] }
   y: { label: string; unit: string; min: number; max: number; ticks: number[]; log?: boolean; top?: string; tickLabels?: Record<number, string> }
-  regions: { x0: number; x1: number; y0: number; y1: number; label: string; tone: 'cold' | 'main' | 'ext' }[]
+  regions: { x0: number; x1: number; y0: number; y1: number; label: string; tone: 'cold' | 'main' | 'ext' | 'opt'; poly?: [number, number][] }[]   // poly: the exact outline ([x, y] corners); x0..y1 stay its bounding box
   note?: string
   title?: string
   explain?: string[]                                     // plain words beside the graph: what it shows and how to read it
@@ -176,16 +176,17 @@ export const details: Record<string, Detail> = {
         regions: [
           { x0: -60, x1: -30, y0: 0, y1: 6, label: '60T / 60H', tone: 'cold' },
           { x0: -30, x1: 150, y0: 0, y1: 6, label: 'Temperature range', tone: 'ext' },
-          { x0: 20, x1: 85, y0: 35, y1: 95, label: 'Humidity control (H models)', tone: 'main' }
+          // humidity outline from the Envisys EM-series humidity chart (TH Model), corners read on its 10-unit grid
+          { x0: 10, x1: 85, y0: 10, y1: 93, label: 'Humidity control (H models)', tone: 'main', poly: [[70, 10], [80, 10], [85, 18], [85, 88], [80, 93], [20, 93], [10, 88], [10, 80], [20, 60]] }
         ],
         points: [[25, 95], [25, 30], [25, 50], [35, 60], [40, 80], [50, 30], [50, 90], [85, 85], [65, 95], [45, 95], [30, 70], [35, 95], [50, 10], [60, 30], [60, 60], [85, 95]],
         pointsLabel: 'Held and recorded on delivered chambers',
-        note: 'EM model sheet: −30 / −60 to 150 °C; 35 to 95 % RH between 20 and 85 °C. Points from two qualification reports.',
+        note: 'Humidity outline from the Envisys EM-series humidity chart; temperature from the EM model sheet, −30 / −60 to 150 °C. Points from two qualification reports.',
         title: 'Where it can take your product',
         explain: [
           'Left to right is temperature, bottom to top is humidity. Every coloured box is a climate the chamber can hold.',
           'The grey band: dry heat or cold from −30 °C to +150 °C on the floor models. The blue end reaches −60 °C on the 60T and 60H models.',
-          'The orange box is humid air: 35 to 95 % humidity between 20 °C and 85 °C, on the H models. The dots are conditions real chambers held during their qualification, some of them drier than the rated range.'
+          'The orange shape is humid air on the H models, as Envisys rates it: up to 93 % humidity between 10 °C and 85 °C, and the hotter it is, the drier it can go. The dots are conditions real chambers held during their qualification, some of them drier than the rated range.'
         ]
       },
       measured: {
@@ -288,16 +289,18 @@ export const details: Record<string, Detail> = {
         regions: [
           { x0: -70, x1: -40, y0: 0, y1: 6, label: '70T / 70H', tone: 'cold' },
           { x0: -40, x1: 180, y0: 0, y1: 6, label: 'Temperature range', tone: 'ext' },
-          { x0: 20, x1: 85, y0: 10, y1: 98, label: 'Humidity control (H models)', tone: 'main' }
+          // humidity outlines from the Envisys ET-series humidity chart (TH Model), corners read on its 10-unit grid
+          { x0: 10, x1: 85, y0: 10, y1: 95, label: 'Humidity control (H models)', tone: 'main', poly: [[85, 10], [85, 88], [80, 95], [20, 95], [10, 90], [10, 60], [60, 10]] },
+          { x0: 10, x1: 60, y0: 10, y1: 60, label: 'Drier, with the dehumidifier option', tone: 'opt', poly: [[60, 10], [30, 10], [20, 13], [14, 20], [10, 30], [10, 60]] }
         ],
-        note: 'ET150 technical sheet: −40 / −70 to 180 °C; 10 to 98 % RH between 20 and 85 °C.',
+        note: 'Humidity outlines from the Envisys ET-series humidity chart; temperature from the ET150 technical sheet, −40 / −70 to 180 °C.',
         points: [[20, 80], [20, 50], [50, 90], [85, 85], [85, 95], [60, 30], [65, 95], [60, 60], [45, 93], [30, 70], [40, 80], [25, 95], [50, 10], [80, 10]],
         pointsLabel: 'Held and recorded on a delivered chamber',
         title: 'Where it can take your product',
         explain: [
           'Left to right is temperature, bottom to top is humidity. Every coloured box is a climate the chamber can hold.',
           'The long grey band: dry heat or cold, anywhere from −40 °C to +180 °C. The blue end reaches −70 °C on the 70T and 70H models.',
-          'The orange box is humid air: from 10 to 98 % humidity, between 20 °C and 85 °C, on the H models. That is where damp-heat and tropical tests run.'
+          'The orange shape is humid air on the H models: 10 to 95 % humidity between 10 °C and 85 °C, as Envisys rates it. The dashed corner is extra-dry air at the cool end, with the dehumidifier option. That is where damp-heat and tropical tests run.'
         ]
       },
       // from a real qualification report (PQR ET/25-26/235, a 1500-litre ET1500-70H-5K, water-cooled, April 2026); customer name kept private
@@ -379,6 +382,24 @@ export const details: Record<string, Detail> = {
         { name: "EWS18K", volume: "18,000 L", w: 2200, d: 4100, h: 2000 },
         { name: "EWS22K", volume: "22,000 L", w: 2200, d: 4100, h: 2400 }
       ],
+      envelope: {
+        x: { label: 'Temperature', unit: '°C', min: -80, max: 200, ticks: [-80, -40, 0, 40, 80, 120, 160, 200] },
+        y: { label: 'Relative humidity', unit: '% RH', min: 0, max: 100, ticks: [0, 20, 40, 60, 80, 100] },
+        regions: [
+          { x0: -65, x1: -35, y0: 0, y1: 6, label: '65T / 65H', tone: 'cold' },
+          { x0: -35, x1: 150, y0: 0, y1: 6, label: 'Temperature range', tone: 'ext' },
+          // humidity outlines from the Envisys EWS humidity chart (TH Model), corners read on its 10-unit grid
+          { x0: 20, x1: 85, y0: 20, y1: 97, label: 'Humidity control (H variants)', tone: 'main', poly: [[85, 20], [85, 93], [80, 97], [20, 97], [20, 50], [30, 40], [70, 20]] },
+          { x0: 20, x1: 85, y0: 10, y1: 50, label: 'Drier, with the dehumidifier option', tone: 'opt', poly: [[80, 10], [85, 20], [70, 20], [30, 40], [20, 50], [20, 20], [50, 10]] }
+        ],
+        note: 'Humidity outlines from the Envisys EWS humidity chart; temperature from the walk-in brochure, −35 / −65 to 90 / 150 °C.',
+        title: 'Where it can take your product',
+        explain: [
+          'Left to right is temperature, bottom to top is humidity. Every coloured area is a climate the room can hold.',
+          'The grey band: dry heat or cold, from −35 °C up to 150 °C. The blue end reaches −65 °C on the 65T and 65H rooms.',
+          'The orange shape is humid air on the H rooms: up to 97 % humidity between 20 °C and 85 °C. The dashed area is drier air, with the dehumidifier option.'
+        ]
+      },
       common: [["Temperature", "−35 / −65 to 90 / 150 °C"], ["Humidity", "20 to 95 % RH (H variants)"], ["Ramp rate", "2 or 5 °C per minute"], ["Supply", "415 V AC, 3 phase, 50/60 Hz, changed to suit the destination country"]]
     },
     lineup: [{
@@ -477,32 +498,93 @@ export const details: Record<string, Detail> = {
     }],
     build: [{ title: 'Construction', points: ['Environmental chamber with a vibration shaker interface and HMI / PC-PLC control', 'Temperature, optional humidity, and 3-axis vibration to the customer’s specification', 'Interchangeable hood and interface that link shaker and chamber securely', 'Scissor-lift vertical motion on a hydraulic power pack', 'Horizontal positioning on castors with guide rails and a geared drive'] }]
   },
+  // from the EBS/ECS model sheet (saltspray - Sheet1), the EBS900 and ECS900 final offers, and the qualification report of a
+  // cyclic ECS600 (company-data/SALT). The built units' sizes win where the sheet differs (ECS600: 900 × 800 × 850 as built).
   'salt-spray': {
     studio: {
-      headline: [["Temperature", "Ambient to 50", "°C"], ["Volume", "100 to 1500", "L"], ["Humidity", "Optional", ""], ["Types", "Basic · Cyclic", ""]],
+      headline: [['Chamber', 'Ambient to 50', '°C'], ['Saturator', 'Up to 65', '°C'], ['Dry cycle', 'Up to 70', '°C'], ['Fog fall-out', '0.5 – 3', 'ml/h']],
       bars: [],
       models: [
-        { name: "EMS-100", volume: "100 L", w: 600, d: 500, h: 400 },
-        { name: "EBS/ECS 300", volume: "300 L", w: 850, d: 550, h: 650 },
-        { name: "EBS/ECS 600", volume: "600 L", w: 900, d: 800, h: 850 },
-        { name: "EBS/ECS 900", volume: "900 L", w: 1350, d: 800, h: 850 },
-        { name: "EBS/ECS 1500", volume: "1500 L", w: 1500, d: 1000, h: 1000 }
+        { name: 'EMS-100', volume: '100 L', w: 500, d: 400, h: 500 },
+        { name: 'EBS/ECS 300', volume: '300 L', w: 900, d: 650, h: 500 },
+        { name: 'EBS/ECS 600', volume: '600 L', w: 900, d: 800, h: 850, ext: '1770 × 1100 × 1535 mm (ECS600, as built)', noise: '69.6 dB(A) at 1 m, measured' },
+        { name: 'EBS/ECS 900', volume: '900 L', w: 1350, d: 800, h: 850, ext: 'EBS 2205 × 1080 × 1670 mm · ECS 2220 × 1100 × 1600 mm', load: 'EBS 3.5 kW (1 phase, 14 A) · ECS 4.0 kW (3 phase, 12 A)' },
+        { name: 'EBS/ECS 1400', volume: '1400 L', w: 1700, d: 1200, h: 700 }
       ],
-      common: [["Temperature", "Ambient to 50 °C"], ["Humidity", "Optional"], ["Supply", "EMS-100: 415 V AC, 1 phase. EBS/ECS: 415 V AC, 3 phase. 50/60 Hz, changed to suit the destination country"]],
-      na: ["pull", "heat", "uniformity", "envelope", "ramp"]
+      perModel: {
+        'EMS-100': [['Mounting', 'Bench top'], ['Loading height', '700 mm'], ['Salt solution tank', '100 L']],
+        'EBS/ECS 300': [['Mounting', 'Floor standing'], ['Loading height', '700 mm'], ['Salt solution tank', '100 L'], ['Slotted angle racks', '1']],
+        'EBS/ECS 600': [['Mounting', 'Floor standing'], ['Loading height', '800 mm'], ['Salt solution tank', '100 L'], ['Slotted angle racks', '2, plus 5 FRP hanging rods'], ['Refrigeration and dry-cycle unit', '650 × 975 × 815 mm (ECS)']],
+        'EBS/ECS 900': [['Mounting', 'Floor standing'], ['Loading height', '800 mm'], ['Salt solution tank', '140 L'], ['Slotted angle racks', '2'], ['Dry-cycle unit', '480 × 480 × 805 mm (ECS)']],
+        'EBS/ECS 1400': [['Mounting', 'Floor standing'], ['Loading height', '900 mm'], ['Salt solution tank', '140 L'], ['Slotted angle racks', '3']]
+      },
+      common: [
+        ['Salt spray', 'Chamber ambient to 50 °C, saturator to 65 °C; fall-out 0.5 to 3 ml/h over 80 cm²'],
+        ['Wet cycle (ECS)', 'Saturated, 95–100 % RH, chamber to 50 °C'],
+        ['Controlled humidity (ECS)', '25 to 70 °C, 30 to 95 % RH'],
+        ['Dry cycle (ECS)', '25 to 70 °C'],
+        ['Dwell', 'Natural drying; temperature and humidity left free'],
+        ['Accuracy and uniformity', '±2 °C'],
+        ['Construction', 'Glass- and fibre-reinforced plastic, pneumatic tapered canopy lid'],
+        ['Supply', '230 V 1 phase or 415 V 3 phase, 50/60 Hz; other voltages to order'],
+        ['DM water', 'G¼″, 1 to 2 bar'], ['Compressed air', 'Clean, dry, oil-free; G¼″, 2 to 5 bar, 6 to 10 cfm'],
+        ['Drain and exhaust', 'G1″ drain with 3 m hose; G1″ exhaust, routed outside'], ['Room', '15 to 25 °C, at least 10 °C below the set temperature']
+      ],
+      envelope: {
+        x: { label: 'Temperature', unit: '°C', min: 0, max: 80, ticks: [0, 20, 40, 60, 80] },
+        y: { label: 'Relative humidity', unit: '% RH', min: 0, max: 100, ticks: [0, 20, 40, 60, 80, 100] },
+        regions: [
+          { x0: 25, x1: 70, y0: 0, y1: 6, label: 'Dry cycle (ECS)', tone: 'ext' },
+          { x0: 25, x1: 70, y0: 30, y1: 95, label: 'Controlled humidity (ECS)', tone: 'main' },
+          { x0: 25, x1: 50, y0: 95, y1: 100, label: 'Salt spray and wet cycle', tone: 'cold' }
+        ],
+        points: [[30, 95], [30, 70], [45, 95], [40, 40], [50, 93], [60, 60], [25, 50], [30, 40], [60, 40], [30, 60], [60, 30]],
+        pointsLabel: 'Held and recorded on a delivered ECS600',
+        note: 'ECS900 offer: controlled humidity 25 to 70 °C at 30 to 95 % RH; salt spray and wet cycle saturated, 95 to 100 % RH. Points from one qualification report.',
+        title: 'What a cyclic chamber can run',
+        explain: [
+          'Left to right is temperature, bottom to top is humidity. Each coloured box is a test the ECS chamber can hold.',
+          'The thin band along the top is salt fog and the wet cycle: saturated air. The big box is controlled humidity, and the grey band at the bottom is the dry cycle, up to 70 °C.',
+          'The dots are the conditions one delivered chamber was set to and held during its qualification.'
+        ]
+      },
+      measured: {
+        title: 'Held, hour after hour',
+        explain: ['Salt spray needs a steady chamber and a steady saturator for days. These are 8-hour stretches from the qualification of a delivered ECS600, and its dry cycle up to 70 °C and back.', 'Solid lines are the chamber as measured. Dashed: the set point in the dry cycle, and the saturator tower (the hot, wet air that carries the fog) in salt spray.'],
+        note: 'Traced from the controller’s trend screens in the ECS600 qualification report, July 2026.',
+        tabs: [
+          { name: 'Dry cycle', runs: [{ label: 'Chamber', pts: [[0,25.7],[10,25.7],[20,25.7],[30,25.3],[40,30.7],[50,37.7],[60,46.0],[70,52.7],[80,58.3],[90,63.0],[100,67.0],[130,69.3],[140,66.0],[150,57.7],[160,51.7],[170,46.3],[180,41.7],[190,37.7],[200,34.3],[210,31.0],[220,28.3],[230,26.0],[240,24.3]] }, { label: 'Set point', loaded: true, pts: [[0,25],[33,25],[33,70],[136,70],[136,25],[240,25]] }] },
+          { name: 'Salt 35 °C', runs: [{ label: 'Saturator tower (set 45 °C)', loaded: true, pts: [[20,44.7],[40,44.7],[60,44.7],[80,46.0],[100,44.7],[120,46.0],[140,46.0],[160,46.0],[200,44.7],[220,46.0],[240,46.0],[260,46.0],[280,46.0],[300,44.7],[340,44.7],[360,46.0],[380,46.0],[400,44.7],[420,46.0],[440,46.0],[460,44.7],[480,44.7]] }, { label: 'Chamber (set 35 °C)', pts: [[0,30.3],[20,36.0],[40,36.3],[60,34.7],[80,36.0],[100,36.0],[120,34.7],[140,36.0],[160,36.0],[180,34.7],[200,36.0],[220,36.0],[240,34.7],[260,36.0],[300,34.3],[320,36.3],[360,34.7],[380,36.3],[400,34.7],[420,36.0],[440,36.3],[460,34.7],[480,36.0]] }] },
+          { name: 'Salt 49 °C', runs: [{ label: 'Saturator tower (set 63 °C)', loaded: true, pts: [[0,63.1],[20,63.1],[40,63.1],[60,63.1],[80,63.1],[100,63.1],[120,63.1],[140,63.1],[160,64.4],[180,63.1],[200,63.1],[220,63.1],[240,63.1],[260,64.4],[280,63.1],[300,63.1],[320,63.1],[340,63.1],[360,63.1],[380,63.1],[400,63.1],[420,63.1],[440,63.1],[460,63.1]] }, { label: 'Chamber (set 49 °C)', pts: [[0,48.7],[20,49.1],[40,47.1],[60,47.7],[80,49.1],[100,47.4],[120,49.1],[140,48.7],[160,48.7],[200,48.1],[220,50.4],[240,48.7],[260,49.1],[280,49.1],[300,48.1],[320,50.4],[340,48.1],[360,50.4],[380,49.1],[400,48.4],[440,48.1],[460,50.4],[480,48.4]] }] }
+        ]
+      },
+      qual: {
+        title: 'Tested before it ships',
+        intro: 'Every salt spray chamber is qualified at the factory before delivery, and the customer gets the report. This is what the report for one cyclic ECS600 covers.',
+        tests: [
+          ['Fog collection, ASTM B117', 'Four collectors, 8 and 16 hours at 35 °C (saturator 45 °C) and at 49 °C (saturator 63 °C)'],
+          ['Salt spray', '16 hours each at 35 °C and 49 °C, to ASTM B117, ISO 9227 and IEC 68-2-11'],
+          ['Dry cycle', '25 → 70 → 25 °C; holds at 25, 40 and 60 °C; a 70 °C step cycle'],
+          ['Humidity', '11 held points, from 25 °C at 50 % to 45 °C at 95 % and 60 °C at 30 % RH'],
+          ['Safety trips', 'Low saturator water, low salt solution, high and low air pressure, chamber, saturator and dry-heater over-temperature, compressor high and low pressure: each one tripped on purpose'],
+          ['Inspection', 'Every part checked against the drawing and bill of materials: sizes, materials, wiring, safety settings']
+        ],
+        facts: [['Fog collected, measured', '1.5 to 1.9 ml/h per collector (the standard asks 1 to 2)'], ['Noise, measured', '69.6 dB(A) at 1 m'], ['Running current', '5.1 A salt spray · 13.7 A humidity · 4.9 A dry cycle'], ['Safety thermostat', '150 °C'], ['Test space', 'FRP, 8 mm walls; floor grid rated 80 kg/m²']],
+        parts: [['Compressor', 'Emerson'], ['Humidity sensor', 'E+E'], ['Pressure switches', 'Danfoss'], ['Switchgear', 'Siemens'], ['Relays', 'Omron'], ['Controller', 'Exor touch HMI'], ['Solution pump', 'Ravel peristaltic']],
+        note: 'From the qualification report of a cyclic ECS600 delivered in July 2026.'
+      },
+      na: ['pull', 'heat', 'uniformity', 'ramp']
     },
     lineup: [{
-      title: 'Salt spray chambers, models', cols: ['Model', 'Power supply', 'Temperature', 'Humidity', 'Interior, W × D × H (mm)'],
+      title: 'Salt spray chambers, models', cols: ['Model', 'Volume', 'Interior, W × D × H (mm)', 'Mounting', 'Loading height', 'Solution tank'],
       rows: [
-        { group: 'EMS series, mini salt spray' },
-        ['EMS-100', '415 V AC, 1 phase, 50/60 Hz', 'Ambient to 50 °C', 'Optional', '600 × 500 × 400'],
-        { group: 'EBS / ECS series' },
-        ['EBS/ECS 300', '415 V AC, 3 phase, 50/60 Hz', 'Ambient to 50 °C', 'Optional', '850 × 550 × 650'],
-        ['EBS/ECS 600', '415 V AC, 3 phase, 50/60 Hz', 'Ambient to 50 °C', 'Optional', '900 × 800 × 850'],
-        ['EBS/ECS 900', '415 V AC, 3 phase, 50/60 Hz', 'Ambient to 50 °C', 'Optional', '1350 × 800 × 850'],
-        ['EBS/ECS 1500', '415 V AC, 3 phase, 50/60 Hz', 'Ambient to 50 °C', 'Optional', '1500 × 1000 × 1000']
+        ['EMS-100', '100 L', '500 × 400 × 500', 'Bench top', '700 mm', '100 L'],
+        ['EBS/ECS 300', '300 L', '900 × 650 × 500', 'Floor', '700 mm', '100 L'],
+        ['EBS/ECS 600', '600 L', '900 × 800 × 850', 'Floor', '800 mm', '100 L'],
+        ['EBS/ECS 900', '900 L', '1350 × 800 × 850', 'Floor', '800 mm', '140 L'],
+        ['EBS/ECS 1400', '1400 L', '1700 × 1200 × 700', 'Floor', '900 mm', '140 L']
       ],
-      notes: ['EBS is the basic chamber; ECS runs cyclic corrosion tests.', 'ECS options: remote refrigeration unit, vertical down-spray header cycle, immersion cycle for dipping components, wall-wash and SO₂ gas dosing, de-humidifier, multi-solution salt spray system, drain treatment unit.', 'Power supply can be customised to the destination country.']
+      notes: ['EBS is the basic salt spray chamber; ECS adds the cyclic tests: wet, controlled humidity, dry and dwell.', 'ECS options: remote refrigeration unit, vertical down-spray header cycle, immersion cycle for dipping components, wall-wash and SO₂ gas dosing, de-humidifier, multi-solution salt spray system, drain treatment unit.', 'Power supply can be customised to the destination country.']
     }],
     build: [{ title: 'Construction', points: ['Corrosion-resistant glass-fibre reinforced enclosure with a sealed viewing window', 'Atomiser tower and brine tank arranged for uniform fog and minimal condensate on specimens', 'Air-saturator, heaters, blower and spray header mounted for easy service'] }]
   },
@@ -630,14 +712,48 @@ export const details: Record<string, Detail> = {
     },
     build: [{ title: 'Construction', points: ['Hermetic scroll or reciprocating compressors', 'Finned-coil condensers with copper tubes and aluminium fins', 'Axial fans with die-cast aluminium blades', 'BPHE evaporators', 'Integrated storage tank with level sensors', 'Pressure switches, gauges and a compressor crankcase heater'] }]
   },
+  // from the ESC-series sheet (SUB ZERO.pdf, company-data/SUBZERO). Outside heights print as 'H 1200 +600mm': the base height plus a
+  // second figure the sheet does not explain (lid or refrigeration section); the drawing uses the base height
   'sub-zero': {
-    tables: [{ title: 'Strip cooling', rows: [['Temperature limits', 'Ambient to −80 °C'], ['Strip passes', '2 or 4'], ['Strip slot dimensions', '50 × 15 mm'], ['Strip slot to slot', '12 mm'], ['Ground to strip pass height', '700 mm'], ['Maximum speed', '70 ft/min'], ['Suitable for', 'Thickness 0.4 mm, width up to 15 mm']] }],
+    studio: {
+      headline: [['Temperature', '−35 to −80', '°C'], ['With LN2', 'Down to −175', '°C'], ['Volume', '150 to 2500', 'L'], ['Cooling', '25 to 300', 'kg/h']],
+      bars: [],
+      models: [
+        { name: 'ESC150-80-T', volume: '150 L', w: 750, d: 450, h: 450, ext: '1100 × 850 × 1200 mm, + 600 mm', load: '5 kW', cooling: 'Water-cooled', noise: '68–72 dB(A)' },
+        { name: 'ESC300-80-T', volume: '300 L', w: 1200, d: 500, h: 500, ext: '1600 × 900 × 1250 mm, + 650 mm', load: '8 kW', cooling: 'Water-cooled', noise: '68–72 dB(A)' },
+        { name: 'ESC600-80-T', volume: '600 L', w: 1200, d: 750, h: 750, ext: '2100 × 1150 × 1150 mm, + 850 mm', load: '16 kW', cooling: 'Water-cooled', noise: '68–72 dB(A)' },
+        { name: 'ESC950-80-T', volume: '950 L', w: 1250, d: 850, h: 900, ext: '2200 × 1250 × 1300 mm, + 950 mm', load: '20 kW', cooling: 'Water-cooled', noise: '68–72 dB(A)' },
+        { name: 'ESC1800-80-F', volume: '1800 L', w: 1150, d: 1300, h: 1250, ext: '1600 × 1900 × 2400 mm, + 1400 mm', load: '20 kW', cooling: 'Water-cooled', noise: '68–72 dB(A)' },
+        { name: 'ESC2500-80-F', volume: '2500 L', w: 1150, d: 1800, h: 1250, ext: '1600 × 2400 × 2400 mm, + 1400 mm', load: '32 kW', cooling: 'Water-cooled', noise: '70–74 dB(A)' }
+      ],
+      perModel: {
+        'ESC150-80-T': [['Cooling capacity', '25 kg/h'], ['Loading height', '1100 mm']],
+        'ESC300-80-T': [['Cooling capacity', '95 kg/h'], ['Loading height', '1150 mm']],
+        'ESC600-80-T': [['Cooling capacity', '125 kg/h'], ['Loading height', '1050 mm']],
+        'ESC950-80-T': [['Cooling capacity', '250 kg/h'], ['Loading height', '1200 mm']],
+        'ESC1800-80-F': [['Cooling capacity', '225 kg/h'], ['Loading height', '1200 mm']],
+        'ESC2500-80-F': [['Cooling capacity', '300 kg/h'], ['Loading height', '1200 mm']]
+      },
+      common: [
+        ['Temperature', '−35 to −80 °C; optional LN2 cooling to −175 °C'], ['Control accuracy', '±0.1 to ±1.2 K'], ['Uniformity', '±0.1 to ±2.2 K'],
+        ['Refrigeration', 'Cascade, with a water-cooled condenser'], ['Insulation', 'High-efficiency PUF'], ['Controller', 'Programmable Eurotherm'],
+        ['Supply', '400–415 V AC ±5 %, 3 phase, 50/60 Hz, 4 wire + E; other voltages to order'], ['Drain', '1″ BSP female, gravity']
+      ],
+      na: ['envelope', 'ramp']
+    },
     lineup: [{
-      title: 'ESC series, models', cols: ['Model', 'Load', 'Temperature'],
-      rows: [['ESC150-80-T', '25 kg/hr', 'Ambient to −80 °C'], ['ESC300-80-T', '95 kg/hr', 'Ambient to −80 °C'], ['ESC600-80-T', '125 kg/hr', 'Ambient to −80 °C'], ['ESC950-80-T', '250 kg/hr', 'Ambient to −80 °C'], ['ESC950-80-F', '250 kg/hr', 'Ambient to −80 °C'], ['ESC1800-80-F', '275 kg/hr', 'Ambient to −80 °C'], ['ESC2500-80-F', '300 kg/hr', 'Ambient to −80 °C']],
-      notes: ['Power supply: 415 V AC, 3 phase, 50/60 Hz, customisable to the destination country.']
+      title: 'ESC series, models', cols: ['Model', 'Volume', 'Interior, W × D × H (mm)', 'Outside, W × D × H (mm)', 'Cooling capacity', 'Connected load'],
+      rows: [
+        ['ESC150-80-T', '150 L', '750 × 450 × 450', '1100 × 850 × 1200 (+ 600)', '25 kg/h', '5 kW'],
+        ['ESC300-80-T', '300 L', '1200 × 500 × 500', '1600 × 900 × 1250 (+ 650)', '95 kg/h', '8 kW'],
+        ['ESC600-80-T', '600 L', '1200 × 750 × 750', '2100 × 1150 × 1150 (+ 850)', '125 kg/h', '16 kW'],
+        ['ESC950-80-T', '950 L', '1250 × 850 × 900', '2200 × 1250 × 1300 (+ 950)', '250 kg/h', '20 kW'],
+        ['ESC1800-80-F', '1800 L', '1150 × 1300 × 1250', '1600 × 1900 × 2400 (+ 1400)', '225 kg/h', '20 kW'],
+        ['ESC2500-80-F', '2500 L', '1150 × 1800 × 1250', '1600 × 2400 × 2400 (+ 1400)', '300 kg/h', '32 kW']
+      ],
+      notes: ['T models are temperature only; F models are the large floor units. Every model: −35 to −80 °C, LN2 option to −175 °C.', 'Outside heights are printed with a second figure (e.g. 1200 + 600 mm); ask for the drawing.', 'Power supply: 400–415 V AC, 3 phase, 50/60 Hz, customisable to the destination country.']
     }],
-    build: [{ title: 'Construction', points: ['Strip-cooled deep freezers for sub-zero treatment of razor blades and automotive parts', 'Solid aluminium block heat exchanger with a circulation coil and brass strips', 'Glycol-based refrigerant system for uniform sub-zero conditioning', 'Two-channel digital set-point PID controllers: strip cooling and chamber set separately'] }]
+    build: [{ title: 'Strip cooling, for razor blades', points: ['Temperature limits: Ambient to −80 °C', 'Strip passes: 2 or 4', 'Strip slot dimensions: 50 × 15 mm', 'Strip slot to slot: 12 mm', 'Ground to strip pass height: 700 mm', 'Maximum speed: 70 ft/min', 'Suitable for: Thickness 0.4 mm, width up to 15 mm'] }, { title: 'Construction', points: ['Strip-cooled deep freezers for sub-zero treatment of razor blades and automotive parts', 'Solid aluminium block heat exchanger with a circulation coil and brass strips', 'Glycol-based refrigerant system for uniform sub-zero conditioning', 'Two-channel digital set-point PID controllers: strip cooling and chamber set separately'] }]
   },
   'ovens-dryers': {
     studio: {
@@ -661,7 +777,54 @@ export const details: Record<string, Detail> = {
     build: [{ title: 'Built for', points: ['Curing, heat processing, ageing and annealing', 'Uniform temperature distribution and process stability', 'Energy efficiency; multiple capacities, customised to the process'] }]
   },
   'e-motor': { tables: [{ title: 'Key figures', rows: [['Motor power', '10 kW to 200 kW'], ['Refrigeration', 'Common water-cooled remote unit'], ['Air delivery', 'Conditioned air through insulated flexible ducts'], ['Set-up', 'Standalone environmental chamber, several test volumes']] }] },
-  'drop-test': { tables: [{ title: 'Key figures', rows: [['Drop height', 'Adjustable, up to 1800 mm'], ['Load capacity', 'Up to 80 kg'], ['Height adjustment', 'Motorised, by gear motor'], ['Test', 'Controlled free fall, quick specimen handling']] }] },
+  // from the drop testing machine technical spec (company-data/DROP)
+  'drop-test': {
+    headline: [['Drop height', 'Up to 2000', 'mm'], ['Tolerance', '± 10', 'mm'], ['Load', '0 – 80', 'kg'], ['Specimen', 'Up to 900 × 500 × 900', 'mm']],
+    tables: [
+      { title: 'The drop', rows: [['Drop height', 'Adjustable, up to 2000 mm'], ['Drop tolerance', '±10 mm'], ['Drops', 'Face, edge and corner'], ['Load', '0 to 80 kg'], ['Largest specimen', '900 × 500 × 900 mm (W × D × H)'], ['Height setting', 'Motorised, by gear motor, with a digital height display']] },
+      { title: 'The machine', rows: [['Drop arms (flange)', 'About 700 × 350 × 10 mm each'], ['Base plate', '1200 × 1400 × 10 mm; SS, painted MS or wood'], ['Safety', 'Fence and photoelectric sensor'], ['Weight', 'About 400 kg'], ['Supply', '380 V, 50 Hz, 5 A']] }
+    ]
+  },
+  // from the two UV technical specifications (company-data/UV): the panel tester and the cabinet chamber
+  uv: {
+    headline: [['Irradiance', '0.3 – 1.77', 'W/m²'], ['Lamps', '8 × 40', 'W'], ['Black panel', 'Up to 80', '°C'], ['Exposure area', '5175', 'cm²']],
+    lineup: [{
+      title: 'UV chambers, the two versions', cols: ['', 'Panel UV tester', 'Cabinet UV chamber'],
+      rows: [
+        ['Samples', '48 panels of 75 × 150 mm, 75° from horizontal', 'Flat on a shelf'],
+        ['Lamp to sample', '50 mm, parallel', 'Adjustable, 40 to 520 mm in 50 mm steps (40–50 mm advised)'],
+        ['Irradiance', '0.3 to 1.75 W/m²', '0.3 to 1.77 W/m²'],
+        ['Interior, W × D × H', 'Not stated', '1080 × 600 × 595 mm'],
+        ['Outside, W × D × H', '1300 × 600 × 1340 mm', '1330 × 720 × 1658 mm'],
+        ['Weight', '161 kg', '298 kg'],
+        ['Supply', '220 V AC, 50 Hz, 11.5 A max (16 A breaker)', '220 V AC, 50 Hz, 11.5 A max (16 A breaker)']
+      ],
+      notes: ['Both: UVA-340 or UVB-313 lamps, 8 × 40 W, 6000 h; exposure area 5175 cm²; light, condensation and spray cycles.', 'Both run in a room at 20 to 30 °C and up to 85 % RH, with ventilation.']
+    }],
+    tables: [
+      { title: 'Light and climate', rows: [['Lamps', 'UVA-340 (sunlight, 295–365 nm) or UVB-313 (harsher, for quick screening)'], ['Irradiance control', 'Closed loop: 4 sensors, one per pair of lamps; corrected as the lamps age'], ['Black panel', 'Room +10 °C to 80 °C; light cycle about 45–80 °C, condensation about 40–60 °C'], ['Condensation', '100 % RH from a heated water tray; dew forms on the cooler samples'], ['Water spray', '0 to 4 L/min, for rain and thermal shock']] },
+      { title: 'Water and site', rows: [['Water', 'pH 6 to 8, below 5 µS/cm, solids below 1 ppm, silica below 0.1 ppm'], ['Use', 'Condensation 7 L a day; spray up to 5 L/min'], ['Drain', 'Pipe over 26 mm, no higher than 100 mm off the floor'], ['Room', '20 to 30 °C, 0 to 85 % RH, ventilated, free of dust']] }
+    ],
+    build: [
+      { title: 'Construction', points: ['SUS304 stainless-steel test space', 'Coated stainless sheet-metal body on lockable PU castors', 'Anodised aluminium sample holders', 'Eight lamps, four on each side'] },
+      { title: 'Control', points: ['Siemens S7-200 PLC with a 7″ touch screen', '6 programs of 10 segments, or a fixed set point; 1 to 9999 h', 'Logs every minute; Excel export by USB; Ethernet TCP/IP', 'Power-failure memory'] },
+      { title: 'Protection', points: ['Low water level, with automatic top-up', 'Independent over-temperature cut-out with a buzzer', 'Leakage and heater overload alarms', 'Irradiance error alarm and calibration prompt'] }
+    ]
+  },
+  // from the SX/6500/H technical specification (company-data/XENON)
+  xenon: {
+    headline: [['Xenon lamp', '6.5', 'kW'], ['Exposure area', '6500', 'cm²'], ['Black panel', '50 – 100', '°C'], ['Humidity', '10 – 95', '% RH']],
+    tables: [
+      { title: 'Light', rows: [['Lamp', '6.5 kW water-cooled long-arc xenon, 2000 h'], ['Filters', 'Borosilicate inner, quartz outer; others to order'], ['Irradiance control', '0.30–0.85 W/m² at 340 nm · 0.5–1.65 W/m² at 420 nm · 30–100 W/m² at 300–400 nm · 300–800 W/m² at 300–800 nm'], ['Samples', '63 to 65 panels of 150 × 70 mm on a rotating drum, 1 to 7 rpm']] },
+      { title: 'Temperature and humidity', rows: [['Light cycle', 'Black panel 50–100 °C, black standard 55–105 °C'], ['Light, IR filter', 'Black panel 35–85 °C, black standard 40–90 °C'], ['Dark cycle', '25–45 °C'], ['With immersion', 'Light 35–55 °C, dark 30–50 °C'], ['Chamber air', 'Light 35–65 °C, dark 25–45 °C'], ['Humidity', 'Light 10–75 % RH; dark or spray 50–95 % RH']] },
+      { title: 'Site', rows: [['Outside, W × D × H', '1000 × 1350 × 1950 mm'], ['Weight', '500 kg'], ['Supply', '380 V, 3 phase 5 wire, 50 Hz, 15 kW, 30 A'], ['Lamp cooling', 'Water-cooled lamp: needs a chiller (offered with the chamber)'], ['Water', 'Deionised, below 0.1 µS, silica below 0.2 ppm; humidity 0.2 L/min, spray 0.21 L/min front and back'], ['Air', '0.4 to 0.7 MPa for humidification'], ['Room', '16 to 30 °C, up to 85 % RH; hot, wet exhaust ducted outside; drain 2 L/min']] }
+    ],
+    build: [
+      { title: 'Construction', points: ['SUS304 stainless-steel test space', 'Corrosion-resistant coated steel body on lockable PU castors', 'Tilted, rotating drum holder with stainless spring clips', 'Fin heaters in SUS304, air heating for even temperature'] },
+      { title: 'Control', points: ['Siemens PLC with a 10″ touch screen', '9 programs of 10 segments, plus 6 preset standard programs; 1 to 99999 h', 'Controls on black panel, black standard or chamber air temperature', 'Logs every minute; Excel export by USB; power-failure memory'] },
+      { title: 'Protection', points: ['Irradiance error and over-temperature alarms', 'Water conductivity too high', 'Cooling water too hot, too little flow, tank low', 'Heater overload; independent over-temperature cut-out'] }
+    ]
+  },
   vacuum: { tables: [{ title: 'Key figures', rows: [['Temperature', '50 °C to 120 °C'], ['Vacuum', 'Down to 1 × 10⁻⁶ Torr'], ['Purpose', 'Reduce material outgassing under controlled heat and ultra-low pressure']] }] },
   // from the EVS leaflet and technical specification; the model figures are in the official table (src/data/vib-specs.json)
   'vibration-shakers': {

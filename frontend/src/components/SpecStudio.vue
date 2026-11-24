@@ -250,7 +250,7 @@ const extraRows = computed(() => Object.entries(props.s.extra ?? {}).map(([k, v]
 .ss-lab text { font-family: var(--font-body); font-size: 16px; fill: #0d2340; }
 .ss-lab text.sm { font-size: 13px; opacity: 0.6; letter-spacing: 0.06em; text-transform: uppercase; }
 .ss-data { display: flex; flex-direction: column; min-width: 0; padding: 24px 28px 24px 26px; border-left: 1px solid rgba(13, 35, 64, 0.12); }
-.ss-data .ss-eye { margin-bottom: 8px; font-family: var(--font-display); font-size: clamp(22px, 2vw, 32px); letter-spacing: -0.045em; text-transform: none; opacity: 1; }
+.ss-data .ss-eye { margin-bottom: 8px; font-family: var(--font-display); font-size: clamp(22px, 2vw, 32px); line-height: 1.1; letter-spacing: -0.045em; text-transform: none; opacity: 1; }
 .ss-rows { margin: 0; }
 .ss-eye2 { display: block; margin-top: 26px; }
 .ss-in { fill: rgba(255, 106, 26, 0.07); stroke: #ff6a1a; stroke-width: 1.4; stroke-dasharray: 5 4; }

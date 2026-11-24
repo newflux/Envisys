@@ -210,11 +210,11 @@ export const products: Product[] = [
   },
   {
     slug: 'chillers', name: 'Industrial Chillers', code: 'ETC', tier: 'catalog', group: 'Climatic & thermal', gallery: 2,
-    tagline: 'Process cooling, from ETC5 to ETC60.',
-    intro: 'Water-cooled industrial chillers for process cooling.',
+    tagline: 'Process cooling, from 2 TR to 50 TR.',
+    intro: 'ETC industrial water chillers cool process water for machines, test chambers and plant, from 2 TR to 50 TR, each with its own DM water tank and air-cooled condensers.',
     features: [],
-    specs: [['Range', 'ETC5 to ETC60']],
-    models: [{ label: 'Models', items: ['ETC5', 'ETC7.5', 'ETC10', 'ETC15', 'ETC20', 'ETC25', 'ETC30', 'ETC40', 'ETC50', 'ETC60'] }],
+    specs: [['Capacity', '2 TR to 50 TR'], ['Water flow', '20 to 500 LPM'], ['DM water tank', '40 to 1000 L'], ['Ambient', '15 to 40 °C'], ['Supply', '415 V AC, 3 phase, 50/60 Hz']],
+    models: [{ label: 'Models', items: ['ETC2', 'ETC3', 'ETC5', 'ETC7.5', 'ETC10', 'ETC15', 'ETC20', 'ETC25', 'ETC30', 'ETC40', 'ETC50'] }],
     keywords: ['chiller', 'cooling', 'water cooled', 'process', 'industrial', 'etc'],
     brochure: B + 'industrial-chillers-brochure.pdf'
   },

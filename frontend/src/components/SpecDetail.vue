@@ -129,5 +129,7 @@ const num = (id: string) => `(${String((props.start ?? 3) + parts.value.indexOf(
   .sd-tables, .sd-build { grid-template-columns: 1fr; }
   .sd-table:first-child { grid-row: auto; }
   .sd-table dl div { grid-template-columns: 1fr; gap: 4px; }
+  /* one line per row; the table swipes sideways instead of wrapping into tall cells */
+  .sd-lineup td, .sd-lineup thead th { white-space: nowrap; }
 }
 </style>

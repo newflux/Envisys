@@ -23,6 +23,9 @@ const org = {
   sameAs: ['https://www.linkedin.com/company/envisystech/', 'https://www.youtube.com/@EnvisysTechnologies', 'https://www.instagram.com/envisys_tech/', 'https://twitter.com/Envisys_Tech'],
 }
 
+// each page's structured data is read alone, so the company is named in full wherever it is the author or publisher
+const orgRef = { '@type': 'Organization', '@id': `${SITE}/#org`, name: BRAND, url: SITE }
+
 interface Page { path: string; title: string; desc: string; crumbs?: [string, string][]; ld?: object[]; body: string; date?: string }
 
 const clip = (s: string, n = 158) => { s = s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); return s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n - 1)) + '…' }
@@ -83,7 +86,7 @@ export function pages(blogDir: string): Page[] {
       path: `/products/${p.slug}`, title: fit(`${p.name} (${p.code}) | Envisys India`, `${p.name} | Envisys India`, `${p.name} | Envisys`), desc: descOf(p.intro, p.tagline, `Designed and built by Envisys in Bengaluru, India.`), crumbs: [['Products', '/products'], [p.name, `/products/${p.slug}`]],
       ld: [
         // ItemPage, not Product: Google treats a Product without a price, rating or review as an invalid item
-        { '@context': 'https://schema.org', '@type': 'ItemPage', name: p.name, description: clip(p.intro, 500), primaryImageOfPage: SITE + img(p, 'hero'), about: { '@type': 'Thing', name: p.name, description: p.tagline }, publisher: { '@id': `${SITE}/#org` }, inLanguage: 'en' },
+        { '@context': 'https://schema.org', '@type': 'ItemPage', name: p.name, description: clip(p.intro, 500), primaryImageOfPage: SITE + img(p, 'hero'), about: { '@type': 'Thing', name: p.name, description: p.tagline }, publisher: orgRef, inLanguage: 'en' },
         { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, ans]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: ans } })) },
       ],
       body: `<h1>${esc(p.name)}</h1>${productBody(p)}`,
@@ -100,7 +103,7 @@ export function pages(blogDir: string): Page[] {
     const date = new Date(b.date).toISOString().slice(0, 10)
     const html = String(b.html).replace(/<(script|style|iframe|form)[\s\S]*?<\/\1>/gi, '')
     list.push({ path: `/blog/${b.slug}`, title: fit(...[`${b.title} | Envisys`, b.title, b.title.split(/[:?]/)[0].trim()].filter((t) => t.length >= 30)), desc: clip(b.excerpt || b.html), crumbs: [['Resources', '/resources'], [b.title, `/blog/${b.slug}`]], date,
-      ld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: b.title, image: SITE + b.img, datePublished: date, author: { '@id': `${SITE}/#org` }, publisher: { '@id': `${SITE}/#org` } }],
+      ld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: b.title, image: SITE + b.img, datePublished: date, dateModified: date, mainEntityOfPage: `${SITE}/blog/${b.slug}`, author: orgRef, publisher: { ...orgRef, logo: { '@type': 'ImageObject', url: org.logo } } }],
       body: `<article><h1>${esc(b.title)}</h1><p><time datetime="${date}">${date}</time></p>${html}</article>` })
   }
   return list

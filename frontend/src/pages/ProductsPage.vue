@@ -308,6 +308,7 @@ let lines: HTMLElement[] = []
 function splitWords(el: HTMLElement) {
   const words: HTMLElement[] = []
   const nodes = [...el.childNodes]
+  if (!/^H[1-6]$/.test(el.tagName)) el.setAttribute('role', 'img') // headings take a label as they are; plain elements need the role
   el.setAttribute('aria-label', el.textContent ?? '')
   el.textContent = ''
   for (const n of nodes) {

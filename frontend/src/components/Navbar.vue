@@ -98,7 +98,7 @@
               @mouseenter="onItemEnter(5)"
             >
               <a class="Nav_link__Vx_8M" href="/in-stock">
-                <i class="nav-live" aria-label="Live"></i>
+                <i class="nav-live" role="img" aria-label="Live"></i>
                 <span class="Nav_label__EHdHO">
                   <div class="line-mask"><div class="line">in stock</div></div>
                 </span>
@@ -270,7 +270,8 @@
             <a 
               class="CompanySubmenuItem_submenuItem__irMc_" 
               :class="{ 'is-hovered-white': hoveredSubIndex === 2 }"
-              href="/contact"
+              href="mailto:enquiry@envisystech.com"
+              @click.prevent="$emit('build-click')"
               @mouseenter="hoveredSubIndex = 2"
               @mouseleave="hoveredSubIndex = null"
             >

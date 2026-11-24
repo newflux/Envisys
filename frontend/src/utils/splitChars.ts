@@ -10,6 +10,9 @@ export function splitChars(selector: string, root: ParentNode = document): void 
     if (el.dataset.split) return
     el.dataset.split = '1'
     const text = el.textContent ?? ''
+    // screen readers read the label once instead of letter by letter. Headings take a label as they are; a span or div needs
+    // role="img" to carry one. The text stays in the page once (a hidden copy would read twice to search engines).
+    if (!/^H[1-6]$/.test(el.tagName)) el.setAttribute('role', 'img')
     el.setAttribute('aria-label', text)
     el.textContent = ''
     for (const word of text.split(/(\s+)/)) {

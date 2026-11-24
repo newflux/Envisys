@@ -71,7 +71,8 @@ const S: [string, string, string, string][] = [
 const slugOf = (f: string) => f.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 export const standards: Standard[] = S.map(([family, title, what, body]) => ({ family, slug: slugOf(family), title, what, body }))
 export const standardBySlug = (s: string) => standards.find((x) => x.slug === s)
-export const standardUrl = (entry: string) => `/standards/${slugOf(stdFamily(entry))}`
+/** The page for this standard, or undefined when the site has no page for its family (then it is shown, not linked). */
+export const standardUrl = (entry: string) => { const s = slugOf(stdFamily(entry)); return standardBySlug(s) ? `/standards/${s}` : undefined }
 /** The chambers that run this standard, and the parts of it each one names. */
 export const chambersFor = (family: string): { p: Product; parts: string[] }[] =>
   products.flatMap((p) => { const parts = (p.standards ?? []).filter((s) => stdFamily(s) === family); return parts.length ? [{ p, parts }] : [] })

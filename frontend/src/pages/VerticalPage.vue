@@ -45,7 +45,7 @@
 
         <!-- testing: the tests, and the accreditation -->
         <div v-else-if="v.id === 'testing'" class="vp-tests">
-          <div class="vp-seal rv" aria-label="NABL accredited">
+          <div class="vp-seal rv" role="img" aria-label="NABL accredited">
             <svg viewBox="0 0 200 200"><defs><path id="vp-c" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0" /></defs><text><textPath href="#vp-c">NABL ACCREDITED · VISTARA LAB · PEENYA · </textPath></text></svg>
             <b>NABL</b>
           </div>

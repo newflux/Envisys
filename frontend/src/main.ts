@@ -15,7 +15,14 @@ const pages: Record<string, () => Promise<typeof import('./App.vue')>> = {
   '/standards': () => import('./pages/StandardsPage.vue')
 }
 // Microsoft Clarity (heatmaps, scroll depth, recordings): live site only, so local testing never shows up in the data
-if (import.meta.env.PROD && location.hostname !== 'localhost') Clarity.init('zdlb48i7f7')
+// It starts on the visitor's first scroll, tap, key or mouse move, so it stays off the page-load path (its script and cookies
+// arrived during load before). shortcut: sessions with no interaction at all go unrecorded; its cookies are switched off in the
+// Clarity dashboard (Settings, Setup, Cookies), not here.
+if (import.meta.env.PROD && location.hostname !== 'localhost') {
+  const ev = ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart', 'scroll'] as const
+  const start = () => { ev.forEach((e) => removeEventListener(e, start)); Clarity.init('zdlb48i7f7') }
+  ev.forEach((e) => addEventListener(e, start, { passive: true, once: true }))
+}
 
 // Big photos decoded on the scroll path froze scrolling for 150-350 ms as each came into view; async decoding lets the frame go
 // out first and the picture follow a frame later. Set on every <img> the pages add.

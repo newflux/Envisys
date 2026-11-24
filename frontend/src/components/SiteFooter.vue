@@ -27,7 +27,7 @@
       </nav>
     </div>
 
-    <div class="fn-mark" ref="markRef" aria-label="Envisys">
+    <div class="fn-mark" ref="markRef" role="img" aria-label="Envisys">
       <span class="fn-mark-line" aria-hidden="true">ENVISYS</span>
       <span class="fn-mark-heat" aria-hidden="true">ENVISYS</span>
     </div>
@@ -36,8 +36,7 @@
       <span>&copy; 2026 Envisys Technologies &middot; ISO 9001 &middot; 14001 &middot; 45001 &middot; CE</span>
       <span class="fn-probe" :class="{ on: probe !== null }">Probe <b :style="{ color: probeColor }">{{ probeText }}</b></span>
       <div class="fn-base-r">
-        <a class="fn-a" href="/terms">Terms</a>
-        <a class="fn-a" href="/privacy">Privacy</a>
+        <!-- Terms and Privacy come back once the company supplies the text (no such pages exist yet, here or on the old site) -->
         <span class="fn-social">
           <a v-for="sc in socials" :key="sc.n" :href="sc.href" target="_blank" rel="noopener" :aria-label="sc.n">
             <svg viewBox="0 0 24 24" v-html="sc.icon"></svg>

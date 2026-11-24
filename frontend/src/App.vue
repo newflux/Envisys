@@ -17,7 +17,7 @@
 
     <!-- The chamber's spec card: opens on the right when a chamber is clicked, so the chamber itself stays in view on the left -->
     <div class="info-block" ref="textPanelRef" @pointerenter="isPointerInPanel = true" @pointerleave="isPointerInPanel = false">
-      <div class="info-close-btn" @click="closePanel" data-cursor="" aria-label="Close">
+      <div class="info-close-btn" @click="closePanel" @keydown.enter="closePanel" data-cursor="" role="button" tabindex="0" aria-label="Close">
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1L13 13M1 13L13 1" stroke="currentColor" stroke-width="1.5"/></svg>
       </div>
       <div class="info-index"><i></i>{{ activeChamberData.index }} <span>/ 03 · {{ activeChamberData.subtitle }}</span></div>

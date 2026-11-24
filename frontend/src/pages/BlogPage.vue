@@ -74,7 +74,7 @@ const more = computed(() => {
 .bp-body :deep(ol > li)::before { counter-increment: n; content: counter(n); position: absolute; left: 0; top: 0.1em; font-family: 'Geist Mono', monospace; font-size: 14px; color: #c94e0b; }
 .bp-body :deep(strong) { font-weight: 600; color: #0d2340; }
 .bp-body :deep(a) { color: #c94e0b; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.bp-body :deep(img) { display: block; max-width: 100%; max-height: 80vh; height: auto; margin: 5vh auto; border-radius: 16px; box-shadow: 0 24px 50px -28px rgba(7, 20, 39, 0.45); }
+.bp-body :deep(img) { display: block; max-width: 100%; max-height: 80vh; height: auto; object-fit: contain; margin: 5vh auto; border-radius: 16px; box-shadow: 0 24px 50px -28px rgba(7, 20, 39, 0.45); }
 .bp-body :deep(table) { width: 100%; margin: 4vh 0; border-collapse: collapse; font-size: 15.5px; display: block; overflow-x: auto; border-radius: 14px; background: rgba(255, 255, 255, 0.55); }
 .bp-body :deep(th), .bp-body :deep(td) { padding: 12px 16px; border-bottom: 1px solid rgba(13, 35, 64, 0.1); text-align: left; vertical-align: top; }
 .bp-body :deep(th) { font-weight: 600; background: rgba(13, 35, 64, 0.05); }

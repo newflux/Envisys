@@ -26,7 +26,7 @@ const org = {
 // each page's structured data is read alone, so the company is named in full wherever it is the author or publisher
 const orgRef = { '@type': 'Organization', '@id': `${SITE}/#org`, name: BRAND, url: SITE }
 
-interface Page { path: string; title: string; desc: string; crumbs?: [string, string][]; ld?: object[]; body: string; date?: string }
+interface Page { path: string; title: string; desc: string; crumbs?: [string, string][]; ld?: object[]; body: string; date?: string; hero?: string }
 
 const clip = (s: string, n = 158) => { s = s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); return s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n - 1)) + '…' }
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -89,7 +89,7 @@ export function pages(blogDir: string): Page[] {
         { '@context': 'https://schema.org', '@type': 'ItemPage', name: p.name, description: clip(p.intro, 500), primaryImageOfPage: SITE + img(p, 'hero'), about: { '@type': 'Thing', name: p.name, description: p.tagline }, publisher: orgRef, inLanguage: 'en' },
         { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, ans]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: ans } })) },
       ],
-      body: `<h1>${esc(p.name)}</h1>${productBody(p)}`,
+      body: `<h1>${esc(p.name)}</h1>${productBody(p)}`, hero: img(p, 'hero'),
     })
   }
   for (const s of standards) {
@@ -102,7 +102,7 @@ export function pages(blogDir: string): Page[] {
   for (const b of posts) {
     const date = new Date(b.date).toISOString().slice(0, 10)
     const html = String(b.html).replace(/<(script|style|iframe|form)[\s\S]*?<\/\1>/gi, '')
-    list.push({ path: `/blog/${b.slug}`, title: fit(...[`${b.title} | Envisys`, b.title, b.title.split(/[:?]/)[0].trim()].filter((t) => t.length >= 30)), desc: clip(b.excerpt || b.html), crumbs: [['Resources', '/resources'], [b.title, `/blog/${b.slug}`]], date,
+    list.push({ hero: b.img, path: `/blog/${b.slug}`, title: fit(...[`${b.title} | Envisys`, b.title, b.title.split(/[:?]/)[0].trim()].filter((t) => t.length >= 30)), desc: clip(b.excerpt || b.html), crumbs: [['Resources', '/resources'], [b.title, `/blog/${b.slug}`]], date,
       ld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: b.title, image: SITE + b.img, datePublished: date, dateModified: date, mainEntityOfPage: `${SITE}/blog/${b.slug}`, author: orgRef, publisher: { ...orgRef, logo: { '@type': 'ImageObject', url: org.logo } } }],
       body: `<article><h1>${esc(b.title)}</h1><p><time datetime="${date}">${date}</time></p>${html}</article>` })
   }
@@ -113,6 +113,8 @@ export function pages(blogDir: string): Page[] {
 const nav = `<header><p>${a('/', BRAND)}</p><nav aria-label="Site">${ul([['Products', '/products'], ['Test standards', '/standards'], ['Ways to work with us', '/verticals'], ['Industries', '/industries'], ['In stock', '/in-stock'], ['Resources', '/resources'], ['About', '/about']].map(([t, h]) => a(h, t)))}</nav></header>`
 const foot = `<footer><p><strong>${BRAND} Pvt Ltd</strong>, ${ADDRESS.street}, ${ADDRESS.city} ${ADDRESS.zip}, India. Phone ${a(`tel:${PHONE.replace(/\s/g, '')}`, PHONE)} · ${a(`mailto:${EMAIL}`, EMAIL)}</p><nav aria-label="All products">${ul(products.map((p) => a(`/products/${p.slug}`, p.name)))}</nav></footer>`
 const crumbNav = (c?: [string, string][]) => (c ? `<nav aria-label="Breadcrumb"><ol>${[['Home', '/'], ...c].map(([t, h]) => `<li>${a(h, t)}</li>`).join('')}</ol></nav>` : '')
+// prefetch an internal page when the visitor hovers its link (not prerender: the 3D pages should not start drawing unseen)
+const SPECULATION = `<script type="speculationrules">${JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/*\\.*' } }] }, eagerness: 'moderate' }] })}</script>`
 const STYLE = `<style>#app>.seo{max-width:900px;margin:0 auto;padding:120px 24px 80px;font:17px/1.6 system-ui,sans-serif;color:#0d2340;opacity:0;animation:seo-in .3s 2.5s forwards}#app>.seo a{color:#c94e0b}#app>.seo h1{font-size:2.2em;line-height:1.15}#app>.seo img{max-width:100%;height:auto}#app>.seo ul,#app>.seo ol{padding-left:1.2em}@keyframes seo-in{to{opacity:1}}</style>`
 
 /** The page: its head (title, description, canonical, share tags, structured data) and its content, swapped into the built index.html. */
@@ -130,7 +132,9 @@ export function headFor(html: string, p: Page, opts: { noindex?: boolean } = {})
   set(/<noscript>[\s\S]*?<\/noscript>/, '<noscript><style>#app>.seo{opacity:1!important;animation:none!important}</style></noscript>')
   set(/<div id="app"><\/div>/, `<div id="app"><div class="seo">${nav}${crumbNav(p.crumbs)}<main>${p.body}</main>${foot}</div></div>`)
   const head = opts.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">\n${ld.map((o) => `<script type="application/ld+json" data-seo>${ldJson(o)}</script>`).join('\n')}`
-  return html.replace('</head>', () => `${head}\n${STYLE}\n</head>`)
+  // the page's main photo starts downloading with the HTML, before the app asks for it
+  const hero = p.hero ? `<link rel="preload" as="image" href="${p.hero}" fetchpriority="high">\n` : ''
+  return html.replace('</head>', () => `${hero}${head}\n${STYLE}\n${SPECULATION}\n</head>`)
 }
 
 export const seoPlugin = {

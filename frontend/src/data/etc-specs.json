@@ -1,0 +1,465 @@
+{
+ "2 to 10 TR": {
+  "all": {
+   "models": [
+    "ETC2",
+    "ETC3",
+    "ETC5",
+    "ETC7.5",
+    "ETC10"
+   ],
+   "hmodels": [],
+   "sections": [
+    [
+     "General",
+     [
+      [
+       "Cooling capacity",
+       [
+        "2 TR",
+        "3 TR",
+        "5 TR",
+        "7.5 TR",
+        "10 TR"
+       ]
+      ],
+      [
+       "External dimensions (W × D × H)",
+       [
+        "700 × 650 × 1300 mm (approx.)",
+        "800 × 800 × 1400 mm (approx.)",
+        "900 × 900 × 1500 mm (approx.)",
+        "950 × 1300 × 1430 mm (approx.)",
+        "1000 × 1400 × 1550 mm (approx.)"
+       ]
+      ],
+      [
+       "Total weight",
+       [
+        "140 kg (approx.)",
+        "180 kg (approx.)",
+        "250 kg (approx.)",
+        "350 kg (approx.)",
+        "550 kg (approx.)"
+       ]
+      ],
+      [
+       "Condensers",
+       [
+        "1",
+        "1",
+        "1",
+        "2",
+        "2"
+       ]
+      ],
+      [
+       "Condenser fan air flow",
+       [
+        "3,000 CFM",
+        "4,500 CFM",
+        "7,500 CFM",
+        "11,250 CFM",
+        "15,000 CFM"
+       ]
+      ],
+      [
+       "Max noise",
+       [
+        "75–78 dB(A) at 1 m",
+        "73–76 dB(A) at 1 m",
+        "73–76 dB(A) at 1 m",
+        "75–78 dB(A) at 1 m",
+        "75–78 dB(A) at 1 m"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Water",
+     [
+      [
+       "Water flow",
+       [
+        "20 LPM at 3–4 bar",
+        "30 LPM at 3–4 bar",
+        "50 LPM at 3–4 bar",
+        "75 LPM at 3–4 bar",
+        "100 LPM at 3–4 bar"
+       ]
+      ],
+      [
+       "DM water tank",
+       [
+        "40 L per fill",
+        "60 L per fill",
+        "100 L per fill",
+        "150 L per fill",
+        "200 L per fill"
+       ]
+      ],
+      [
+       "Water in / out connection",
+       [
+        "1″",
+        "1″",
+        "1″",
+        "1″",
+        "1¼″"
+       ]
+      ],
+      [
+       "Drain",
+       [
+        "½″ BSP female",
+        "½″ BSP female",
+        "½″ BSP female",
+        "¾″ BSP female",
+        "¾″ BSP female"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Heat",
+     [
+      [
+       "Max heat rejected",
+       [
+        "6,600 kcal/h",
+        "9,900 kcal/h",
+        "16,500 kcal/h",
+        "24,750 kcal/h",
+        "33,000 kcal/h"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Electrical",
+     [
+      [
+       "Power supply",
+       [
+        "415 V AC, 3 phase, 50/60 Hz, 3 wire + E",
+        "415 V AC, 3 phase, 50/60 Hz, 3 wire + E",
+        "415 V AC, 3 phase, 50/60 Hz, 3 wire + E",
+        "415 V AC, 3 phase, 50/60 Hz, 3 wire + E",
+        "415 V AC, 3 phase, 50/60 Hz, 3 wire + E"
+       ]
+      ],
+      [
+       "Connected load",
+       [
+        "4.0 kW (max)",
+        "6.0 kW (max)",
+        "7.2 kW (max)",
+        "12.4 kW (max)",
+        "14 kW (max)"
+       ]
+      ],
+      [
+       "Max running current",
+       [
+        "8.3 A",
+        "10.6 A",
+        "13.5 A",
+        "23.9 A",
+        "25.4 A"
+       ]
+      ],
+      [
+       "Main switch",
+       [
+        "16 A",
+        "25 A",
+        "25 A",
+        "32 A",
+        "32 A"
+       ]
+      ],
+      [
+       "Mains cable",
+       [
+        "1.5 mm², 4 core",
+        "1.5 mm², 4 core",
+        "1.5 mm², 4 core",
+        "4 mm², 4 core",
+        "4 mm², 4 core"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Site",
+     [
+      [
+       "Clear space around",
+       [
+        "1.0 m",
+        "1.0 m",
+        "1.0 m",
+        "1.0 m",
+        "1.0 m"
+       ]
+      ],
+      [
+       "Ambient",
+       [
+        "15–40 °C, 10–90 % RH",
+        "15–40 °C, 10–90 % RH",
+        "15–40 °C, 10–90 % RH",
+        "15–40 °C, 10–90 % RH",
+        "15–40 °C, 10–90 % RH"
+       ]
+      ]
+     ]
+    ]
+   ],
+   "notes": [
+    "From the Envisys ETC installation-requirement sheets. Sizes and weights are approximate."
+   ]
+  }
+ },
+ "15 to 50 TR": {
+  "all": {
+   "models": [
+    "ETC15",
+    "ETC20",
+    "ETC25",
+    "ETC30",
+    "ETC40",
+    "ETC50"
+   ],
+   "hmodels": [],
+   "sections": [
+    [
+     "General",
+     [
+      [
+       "Cooling capacity",
+       [
+        "15 TR",
+        "20 TR",
+        "25 TR",
+        "30 TR",
+        "40 TR",
+        "50 TR"
+       ]
+      ],
+      [
+       "External dimensions (W × D × H)",
+       [
+        "1300 × 1300 × 1700 mm (approx.)",
+        "1500 × 1500 × 2100 mm (approx.)",
+        "1500 × 1500 × 2100 mm (approx.)",
+        "2700 × 1300 × 1700 mm (approx.)",
+        "3200 × 1800 × 2200 mm (approx.)",
+        "3700 × 1600 × 2000 mm (approx.)"
+       ]
+      ],
+      [
+       "Total weight",
+       [
+        "650 kg (approx.)",
+        "750 kg (approx.)",
+        "880 kg (approx.)",
+        "960 kg (approx.)",
+        "1100 kg (approx.)",
+        "1250 kg (approx.)"
+       ]
+      ],
+      [
+       "Condensers",
+       [
+        "4",
+        "4",
+        "4",
+        "6",
+        "8",
+        "10"
+       ]
+      ],
+      [
+       "Condenser fan air flow",
+       [
+        "22,500 CFM",
+        "30,000 CFM",
+        "37,500 CFM",
+        "45,000 CFM",
+        "60,000 CFM",
+        "75,000 CFM"
+       ]
+      ],
+      [
+       "Max noise",
+       [
+        "75–78 dB(A) at 1 m",
+        "75–78 dB(A) at 1 m",
+        "76–80 dB(A) at 1 m",
+        "76–80 dB(A) at 1 m",
+        "80–84 dB(A) at 1 m",
+        "80–84 dB(A) at 1 m"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Water",
+     [
+      [
+       "Water flow",
+       [
+        "150 LPM at 3–4 bar",
+        "200 LPM at 3–4 bar",
+        "250 LPM at 3–4 bar",
+        "300 LPM at 3–4 bar",
+        "400 LPM at 3–4 bar",
+        "500 LPM at 3–4 bar"
+       ]
+      ],
+      [
+       "DM water tank",
+       [
+        "300 L per fill",
+        "400 L per fill",
+        "500 L per fill",
+        "600 L per fill",
+        "800 L per fill",
+        "1000 L per fill"
+       ]
+      ],
+      [
+       "Water in / out connection",
+       [
+        "1½″",
+        "2″",
+        "2″",
+        "2″",
+        "2½″",
+        "2½″"
+       ]
+      ],
+      [
+       "Drain",
+       [
+        "¾″ BSP female",
+        "¾″ BSP female",
+        "¾″ BSP female",
+        "1″ BSP female",
+        "1″ BSP female",
+        "1″ BSP female"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Heat",
+     [
+      [
+       "Max heat rejected",
+       [
+        "49,500 kcal/h",
+        "66,000 kcal/h",
+        "82,500 kcal/h",
+        "99,000 kcal/h",
+        "132,000 kcal/h",
+        "165,000 kcal/h"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Electrical",
+     [
+      [
+       "Power supply",
+       [
+        "415 V AC, 3 phase, 50/60 Hz, 3 wire + E",
+        "415 V AC, 3 phase, 50/60 Hz, 3 wire + E",
+        "415 V AC, 3 phase, 50/60 Hz, 3 wire + E",
+        "415 V AC, 3 phase, 50/60 Hz, 3 wire + E",
+        "415 V AC, 3 phase, 50/60 Hz, 3 wire + E",
+        "415 V AC, 3 phase, 50/60 Hz, 3 wire + E"
+       ]
+      ],
+      [
+       "Connected load",
+       [
+        "20.2 kW (max)",
+        "23.8 kW (max)",
+        "27.7 kW (max)",
+        "35.6 kW (max)",
+        "41 kW (max)",
+        "50.1 kW (max)"
+       ]
+      ],
+      [
+       "Max running current",
+       [
+        "35 A",
+        "41.5 A",
+        "51.4 A",
+        "67 A",
+        "93 A",
+        "116 A"
+       ]
+      ],
+      [
+       "Main switch",
+       [
+        "63 A",
+        "63 A",
+        "63 A",
+        "100 A",
+        "125 A",
+        "150 A"
+       ]
+      ],
+      [
+       "Mains cable",
+       [
+        "10 mm², 4 core",
+        "10 mm², 4 core",
+        "16 mm², 4 core",
+        "25 mm², 4 core",
+        "35 mm², 4 core",
+        "50 mm², 4 core"
+       ]
+      ]
+     ]
+    ],
+    [
+     "Site",
+     [
+      [
+       "Clear space around",
+       [
+        "1.5 m",
+        "1.5 m",
+        "1.5 m",
+        "1.5 m",
+        "1.5 m",
+        "1.5 m"
+       ]
+      ],
+      [
+       "Ambient",
+       [
+        "15–40 °C, 10–90 % RH",
+        "15–40 °C, 10–90 % RH",
+        "15–40 °C, 10–90 % RH",
+        "15–40 °C, 10–90 % RH",
+        "15–40 °C, 10–90 % RH",
+        "15–40 °C, 10–90 % RH"
+       ]
+      ]
+     ]
+    ]
+   ],
+   "notes": [
+    "From the Envisys ETC installation-requirement sheets. Sizes and weights are approximate."
+   ]
+  }
+ }
+}

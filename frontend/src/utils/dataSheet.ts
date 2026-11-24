@@ -18,7 +18,7 @@ export function openDataSheet(o: { series: string; s?: Studio; m?: StudioModel; 
   const rows: [string, string][] = !s || !m ? [] : [
     ['Model', m.name],
     [`${s.space ?? 'Interior'}, W × D × H`, `${m.w} × ${m.d} × ${m.h} mm`],
-    ['Nominal volume', m.volume],
+    [s.rating ?? 'Nominal volume', m.volume],
     ...s.common.filter(([l]) => !s.perModel?.[m.name]?.some((r) => r[0] === l)),
     ...(s.perModel?.[m.name] ?? []),
     ...PER_MODEL.map((p) => [p.label, m[p.key] ?? 'On request'] as [string, string]),

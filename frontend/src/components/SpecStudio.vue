@@ -41,8 +41,8 @@
             <rect class="ss-in" :x="ix" :y="it" :width="iw" :height="ih" />
             <rect class="ss-in" :x="isx" :y="it" :width="isw" :height="ih" />
           </template>
-          <line v-for="n in 2" :key="'f' + n" class="ss-shelf" :x1="ix + 5" :x2="ix + iw - 5" :y1="it + (ih * n) / 3" :y2="it + (ih * n) / 3" />
-          <line v-for="n in 2" :key="'s' + n" class="ss-shelf" :x1="isx + 5" :x2="isx + isw - 5" :y1="it + (ih * n) / 3" :y2="it + (ih * n) / 3" />
+          <line v-for="n in (s.rating ? 0 : 2)" :key="'f' + n" class="ss-shelf" :x1="ix + 5" :x2="ix + iw - 5" :y1="it + (ih * n) / 3" :y2="it + (ih * n) / 3" />
+          <line v-for="n in (s.rating ? 0 : 2)" :key="'s' + n" class="ss-shelf" :x1="isx + 5" :x2="isx + isw - 5" :y1="it + (ih * n) / 3" :y2="it + (ih * n) / 3" />
           <g v-if="person" :transform="`translate(${px} ${BASE}) scale(${K})`" class="ss-person">
             <circle cx="0" cy="-1640" r="112" /><rect x="-205" y="-1510" width="410" height="640" rx="130" /><rect x="-315" y="-1480" width="95" height="540" rx="47" /><rect x="220" y="-1480" width="95" height="540" rx="47" />
             <rect x="-175" y="-890" width="150" height="890" rx="40" /><rect x="25" y="-890" width="150" height="890" rx="40" />
@@ -66,8 +66,9 @@
         <span class="ss-eye">{{ model.name }}</span>
         <dl class="ss-rows">
           <div><dt>{{ spaceName }}, W × D × H</dt><dd>{{ model.w }} × {{ model.d }} × {{ model.h }} mm</dd></div>
-          <div><dt>Nominal volume</dt><dd>{{ model.volume }}</dd></div>
+          <div><dt>{{ s.rating ?? 'Nominal volume' }}</dt><dd>{{ model.volume }}</dd></div>
           <div v-for="r in PER_MODEL.filter((x) => model[x.key])" :key="r.key"><dt>{{ r.label }}</dt><dd>{{ model[r.key] }}</dd></div>
+          <div v-for="r in s.perModel?.[model.name] ?? []" :key="r[0]"><dt>{{ r[0] }}</dt><dd>{{ r[1] }}</dd></div>
         </dl>
         <span class="ss-eye ss-eye2">Every {{ series }} model</span>
         <dl class="ss-rows">
@@ -153,7 +154,7 @@ const sheet = () => openDataSheet({ series: props.series, s: props.s, m: model.v
 
 // the table view: the brochure's own tables, or, for a series without one, the models themselves
 const tables = computed<Lineup[]>(() => props.lineup ?? [{
-  title: `${props.series}, models`, cols: ['Model', 'Volume', `${spaceName.value}, W × D × H (mm)`],
+  title: `${props.series}, models`, cols: ['Model', props.s.rating ?? 'Volume', `${spaceName.value}, W × D × H (mm)`],
   rows: props.s.models.map((m) => [m.name, m.volume, `${m.w} × ${m.d} × ${m.h}`])
 }])
 

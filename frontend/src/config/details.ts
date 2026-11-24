@@ -30,6 +30,7 @@ export interface Studio {
   models: StudioModel[]
   common: [string, string][]                                         // true for every model
   space?: string                                                     // what the interior is called ('Interior' by default, e.g. 'Basket' )
+  rating?: string                                                    // for a machine, not a chamber (chillers): what `volume` holds ('Capacity'); the drawing is then the machine, without shelves
   na?: string[]                                                      // data that does not apply to this series (ids from NEEDS), so it is never asked for
   curves?: (Chart & { id: 'pull' | 'heat' | 'uniformity' | 'envelope' | 'ramp' })[]
   extra?: Partial<Record<'door' | 'shelves' | 'ports' | 'utilities' | 'floor' | 'clearance' | 'ambient' | 'heat', string>>
@@ -589,42 +590,44 @@ export const details: Record<string, Detail> = {
     }],
     build: [{ title: 'Safety built in', points: ['Reinforced environmental enclosure', 'Integrated CO₂ fire-suppression system', 'Automatic air-exchange system', 'Mechanical door locking and a fire-extinguisher interface', 'Pressure-relief port; gas-based fire detection and alarm', 'Status indication and a dedicated temperature safety controller, to contain thermal runaway'] }]
   },
-  // from the ETC 2TR–50TR installation-requirement sheets (company-data/ETC/specs)
+  // from the ETC 2TR–50TR installation-requirement sheets (company-data/ETC/specs); the full figures are in src/data/etc-specs.json (tools/etc_sheet.py)
   chillers: {
-    headline: [['Capacity', '2 – 50', 'TR'], ['Water flow', '20 – 500', 'LPM'], ['DM water tank', '40 – 1000', 'L'], ['Ambient', '15 – 40', '°C']],
-    lineup: [{
-      title: 'ETC series, models', cols: ['Model', 'Water flow at 3–4 bar', 'DM water tank', 'Heat rejected', 'Connected load', 'Outside, W × D × H (mm)', 'Weight'],
-      rows: [
-        ['ETC2', '20 LPM', '40 L', '6,600 kcal/h', '4.0 kW', '700 × 650 × 1300', '140 kg'],
-        ['ETC3', '30 LPM', '60 L', '9,900 kcal/h', '6.0 kW', '800 × 800 × 1400', '180 kg'],
-        ['ETC5', '50 LPM', '100 L', '16,500 kcal/h', '7.2 kW', '900 × 900 × 1500', '250 kg'],
-        ['ETC7.5', '75 LPM', '150 L', '24,750 kcal/h', '12.4 kW', '950 × 1300 × 1430', '350 kg'],
-        ['ETC10', '100 LPM', '200 L', '33,000 kcal/h', '14 kW', '1000 × 1400 × 1550', '550 kg'],
-        ['ETC15', '150 LPM', '300 L', '49,500 kcal/h', '20.2 kW', '1300 × 1300 × 1700', '650 kg'],
-        ['ETC20', '200 LPM', '400 L', '66,000 kcal/h', '23.8 kW', '1500 × 1500 × 2100', '750 kg'],
-        ['ETC25', '250 LPM', '500 L', '82,500 kcal/h', '27.7 kW', '1500 × 1500 × 2100', '880 kg'],
-        ['ETC30', '300 LPM', '600 L', '99,000 kcal/h', '35.6 kW', '2700 × 1300 × 1700', '960 kg'],
-        ['ETC40', '400 LPM', '800 L', '132,000 kcal/h', '41 kW', '3200 × 1800 × 2200', '1100 kg'],
-        ['ETC50', '500 LPM', '1000 L', '165,000 kcal/h', '50.1 kW', '3700 × 1600 × 2000', '1250 kg']
+    studio: {
+      headline: [['Capacity', '2 – 50', 'TR'], ['Water flow', '20 – 500', 'LPM'], ['DM water tank', '40 – 1000', 'L'], ['Ambient', 'Up to 40', '°C']],
+      bars: [],
+      models: [
+        { name: 'ETC2', volume: '2 TR', w: 700, d: 650, h: 1300, weight: '140 kg (approx.)', load: '4.0 kW (max)', noise: '75–78 dB(A) at 1 m' },
+        { name: 'ETC3', volume: '3 TR', w: 800, d: 800, h: 1400, weight: '180 kg (approx.)', load: '6.0 kW (max)', noise: '73–76 dB(A) at 1 m' },
+        { name: 'ETC5', volume: '5 TR', w: 900, d: 900, h: 1500, weight: '250 kg (approx.)', load: '7.2 kW (max)', noise: '73–76 dB(A) at 1 m' },
+        { name: 'ETC7.5', volume: '7.5 TR', w: 950, d: 1300, h: 1430, weight: '350 kg (approx.)', load: '12.4 kW (max)', noise: '75–78 dB(A) at 1 m' },
+        { name: 'ETC10', volume: '10 TR', w: 1000, d: 1400, h: 1550, weight: '550 kg (approx.)', load: '14 kW (max)', noise: '75–78 dB(A) at 1 m' },
+        { name: 'ETC15', volume: '15 TR', w: 1300, d: 1300, h: 1700, weight: '650 kg (approx.)', load: '20.2 kW (max)', noise: '75–78 dB(A) at 1 m' },
+        { name: 'ETC20', volume: '20 TR', w: 1500, d: 1500, h: 2100, weight: '750 kg (approx.)', load: '23.8 kW (max)', noise: '75–78 dB(A) at 1 m' },
+        { name: 'ETC25', volume: '25 TR', w: 1500, d: 1500, h: 2100, weight: '880 kg (approx.)', load: '27.7 kW (max)', noise: '76–80 dB(A) at 1 m' },
+        { name: 'ETC30', volume: '30 TR', w: 2700, d: 1300, h: 1700, weight: '960 kg (approx.)', load: '35.6 kW (max)', noise: '76–80 dB(A) at 1 m' },
+        { name: 'ETC40', volume: '40 TR', w: 3200, d: 1800, h: 2200, weight: '1100 kg (approx.)', load: '41 kW (max)', noise: '80–84 dB(A) at 1 m' },
+        { name: 'ETC50', volume: '50 TR', w: 3700, d: 1600, h: 2000, weight: '1250 kg (approx.)', load: '50.1 kW (max)', noise: '80–84 dB(A) at 1 m' }
       ],
-      notes: ['Every model: 415 V AC, 3 phase, 50/60 Hz, 3 wire + E; ambient 15–40 °C and 10–90 % RH.', 'Sizes and weights are approximate.']
-    }, {
-      title: 'Installation', cols: ['Model', 'Running current', 'Main switch', 'Mains cable', 'Water in/out', 'Drain (BSP female)', 'Condensers', 'Condenser air flow', 'Noise at 1 m', 'Clear space around'],
-      rows: [
-        ['ETC2', '8.3 A', '16 A', '1.5 mm², 4 core', '1″', '½″', '1', '3,000 CFM', '75–78 dB(A)', '1.0 m'],
-        ['ETC3', '10.6 A', '25 A', '1.5 mm², 4 core', '1″', '½″', '1', '4,500 CFM', '73–76 dB(A)', '1.0 m'],
-        ['ETC5', '13.5 A', '25 A', '1.5 mm², 4 core', '1″', '½″', '1', '7,500 CFM', '73–76 dB(A)', '1.0 m'],
-        ['ETC7.5', '23.9 A', '32 A', '4 mm², 4 core', '1″', '¾″', '2', '11,250 CFM', '75–78 dB(A)', '1.0 m'],
-        ['ETC10', '25.4 A', '32 A', '4 mm², 4 core', '1¼″', '¾″', '2', '15,000 CFM', '75–78 dB(A)', '1.0 m'],
-        ['ETC15', '35 A', '63 A', '10 mm², 4 core', '1½″', '¾″', '4', '22,500 CFM', '75–78 dB(A)', '1.5 m'],
-        ['ETC20', '41.5 A', '63 A', '10 mm², 4 core', '2″', '¾″', '4', '30,000 CFM', '75–78 dB(A)', '1.5 m'],
-        // the sheet says 375000 CFM, a typo for 37,500 (every other model is 1,500 CFM per TR)
-        ['ETC25', '51.4 A', '63 A', '16 mm², 4 core', '2″', '¾″', '4', '37,500 CFM', '76–80 dB(A)', '1.5 m'],
-        ['ETC30', '67 A', '100 A', '25 mm², 4 core', '2″', '1″', '6', '45,000 CFM', '76–80 dB(A)', '1.5 m'],
-        ['ETC40', '93 A', '125 A', '35 mm², 4 core', '2½″', '1″', '8', '60,000 CFM', '80–84 dB(A)', '1.5 m'],
-        ['ETC50', '116 A', '150 A', '50 mm², 4 core', '2½″', '1″', '10', '75,000 CFM', '80–84 dB(A)', '1.5 m']
-      ]
-    }],
+      perModel: {
+        'ETC2': [['Water flow', '20 LPM at 3–4 bar'], ['DM water tank', '40 L per fill'], ['Heat rejected', '6,600 kcal/h'], ['Water in / out', '1″'], ['Clear space around', '1.0 m']],
+        'ETC3': [['Water flow', '30 LPM at 3–4 bar'], ['DM water tank', '60 L per fill'], ['Heat rejected', '9,900 kcal/h'], ['Water in / out', '1″'], ['Clear space around', '1.0 m']],
+        'ETC5': [['Water flow', '50 LPM at 3–4 bar'], ['DM water tank', '100 L per fill'], ['Heat rejected', '16,500 kcal/h'], ['Water in / out', '1″'], ['Clear space around', '1.0 m']],
+        'ETC7.5': [['Water flow', '75 LPM at 3–4 bar'], ['DM water tank', '150 L per fill'], ['Heat rejected', '24,750 kcal/h'], ['Water in / out', '1″'], ['Clear space around', '1.0 m']],
+        'ETC10': [['Water flow', '100 LPM at 3–4 bar'], ['DM water tank', '200 L per fill'], ['Heat rejected', '33,000 kcal/h'], ['Water in / out', '1¼″'], ['Clear space around', '1.0 m']],
+        'ETC15': [['Water flow', '150 LPM at 3–4 bar'], ['DM water tank', '300 L per fill'], ['Heat rejected', '49,500 kcal/h'], ['Water in / out', '1½″'], ['Clear space around', '1.5 m']],
+        'ETC20': [['Water flow', '200 LPM at 3–4 bar'], ['DM water tank', '400 L per fill'], ['Heat rejected', '66,000 kcal/h'], ['Water in / out', '2″'], ['Clear space around', '1.5 m']],
+        'ETC25': [['Water flow', '250 LPM at 3–4 bar'], ['DM water tank', '500 L per fill'], ['Heat rejected', '82,500 kcal/h'], ['Water in / out', '2″'], ['Clear space around', '1.5 m']],
+        'ETC30': [['Water flow', '300 LPM at 3–4 bar'], ['DM water tank', '600 L per fill'], ['Heat rejected', '99,000 kcal/h'], ['Water in / out', '2″'], ['Clear space around', '1.5 m']],
+        'ETC40': [['Water flow', '400 LPM at 3–4 bar'], ['DM water tank', '800 L per fill'], ['Heat rejected', '132,000 kcal/h'], ['Water in / out', '2½″'], ['Clear space around', '1.5 m']],
+        'ETC50': [['Water flow', '500 LPM at 3–4 bar'], ['DM water tank', '1000 L per fill'], ['Heat rejected', '165,000 kcal/h'], ['Water in / out', '2½″'], ['Clear space around', '1.5 m']]
+      },
+      common: [
+        ['Supply', '415 V AC, 3 phase, 50/60 Hz, 3 wire + E'], ['Water', 'DM water, delivered at 3–4 bar'],
+        ['Condensers', 'Air-cooled, 1 to 10 by model'], ['Ambient', '15–40 °C, 10–90 % RH'], ['Sizes and weights', 'Approximate']
+      ],
+      space: 'Outside size',
+      rating: 'Capacity'
+    },
     build: [{ title: 'Construction', points: ['Hermetic scroll or reciprocating compressors', 'Finned-coil condensers with copper tubes and aluminium fins', 'Axial fans with die-cast aluminium blades', 'BPHE evaporators', 'Integrated storage tank with level sensors', 'Pressure switches, gauges and a compressor crankcase heater'] }]
   },
   'sub-zero': {

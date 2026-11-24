@@ -61,7 +61,7 @@ import { openDataSheet } from '../utils/dataSheet'
 import { modelShots } from '../config/products'
 
 type Sheet = { models: string[]; hmodels: string[]; sections: [string, [string, string[]][]][]; notes: string[] }
-const props = defineProps<{ src: 'et' | 'em' | 'vib' | 'etfs'; series: string; brochure?: string; num: string }>()
+const props = defineProps<{ src: 'et' | 'em' | 'vib' | 'etfs' | 'etc'; series: string; brochure?: string; num: string }>()
 const data = ref<Record<string, Record<string, Sheet>> | null>(null)
 // each series loads only its own sheets
 const SRC = {
@@ -69,6 +69,7 @@ const SRC = {
   em: { file: () => import('../data/em-specs.json'), axis: 'Format', unit: '', tag: 'Official data sheet', source: 'the Envisys EM-series model sheet', img: '/p/mini/hero.webp' },
   vib: { file: () => import('../data/vib-specs.json'), axis: 'Force range', unit: '', tag: 'Official technical specification', source: 'the Envisys electrodynamic vibration shaker technical specification', img: '/p/vibration-shakers/hero.webp' },
   etfs: { file: () => import('../data/etfs-specs.json'), axis: 'Condenser', unit: '', tag: 'Official technical offer · V1 revision 2', source: 'the Envisys ETFS V1 technical offer, revision 2', img: '/p/temperature-forcing/hero.webp' },
+  etc: { file: () => import('../data/etc-specs.json'), axis: 'Capacity', unit: '', tag: 'Official installation sheets', source: 'the Envisys ETC installation-requirement sheets', img: '/p/chillers/hero.webp' },
 }
 const cfg = SRC[props.src]
 const axis = cfg.axis
@@ -92,6 +93,8 @@ function meaning(c: string) {
   if (v) return `${+v[1]} kN sine force · ${v[2]} mm armature · ${v[3] ? 'water' : 'air'}-cooled`
   const f = c.match(/^ETFS(\d+)$/)
   if (f) return `${f[1]} W cooling at 0 °C · +50 to −40 °C at the chip`
+  const ch = c.match(/^ETC([\d.]+)$/) // ETC7.5 -> "7.5 TR cooling · 75 LPM of water"
+  if (ch) return `${ch[1]} TR cooling · ${+ch[1] * 10} LPM of water`
   const m = c.match(/^E([TM])(\d+)-(\d+)([TH])(?:-(\d+)K)?(-D)?$/)
   if (!m) return ''
   const tail = m[1] === 'T' ? `${m[5] ?? 3} °C/min` : m[6] ? 'bench top' : 'floor model'
@@ -100,7 +103,7 @@ function meaning(c: string) {
 // humidity rows only belong to the H models
 const HUM = /humidity|water/i
 // key figures first; "show all" opens every section of the sheet
-const KEY = /^(Working Volume|Temperature Range|Control accuracy|Temperature Uniformity|Temperature (Heating|Cooling) Rate|Live load|Relative Humidity Range|Interior|Exterior|Chamber weight|Total weight|Connected Load|Condenser|Max Noise|Armature|Sine force|Random force|Shock force|Acceleration|Velocity|Displacement|Useful frequency|Moving element|Internal load|Amplifier power|Shaker body|Shaker dimensions|Cooling power|Thermal head|External dimensions|Net weight|Temperature transition|Maximum power)/i
+const KEY = /^(Working Volume|Temperature Range|Control accuracy|Temperature Uniformity|Temperature (Heating|Cooling) Rate|Live load|Relative Humidity Range|Interior|Exterior|Chamber weight|Total weight|Connected Load|Condenser|Max Noise|Armature|Sine force|Random force|Shock force|Acceleration|Velocity|Displacement|Useful frequency|Moving element|Internal load|Amplifier power|Shaker body|Shaker dimensions|Cooling power|Thermal head|External dimensions|Net weight|Temperature transition|Maximum power|Cooling capacity|Water flow|DM water tank|Max heat rejected)/i
 const forKind = computed(() => (cur.value?.sections ?? []).map(([t, rows]) => [t, isH.value || !(props.src === 'et' || props.src === 'em') ? rows : rows.filter(([l]) => !HUM.test(t + ' ' + l))] as [string, [string, string[]][]]))
 const shown = computed(() => forKind.value.map(([t, rows]) => [t, all.value ? rows : rows.filter(([l]) => KEY.test(l))] as [string, [string, string[]][]]).filter(([, r]) => r.length))
 const total = computed(() => forKind.value.reduce((a, [, r]) => a + r.length, 0))

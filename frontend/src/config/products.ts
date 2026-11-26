@@ -109,14 +109,14 @@ export const products: Product[] = [
     brochure: B + 'environmental-test-chambers-brochure.pdf'
   },
   {
-    hud: [['Temperature', '−65 – 180', '°C'], ['Humidity', '10 – 95', '% RH'], ['Volume', '10k – 22k', 'L'], ['Models', '6', '']],
+    hud: [['Temperature', '−65 – 180', '°C'], ['Humidity', '20 – 95', '% RH'], ['Volume', '8 – 36', 'm³'], ['Models', '9', '']],
     slug: 'walk-in', name: 'Walk-in Environmental', code: 'EWS', tier: 'main', group: 'Climatic & thermal', gallery: 2,
     tagline: 'Climates you walk into.',
-    intro: 'EWS-Series walk-in chambers are built to order for large specimens. Mono-block rooms serve high-temperature work; pre-fabricated panel rooms serve low and medium temperatures.',
+    intro: 'Walk-in environmental chambers for vehicles, large assemblies and full racks of product: the EWS single-block rooms from 8 to 27 m³, factory built, and the EWM pre-fabricated panel rooms, assembled on site to the size you need. −35 or −65 °C up to 180 °C, with humidity from 20 to 95 % RH on the H models.',
     features: ['Water- or air-cooled refrigeration with hermetic or semi-hermetic compressors', 'Integrated or remote refrigeration compartments and control panel', 'Colour touch programmer with RS-232, RS-485, USB and Ethernet', 'Height-adjustable specimen racks and cable ports', 'Built-in web server for remote monitoring', 'Optional remote control console'],
-    specs: [['Volume', '10,000 to 22,000 L'], ['Temperature', '−35 / −65 °C to 180 °C'], ['Relative humidity', '10% to 95%']],
-    models: [{ label: 'Models', items: ['EWS10K', 'EWS12K', 'EWS14K', 'EWS16K', 'EWS18K', 'EWS22K'] }, { label: 'Variants', items: ['35T / 65T (temperature)', '35H / 65H (temperature and humidity)'] }],
-    keywords: ['walk in', 'walkin', 'walk-in', 'room', 'large', 'vehicle', 'big', 'ews', 'custom'],
+    specs: [['Volume', '8 to 27 m³ (EWS); larger as EWM panel rooms'], ['Temperature', '−35 / −65 °C to 180 °C'], ['Humidity', '20 to 95 % RH'], ['Heating', '3 K/min']],
+    models: [{ label: 'EWS single block', items: ['EWS8K', 'EWS10K', 'EWS12K', 'EWS14K', 'EWS16K', 'EWS18K', 'EWS22K', 'EWS27K'] }, { label: 'EWM panel rooms', items: ['EWM36K'] }, { label: 'Variants', items: ['35T / 65T (temperature)', '35H / 65H (temperature and humidity)'] }],
+    keywords: ['walk in', 'walkin', 'walk-in', 'room', 'large', 'vehicle', 'big', 'ews', 'ewm', 'drive in', 'panel', 'custom'],
     brochure: B + 'walkin-environmental-chambers-brochure.pdf'
   },
 
@@ -142,12 +142,12 @@ export const products: Product[] = [
     brochure: B + 'vibration-chambers-brochure.pdf'
   },
   {
-    slug: 'rain', name: 'Rain Chambers', code: 'IPX', tier: 'catalog', group: 'Ingress, corrosion & light', gallery: 2,
+    slug: 'rain', name: 'Rain Chambers', code: 'ER', tier: 'catalog', group: 'Ingress, corrosion & light', gallery: 5,
     tagline: 'Water, from drip to jet.',
-    intro: 'Rain spray chambers test a product’s waterproofing by imitating rain, spray and dripping, for ingress-protection (IP) ratings and for the physical deterioration water causes. Walk-in and drive-in facilities and room conversions are available.',
-    features: ['Industrial walk-in and drive-in rain facilities', 'Liquid-ingress protection test chambers', 'Room conversion into rain chambers'],
-    specs: [['IP coverage', 'IPX1 up to IPX9K']],
-    models: [{ label: 'Ranges', items: ['IPX1–IPX2', 'IPX3–IPX4', 'IPX5–IPX6', 'IPX7–IPX8', 'IPX9K'] }],
+    intro: 'ER-series rain chambers test how well a product keeps water out, for IP ratings from IPX1 drip to IPX9K: dripping, spraying, jets, immersion and 85 °C water at 100 bar. Stainless-steel chambers from 1000 to 3700 litres, rigs built into your own room, and immersion tanks to 30 m, to IEC 60529, ISO 20653, JIS D 0203 and JSS 55555.',
+    features: ['Every IP water test from IPX1 to IPX9K, in one chamber or as separate rigs', 'Single-sheet SS 304 chambers, water-tight door with a wiped view window', 'Variable-speed turntable, height adjustable, up to 30 kg', 'IPX9K: 85 °C water at 100 bar from four angles', 'Immersion tanks to 30 m simulated depth, up to 250 kg', '7″ touch-screen programmer with remote monitoring'],
+    specs: [['IP coverage', 'IPX1 to IPX9K'], ['Chambers', '1000 to 3700 L'], ['IPX9K', '85 °C, 100 bar'], ['Immersion', '0.5 to 30 m']],
+    models: [{ label: 'Chambers', items: ['ERC1000-X1-X4', 'ERC3000-X1-X4', 'ERC3700-X1-X6', 'ERC1000-9K', 'ERC1000-JIS', 'ERC1000-JSS'] }, { label: 'Room-level rigs', items: ['ERR-X1-X2', 'ERR-X3-X4', 'ERR-X5-X6', 'ERR-9K'] }, { label: 'Immersion tanks', items: ['ER500-IPX7/8', 'ER1000-IPX7/8', 'ER1500-IPX7/8'] }],
     keywords: ['rain', 'water', 'ip rating', 'ipx', 'ingress', 'spray', 'drip', 'jet', 'waterproof', 'splash', 'ip67', 'ip69'],
     brochure: B + 'rain-chambers-brochure.pdf'
   },
@@ -375,7 +375,8 @@ const extras: Record<string, Pick<Product, 'standards' | 'uses' | 'options' | 'f
   },
   rain: {
     uses: ['Automotive lamps, connectors and ECUs', 'Outdoor electronics and enclosures', 'Electrical fittings and luminaires'],
-    standards: ['IEC 60529 (IPX1 to IPX8)', 'ISO 20653 (IPX9K)', 'DIN 40050-9']
+    standards: ['IEC 60529 (IPX1 to IPX8)', 'ISO 20653 (IPX9K)', 'DIN 40050-9', 'JIS D 0203 (automotive water resistance)', 'JSS 55555 (drive-in rain)'],
+    options: ['IPX4K and IPX6K jets', 'Hand-held shower', 'Extra oscillating tubes with their own turntables', 'Motorised davit, metal basket and ladder for immersion tanks']
   },
   'vibration-shakers': {
     uses: ['Automotive electronics, ECUs and sensors (resonance dwell, fatigue)', 'Aerospace and defence qualification: avionics, satellite subsystems', 'PCB assemblies and connectors to MIL-STD-810', 'EV batteries and parts under transport vibration', 'Medical devices and consumer products: durability and transport simulation'],
@@ -404,8 +405,11 @@ for (const p of products) Object.assign(p, extras[p.slug])
 
 /** The family a standard belongs to, for the filter: 'IEC 60068-2-14 (cold)' gives 'IEC 60068', 'MIL-STD-810 Method 503' gives 'MIL-STD-810'. */
 export const stdFamily = (s: string) => {
-  const [a, b = ''] = s.split(' ')
-  return /\d/.test(a) ? a : `${a} ${/^\d/.test(b) ? b.split('-')[0] : b}`
+  // the words up to the first one with a number: 'JIS D 0203 (…)' gives 'JIS D 0203', 'ASTM D4587' stays whole
+  const t = s.split(' '), i = t.findIndex((x) => /\d/.test(x))
+  if (i < 0) return s
+  if (i === 0) return t[0].replace(/(\d)[A-Z]$/, '$1') // a revision letter is not a new standard: 'MIL-STD-202G' gives 'MIL-STD-202'
+  return [...t.slice(0, i), /^\d/.test(t[i]) ? t[i].split('-')[0] : t[i]].join(' ')
 }
 export const stdFamilies = [...new Set(products.flatMap((p) => (p.standards ?? []).map(stdFamily)))].sort()
 
@@ -413,12 +417,12 @@ export const stdFamilies = [...new Set(products.flatMap((p) => (p.standards ?? [
 export function faqFor(p: Product): [string, string][] {
   const f: [string, string][] = [...(p.faq ?? [])]
   const temp = p.specs.find(([k]) => /temperature/i.test(k))
-  if (temp) f.push([`What temperature range does the ${p.name} cover?`, `${temp[1]}. The exact range depends on the model and variant; the technical data and data sheet give it model by model.`])
+  if (temp) f.push([`What temperature range does the ${p.name} cover?`, `${temp[1]}. The exact range depends on the model and variant; the specification on this page gives it model by model, and we confirm it for your test.`])
   if (p.standards?.length) f.push(['Which test standards can it run?', `It is built for tests such as ${p.standards.slice(0, 4).join(', ')}${p.standards.length > 4 ? ' and more' : ''}. Tell us your standard and clause and we will confirm the set-up.`])
   f.push(['Can it be built to a different size or specification?', 'Yes. Standard models come from the express factory; custom sizes, ranges and fixtures are built to your specification by the design team.'])
   f.push(['Can I rent one, or have my product tested instead of buying?', 'Yes. Chambers are available on rent for short tests, and Vistara, our NABL-accredited lab in Peenya, Bengaluru, can run the test for you.'])
   f.push(['Who services and calibrates it after the sale?', 'Envisys does, with engineers across India: calibration, AMCs, refurbishment, and buy-back when it is time to replace it.'])
-  f.push(['How quickly can it be delivered?', 'Standard models are kept in stock and shipped fast, across India and abroad. Ask us for the lead time on the model you need.'])
+  f.push(['How quickly can it be delivered?', 'It depends on the model. Some standard models are kept in stock in Bengaluru and ship quickly; larger and custom chambers are built to order. Ask us for the lead time on the model you need.'])
   return f
 }
 
@@ -427,7 +431,7 @@ export const catalogue = products.filter((p) => p.tier === 'catalog')
 export const groups: Group[] = ['Climatic & thermal', 'Shock, altitude & vacuum', 'Vibration & mechanical', 'Ingress, corrosion & light', 'Energy & mobility']
 export const bySlug = (s: string) => products.find((p) => p.slug === s)
 // the few gallery pictures that are real scenes (not cut-outs): shown as photographs in a rounded frame, the rest stand free
-export const scenePhotos = new Set(['/p/uv/g2.webp', '/p/salt-spray/g6.webp', '/p/mini/g5.webp', '/p/mini/g6.webp', '/p/et/g5.webp', '/p/et/g6.webp', '/p/eta/g3.webp', '/p/rain/g1.webp', '/p/temperature-forcing/g2.webp', '/p/temperature-forcing/g3.webp'])
+export const scenePhotos = new Set(['/p/rain/g5.webp', '/p/uv/g2.webp', '/p/salt-spray/g6.webp', '/p/mini/g5.webp', '/p/mini/g6.webp', '/p/et/g5.webp', '/p/et/g6.webp', '/p/eta/g3.webp', '/p/rain/g1.webp', '/p/temperature-forcing/g2.webp', '/p/temperature-forcing/g3.webp'])
 export const img = (p: Product, f: 'hero' | 'lines' | `g${number}`) => `/p/${p.slug}/${f}.webp`
 
 // the 3D model for each main chamber (phones load the `_m.glb` cut), dressed in Blender (tools/step_to_obj.py + tools/dress_step.py) and Draco-compressed.

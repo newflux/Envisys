@@ -367,54 +367,87 @@ export const details: Record<string, Detail> = {
       { title: 'Air and control', points: ['12 to 18-inch circulation fans, 450 to 1,200 CFM by model', '10-inch colour touch-screen controller with Ethernet, RS-485 and RS-232', 'Independent over- and under-temperature cut-outs and a safety thermostat', 'Square-tube SS 304 trays on 6 to 12 slots'] }
     ]
   },
+  // from the EWS series sheet (EWS-SERIES.pdf) and the EWS12K-65H-W and EWM36K-60T-P technical offers (company-data/WALKIN)
   'walk-in': {
     studio: {
-      headline: [["Temperature", "−65 to 150", "°C"], ["Humidity", "20 to 95", "% RH"], ["Volume", "10,000 to 22,000", "L"], ["Ramp rate", "2 to 5", "°C/min"]],
+      headline: [['Temperature', '−65 to 180', '°C'], ['Humidity', '20 to 95', '% RH'], ['Volume', '8 to 36', 'm³'], ['Heating', '3', 'K/min']],
       bars: [
-        {"label": "Temperature", "unit": "°C", "min": -80, "max": 200, "from": -35, "to": 150, "ticks": [-80, -40, 0, 40, 80, 120, 160, 200], "ext": [-65, -35], "note": "Low end −35 or −65 °C, high end 90 or 150 °C, by variant."},
-        {"label": "Humidity", "unit": "% RH", "min": 0, "max": 100, "from": 20, "to": 95, "ticks": [0, 20, 40, 60, 80, 100], "note": "Controlled humidity on the H variants."}
+        { label: 'Temperature', unit: '°C', min: -80, max: 200, from: -35, to: 180, ticks: [-80, -40, 0, 40, 80, 120, 160, 200], ext: [-65, -35], note: 'Low end −35 °C (35 models) or −65 °C (65 models), up to 180 °C.' },
+        { label: 'Humidity', unit: '% RH', min: 0, max: 100, from: 20, to: 95, ticks: [0, 20, 40, 60, 80, 100], note: 'Controlled humidity on the H models, between 20 and 80 °C.' }
       ],
       models: [
-        { name: "EWS10K", volume: "10,000 L", w: 2200, d: 2200, h: 2000 },
-        { name: "EWS12K", volume: "12,000 L", w: 2200, d: 2200, h: 2400 },
-        { name: "EWS14K", volume: "14,000 L", w: 2200, d: 3100, h: 2000 },
-        { name: "EWS16K", volume: "16,000 L", w: 2200, d: 3100, h: 2400 },
-        { name: "EWS18K", volume: "18,000 L", w: 2200, d: 4100, h: 2000 },
-        { name: "EWS22K", volume: "22,000 L", w: 2200, d: 4100, h: 2400 }
+        { name: 'EWS8K', volume: '8,000 L', w: 2000, d: 2000, h: 2000, ext: '2360 × 4300 × 2600 mm', load: '30 / 38 kW (temperature / humidity models)', cooling: 'Water-cooled; chilled water 100–150 LPM at 3–4 bar, 18–22 °C', noise: '68–72 dB(A)' },
+        { name: 'EWS10K', volume: '10,000 L', w: 2200, d: 2200, h: 2000, ext: '2500 × 4100 × 2400 mm', load: '36 / 52 kW (temperature / humidity models)', cooling: 'Water-cooled; chilled water 150–200 LPM at 3–5 bar, 18–22 °C', noise: '68–72 dB(A)' },
+        { name: 'EWS12K', volume: '12,000 L', w: 2200, d: 2200, h: 2400, ext: '2500 × 4100 × 2800 mm', load: '40 / 55 kW (temperature / humidity models)', cooling: 'Water-cooled; chilled water 150–200 LPM at 4–5 bar, 18–22 °C', noise: '68–72 dB(A)' },
+        { name: 'EWS14K', volume: '14,000 L', w: 2200, d: 3100, h: 2000, ext: '2500 × 5000 × 2400 mm', load: '42 / 58 kW (temperature / humidity models)', cooling: 'Water-cooled; chilled water 150–250 LPM at 4–5 bar, 18–22 °C', noise: '68–72 dB(A)' },
+        { name: 'EWS16K', volume: '16,000 L', w: 2200, d: 3100, h: 2400, ext: '2500 × 5000 × 2800 mm', load: '48 / 70 kW (temperature / humidity models)', cooling: 'Water-cooled; chilled water 150–250 LPM at 4–5 bar, 18–22 °C', noise: '68–72 dB(A)' },
+        { name: 'EWS18K', volume: '18,000 L', w: 2200, d: 4100, h: 2000, ext: '2500 × 6000 × 2400 mm', load: '51 / 73 kW (temperature / humidity models)', cooling: 'Water-cooled; chilled water 200–250 LPM at 4–5 bar, 18–22 °C', noise: '68–72 dB(A)' },
+        { name: 'EWS22K', volume: '22,000 L', w: 2200, d: 4100, h: 2400, ext: '2500 × 6000 × 2800 mm', load: '57 / 76 kW (temperature / humidity models)', cooling: 'Water-cooled; chilled water 200–400 LPM at 4–5 bar, 18–22 °C', noise: '70–74 dB(A)' },
+        { name: 'EWS27K', volume: '27,000 L', w: 3000, d: 3000, h: 3000, ext: '3300 × 4900 × 3400 mm', load: '67 / 89 kW (temperature / humidity models)', cooling: 'Water-cooled; chilled water 250–500 LPM at 4–5 bar, 18–22 °C', noise: '70–74 dB(A)' },
+        { name: 'EWM36K', volume: '36,000 L', w: 3000, d: 4000, h: 3000, ext: '3300 × 4850 × 3650 mm', noise: '75–82 dB(A) at 1 m', cooling: 'Water-cooled, remote refrigeration compartment (700 × 1700 × 2000 mm) up to 10 m away' }
       ],
+      perModel: {
+        EWS8K: [['Heating / cooling', '3 / 2.5 K per min'], ['Live load', '3,000 W at 0 °C'], ['Heat to the room', '13,000 BTU/h'], ['Humidity water', 'Up to 24 L a day']],
+        EWS10K: [['Heating / cooling', '3 / 2.5 K per min'], ['Live load', '5,000 W at 0 °C'], ['Heat to the room', '18,000 BTU/h'], ['Humidity water', 'Up to 24 L a day']],
+        EWS12K: [['Heating / cooling', '3 / 2.5 K per min'], ['Live load', '5,000 W at 0 °C'], ['Heat to the room', '18,000 BTU/h'], ['Humidity water', 'Up to 24 L a day']],
+        EWS14K: [['Heating / cooling', '3 / 2.5 K per min'], ['Live load', '5,000 W at 0 °C'], ['Heat to the room', '18,000 BTU/h'], ['Humidity water', 'Up to 28 L a day']],
+        EWS16K: [['Heating / cooling', '3 / 2.2 K per min'], ['Live load', '8,000 W at 0 °C'], ['Heat to the room', '18,000 BTU/h'], ['Humidity water', 'Up to 28 L a day']],
+        EWS18K: [['Heating / cooling', '3 / 2.5 K per min'], ['Live load', '8,000 W at 0 °C'], ['Heat to the room', '26,000 BTU/h'], ['Humidity water', 'Up to 32 L a day']],
+        EWS22K: [['Heating / cooling', '3 / 2.0 K per min'], ['Live load', '8,000 W at 0 °C'], ['Heat to the room', '26,000 BTU/h'], ['Humidity water', 'Up to 36 L a day']],
+        EWS27K: [['Heating / cooling', '3 / 2.0 K per min'], ['Live load', '10,000 W at 0 °C'], ['Heat to the room', '31,000 BTU/h'], ['Humidity water', 'Up to 36 L a day']],
+        EWM36K: [['Build', 'Pre-fabricated PUF panels (EWM series), SS interior, chequered-plate floor'], ['Temperature', '−60 to +80 °C (this build)'], ['Heating / cooling', '3 K per min, +85 to −40 °C, empty'], ['Live load', '40 kW at 0 °C']]
+      },
       envelope: {
         x: { label: 'Temperature', unit: '°C', min: -80, max: 200, ticks: [-80, -40, 0, 40, 80, 120, 160, 200] },
         y: { label: 'Relative humidity', unit: '% RH', min: 0, max: 100, ticks: [0, 20, 40, 60, 80, 100] },
         regions: [
           { x0: -65, x1: -35, y0: 0, y1: 6, label: '65T / 65H', tone: 'cold' },
-          { x0: -35, x1: 150, y0: 0, y1: 6, label: 'Temperature range', tone: 'ext' },
+          { x0: -35, x1: 180, y0: 0, y1: 6, label: 'Temperature range', tone: 'ext' },
           // humidity outlines from the Envisys EWS humidity chart (TH Model), corners read on its 10-unit grid
           { x0: 20, x1: 85, y0: 20, y1: 97, label: 'Humidity control (H variants)', tone: 'main', poly: [[85, 20], [85, 93], [80, 97], [20, 97], [20, 50], [30, 40], [70, 20]] },
           { x0: 20, x1: 85, y0: 10, y1: 50, label: 'Drier, with the dehumidifier option', tone: 'opt', poly: [[80, 10], [85, 20], [70, 20], [30, 40], [20, 50], [20, 20], [50, 10]] }
         ],
-        note: 'Humidity outlines from the Envisys EWS humidity chart; temperature from the walk-in brochure, −35 / −65 to 90 / 150 °C.',
+        note: 'Humidity outlines from the Envisys EWS humidity chart; temperature from the EWS series sheet, −35 / −65 to 180 °C.',
         title: 'Where it can take your product',
         explain: [
           'Left to right is temperature, bottom to top is humidity. Every coloured area is a climate the room can hold.',
-          'The grey band: dry heat or cold, from −35 °C up to 150 °C. The blue end reaches −65 °C on the 65T and 65H rooms.',
+          'The grey band: dry heat or cold, from −35 °C up to 180 °C. The blue end reaches −65 °C on the 65T and 65H rooms.',
           'The orange shape is humid air on the H rooms: up to 97 % humidity between 20 °C and 85 °C. The dashed area is drier air, with the dehumidifier option.'
         ]
       },
-      common: [["Temperature", "−35 / −65 to 90 / 150 °C"], ["Humidity", "20 to 95 % RH (H variants)"], ["Ramp rate", "2 or 5 °C per minute"], ["Supply", "415 V AC, 3 phase, 50/60 Hz, changed to suit the destination country"]]
+      common: [
+        ['Temperature', '−35 / −65 to 180 °C'], ['Deviation in time', '±0.1 to ±1.2 K'], ['Uniformity in space', '±0.1 to ±2.5 K'],
+        ['Humidity', '20 to 95 % RH between 20 and 80 °C, held within ±1 to ±5 % RH (H models)'],
+        ['Refrigeration', 'Single-stage or cascade, semi-hermetic compressors, water-cooled; R-449A / R-23'], ['Dehumidification', 'Refrigeration-based, with dew-point control'],
+        ['Controller', '10″ colour multi-touch, 50 programs of 49 segments, Ethernet, USB, RS-232/485, VNC remote, PDF reports'],
+        ['Supply', '400–415 V AC ±5 %, 3 phase, 50/60 Hz, 4 wire + E; other voltages to order'], ['Water', 'Demineralised or RO water, 0.5 to 2 kg/cm², for humidity'],
+        ['Drain and vent', '1″ BSP gravity drain; 50 mm pressure breather'], ['Room', '15 to 35 °C, 10 to 90 % RH, no condensation; 500–600 mm clear on three sides']
+      ],
+      space: 'Interior'
     },
     lineup: [{
-      title: 'EWS series, models', cols: ['Model', 'Temperature', 'Humidity', 'Interior, W × D × H (mm)'],
+      title: 'Walk-in chambers, models', cols: ['Model', 'Volume', 'Interior, W × D × H (mm)', 'Outside, W × D × H (mm)', 'Connected load (T / H)'],
       rows: [
-        ['EWS10K-35T/65T & 35H/65H', '−35 / −65 to 90 / 150 °C', '20 to 95 % RH', '2200 × 2200 × 2000'],
-        ['EWS12K-35T/65T & 35H/65H', '−35 / −65 to 90 / 150 °C', '20 to 95 % RH', '2200 × 2200 × 2400'],
-        ['EWS14K-35T/65T & 35H/65H', '−35 / −65 to 90 / 150 °C', '20 to 95 % RH', '2200 × 3100 × 2000'],
-        ['EWS16K-35T/65T & 35H/65H', '−35 / −65 to 90 / 150 °C', '20 to 95 % RH', '2200 × 3100 × 2400'],
-        ['EWS18K-35T/65T & 35H/65H', '−35 / −65 to 90 / 150 °C', '20 to 95 % RH', '2200 × 4100 × 2000'],
-        ['EWS22K-35T/65T & 35H/65H', '−35 / −65 to 90 / 150 °C', '20 to 95 % RH', '2200 × 4100 × 2400']
+        ['EWS8K', '8 m³', '2000 × 2000 × 2000', '2360 × 4300 × 2600', '30 / 38 kW'],
+        ['EWS10K', '10 m³', '2200 × 2200 × 2000', '2500 × 4100 × 2400', '36 / 52 kW'],
+        ['EWS12K', '12 m³', '2200 × 2200 × 2400', '2500 × 4100 × 2800', '40 / 55 kW'],
+        ['EWS14K', '14 m³', '2200 × 3100 × 2000', '2500 × 5000 × 2400', '42 / 58 kW'],
+        ['EWS16K', '16 m³', '2200 × 3100 × 2400', '2500 × 5000 × 2800', '48 / 70 kW'],
+        ['EWS18K', '18 m³', '2200 × 4100 × 2000', '2500 × 6000 × 2400', '51 / 73 kW'],
+        ['EWS22K', '22 m³', '2200 × 4100 × 2400', '2500 × 6000 × 2800', '57 / 76 kW'],
+        ['EWS27K', '27 m³', '3000 × 3000 × 3000', '3300 × 4900 × 3400', '67 / 89 kW'],
+        ['EWM36K (panel)', '36 m³', '3000 × 4000 × 3000', '3300 × 4850 × 3650', 'On request']
       ],
-      notes: ['Custom workspace sizes and temperature ramp rates are built as required, from low sub-zero to higher temperatures.', 'Single-block design (EWS): full temperature and humidity control in a compact, factory-built structure.', 'PUF panel design (EWM): temperature-only testing in a modular, field-assembled room.', 'Ramp rates of 2 °C and 5 °C per minute.', 'Power supply: 415 V AC, 3 phase, 50/60 Hz, customisable to the destination country.']
+      notes: ['Every EWS model comes as 35T, 65T (temperature) or 35H, 65H (temperature and humidity): −35 or −65 °C to 180 °C.', 'EWS is the single-block room, factory built. EWM is the pre-fabricated PUF-panel room, assembled on site with a remote refrigeration compartment; built to the size you need.', 'Custom sizes and ramp rates to order.']
     }],
-    build: [{ title: 'Construction', points: ['Mono-block or pre-fabricated panel construction', 'Integrated or remote refrigeration sections and control panel', 'Water- or air-cooled refrigeration', 'Stainless interiors, view windows and cable ports', 'Robust multi-point door locking'] }]
+    build: [
+      { title: 'EWS single block', points: ['Exterior 2 mm CRCS, powder coated; SS 304 interior, TIG-welded joints', 'Mineral-wool insulation, no air pockets; reinforced floor', 'Two-layer silicone door gasket, compression cam locks with key interlock', 'Heated multi-layer viewing window, LED lighting', '115 mm cable ports on each side'] },
+      { title: 'EWM panel rooms', points: ['High-density PUF panels with thermally isolated joints', 'PCGI exterior, stainless interior with SS angles', 'Floor reinforced with marine wood and aluminium chequered plate', 'Remote refrigeration compartment, up to 10 m from the room', 'Options: automatic door safety, air curtain or anteroom, UPS-backed safety controller'] },
+      { title: 'Conditioning and refrigeration', points: ['Plenum with co-axial fan on a stainless extended shaft, heaters out of sight of the specimen', 'Inconel-sheathed or nichrome heaters on zero-crossing relays or thyristors', 'Cascade refrigeration, semi-hermetic compressors on anti-vibration mounts', 'Bypass control on suction pressure and temperature; oil-return management'] },
+      { title: 'Humidity', points: ['Self-pressurised, condensation-free humidity generator with Inconel immersion heaters', 'Refrigeration-based dehumidification with independent dew-point control', 'Electronic humidity sensor for the full temperature range', 'Condensation protection during temperature changes for live electronics'] },
+      { title: 'Control', points: ['10.1″ multi-touch on Linux, 50 programs × 49 segments', 'Live compressor pressures and temperatures', 'Automatic PDF reports; FTP and USB export; VNC remote control', 'Multi-user access with passwords'] },
+      { title: 'Safety', points: ['EMI filter and surge protection; phase, under- and over-voltage protection', 'Mechanical and software high/low temperature cut-outs', 'Refrigerant high/low pressure trips; compressor winding and oil protection', 'Release from inside the room in an emergency'] }
+    ]
   },
   // from the ETS-series model sheet (ETS-SERIES FINAL) and the ETS150-75T-A / ETS600-75T-W technical offers (company-data/ETS/specs)
   ets: {
@@ -588,19 +621,74 @@ export const details: Record<string, Detail> = {
     }],
     build: [{ title: 'Construction', points: ['Corrosion-resistant glass-fibre reinforced enclosure with a sealed viewing window', 'Atomiser tower and brine tank arranged for uniform fog and minimal condensate on specimens', 'Air-saturator, heaters, blower and spray header mounted for easy service'] }]
   },
+  // from the ER1000 IPX1-X6K, IPX9K and IPX7/8 technical offers and the ER-series model lists, April 2026 (company-data/RAIN; prices not used)
   rain: {
-    lineup: [{
-      title: 'Ingress protection tests', cols: ['IP code', 'What it simulates'],
-      rows: [
-        ['IPX1 – IPX2', 'Vertical and tilted dripping water'],
-        ['IPX3 – IPX4', 'Spraying and splashing water'],
-        ['IPX5 – IPX6', 'High-pressure water jets'],
-        ['IPX7 – IPX8', 'Temporary and continuous immersion'],
-        ['IPX9K', 'High-temperature, high-pressure water jets (steam jet)']
+    studio: {
+      headline: [['IP codes', 'IPX1 – IPX9K', ''], ['Chambers', '1000 to 3700', 'L'], ['IPX9K jet', '100', 'bar, 85 °C'], ['Immersion', 'Down to 30', 'm']],
+      bars: [],
+      models: [
+        { name: 'ERC1000-X1-X4', volume: '1000 L', w: 1000, d: 1000, h: 1000, ext: '1600 × 1000 × 2000 mm (with IPX5–6K jets)' },
+        { name: 'ERC1000-9K', volume: '1000 L', w: 1000, d: 1000, h: 1000, ext: '1600 × 1150 × 1875 mm' },
+        { name: 'ERC3000-X1-X4', volume: '2744 L', w: 1400, d: 1400, h: 1400 },
+        { name: 'ERC3700-X1-X6', volume: '3700 L', w: 1000, d: 1000, h: 3700 }
       ],
-      notes: ['Variety I: pre-set programmable timer with individual subsystems, a single-set-point PID controller for IPX tests, and manual by-pass valves to set flow and pressure for each nozzle.', 'Variety II: a touchscreen, fully programmable controller to create, run and monitor multi-step rain profiles, with live pressure, flow rate and duration.']
+      perModel: {
+        'ERC1000-X1-X4': [['Tests', 'IPX1 to IPX4; IPX5, IPX6 and IPX6K jets as options'], ['Drip tank', '600 × 600 mm (800 × 800 mm in the IPX1–6K build)'], ['Oscillating tube', 'R 400 mm'], ['Turntable', 'Ø 400 mm']],
+        'ERC1000-9K': [['Tests', 'IPX9K; JIS D 0203 setup as an option or together (ERC1000-9K-JIS)'], ['Jets', 'At 0°, 30°, 60° and 90°, 30 s each'], ['Turntable', 'Ø 400 mm, 30 kg, height adjustable to 500 mm']],
+        'ERC3000-X1-X4': [['Tests', 'IPX1 to IPX4; IPX4K, IPX5, IPX6, IPX6K and JSS 55555 as options'], ['Drip tank', '1000 × 1000 mm'], ['Oscillating tube', 'R 600 mm (R 200 and R 400 with their own tables as options)'], ['Turntable', 'Ø 600 mm']],
+        'ERC3700-X1-X6': [['Tests', 'IPX1 to IPX6; IPX4K and IPX6K as options'], ['Drip tank', '800 × 800 mm'], ['Oscillating tube', 'R 400 mm'], ['Turntable', 'Ø 400 mm']]
+      },
+      common: [
+        ['Construction', 'Single-sheet SS 304 inside and out, on an SS square-tube base; TIG-welded and buffed'], ['Door', 'Water-tight, friction-free locking; view window with wiper'],
+        ['Controller', '7″ colour touch screen, 20 programs of 20 segments, Ethernet, USB, VNC remote'],
+        ['Supply', '415 V AC ±5 %, 3 phase, 50/60 Hz, 4 wire + E'], ['Water', 'Demineralised, continuous supply; automatic make-up and level float'],
+        ['Room', '600–1000 mm clear on three sides; drain beside the chamber']
+      ],
+      na: ['envelope', 'pull', 'heat', 'uniformity', 'ramp']
+    },
+    tables: [{ title: 'The IP tests, as built', rows: [
+      ['IPX1', 'Vertical drip, 1 ± 0.5 mm per minute, 10 minutes, specimen turning at 1 rpm'],
+      ['IPX2', 'Drip at 15° tilt, 3 ± 0.5 mm per minute, 2.5 minutes in each of four positions'],
+      ['IPX3 / IPX4', 'Oscillating tube, 0.4 mm holes every 50 mm'],
+      ['IPX5', 'Water jet, 6.3 mm nozzle at 2.5–3 m, 12.5 L/min ±5 %, 1 min per m², at least 3 minutes'],
+      ['IPX6', 'Powerful jet, 12.5 mm nozzle at 2.5–3 m, 100 L/min ±5 %, at least 3 minutes'],
+      ['IPX6K', '6.3 mm nozzle at 2.5–3 m, 75 L/min ±5 % at 10 bar, at least 3 minutes'],
+      ['IPX7 / IPX8', 'Immersion in a pressurised tank: 0.5 m of water, or 0.5 to 30 m simulated with compressed air'],
+      ['IPX9K', 'Water at 85 °C, 14–16 L/min at 100 bar, jets at 0°, 30°, 60° and 90°, 30 s each']
+    ] }],
+    lineup: [{
+      title: 'Rain chambers, the range', cols: ['Model', 'Type', 'Size', 'Tests'],
+      rows: [
+        { group: 'Chambers' },
+        ['ERC1000-X1-X4', 'Chamber', '1000 × 1000 × 1000 mm', 'IPX1–X4 (X5, X6, X6K options)'],
+        ['ERC3000-X1-X4', 'Chamber', '1400 × 1400 × 1400 mm', 'IPX1–X4 (X4K–X6K, JSS options)'],
+        ['ERC3700-X1-X6', 'Chamber', '1000 × 1000 × 3700 mm', 'IPX1–X6 (X4K, X6K options)'],
+        ['ERC1000-9K', 'Chamber', '1000 × 1000 × 1000 mm', 'IPX9K'],
+        ['ERC1000-JIS', 'Chamber', '1000 × 1000 × 1000 mm', 'JIS D 0203'],
+        ['ERC1000-9K-JIS', 'Chamber', '1000 × 1000 × 1000 mm', 'IPX9K and JIS D 0203'],
+        ['ERC1000-JSS', 'Chamber', '1000 × 1000 × 1000 mm', 'JSS 55555 drive-in rain'],
+        { group: 'Room-level rigs (built into your room)' },
+        ['ERR-X1-X2', 'Room', 'Drip tank 1000 × 1000 mm, Ø 600 mm table', 'IPX1–X2'],
+        ['ERR-X3-X4-R800', 'Room', 'Tubes R 600 and R 800 mm, Ø 600 mm table', 'IPX3–X4'],
+        ['ERR-X3-X4-R1200', 'Room', 'Tubes R 1000 and R 1200 mm, Ø 800 mm table', 'IPX3–X4'],
+        ['ERR-X3-X4-R1600', 'Room', 'Tubes R 1400 and R 1600 mm, Ø 800 mm table', 'IPX3–X4'],
+        ['ERR-X5-X6', 'Room', 'Jets on a stand, Ø 600 mm table', 'IPX5–X6 (X6K option)'],
+        ['ERR-9K', 'Room', 'Ø 800 mm table', 'IPX9K'],
+        { group: 'Immersion tanks, SS 304' },
+        ['ER500-IPX7/8', 'Tank', '500 L, Ø 800 × 1000 mm', 'IPX7–X8, 0.5–30 m, up to 100 kg'],
+        ['ER1000-IPX7/8', 'Tank', '1000 L, Ø 1000 × 1200 mm', 'IPX7–X8, 0.5–30 m, up to 180 kg'],
+        ['ER1500-IPX7/8', 'Tank', '1500 L, Ø 1200 × 1400 mm', 'IPX7–X8, 0.5–30 m, up to 250 kg']
+      ],
+      notes: ['Smaller oscillating tubes (R 200 and R 400 mm) come with their own turntables, so one rig tests parts of different sizes.', 'Immersion tanks: pneumatic lid with a 200 mm window, mesh tray inside, level scale on the side; compressed air at 7–8 bar from the site. Options: motorised davit, metal basket, SS ladder.', 'Room-level rigs use a water tank supplied by the purchaser.']
     }],
-    build: [{ title: 'Construction', points: ['Corrosion-resistant, water-tight test enclosure', 'Integrated drip and spray manifolds, rotating table options', 'Full-view glass door with wiper', 'Pumps and flow control outside the test space for easy maintenance', 'Immersion fixtures for dip tests where required'] }]
+    build: [
+      { title: 'Drip (IPX1, IPX2)', points: ['Modular SS 304 drip tank on top of the chamber, removable nozzles on a 20 × 20 mm pitch', 'Level switch to hold the fall-out rate', 'FRP collection jar and 100 cm² glass beaker to check the rate per IEC 60529'] },
+      { title: 'Oscillating tube (IPX3, IPX4)', points: ['Tube driven by a gear motor through a rotary joint, with fixed angle limits', '0.4 mm holes every 50 mm', 'Flow and pressure set with manual valves'] },
+      { title: 'Jets (IPX5, IPX6, IPX6K)', points: ['SS 304 nozzles, 6.3 mm and 12.5 mm, in line with a pressure gauge and flow meter', '5 m hose on a free-standing tripod, dismantled when not in use', 'Multistage vertical pump for IPX6K'] },
+      { title: 'High pressure and heat (IPX9K)', points: ['Piston pump to 100 bar; jets at four angles, length adjustable to the specimen', 'Sealed boiler heats the water to 85 °C, recirculated in a closed loop', 'High-temperature hose and manual pressure regulator'] },
+      { title: 'Turntable and pumps', points: ['Vibration-free SS turntable with variable speed, height adjustable to 500 mm, 30 kg', 'Separate centrifugal pumps for drip and spray, and for the jets', 'CPVC piping with an inline filter and regulating valves'] },
+      { title: 'Safety', points: ['MPCB and MCB on every power device; phase and voltage protection', 'EMI filter on the control circuit', 'Water-level float and automatic make-up valve'] }
+    ]
   },
   dust: {
     studio: {

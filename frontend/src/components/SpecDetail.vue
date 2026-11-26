@@ -29,7 +29,7 @@
     </div>
   </section>
 
-  <section v-if="d.tables" id="technical" class="sd">
+  <section v-if="d.tables" id="data" class="sd">
     <div class="sd-top rv hl"><span>{{ num('technical') }}</span><span>Technical data</span><span>Everything on one page</span></div>
     <div class="sd-tables">
       <div v-for="t in d.tables" :key="t.title" class="sd-table rv">

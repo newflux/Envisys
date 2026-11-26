@@ -48,6 +48,8 @@ const S: [string, string, string, string][] = [
     'Part 9 sets the high-pressure, high-temperature water jet test now carried into ISO 20653.'],
   ['ASTM B117', 'Salt spray (fog) testing', 'The most widely cited salt spray test in the world.',
     'Parts sit in a continuous neutral salt fog at a controlled temperature, and the time to corrosion is recorded. Used for coatings, plating and finished parts.'],
+  ['ASTM G85', 'Modified salt spray (fog) testing', 'The ASTM practice for modified salt spray tests that build on ASTM B117.',
+    'Five annexes change the solution, temperature or cycle to match a harsher environment: A1 acetic acid salt spray, A2 cyclic acidified salt fog, A3 sea-water acidified cyclic test (SWAAT), A4 salt spray with sulphur dioxide, and A5 dilute electrolyte fog and dry cycles (Prohesion). The cyclic annexes need a chamber that can switch between fog, dry and humid phases.'],
   ['ISO 9227', 'Salt spray tests', 'The international salt spray standard: neutral, acetic and copper-accelerated.',
     'Covers neutral salt spray (NSS), acetic acid salt spray (AASS) and copper-accelerated acetic acid salt spray (CASS) for comparing the corrosion resistance of metals and coatings.'],
   ['IEC 61215', 'PV module design qualification', 'The qualification tests for crystalline silicon solar modules.',
@@ -64,6 +66,8 @@ const S: [string, string, string, string][] = [
     'Part 3 uses fluorescent UV lamps with cycles of light and condensation to simulate years of outdoor exposure.'],
   ['ASTM G154', 'Fluorescent UV exposure', 'The standard practice for fluorescent UV lamp weathering of non-metallic materials.',
     'Cycles UV light and condensation to reproduce the damage caused by sunlight and dew on paints, plastics and coatings.'],
+  ['ASTM G155', 'Xenon arc exposure of non-metallic materials', 'The ASTM practice for weathering materials under filtered xenon arc light.',
+    'A filtered xenon arc lamp reproduces the full spectrum of sunlight. Irradiance, black panel temperature, chamber air temperature, humidity and water spray are set and repeated in light and dark cycles. Material standards such as ASTM D6695 (paints) call up a G155 cycle.'],
   ['ASTM D4329', 'Fluorescent UV exposure of plastics', 'Fluorescent UV weathering, specifically for plastics.',
     'Applies the G154 practice to plastics, with set lamp types, temperatures and cycles.']
 ]

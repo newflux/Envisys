@@ -7,8 +7,10 @@
  */
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs'
 import { dirname } from 'node:path'
+import { createHash } from 'node:crypto'
 import { products, faqFor, img, type Product } from './src/config/products'
-import { verticals } from './src/config/verticals'
+import { verticals, to } from './src/config/verticals'
+import { details, type Lineup } from './src/config/details'
 import { standards, chambersFor, standardUrl } from './src/config/standards'
 
 // shortcut: the site's address is the Vercel one; change SITE when the site moves to its own domain (and index.html's og tags)
@@ -28,7 +30,8 @@ const orgRef = { '@type': 'Organization', '@id': `${SITE}/#org`, name: BRAND, ur
 
 interface Page { path: string; title: string; desc: string; crumbs?: [string, string][]; ld?: object[]; body: string; date?: string; hero?: string }
 
-const clip = (s: string, n = 158) => { s = s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); return s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n - 1)) + '…' }
+const decode = (s: string) => s.replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+const clip = (s: string, n = 158) => { s = decode(s.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim(); return s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n - 1)) + '…' }
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const ldJson = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c')
 // the first title that fits Google's ~60 characters
@@ -42,6 +45,29 @@ const ul = (items: string[]) => (items.length ? `<ul>${items.map((i) => `<li>${i
 const sec = (h: string, inner: string) => (inner ? `<section><h2>${esc(h)}</h2>${inner}</section>` : '')
 const groups = [...new Set(products.map((p) => p.group))]
 const range = () => groups.map((g) => sec(g, ul(products.filter((p) => p.group === g).map((p) => `${a(`/products/${p.slug}`, p.name)}: ${esc(p.tagline)}`)))).join('')
+const dl = (rows: [string, string][]) => (rows.length ? `<dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : '')
+const table = (cols: string[], rows: (string[] | { group: string })[]) => `<table><thead><tr>${cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => (Array.isArray(r) ? `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>` : `<tr><th colspan="${cols.length}">${esc(r.group)}</th></tr>`)).join('')}</tbody></table>`
+const plain = (t: string) => esc(decode(t.replace(/<[^>]+>/g, '')))
+const lineups = (ls: Lineup[] = []) => ls.map((l) => `<h3>${esc(l.title)}</h3>${table(l.cols, l.rows)}${ul((l.notes ?? []).map(esc))}`).join('')
+// the technical file from config/details.ts (models, figures, measured runs, qualification, construction), as the app shows it
+const techFile = (slug: string) => {
+  const d = details[slug]; if (!d) return ''
+  const st = d.studio
+  const studio = st ? sec('Models and sizes', table(['Model', 'Volume', `${st.space ?? 'Interior'}, W × D × H (mm)`, 'Outside', 'Connected load', 'Weight'],
+      st.models.map((m) => [m.name, m.volume, `${m.w} × ${m.d} × ${m.h}`, m.ext ?? '', m.load ?? '', m.weight ?? '']))
+      + Object.entries(st.perModel ?? {}).map(([n, rows]) => `<h3>${esc(n)}</h3>${dl(rows)}`).join('')
+      + `<h3>Every model</h3>${dl(st.common)}`) : ''
+  const meas = st?.measured ?? d.measured
+  return sec('Performance', dl((st?.headline ?? d.headline ?? []).map(([k, v, u]) => [k, `${v} ${u}`.trim()] as [string, string])))
+    + studio
+    + (meas ? sec(meas.title, meas.explain.map((t) => `<p>${plain(t)}</p>`).join('') + `<p>${esc(meas.note)}</p>`) : '')
+    + (st?.envelope?.explain ? sec(st.envelope.title ?? 'Operating range', st.envelope.explain.map((t) => `<p>${plain(t)}</p>`).join('') + (st.envelope.note ? `<p>${esc(st.envelope.note)}</p>` : '')) : '')
+    + (st?.qual ? sec(st.qual.title, `<p>${esc(st.qual.intro)}</p>${dl(st.qual.tests)}${dl(st.qual.facts)}<h3>Built with</h3>${dl(st.qual.parts)}<p>${esc(st.qual.note)}</p>`) : '')
+    + (st ? '' : sec('The range', lineups(d.lineup)))
+    + (st && d.lineup ? sec('The range', lineups(d.lineup)) : '')
+    + (d.tables ?? []).map((t) => sec(t.title, dl(t.rows) + (t.groups ?? []).map((g) => `<h3>${esc(g.title)}</h3>${dl(g.rows)}`).join(''))).join('')
+    + sec('How it is built', (d.build ?? []).map((b) => `<h3>${esc(b.title)}</h3>${ul(b.points.map(esc))}`).join(''))
+}
 const productBody = (p: Product) => {
   const related = products.filter((q) => q.group === p.group && q !== p)
   return `<p><strong>${esc(p.tagline)}</strong></p><p>${esc(p.intro)}</p>`
@@ -51,6 +77,7 @@ const productBody = (p: Product) => {
     + sec('Used for', ul((p.uses ?? []).map(esc)))
     + sec('Test standards', ul((p.standards ?? []).map((s) => { const u = standardUrl(s); return u ? a(u, s) : esc(s) })))
     + sec('Options and accessories', ul((p.options ?? []).map(esc)))
+    + techFile(p.slug)
     + sec('Questions', faqFor(p).map(([q, ans]) => `<h3>${esc(q)}</h3><p>${esc(ans)}</p>`).join(''))
     + sec(`More in ${p.group}`, ul(related.map((q) => a(`/products/${q.slug}`, q.name))))
     + `<p>Ask for a quote on the ${esc(p.name)}: ${a(`mailto:${EMAIL}?subject=${encodeURIComponent(`Quote: ${p.name}`)}`, EMAIL)} or ${a(`tel:${PHONE.replace(/\s/g, '')}`, PHONE)}</p>`
@@ -64,17 +91,17 @@ export function pages(blogDir: string): Page[] {
     { path: '/', title: 'Envisys | Environmental Test Chambers, Bengaluru, India', desc: 'Environmental test chambers built in Bengaluru: temperature and humidity, thermal shock, altitude, salt spray, UV and walk-in rooms, with testing and service.',
       ld: [{ ...org, '@context': 'https://schema.org' }, { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE}/#site`, name: 'Envisys', url: SITE, publisher: { '@id': `${SITE}/#org` }, inLanguage: 'en' }],
       body: `<h1>Environmental test chambers, designed and built in Bengaluru</h1>${intro('Temperature and humidity, thermal shock, altitude, vibration, salt spray, UV and walk-in rooms: Envisys designs, builds and services test chambers in Peenya, Bengaluru, and runs testing, rentals and refurbishment across India.')}`
-        + range() + sec('Ways to work with us', ul(verticals.map((v) => a(v.external ?? `/verticals/${v.id}`, `${v.name}: ${v.short}`)))) },
+        + range() + sec('Ways to work with us', ul(verticals.map((v) => a(to(v), `${v.name}: ${v.short}`)))) },
     { path: '/products', title: 'Environmental test chambers: the full range | Envisys', desc: `${products.length} series of test chambers built in Bengaluru: climatic, thermal shock, altitude, vibration, salt spray, UV and walk-in rooms, standard or custom.`, crumbs: [['Products', '/products']],
       body: `<h1>Environmental test chambers: the full range</h1>${intro(`${products.length} series, standard or built to your specification.`)}${range()}` },
     { path: '/standards', title: 'Test standards and the chambers that run them | Envisys', desc: 'IEC 60068, MIL-STD-810, JESD22, ISO 16750, RTCA DO-160 and more: what each test standard asks for, and which Envisys chambers run it.', crumbs: [['Standards', '/standards']],
       body: `<h1>Test standards and the chambers that run them</h1>${ul(standards.map((s) => `${a(`/standards/${s.slug}`, `${s.family}: ${s.title}`)}. ${esc(s.what)}`))}` },
     { path: '/verticals', title: `Six ways to work with Envisys | ${BRAND}`, desc: 'Design and build, express factory, testing services, rentals, after-sales and AMCs, refurbishment: every way Envisys stands behind a test chamber.', crumbs: [['Verticals', '/verticals']],
-      body: `<h1>Six ways to work with Envisys</h1>${ul(verticals.map((v) => `${a(v.external ?? `/verticals/${v.id}`, v.name)}: ${esc(v.short)} ${esc(v.text)}`))}` },
+      body: `<h1>Six ways to work with Envisys</h1>${ul(verticals.map((v) => `${a(to(v), v.name)}: ${esc(v.short)} ${esc(v.text)}`))}` },
     { path: '/industries', title: 'Industries: automotive, EV, aerospace, defence | Envisys', desc: 'Test chambers that prove automotive parts, EV batteries, aerospace and defence equipment and electronics before the field does.', crumbs: [['Industries', '/industries']],
       body: `<h1>Industries we build test chambers for</h1>${intro('Automotive parts, EV batteries, aerospace and defence equipment, electronics and semiconductors, solar and materials: each proved in the climate it will meet.')}${range()}` },
     { path: '/about', title: `About · ${BRAND}`, desc: 'Envisys designs, builds and services environmental test chambers in Peenya, Bengaluru, with engineers across India.', crumbs: [['About', '/about']],
-      body: `<h1>About Envisys</h1>${intro('Envisys designs, builds and services environmental test chambers from its manufacturing units in Peenya Industrial Estate, Bengaluru, with a testing service unit next door and engineers across India.')}${sec('Ways to work with us', ul(verticals.map((v) => a(v.external ?? `/verticals/${v.id}`, `${v.name}: ${v.short}`))))}${range()}` },
+      body: `<h1>About Envisys</h1>${intro('Envisys designs, builds and services environmental test chambers from its manufacturing units in Peenya Industrial Estate, Bengaluru, with a testing service unit next door and engineers across India.')}${sec('Ways to work with us', ul(verticals.map((v) => a(to(v), `${v.name}: ${v.short}`))))}${range()}` },
     { path: '/in-stock', title: `Test chambers in stock, ready to ship | ${BRAND}`, desc: 'Standard Envisys test chambers kept in stock in Bengaluru and shipped fast across India and abroad.', crumbs: [['In stock', '/in-stock']],
       body: `<h1>Test chambers in stock, ready to ship</h1>${intro('Standard models kept in stock in Bengaluru and shipped fast across India and abroad.')}<p>${a('/verticals/express', 'The express factory')}</p>${range()}` },
     { path: '/resources', title: `Resources: guides and documents | ${BRAND}`, desc: 'Guides, articles and documents on environmental testing and test chambers from Envisys.', crumbs: [['Resources', '/resources']],
@@ -98,7 +125,7 @@ export function pages(blogDir: string): Page[] {
       body: `<h1>${esc(s.family)}: ${esc(s.title)}</h1><p><strong>${esc(s.what)}</strong></p><p>${esc(s.body)}</p>${sec('Chambers that run it', ul(ch.map(({ p, parts }) => `${a(`/products/${p.slug}`, p.name)}${parts.length ? ` (${esc(parts.join(', '))})` : ''}`)))}` })
   }
   for (const v of verticals) if (!v.external) list.push({ path: `/verticals/${v.id}`, title: fit(`${v.name}: ${v.short} | ${BRAND}`, `${v.name}: ${v.short} | Envisys`, `${v.name} | Envisys`), desc: clip(v.text), crumbs: [['Verticals', '/verticals'], [v.name, `/verticals/${v.id}`]],
-    body: `<h1>${esc(v.name)}</h1><p><strong>${esc(v.short)}</strong></p><p>${esc(v.text)}</p>${sec('What you get', ul(v.offer.map((o) => `<strong>${esc(o.t)}</strong>: ${esc(o.d)}`)))}${sec('How it works', `<ol>${v.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>`)}${sec('In numbers', ul(v.facts.map((f) => `${esc(f.v)} ${esc(f.l)}`)))}${v.id === 'express' ? range() : ''}` })
+    body: `<h1>${esc(v.name)}</h1><p><strong>${esc(v.short)}</strong></p><p>${esc(v.text)}</p>${sec('What you get', ul(v.offer.map((o) => `<strong>${esc(o.t)}</strong>: ${esc(o.d)}`)))}${sec('How it works', v.steps.length ? `<ol>${v.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>` : '')}${sec('In numbers', ul(v.facts.map((f) => `${esc(f.v)} ${esc(f.l)}`)))}${v.id === 'express' ? range() : ''}` })
   for (const b of posts) {
     const date = new Date(b.date).toISOString().slice(0, 10)
     const html = String(b.html).replace(/<(script|style|iframe|form)[\s\S]*?<\/\1>/gi, '')
@@ -141,6 +168,9 @@ export const seoPlugin = {
   name: 'seo-pages', apply: 'build' as const, enforce: 'post' as const,
   closeBundle() {
     const base = readFileSync('dist/index.html', 'utf8')
+    // the security policy allows the inline speculation rules by hash: a changed rule must update vercel.json too
+    const specHash = `sha256-${createHash('sha256').update(SPECULATION.slice(SPECULATION.indexOf('>') + 1, -'</script>'.length)).digest('base64')}`
+    if (!readFileSync('vercel.json', 'utf8').includes(specHash)) throw new Error(`seo: add '${specHash}' to script-src in vercel.json`)
     const list = pages('public/blog')
     for (const p of list) {
       const file = p.path === '/' ? 'dist/index.html' : `dist${p.path}.html`
@@ -149,11 +179,10 @@ export const seoPlugin = {
     }
     // Vercel answers any path with no file with 404.html and a real 404 status
     writeFileSync('dist/404.html', headFor(base, { path: '/404', title: 'Page not found | Envisys', desc: 'This page does not exist. Find test chambers, standards and guides from Envisys.', body: `<h1>Page not found</h1><p>This page does not exist, or has moved.</p>${range()}` }, { noindex: true }))
-    const today = new Date().toISOString().slice(0, 10)
-    writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${list.map((p) => `  <url><loc>${SITE}${p.path === '/' ? '/' : p.path}</loc><lastmod>${p.date ?? today}</lastmod></url>`).join('\n')}\n</urlset>\n`)
+    writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${list.map((p) => `  <url><loc>${SITE}${p.path === '/' ? '/' : p.path}</loc>${p.date ? `<lastmod>${p.date}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`)
     writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`)
     // llms.txt (llmstxt.org): a plain map of the site for AI assistants and answer engines
-    writeFileSync('dist/llms.txt', `# ${BRAND}\n\n> Envisys designs, builds and services environmental test chambers in Bengaluru, India: temperature and humidity, thermal shock, altitude, vibration, salt spray, UV, xenon and walk-in rooms, plus testing services, rentals, AMCs and refurbishment.\n\nContact: ${PHONE}, ${EMAIL}. ${ADDRESS.street}, ${ADDRESS.city} ${ADDRESS.zip}, India.\n\n## Products\n\n${products.map((p) => `- [${p.name}](${SITE}/products/${p.slug}): ${p.tagline} ${clip(p.intro, 200)}`).join('\n')}\n\n## Test standards\n\n${standards.map((s) => `- [${s.family}: ${s.title}](${SITE}/standards/${s.slug}): ${s.what}`).join('\n')}\n\n## Ways to work with us\n\n${verticals.map((v) => `- [${v.name}](${v.external ?? `${SITE}/verticals/${v.id}`}): ${v.short}`).join('\n')}\n\n## Guides\n\n${list.filter((p) => p.path.startsWith('/blog/')).map((p) => `- [${p.title.replace(/ \| Envisys$/, '')}](${SITE}${p.path})`).join('\n')}\n`)
+    writeFileSync('dist/llms.txt', `# ${BRAND}\n\n> Envisys designs, builds and services environmental test chambers in Bengaluru, India: temperature and humidity, thermal shock, altitude, vibration, salt spray, UV, xenon and walk-in rooms, plus testing services, rentals, AMCs and refurbishment.\n\nContact: ${PHONE}, ${EMAIL}. ${ADDRESS.street}, ${ADDRESS.city} ${ADDRESS.zip}, India.\n\n## Products\n\n${products.map((p) => `- [${p.name}](${SITE}/products/${p.slug}): ${p.tagline} ${clip(p.intro, 200)}`).join('\n')}\n\n## Test standards\n\n${standards.map((s) => `- [${s.family}: ${s.title}](${SITE}/standards/${s.slug}): ${s.what}`).join('\n')}\n\n## Ways to work with us\n\n${verticals.map((v) => `- [${v.name}](${v.external || `${SITE}/verticals/${v.id}`}): ${v.short}`).join('\n')}\n\n## Guides\n\n${list.filter((p) => p.path.startsWith('/blog/')).map((p) => `- [${p.title.replace(/ \| Envisys$/, '')}](${SITE}${p.path})`).join('\n')}\n`)
     console.log(`seo: ${list.length} pages, 404.html, sitemap.xml, robots.txt, llms.txt`)
   },
 }

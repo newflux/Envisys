@@ -4,7 +4,8 @@
        professional photographs arrive (drop them in `founders[].img`); only Ramesh is named.
        Then the team: one word, centred, and the photograph edge to edge. -->
   <section class="ad lt">
-    <div class="af" ref="pinRef" :style="{ height: 100 + (founders.length - 1) * 80 + 'vh' }">
+    <!-- hidden until every founder has a name and a portrait: placeholder text on a live page reads as unfinished -->
+    <div v-if="ready" class="af" ref="pinRef" :style="{ height: 100 + (founders.length - 1) * 80 + 'vh' }">
       <div class="af-stage">
         <div v-for="(f, i) in founders" :key="i" class="af-shot" :class="{ on: i === at }">
           <img decoding="async" v-if="f.img" :src="f.img" :alt="f.name" />
@@ -38,6 +39,7 @@ const founders: { name: string; role: string; img?: string }[] = [
   { name: 'Name to be added', role: 'Director' },
   { name: 'Name to be added', role: 'Director' }
 ]
+const ready = founders.every((f) => f.img && f.name !== 'Name to be added')
 const pinRef = ref<HTMLElement | null>(null)
 const bandRef = ref<HTMLElement | null>(null)
 const bandImg = ref<HTMLImageElement | null>(null)

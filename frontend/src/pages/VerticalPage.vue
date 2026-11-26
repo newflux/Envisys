@@ -60,8 +60,8 @@
             <div v-for="(c, k) in rentCols" :key="c[0]" class="vp-col rv" :class="{ on: k === 0 }" :style="{ '--d': k * 0.08 + 's' }"><span>{{ c[0] }}</span><b>{{ c[1] }}</b></div>
           </div>
           <div class="vp-guides">
-            <a v-for="(o, k) in v.offer" :key="o.t" :href="o.href" target="_blank" rel="noopener" class="vp-guide rv" :style="{ '--d': k * 0.07 + 's' }" data-cursor="">
-              <span class="vp-gtag"><i></i>Guide · envisystech.com</span>
+            <a v-for="(o, k) in v.offer" :key="o.t" :href="o.href" class="vp-guide rv" :style="{ '--d': k * 0.07 + 's' }" data-cursor="">
+              <span class="vp-gtag"><i></i>Guide</span>
               <b>{{ o.t }}</b>
               <small>{{ o.d }}</small>
               <svg viewBox="0 0 10 10"><path d="M1 9L9 1M3 1h6v6" fill="none" stroke="currentColor" stroke-width="1.3" /></svg>
@@ -89,16 +89,36 @@
         </div>
       </section>
 
+      <!-- 3b · the company's own detail for this vertical: what is covered, the options, the scope -->
+      <section v-for="(b, bi) in v.blocks ?? []" :key="b.h" class="vp-blk">
+        <span class="vp-tag rv">{{ b.eye }}</span>
+        <h2 class="rv" style="--d: 0.05s">{{ b.h }}</h2>
+        <p v-if="b.p" class="vp-blk-p rv" style="--d: 0.1s">{{ b.p }}</p>
+        <div class="vp-grid" :class="{ wide: b.items.some((x) => x.li) }">
+          <div v-for="(o, k) in b.items" :key="o.t" class="vp-test rv" :style="{ '--d': k * 0.05 + 's' }">
+            <em>{{ String(k + 1).padStart(2, '0') }}</em><b>{{ o.t }}</b><small v-if="o.d">{{ o.d }}</small>
+            <ul v-if="o.li"><li v-for="x in o.li" :key="x">{{ x }}</li></ul>
+          </div>
+        </div>
+        <p v-if="b.note" class="vp-blk-note rv">{{ b.note }}</p>
+      </section>
+
       <!-- 4 · how it works -->
       <section class="vp-how" ref="howRef">
         <span class="vp-tag rv">How it works</span>
-        <ol>
-          <li v-for="(s, k) in v.steps" :key="s" :class="{ on: stepOn > k }"><em>{{ k + 1 }}</em><b>{{ s }}</b></li>
+        <ol :style="{ gridTemplateColumns: `repeat(${Math.min(v.steps.length, 5)}, 1fr)` }">
+          <li v-for="(s, k) in v.steps" :key="s" :class="{ on: stepOn > k }"><em>{{ k + 1 }}</em><b>{{ s }}</b><small v-if="v.stepText?.[k]">{{ v.stepText[k] }}</small></li>
         </ol>
         <i class="vp-rail"><u :style="{ transform: `scaleX(${stepP})` }"></u></i>
         <dl v-if="v.facts.length" class="vp-facts">
           <div v-for="(f, k) in v.facts" :key="f.l" class="rv" :style="{ '--d': k * 0.08 + 's' }"><dt>{{ f.v }}</dt><dd>{{ f.l }}</dd></div>
         </dl>
+      </section>
+
+      <!-- questions, as buyers ask them -->
+      <section v-if="v.faq?.length" class="vp-faq">
+        <span class="vp-tag rv">Questions</span>
+        <details v-for="([q, a], k) in v.faq" :key="q" class="rv" :style="{ '--d': k * 0.03 + 's' }"><summary data-cursor="">{{ q }}</summary><p>{{ a }}</p></details>
       </section>
 
       <!-- 5 · ask: the same quiet close as the rest of the site, a line and a button -->
@@ -284,6 +304,24 @@ onUnmounted(() => { gsap.ticker.remove(tick); document.documentElement.classList
 .vp-facts dd { margin: 1.2vh 0 0; font-family: 'Geist', sans-serif; font-size: 18px; opacity: 0.7; }
 
 /* 5 · ask */
+.vp-blk { padding: 10vh 5vw 4vh; color: #0d2340; }
+.vp-blk h2 { max-width: 22ch; margin: 3vh 0 2vh; font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 3.6vw, 64px); line-height: 1.02; letter-spacing: -0.05em; text-wrap: balance; }
+.vp-blk-p { max-width: 62ch; margin: 0 0 5vh; font-family: 'Geist', sans-serif; font-size: 18px; line-height: 1.55; opacity: 0.8; }
+.vp-grid.wide { grid-template-columns: repeat(2, 1fr); }
+.vp-test ul { margin: 1vh 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.vp-test li { position: relative; padding-left: 18px; font-family: 'Geist', sans-serif; font-size: 16px; line-height: 1.4; }
+.vp-test li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 6px; height: 6px; border-radius: 50%; background: #ff6a1a; }
+.vp-blk-note { max-width: 70ch; margin: 4vh 0 0; font-family: 'Geist', sans-serif; font-size: 15px; line-height: 1.5; opacity: 0.65; }
+.vp-how li small { font-family: 'Geist', sans-serif; font-size: 15px; line-height: 1.4; opacity: 0.7; }
+.vp-faq { display: flex; flex-direction: column; padding: 12vh 5vw 4vh; color: #0d2340; }
+.vp-faq .vp-tag { margin-bottom: 4vh; }
+.vp-faq details { border-top: 1px solid rgba(13, 35, 64, 0.14); }
+.vp-faq details:last-child { border-bottom: 1px solid rgba(13, 35, 64, 0.14); }
+.vp-faq summary { display: flex; justify-content: space-between; gap: 2vw; padding: 2.6vh 0; cursor: pointer; list-style: none; font-family: var(--font-display); font-size: clamp(19px, 1.6vw, 28px); letter-spacing: -0.04em; line-height: 1.15; }
+.vp-faq summary::-webkit-details-marker { display: none; }
+.vp-faq summary::after { content: '+'; flex: none; color: #ff6a1a; transition: transform 0.3s ease; }
+.vp-faq details[open] summary::after { transform: rotate(45deg); }
+.vp-faq details p { max-width: 70ch; margin: 0 0 3vh; font-family: 'Geist', sans-serif; font-size: 17px; line-height: 1.55; opacity: 0.8; }
 .vp-ask { display: flex; flex-direction: column; align-items: flex-start; gap: 3vh; padding: 14vh 5vw 6vh; color: #0d2340; }
 .vp-ask h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(38px, 6vw, 116px); line-height: 1; letter-spacing: -0.055em; }
 .vp-ask .ps-pill { padding: 16px 24px; font-size: 12px; }
@@ -296,7 +334,9 @@ onUnmounted(() => { gsap.ticker.remove(tick); document.documentElement.classList
   .vp-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
   .vp-test, .vp-col, .vp-card { padding: 22px; }
   .vp-seal { width: 60vw; }
-  .vp-how ol { grid-template-columns: 1fr 1fr; gap: 5vh 6vw; }
+  .vp-how ol { grid-template-columns: 1fr 1fr !important; gap: 5vh 6vw; } /* !important beats the inline column count */
+  .vp-grid.wide { grid-template-columns: 1fr; }
+  .vp-blk { padding: 8vh 5vw 2vh; }
   .vp-guides { grid-template-columns: 1fr; gap: 12px; }
   .vp-links a { grid-template-columns: 1fr 14px; gap: 6px 12px; }
   .vp-links span { grid-row: 2; }

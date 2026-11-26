@@ -106,7 +106,13 @@
             <div class="ab-split">
               <span class="ab-label rv">Certified</span>
               <ul class="ab-certs">
-                <li v-for="(c, i) in certs" :key="c.n" class="rv" :style="{ '--d': i * 0.07 + 's' }"><b>{{ c.n }}</b><span>{{ c.d }}</span></li>
+                <li v-for="(c, i) in certs" :key="c.n" class="rv" :style="{ '--d': i * 0.07 + 's' }"><a :href="c.href" target="_blank" rel="noopener" data-cursor=""><b>{{ c.n }}</b><span>{{ c.d }}</span></a></li>
+              </ul>
+            </div>
+            <div class="ab-split">
+              <span class="ab-label rv">Awarded</span>
+              <ul class="ab-certs ab-awards">
+                <li v-for="(w, i) in awards" :key="w.n" class="rv" :style="{ '--d': i * 0.05 + 's' }"><b>{{ w.n }}</b><span>{{ w.d }}</span></li>
               </ul>
             </div>
           </section>
@@ -146,6 +152,7 @@ import AboutDirectors from '../components/AboutDirectors.vue'
 import AboutMap from '../components/AboutMap.vue'
 import VideoSlot from '../components/VideoSlot.vue'
 import { vMagnetic } from '../utils/magnetic'
+import { products } from '../config/products'
 
 const heroLines = ['Test chambers, built', 'end to end in Bengaluru.']
 const beats = [
@@ -168,18 +175,30 @@ const tiles = [
 // Every figure is from envisystech.com. "40+" is the founders' combined experience, not the company's age.
 const stats: { to?: number; suffix?: string; text?: string; label: string }[] = [
   { to: 40, suffix: '+', label: 'Years of combined experience' },
-  { to: 16, label: 'Product categories' },
+  { to: products.length, label: 'Product series' },
   { to: 24, suffix: ' h', label: 'To respond to a client complaint' },
   { text: '150–3000', suffix: ' L', label: 'Standard chamber volumes' }
 ]
 const nums = reactive(stats.map(() => 0))
 
 
+// the certificates themselves (copied from envisystech.com); ISO certificates valid to 24 Dec 2027, NABL to 6 Jun 2029
 const certs = [
-  { n: 'ISO 9001:2015', d: 'Quality management' },
-  { n: 'ISO 14001:2015', d: 'Environmental management' },
-  { n: 'ISO 45001:2018', d: 'Health and safety at work' },
-  { n: 'CE', d: 'European conformity' }
+  { n: 'ISO 9001:2015', d: 'Quality management', href: '/certificates/iso-9001-2015.pdf' },
+  { n: 'ISO 14001:2015', d: 'Environmental management', href: '/certificates/iso-14001-2015.pdf' },
+  { n: 'ISO 45001:2018', d: 'Health and safety at work', href: '/certificates/iso-45001-2018.pdf' },
+  { n: 'CE', d: 'European conformity', href: '/certificates/ce.jpg' },
+  { n: 'NABL · ISO/IEC 17025', d: 'Accredited test lab', href: '/certificates/nab-certificate-envisys.jpg' }
+]
+// as announced by the company (envisystech.com news posts)
+const awards = [
+  { n: 'CII National Shining MSME Awards 2026', d: 'Gold category' },
+  { n: 'ELCINA Awards 2021–22', d: 'Business Excellence, certificate of merit (SME)' },
+  { n: 'ELCINA Awards 2020–21', d: 'Business Excellence, certificate of merit (SME)' },
+  { n: 'India 5000 Best MSME 2020', d: 'Quality Excellence' },
+  { n: 'defEnnovation Award 2019', d: 'Excellence in Manufacturing, MSME' },
+  { n: 'ELCINA Awards 2018–19', d: 'Entrepreneurial Excellence' },
+  { n: 'HCL Technologies 2019', d: 'Best Supplier Award' }
 ]
 
 const ready = ref(false)
@@ -532,7 +551,10 @@ onUnmounted(() => {
 .ab-stat.in b { color: #7d7d78; }
 .ab-stat:hover b { color: var(--ink); transition-delay: 0s; transition-duration: 0.4s; }
 .ab-stat em { font-style: normal; font-size: 0.42em; }
-.ab-certs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1vw; }
+.ab-certs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1vw; }
+.ab-certs a { display: block; color: inherit; text-decoration: none; }
+.ab-awards { grid-template-columns: repeat(4, 1fr); }
+.ab-split + .ab-split { margin-top: 6vh; }
 .ab-certs li { padding: 3vh 1.2vw 2.6vh; border: 1px solid rgba(10, 10, 12, 0.12); transition: background 0.5s ease, border-color 0.5s ease, color 0.5s ease, opacity 1s ease var(--d, 0s), transform 1.2s var(--ease) var(--d, 0s); }
 .ab-certs li:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
 .ab-certs b { display: block; font-family: var(--font-display); font-weight: 400; font-size: clamp(14px, 1.3vw, 22px); letter-spacing: -0.04em; }

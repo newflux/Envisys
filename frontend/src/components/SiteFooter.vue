@@ -36,7 +36,9 @@
       <span>&copy; 2026 Envisys Technologies &middot; ISO 9001 &middot; 14001 &middot; 45001 &middot; CE</span>
       <span class="fn-probe" :class="{ on: probe !== null }">Probe <b :style="{ color: probeColor }">{{ probeText }}</b></span>
       <div class="fn-base-r">
-        <!-- Terms and Privacy come back once the company supplies the text (no such pages exist yet, here or on the old site) -->
+        <a class="fn-a" href="/contact">Contact</a>
+        <a class="fn-a" href="/terms">Terms</a>
+        <a class="fn-a" href="/privacy">Privacy</a>
         <span class="fn-social">
           <a v-for="sc in socials" :key="sc.n" :href="sc.href" target="_blank" rel="noopener" :aria-label="sc.n">
             <svg viewBox="0 0 24 24" v-html="sc.icon"></svg>
@@ -97,6 +99,8 @@ const socials = [
   { n: 'LinkedIn', href: 'https://www.linkedin.com/company/envisystech/', icon: '<path d="M4 9h4v11H4zM6 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.8v1.6c.6-1 1.9-1.9 3.8-1.9 4 0 4.4 2.6 4.4 6V20h-4v-4.8c0-1.4 0-3.1-1.9-3.1s-2.1 1.5-2.1 3V20h-4z"/>' },
   { n: 'YouTube', href: 'https://www.youtube.com/@EnvisysTechnologies', icon: '<path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8zM10 15.1V8.9l5.2 3.1z"/>' },
   { n: 'Instagram', href: 'https://www.instagram.com/envisys_tech/', icon: '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2"/>' },
+  { n: 'Facebook', href: 'https://www.facebook.com/envisystech/', icon: '<path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2h-3c-3.3 0-4 2.4-4 4v2.3H8v3.7h2V22h4v-9.8h2.7l.4-3.7z"/>' },
+  { n: 'WhatsApp', href: 'https://wa.me/919900014150', icon: '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/>' },
   { n: 'X', href: 'https://twitter.com/Envisys_Tech', icon: '<path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L1.9 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.3 4.7H5.5z"/>' }
 ]
 // The probe: cursor position in the footer → temperature across the real range, and the heat spot for lines + wordmark

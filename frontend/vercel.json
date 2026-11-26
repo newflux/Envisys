@@ -1,6 +1,8 @@
 {
   "cleanUrls": true,
   "redirects": [
+    {"source": "/contact-us/", "destination": "/contact", "permanent": true},
+    {"source": "/contact-us", "destination": "/contact", "permanent": true},
     {"source": "/about-us/", "destination": "/about", "permanent": true},
     {"source": "/products/", "destination": "/products", "permanent": true},
     {"source": "/environmental-test-chambers/", "destination": "/products/et", "permanent": true},

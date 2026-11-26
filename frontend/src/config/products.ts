@@ -241,9 +241,9 @@ export const products: Product[] = [
   {
     slug: 'utm', name: 'Chambers for UTMs', code: 'UTM', tier: 'catalog', group: 'Vibration & mechanical', gallery: 1, photo: true,
     tagline: 'Load, at temperature.',
-    intro: 'Environmental chambers made to fit universal testing machines, so a specimen can be pulled, pressed or bent while held at temperature.',
-    features: [],
-    specs: [],
+    intro: 'ETU-series environmental chambers made to fit universal testing machines, so a specimen can be pulled, pressed or bent while it is frozen, heated, humid or in salt fog. Each one is sized to the machine and the specimen.',
+    features: ['Built in custom sizes to fit the UTM frame and grips', 'Freeze and elevated temperatures, humidity, and salt fog in combined versions', 'Opens around the load string so the specimen is tested in place', 'Control features to suit the test: the chamber can run on its own or with the machine'],
+    specs: [['Temperature', '±30 °C or ±65 °C to +80 °C'], ['Humidity', '20 to 95 % RH'], ['Size', 'Made to the UTM']],
     models: [{ label: 'Series', items: ['Made to the UTM'] }],
     keywords: ['utm', 'universal testing machine', 'tensile', 'load', 'material', 'instron', 'zwick'],
     brochure: B + 'utm-chambers-brochure.pdf'
@@ -268,25 +268,28 @@ export const products: Product[] = [
   },
   {
     slug: 'fogging', name: 'Fogging Test Chambers', code: 'EFG', tier: 'catalog', group: 'Ingress, corrosion & light', gallery: 0, photo: true,
-    tagline: 'Fogging system for test chambers.',
-    intro: 'Fogging test chamber. Specifications on request.',
-    features: [], specs: [],
+    tagline: 'Headlamps, tested on both sides.',
+    intro: 'Fogging test chambers recreate the conditions that make automotive headlamps fog up. In a car the two sides of a lamp live in different climates: the back faces the engine’s heat and the humid air, the lens faces the outside air, sunlight and rain. The chamber reproduces both at once, with heat, humidity, infrared radiation and rain simulation.',
+    features: ['Separate conditions on the engine side and the lens side of the lamp', 'High temperature and high humidity', 'Infrared radiation to simulate sunlight on the lens', 'Rain simulation on the lens side', 'Built around the lamp and the test the OEM specifies'],
+    specs: [['Specimen', 'Automotive headlamps and lamp assemblies'], ['Conditions', 'Heat, humidity, infrared radiation, rain']],
     models: [{ label: 'Series', items: ['Fogging system'] }],
     keywords: ['fogging', 'fog', 'mist', 'interior', 'automotive']
   },
   {
     slug: 'solar-radiation', name: 'Solar Radiation Chambers', code: 'ESR', tier: 'catalog', group: 'Ingress, corrosion & light', gallery: 2,
     tagline: 'Sunlight, simulated.',
-    intro: 'Solar radiation chambers expose a product to simulated sunlight together with a controlled climate. Specifications on request.',
-    features: [], specs: [],
+    intro: 'Solar radiation (sun simulation) chambers reproduce temperature, humidity and global solar irradiation, so a product can be tested for what sunlight does to it: its performance, insulation, colour fading, material damage and life. Special lamps simulate the sun to national, international, OEM and automotive standards, indoors or outdoors.',
+    features: ['Lamps chosen to the standard the test calls for', 'Temperature and humidity controlled together with the irradiation', 'Continuous sun simulation for accelerated tests', 'Standard, energy-saving and high-speed cooling versions', 'Large walk-in sizes built to order'],
+    specs: [['Conditions', 'Temperature, humidity and solar irradiation'], ['Versions', 'Standard, energy-saving, high-speed cooling']],
     models: [{ label: 'Series', items: ['Solar radiation chamber'] }],
     keywords: ['solar', 'sun', 'radiation', 'sunlight', 'irradiance', 'lamp', 'uv', 'weathering']
   },
   {
     slug: 'thermomechanical', name: 'Thermomechanical Chamber', code: 'ETM', tier: 'catalog', group: 'Vibration & mechanical', gallery: 2,
     tagline: 'Heat, cold and mechanical load together.',
-    intro: 'Thermomechanical test chamber. Specifications on request.',
-    features: [], specs: [],
+    intro: 'Thermomechanical test chambers combine a thermal chamber with a mechanical load frame, for tensile and cantilever tests on electrical insulators held at temperature, as their standards require. The chamber stands on its own, with its refrigeration and control panel built in, around the load structure.',
+    features: ['Self-standing thermal chamber with built-in air-cooled refrigeration and control panel', 'Integrated mechanical structure with a hydraulic power pack and cylinder', 'Tensile and cantilever load tests on electrical insulators', 'Built to the insulator standard and the specimen size'],
+    specs: [['Tests', 'Tensile and cantilever, at temperature'], ['Load', 'Hydraulic power pack and cylinder']],
     models: [{ label: 'Series', items: ['Thermomechanical chamber'] }],
     keywords: ['thermomechanical', 'thermo mechanical', 'load', 'fatigue', 'stress']
   },
@@ -385,7 +388,8 @@ const extras: Record<string, Pick<Product, 'standards' | 'uses' | 'options' | 'f
   },
   dust: {
     uses: ['Automotive lamps and enclosures', 'Outdoor electronics and enclosures', 'Defence equipment for desert use'],
-    standards: ['IEC 60529 (IP5X, IP6X)', 'ISO 20653', 'MIL-STD-810 Method 510']
+    standards: ['IEC 60529 (IP5X, IP6X)', 'ISO 20653', 'IEC 60068-2-68 (dust and sand)', 'DIN 40050-9', 'SAE J575', 'JSS 55555', 'JIS D 0207', 'MIL-STD-810 Method 510'],
+    options: ['Custom sizes: EDC-2700 and EDC-4500 built to order', 'Cyclic dust test programming', 'Blower speed control for even dust in suspension', 'Fall-out measurement']
   },
   'salt-spray': {
     uses: ['Coatings, plating and painted parts', 'Automotive body and chassis parts', 'Fasteners and marine hardware'],

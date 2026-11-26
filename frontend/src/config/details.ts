@@ -866,6 +866,15 @@ export const details: Record<string, Detail> = {
   },
   'e-motor': { tables: [{ title: 'Key figures', rows: [['Motor power', '10 kW to 200 kW'], ['Refrigeration', 'Common water-cooled remote unit'], ['Air delivery', 'Conditioned air through insulated flexible ducts'], ['Set-up', 'Standalone environmental chamber, several test volumes']] }] },
   // from the drop testing machine technical spec (company-data/DROP)
+  // from the old envisystech.com solar panel testing page
+  'solar-pv': { tables: [{ title: 'PV module tests', rows: [
+    ['IEC 61215 (crystalline silicon)', 'Thermal cycling −40 to +85 °C, 50 or 200 cycles; humidity freeze −40 to +85 °C at 85 % RH, 10 cycles; damp heat +85 °C at 85 % RH'],
+    ['IEC 61646 (thin film)', 'The same thermal cycling, humidity freeze and damp heat sequences, for thin-film modules'],
+    ['IEC 61730', 'PV module safety qualification, part 2: requirements for testing'],
+    ['IEC 62108', 'Concentrator PV modules and assemblies: design qualification'],
+    ['UL 1703', 'Flat-plate PV modules and panels'],
+    ['ASTM E1171', 'PV modules in cyclic temperature and humidity']
+  ] }] },
   'drop-test': {
     headline: [['Drop height', 'Up to 2000', 'mm'], ['Tolerance', '± 10', 'mm'], ['Load', '0 – 80', 'kg'], ['Specimen', 'Up to 900 × 500 × 900', 'mm']],
     tables: [

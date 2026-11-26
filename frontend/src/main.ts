@@ -12,7 +12,10 @@ const pages: Record<string, () => Promise<typeof import('./App.vue')>> = {
   '/industries': () => import('./pages/IndustriesPage.vue'),
   '/resources': () => import('./pages/ResourcesPage.vue'),
   '/in-stock': () => import('./pages/InStockPage.vue'),
-  '/standards': () => import('./pages/StandardsPage.vue')
+  '/standards': () => import('./pages/StandardsPage.vue'),
+  '/contact': () => import('./pages/ContactPage.vue'),
+  '/privacy': () => import('./pages/LegalPage.vue'),
+  '/terms': () => import('./pages/LegalPage.vue')
 }
 // Microsoft Clarity (heatmaps, scroll depth, recordings): live site only, so local testing never shows up in the data
 // It starts on the visitor's first scroll, tap, key or mouse move, so it stays off the page-load path (its script and cookies

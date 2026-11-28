@@ -59,7 +59,7 @@ const more = computed(() => {
 .bp-back:hover { opacity: 1; gap: 12px; }
 .bp-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-family: 'Geist', sans-serif; font-size: 14px; color: rgba(13, 35, 64, 0.62); }
 .bp-cat { padding: 6px 12px; border-radius: 40px; background: rgba(255, 106, 26, 0.12); color: #c94e0b; font-weight: 500; }
-.bp-head h1, .bp-miss h1 { margin: 3vh 0 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 3.4vw, 54px); line-height: 1.06; letter-spacing: -0.035em; text-wrap: balance; }
+.bp-head h1, .bp-miss h1 { margin: 3vh 0 0; font-family: 'Geist', sans-serif; font-weight: 400; font-size: clamp(32px, 3.6vw, 58px); line-height: 1.1; letter-spacing: -0.025em; text-wrap: balance; }
 /* the cover, whole, in a navy frame (the covers are designed banners and infographics; cropping cut their text) */
 .bp-hero { position: relative; left: 50%; width: min(1040px, 94vw); translate: -50% 0; margin: 0 0 8vh; padding: clamp(10px, 2vw, 22px); border-radius: 24px; background: radial-gradient(120% 90% at 50% 40%, #12305a 0%, #0b1f3a 55%, #071427 100%); box-shadow: 0 30px 60px -30px rgba(7, 20, 39, 0.55); }
 .bp-hero img { display: block; width: 100%; height: auto; max-height: 72vh; object-fit: contain; border-radius: 14px; }

@@ -37,20 +37,36 @@
       </TransitionGroup>
     </section>
 
-    <!-- brochures -->
+    <!-- downloads: the catalogue, its range pages by category, then the model data sheets -->
     <section id="downloads" class="rs-bro">
       <div class="rs-bro-l">
         <span class="ps-label rv"><i>+</i> Downloads</span>
         <h2 class="rs-h2 rv" style="--d: 0.06s">Brochures and data sheets.</h2>
-        <p class="rv" style="--d: 0.1s">The Envisys catalogue as a PDF, whole or opened at the range you need. A data sheet for each model is on its chamber page, under Technical data; drawings and manuals are added here as they are released.</p>
+        <p class="rv" style="--d: 0.1s">One catalogue covers every range. Download it whole, or open it at the range you need. Each range’s data sheets are generated per model on its own page.</p>
       </div>
-      <ul class="rs-list">
-        <li v-for="(b, i) in brochures" :key="b.url" class="rv" :style="{ '--d': (i % 5) * 0.04 + 's' }">
-          <a :href="b.url" target="_blank" rel="noopener" data-cursor="">
-            <em>{{ String(i + 1).padStart(2, '0') }}</em><span>{{ b.name }}</span><i>PDF ↗</i>
-          </a>
-        </li>
-      </ul>
+      <div class="rs-dl">
+        <a class="rs-cat rv" :href="CAT" target="_blank" rel="noopener" data-cursor="">
+          <span class="rs-cat-k">Catalogue · PDF · 40 pages</span>
+          <b>The Envisys catalogue</b>
+          <span class="rs-cat-d">Every range, the test lab, rentals and service, in one file.</span>
+          <i>Download ↓</i>
+        </a>
+
+        <div class="rs-tabs rv" role="tablist" aria-label="Download type">
+          <button v-for="t in (['Brochures', 'Data sheets'] as const)" :key="t" role="tab" :aria-selected="tab === t" :class="{ on: tab === t }" data-cursor="" @click="tab = t">{{ t }}</button>
+        </div>
+
+        <div v-for="g in shown" :key="tab + g.group" class="rs-grp">
+          <h3>{{ g.group }}</h3>
+          <ul class="rs-list">
+            <li v-for="it in g.items" :key="it.url">
+              <a :href="it.url" :target="tab === 'Brochures' ? '_blank' : undefined" :rel="tab === 'Brochures' ? 'noopener' : undefined" data-cursor="">
+                <span>{{ it.name }}</span><i>{{ it.tag }}</i>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <section class="rs-end">
@@ -63,7 +79,8 @@
 import { ref, computed, onMounted } from 'vue'
 import PageShell from '../components/PageShell.vue'
 import NextUp from '../components/NextUp.vue'
-import { products } from '../config/products'
+import { products, groups } from '../config/products'
+import { details } from '../config/details'
 import blogData from '../data/blogs.json' // bundled (4 KB): no late fetch, so no layout shift
 
 interface Blog { title: string; url: string; date: string; cat: string; excerpt: string; img: string }
@@ -73,8 +90,15 @@ const cat = ref('All')
 const lead = computed(() => blogs.value[0])
 const cats = computed(() => ['All', ...new Set(blogs.value.slice(1).map((b) => b.cat))])
 const rest = computed(() => blogs.value.slice(1).filter((b) => cat.value === 'All' || b.cat === cat.value))
-// the whole company catalogue first, then each range opened at its own page in it
-const brochures = [{ url: '/brochures/envisys-brochure.pdf', name: 'Envisys catalogue, every range (40 pages)' }, ...new Map(products.filter((p) => p.brochure).map((p) => [p.brochure!, { url: p.brochure!, name: p.name }])).values()]
+// downloads: brochures are the catalogue opened at each range's page; data sheets live on the product page (generated per model)
+const CAT = '/brochures/envisys-brochure.pdf'
+const tab = ref<'Brochures' | 'Data sheets'>('Brochures')
+const sheetSlugs = new Set(['et', 'mini', 'vibration-shakers', 'temperature-forcing', 'chillers'])   // the official sheet tables (ProductPage)
+const byGroup = (pick: (p: (typeof products)[number]) => { url: string; name: string; tag: string } | null) =>
+  groups.map((group) => ({ group, items: products.filter((p) => p.group === group).map(pick).filter((x) => x !== null) })).filter((g) => g.items.length)
+const brochureGroups = byGroup((p) => p.brochure ? { url: p.brochure, name: p.name, tag: `Page ${p.brochure.split('page=')[1]} ↗` } : null)
+const sheetGroups = byGroup((p) => details[p.slug]?.studio || sheetSlugs.has(p.slug) ? { url: `/products/${p.slug}#specification`, name: p.name, tag: 'Per model →' } : null)
+const shown = computed(() => (tab.value === 'Brochures' ? brochureGroups : sheetGroups))
 </script>
 
 <style scoped>
@@ -90,7 +114,7 @@ const brochures = [{ url: '/brochures/envisys-brochure.pdf', name: 'Envisys cata
 .rs-lead-a:hover img { transform: scale(1.04); }
 .rs-lead-tx { display: flex; flex-direction: column; gap: 2vh; padding: 2vh 2vw 2vh 0; }
 .rs-meta { font-family: var(--font-body); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.55; }
-.rs-lead-tx h2 { margin: 0; font-weight: 400; font-family: var(--font-display); font-size: clamp(22px, 2.6vw, 48px); line-height: 1.04; letter-spacing: -0.05em; }
+.rs-lead-tx h2 { margin: 0; font-weight: 400; font-family: 'Geist', sans-serif; font-size: clamp(24px, 2.4vw, 44px); line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
 .rs-lead-tx p { margin: 0; font-family: var(--font-body); font-size: 12px; line-height: 1.7; opacity: 0.75; }
 .rs-more { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-body); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; transition: gap 0.4s ease; }
 .rs-more svg { width: 10px; height: 10px; }
@@ -109,7 +133,7 @@ const brochures = [{ url: '/brochures/envisys-brochure.pdf', name: 'Envisys cata
 .rs-ph img { width: 100%; height: 100%; object-fit: contain; transition: transform 1s var(--ease); }
 .rs-card:hover img { transform: scale(1.05); }
 .rs-card .rs-meta, .rs-card b, .rs-card p { padding: 0 10px; }
-.rs-card b { font-weight: 400; font-family: var(--font-display); font-size: clamp(15px, 1.3vw, 22px); line-height: 1.15; letter-spacing: -0.04em; }
+.rs-card b { font-weight: 400; font-family: 'Geist', sans-serif; font-size: clamp(18px, 1.35vw, 23px); line-height: 1.25; letter-spacing: -0.01em; }
 .rs-card p { margin: 0; font-family: var(--font-body); font-size: 11.5px; line-height: 1.65; opacity: 0.68; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .card-enter-active, .card-leave-active { transition: opacity 0.4s ease, transform 0.5s var(--ease); }
 .card-enter-from, .card-leave-to { opacity: 0; transform: translateY(14px); }
@@ -119,13 +143,24 @@ const brochures = [{ url: '/brochures/envisys-brochure.pdf', name: 'Envisys cata
 .rs-bro { display: grid; grid-template-columns: 1fr 1.6fr; gap: 4vw; padding: 12vh 5vw 14vh; border-top: 1px solid rgba(10, 10, 12, 0.14); margin: 0 2.2vw; }
 .rs-bro-l { display: flex; flex-direction: column; gap: 2.4vh; position: sticky; top: 14vh; align-self: start; }
 .rs-h2 { margin: 0; font-weight: 400; font-family: var(--font-display); font-size: clamp(26px, 3.2vw, 58px); line-height: 1.02; letter-spacing: -0.05em; }
-.rs-bro-l p { margin: 0; font-family: var(--font-body); font-size: 12px; opacity: 0.65; }
+.rs-bro-l p { margin: 0; font-family: 'Geist', sans-serif; font-size: 17px; line-height: 1.55; opacity: 0.75; }
+.rs-dl { display: flex; flex-direction: column; gap: 5vh; }
+.rs-cat { display: flex; flex-direction: column; gap: 1.4vh; padding: 4.4vh 2.4vw; border-radius: 22px; background: #0d2340; color: #fff; text-decoration: none; transition: transform 0.5s var(--ease), background 0.4s ease; }
+.rs-cat:hover { transform: translateY(-3px); background: #12305a; }
+.rs-cat-k { font-family: var(--font-body); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; }
+.rs-cat b { font-family: 'Geist', sans-serif; font-weight: 400; font-size: clamp(26px, 2.4vw, 42px); line-height: 1.1; letter-spacing: -0.02em; }
+.rs-cat-d { font-family: 'Geist', sans-serif; font-size: 17px; line-height: 1.5; opacity: 0.8; }
+.rs-cat i { margin-top: 1.6vh; font-style: normal; font-family: var(--font-body); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #ff8a4c; }
+.rs-tabs { display: flex; gap: 8px; }
+.rs-tabs button { padding: 12px 22px; border: 1px solid rgba(10, 10, 12, 0.25); border-radius: 40px; background: transparent; color: inherit; font-family: 'Geist', sans-serif; font-size: 16px; cursor: pointer; transition: background 0.3s ease, color 0.3s ease; }
+.rs-tabs button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.rs-grp h3 { margin: 0 0 1.4vh; font-family: var(--font-body); font-weight: 400; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.6; }
 .rs-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
-.rs-list a { display: grid; grid-template-columns: 56px 1fr auto; align-items: baseline; gap: 12px; padding: 2.2vh 0; border-bottom: 1px solid rgba(10, 10, 12, 0.14); color: inherit; text-decoration: none; transition: padding 0.5s var(--ease), background 0.4s ease; }
+.rs-list a { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 12px; padding: 2.2vh 0; border-bottom: 1px solid rgba(10, 10, 12, 0.14); color: inherit; text-decoration: none; transition: padding 0.5s var(--ease), background 0.4s ease; }
 .rs-list a:hover { padding-left: 1.2vw; background: linear-gradient(90deg, rgba(10, 10, 12, 0.05), transparent 70%); }
 .rs-list em { font-style: normal; font-family: var(--font-body); font-size: 10px; opacity: 0.4; }
-.rs-list span { font-family: var(--font-display); font-size: clamp(15px, 1.5vw, 26px); letter-spacing: -0.04em; }
-.rs-list i { font-style: normal; font-family: var(--font-body); font-size: 10px; letter-spacing: 0.12em; opacity: 0.5; }
+.rs-list span { font-family: 'Geist', sans-serif; font-size: clamp(18px, 1.4vw, 24px); letter-spacing: -0.01em; }
+.rs-list i { font-style: normal; font-family: var(--font-body); font-size: 12px; letter-spacing: 0.1em; opacity: 0.6; white-space: nowrap; }
 
 .rs-end { padding-bottom: 4vh; }
 @media (max-width: 1000px) { .rs-grid { grid-template-columns: repeat(2, 1fr); } .rs-lead-a, .rs-bro { grid-template-columns: 1fr; } .rs-bro-l { position: static; } }

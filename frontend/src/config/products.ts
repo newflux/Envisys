@@ -31,7 +31,8 @@ export interface Product {
   options?: string[]         // options and accessories, by name
 }
 
-const B = 'https://www.envisystech.com/wp-content/themes/tecobytes/media/brochure-2020/'
+// the company catalogue, opened at the range's own page; the old site's per-range PDFs are gone and redirect to it (vercel.json)
+const B = '/brochures/envisys-brochure.pdf#page='
 
 export const products: Product[] = [
   {
@@ -50,7 +51,7 @@ export const products: Product[] = [
     specs: [['Standard volumes', '150, 300, 600, 950, 1400 and 3000 L'], ['Temperature', '−40 / −70 °C to 180 °C, control ±1 to ±1.2 °C'], ['Relative humidity', '10% to 98%, ±3%'], ['Ramp rate', '3 °C/min standard; 5, 10, 15 or 20 °C/min optional']],
     models: [{ label: 'Models', items: ['ET150', 'ET300', 'ET600', 'ET950', 'ET1400', 'ET3000'] }, { label: 'Variants', items: ['40T / 70T (temperature)', '40H / 70H (temperature and humidity)'] }],
     keywords: ['climatic', 'temperature', 'humidity', 'rh', 'thermal cycling', 'cold', 'hot', 'reach-in', 'et series', 'environmental'],
-    brochure: B + 'environmental-test-chambers-brochure.pdf',
+    brochure: B + '12',
     hotspots: [
       [50, 32, 'Viewing window', 'Multi-pane vacuum glass with de-fog heaters and an LED-lit work space, so the test can be watched without opening the door. 360 × 460 mm on the ET150.'],
       [50, 50.5, 'Touch controller', '99 programs, graphical programming and a built-in web server for remote monitoring. RS-232, RS-485, USB and Ethernet.'],
@@ -76,18 +77,18 @@ export const products: Product[] = [
     specs: [['Basket temperature', '−65 °C to +200 °C, ±1 °C'], ['Zone limits', '−75 °C cold, +210 °C hot'], ['Basket transfer', 'Under 10 s'], ['Recovery', 'Under 5 min'], ['Volume', '100 to 900 L']],
     models: [{ label: 'Vertical basket', items: ['ETS100', 'ETS150', 'ETS300'] }, { label: 'Horizontal basket', items: ['ETS600', 'ETS900'] }],
     keywords: ['thermal shock', 'shock', 'ess', 'stress screening', 'basket', 'two zone', 'cycling', 'rapid'],
-    brochure: B + 'thermal-shock-chambers-brochure.pdf'
+    brochure: B + '16'
   },
   {
-    hud: [['Temperature', '−70 – 180', '°C'], ['Pressure', '10', 'mbar'], ['Humidity', '10 – 95', '% RH'], ['Volume', '600 – 1400', 'L']],
+    hud: [['Temperature', '−70 – 180', '°C'], ['Pressure', '10', 'mbar'], ['Humidity', '10 – 98', '% RH'], ['Volume', '600 – 1400', 'L']],
     slug: 'eta', name: 'ETA Altitude', code: 'EA', tier: 'main', group: 'Shock, altitude & vacuum', gallery: 4,
     tagline: 'Altitude meets temperature.',
     intro: 'Altitude chambers adjust temperature while exposing the product to low pressure, to simulate the conditions aircraft and their components meet. They suit avionics and any product that may be shipped by air.',
     features: ['Combined altitude, temperature and humidity (CATH) testing', 'Door locking mechanism, humidity butterfly valve, feed-through connectors', 'Factory tested before dispatch', 'Custom builds for specific altitude and temperature profiles'],
-    specs: [['Available range', '600, 950 and 1400 L'], ['Temperature', '−40 / −70 °C to 180 °C'], ['Relative humidity', '10% to 95% (optional)'], ['Altitude', 'up to 10 mbar']],
-    models: [{ label: 'Models', items: ['EA300', 'EA600', 'EA950', 'EA1400'] }, { label: 'Variants', items: ['40T / 70T (temperature)', '40H / 70H (temperature and humidity)'] }],
+    specs: [['Available range', '600, 950 and 1400 L'], ['Temperature', '−35 / −70 °C to 180 °C'], ['Relative humidity', '10% to 98% (H models)'], ['Altitude', 'down to 10 mbar, between −60 and +40 °C'], ['Ramp rate', '5, 10 or 15 K/min']],
+    models: [{ label: 'Models', items: ['EA600', 'EA950', 'EA1400'] }, { label: 'Variants', items: ['35T / 70T (temperature)', '35H / 70H (temperature and humidity)'] }],
     keywords: ['altitude', 'pressure', 'vacuum', 'low pressure', 'aerospace', 'avionics', 'cath', 'aircraft', 'height'],
-    brochure: B + 'altitude-chambers-brochure.pdf',
+    brochure: B + '26',
     hotspots: [
       [49, 19.5, 'Live readout', 'Temperature and pressure shown on the door, readable from across the lab.'],
       [49, 28.5, 'Viewing window', 'A pressure-rated window into the lit test space.'],
@@ -106,7 +107,7 @@ export const products: Product[] = [
     specs: [['Formats', 'bench / desk and floor models, 30 to 100 L'], ['Temperature', '−30 / −60 °C to 150 °C (bench: −30 to 100 °C), control ±0.5 to ±1 °C'], ['Relative humidity', '35% to 95%, ±3% (H floor models)'], ['Controller', '7-inch colour multitouch, 99 programs, Ethernet and Modbus']],
     models: [{ label: 'Bench / desk', items: ['EM30-30T-D', 'EM64-30T-D'] }, { label: 'Floor', items: ['EM64-30T', 'EM64-30H', 'EM64-60T', 'EM64-60H', 'EM80-30T', 'EM80-30H', 'EM80-60T', 'EM80-60H', 'EM100-30T', 'EM100-30H', 'EM100-60T', 'EM100-60H'] }],
     keywords: ['mini', 'bench', 'benchtop', 'tabletop', 'desk', 'small', 'compact', 'component', 'em series'],
-    brochure: B + 'environmental-test-chambers-brochure.pdf'
+    brochure: B + '10'
   },
   {
     hud: [['Temperature', '−65 – 180', '°C'], ['Humidity', '20 – 95', '% RH'], ['Volume', '8 – 36', 'm³'], ['Models', '9', '']],
@@ -117,7 +118,7 @@ export const products: Product[] = [
     specs: [['Volume', '8 to 27 m³ (EWS); larger as EWM panel rooms'], ['Temperature', '−35 / −65 °C to 180 °C'], ['Humidity', '20 to 95 % RH'], ['Heating', '3 K/min']],
     models: [{ label: 'EWS single block', items: ['EWS8K', 'EWS10K', 'EWS12K', 'EWS14K', 'EWS16K', 'EWS18K', 'EWS22K', 'EWS27K'] }, { label: 'EWM panel rooms', items: ['EWM36K'] }, { label: 'Variants', items: ['35T / 65T (temperature)', '35H / 65H (temperature and humidity)'] }],
     keywords: ['walk in', 'walkin', 'walk-in', 'room', 'large', 'vehicle', 'big', 'ews', 'ewm', 'drive in', 'panel', 'custom'],
-    brochure: B + 'walkin-environmental-chambers-brochure.pdf'
+    brochure: B + '14'
   },
 
   // ── catalogue ──
@@ -125,21 +126,21 @@ export const products: Product[] = [
     slug: 'battery', name: 'Battery Testing Chambers', code: 'ETB', tier: 'catalog', group: 'Energy & mobility', gallery: 4,
     tagline: 'Cells and packs, tested safely.',
     intro: 'Battery testing chambers come in many sizes and configurations for different battery types, with safety systems built in for the risks of lithium-ion testing.',
-    features: ['CO₂ fire suppression system', 'Automatic air exchange system', 'Mechanical locking and fire extinguisher system', 'Mechanical pressure relief port'],
-    specs: [['Available range', '600, 950 and 1400 L'], ['Temperature', '−40 / −70 °C to 180 °C']],
+    features: ['CO₂ fire suppression system', 'CO, O₂ and LEL gas detection', 'Automatic air exchange system', 'Electromagnetic door lock and fire extinguisher interface', 'Mechanical pressure relief port and reversible relief flap'],
+    specs: [['Available range', '150 to 1400 L'], ['Temperature', '−40 / −70 °C to 180 °C'], ['Relative humidity', '10% to 98% (H models)'], ['Hazard level', 'Up to EUCAR 7']],
     models: [{ label: 'Models', items: ['ETB150', 'ETB300', 'ETB600', 'ETB950', 'ETB1400'] }],
     keywords: ['battery', 'lithium', 'li-ion', 'cell', 'pack', 'ev', 'electric vehicle', 'fire', 'safety'],
-    brochure: B + 'battery-testing-chambers-brochure.pdf'
+    brochure: B + '28'
   },
   {
     slug: 'vibration-chambers', name: 'Vibration Chambers', code: 'ETV', tier: 'catalog', group: 'Vibration & mechanical', gallery: 2,
     tagline: 'Climate around a shaker.',
     intro: 'A vibration assembly with an environmental chamber, designed and built to the customer’s requirement and the international standard it must meet: chamber, shaker interface, and an HMI / PLC control system.',
     features: ['Environmental chamber with a vibration shaker interface', 'High-density, low-conduction mineral wool insulation to avoid thermal loss', 'Chamber moves vertically on hydraulic cylinders, or horizontally on rails', 'HMI / PC PLC based control'],
-    specs: [['ETV150 work space', '550 × 400 × 700 mm']],
-    models: [{ label: 'Models', items: ['ETV150', 'ETV300', 'ETV600', 'ETV950', 'ETV1400'] }, { label: 'Variants', items: ['40T / 70T (temperature)', '40H / 70H (temperature and humidity)'] }],
+    specs: [['Available range', '600, 950, 1400 and 3000 L'], ['Temperature', '−40 / −70 °C to 180 °C'], ['Relative humidity', '10% to 98% (H models)'], ['Shakers', '3K to 20K']],
+    models: [{ label: 'Models', items: ['ETV600', 'ETV950', 'ETV1400', 'ETV3000'] }, { label: 'Variants', items: ['40T / 70T (temperature)', '40H / 70H (temperature and humidity)'] }],
     keywords: ['vibration', 'shaker', 'cvc', 'combined', 'climatic vibration', 'halt', 'hass', 'interface'],
-    brochure: B + 'vibration-chambers-brochure.pdf'
+    brochure: B + '18'
   },
   {
     slug: 'rain', name: 'Rain Chambers', code: 'ER', tier: 'catalog', group: 'Ingress, corrosion & light', gallery: 5,
@@ -149,7 +150,7 @@ export const products: Product[] = [
     specs: [['IP coverage', 'IPX1 to IPX9K'], ['Chambers', '1000 to 3700 L'], ['IPX9K', '85 °C, 100 bar'], ['Immersion', '0.5 to 30 m']],
     models: [{ label: 'Chambers', items: ['ERC1000-X1-X4', 'ERC3000-X1-X4', 'ERC3700-X1-X6', 'ERC1000-9K', 'ERC1000-JIS', 'ERC1000-JSS'] }, { label: 'Room-level rigs', items: ['ERR-X1-X2', 'ERR-X3-X4', 'ERR-X5-X6', 'ERR-9K'] }, { label: 'Immersion tanks', items: ['ER500-IPX7/8', 'ER1000-IPX7/8', 'ER1500-IPX7/8'] }],
     keywords: ['rain', 'water', 'ip rating', 'ipx', 'ingress', 'spray', 'drip', 'jet', 'waterproof', 'splash', 'ip67', 'ip69'],
-    brochure: B + 'rain-chambers-brochure.pdf'
+    brochure: B + '22'
   },
   {
     // from the EVS leaflet and technical specification (company-data/VIB/specs)
@@ -167,17 +168,18 @@ export const products: Product[] = [
     ],
     specs: [['Sine force', '6 – 200 kN'], ['Acceleration', 'Up to 100 g'], ['Frequency', 'DC – 3500 Hz'], ['Displacement', '38 – 63 mm'], ['Internal load', 'Up to 2000 kg'], ['Cooling', 'Air to 60 kN, water from 90 kN']],
     models: [{ label: 'Low force', items: ['EVS-006-180', 'EVS-010-240', 'EVS-015-240'] }, { label: 'Medium force', items: ['EVS-020-300', 'EVS-025-300', 'EVS-030-360', 'EVS-035-360', 'EVS-040-450', 'EVS-050-450', 'EVS-060-450'] }, { label: 'High force', items: ['EVS-090-450-W', 'EVS-120-480-W', 'EVS-160-590-W', 'EVS-200-590-W'] }],
-    keywords: ['vibration', 'shaker', 'electrodynamic', 'force', 'sine', 'random', 'evs']
+    keywords: ['vibration', 'shaker', 'electrodynamic', 'force', 'sine', 'random', 'evs'],
+    brochure: B + '39'
   },
   {
     slug: 'dust', name: 'Dust Chambers', code: 'EDC', tier: 'catalog', group: 'Ingress, corrosion & light', gallery: 3,
     tagline: 'Sand and dust, on a schedule.',
     intro: 'Dust test chambers reproduce the electrical and mechanical effects of sand or dust getting into equipment, to find out whether it is suited to its environment and to determine its ingress protection.',
     features: ['Blower speed regulation for metered, uniform dust floating in the test space', 'Cycling dust test, programmable', 'Touch control or multi-function programmable timer', 'Built to the standard the user specifies'],
-    specs: [['Volumes', '1000, 1500 and 3375 L']],
+    specs: [['Volumes', '1000, 1500 and 3375 L'], ['Standard', 'IEC 60529, IP5X and IP6X'], ['Vacuum', '40 to 60 volumes an hour']],
     models: [{ label: 'Models', items: ['EDC 1000', 'EDC 1500', 'EDC 3375'] }],
     keywords: ['dust', 'sand', 'ip5x', 'ip6x', 'ingress', 'blowing sand', 'particle'],
-    brochure: B + 'dust-chambers-brochure.pdf'
+    brochure: B + '24'
   },
   {
     slug: 'salt-spray', name: 'Salt Spray Chambers', code: 'ECS', tier: 'catalog', group: 'Ingress, corrosion & light', gallery: 6,
@@ -187,7 +189,7 @@ export const products: Product[] = [
     specs: [['Chamber', 'Ambient to 50 °C'], ['Saturator', 'Up to 65 °C'], ['Fall-out', '0.5 to 3 ml/h'], ['Volume', '100 to 1400 L']],
     models: [{ label: 'Mini', items: ['EMS-100'] }, { label: 'EBS basic / ECS cyclic', items: ['EBS/ECS 300', 'EBS/ECS 600', 'EBS/ECS 900', 'EBS/ECS 1400'] }],
     keywords: ['salt', 'spray', 'fog', 'corrosion', 'rust', 'astm b117', 'cyclic', 'coating', 'ems', 'ebs', 'ecs'],
-    brochure: B + 'salt-spray-chambers-brochure.pdf'
+    brochure: B + '20'
   },
   {
     slug: 'sub-zero', name: 'Sub-Zero & Razor Blade Treatment', code: 'ESC', tier: 'catalog', group: 'Climatic & thermal', gallery: 4,
@@ -196,7 +198,8 @@ export const products: Product[] = [
     features: ['Cascade refrigeration with a water-cooled condenser, down to −80 °C', 'Optional LN2 cooling to −175 °C', 'High-efficiency PUF insulation for low thermal loss', 'Programmable Eurotherm controller', 'Strip-cooled versions for the sub-zero treatment of razor blades'],
     specs: [['Temperature', '−35 to −80 °C (LN2 option: −175 °C)'], ['Volume', '150 to 2500 L'], ['Cooling capacity', '25 to 300 kg/h']],
     models: [{ label: 'Models', items: ['ESC150-80-T', 'ESC300-80-T', 'ESC600-80-T', 'ESC950-80-T', 'ESC1800-80-F', 'ESC2500-80-F'] }],
-    keywords: ['sub zero', 'subzero', 'cryo', 'cryogenic', 'razor', 'razer', 'blade', 'treatment', 'freezing', 'cold', 'heat treatment', 'strip cooler']
+    keywords: ['sub zero', 'subzero', 'cryo', 'cryogenic', 'razor', 'razer', 'blade', 'treatment', 'freezing', 'cold', 'heat treatment', 'strip cooler'],
+    brochure: B + '32'
   },
   {
     slug: 'solar-pv', name: 'PV Module & Solar Panel Testing', code: 'ET', tier: 'catalog', group: 'Energy & mobility', gallery: 1,
@@ -205,28 +208,27 @@ export const products: Product[] = [
     features: ['Humidity control during the temperature ramp, or none, as the test requires', 'Sized for variable panel dimensions'],
     specs: [['Standards', 'IEC 61215, IEC 61730, IEC 62108, UL 1703, ASTM E1171']],
     models: [{ label: 'Based on', items: ['ET series'] }],
-    keywords: ['solar', 'pv', 'photovoltaic', 'panel', 'module', 'iec 61215', 'damp heat', 'humidity freeze'],
-    brochure: B + 'solar-panel-testing-chambers-brochure.pdf'
+    keywords: ['solar', 'pv', 'photovoltaic', 'panel', 'module', 'iec 61215', 'damp heat', 'humidity freeze']
   },
   {
     slug: 'chillers', name: 'Industrial Chillers', code: 'ETC', tier: 'catalog', group: 'Climatic & thermal', gallery: 2,
-    tagline: 'Process cooling, from 2 TR to 50 TR.',
-    intro: 'ETC industrial water chillers cool process water for machines, test chambers and plant, from 2 TR to 50 TR, each with its own DM water tank and air-cooled condensers.',
+    tagline: 'Process cooling, from 2 TR to 60 TR.',
+    intro: 'ETC industrial water chillers cool process water for machines, test chambers and plant, from 2 TR to 60 TR, each with its own DM water tank and air-cooled condensers.',
     features: [],
-    specs: [['Capacity', '2 TR to 50 TR'], ['Water flow', '20 to 500 LPM'], ['DM water tank', '40 to 1000 L'], ['Ambient', '15 to 40 °C'], ['Supply', '415 V AC, 3 phase, 50/60 Hz']],
-    models: [{ label: 'Models', items: ['ETC2', 'ETC3', 'ETC5', 'ETC7.5', 'ETC10', 'ETC15', 'ETC20', 'ETC25', 'ETC30', 'ETC40', 'ETC50'] }],
+    specs: [['Capacity', '2 TR to 60 TR'], ['Water flow', '20 to 600 LPM'], ['DM water tank', '40 to 1200 L'], ['Ambient', '15 to 40 °C'], ['Supply', '415 V AC, 3 phase, 50/60 Hz']],
+    models: [{ label: 'Models', items: ['ETC2', 'ETC3', 'ETC5', 'ETC7.5', 'ETC10', 'ETC15', 'ETC20', 'ETC25', 'ETC30', 'ETC40', 'ETC50', 'ETC60'] }],
     keywords: ['chiller', 'cooling', 'water cooled', 'process', 'industrial', 'etc'],
-    brochure: B + 'industrial-chillers-brochure.pdf'
+    brochure: B + '30'
   },
   {
     slug: 'ovens-dryers', name: 'Industrial Ovens & Dryers', code: 'EO', tier: 'catalog', group: 'Climatic & thermal', gallery: 4,
     tagline: 'Curing, ageing and drying, evenly heated.',
     intro: 'Industrial ovens and dryers for curing, heat processing, ageing and annealing, with uniform air circulation for a better temperature gradient in the working space.',
     features: ['High temperature accuracy for reliable test results', 'Uniform air circulation', 'Single set-point PID or programmable controller', 'Walk-in single and double door ovens'],
-    specs: [['Oven volumes', '150, 300, 600, 950 and 1400 L'], ['Oven temperature', '250 °C']],
-    models: [{ label: 'Ovens', items: ['EO150-250T', 'EO300-250T', 'EO600-250T', 'EO950-250T', 'EO1400-250T'] }, { label: 'Dryers', items: ['ETD12-150T', 'ETD24-150T', 'ETD48-150T', 'ETD96-150T', 'ETD192-150T'] }],
+    specs: [['Oven volumes', '150 to 3000 L'], ['Oven temperature', '180 °C with a window, 250 °C without; 300 °C to order']],
+    models: [{ label: 'Ovens, to 180 °C', items: ['EO150-180T', 'EO300-180T', 'EO600-180T', 'EO950-180T', 'EO1400-180T', 'EO3000-180T'] }, { label: 'Ovens, to 250 °C', items: ['EO150-250T', 'EO300-250T', 'EO600-250T', 'EO950-250T', 'EO1400-250T', 'EO3000-250T'] }, { label: 'Dryers', items: ['ETD12-150T', 'ETD24-150T', 'ETD48-150T', 'ETD96-150T', 'ETD192-150T'] }],
     keywords: ['oven', 'dryer', 'drying', 'curing', 'ageing', 'annealing', 'heating', 'walk-in oven', 'eo'],
-    brochure: B + 'industrial-ovens-brochure.pdf'
+    brochure: B + '34'
   },
   {
     slug: 'temperature-forcing', name: 'Chip Coolers & Temperature Forcing', code: 'ETFS', tier: 'catalog', group: 'Climatic & thermal', gallery: 6,
@@ -235,8 +237,7 @@ export const products: Product[] = [
     features: ['Compact mono-block unit that fits under the work table', 'Copper heat-transfer head on a 2.5 m flexible line, with two board pitches (63.25 and 70.5 mm) and interchangeable flanges', 'Dry-air or GN2 purge slots in the head against icing at the chip', 'Cascade refrigeration to take the chip’s heat load', 'Touchscreen with data logging; RS-485, Ethernet (FTP) and VNC remote monitoring', 'V2: heating head to +125 °C and a 2-phase cold plate up to 2800 W'],
     specs: [['Temperature, V1', '−40 to +50 °C'], ['Temperature, V2', '−40 to +125 °C'], ['Cooling power', '300 – 2800 W at 0 °C'], ['Transition time', '60 – 220 s'], ['Accuracy', '±2.5 to 3 °C']],
     models: [{ label: 'V1, −40 to +50 °C', items: ['ETFS300', 'ETFS700', 'ETFS1500'] }, { label: 'V2, to +125 °C', items: ['ETFS-40T-1500W-3P-V2'] }],
-    keywords: ['chip', 'cooler', 'temperature forcing', 'etfs', 'probe', 'thermal head', 'semiconductor', 'ic', 'device', 'forcing'],
-    brochure: B + 'temperature-forcing-chambers-brochure.pdf'
+    keywords: ['chip', 'cooler', 'temperature forcing', 'etfs', 'probe', 'thermal head', 'semiconductor', 'ic', 'device', 'forcing']
   },
   {
     slug: 'utm', name: 'Chambers for UTMs', code: 'UTM', tier: 'catalog', group: 'Vibration & mechanical', gallery: 1, photo: true,
@@ -245,8 +246,7 @@ export const products: Product[] = [
     features: ['Built in custom sizes to fit the UTM frame and grips', 'Freeze and elevated temperatures, humidity, and salt fog in combined versions', 'Opens around the load string so the specimen is tested in place', 'Control features to suit the test: the chamber can run on its own or with the machine'],
     specs: [['Temperature', '±30 °C or ±65 °C to +80 °C'], ['Humidity', '20 to 95 % RH'], ['Size', 'Made to the UTM']],
     models: [{ label: 'Series', items: ['Made to the UTM'] }],
-    keywords: ['utm', 'universal testing machine', 'tensile', 'load', 'material', 'instron', 'zwick'],
-    brochure: B + 'utm-chambers-brochure.pdf'
+    keywords: ['utm', 'universal testing machine', 'tensile', 'load', 'material', 'instron', 'zwick']
   },
   {
     slug: 'drop-test', name: 'Drop Test Machine', code: 'DTM', tier: 'catalog', group: 'Vibration & mechanical', gallery: 1,
@@ -273,7 +273,8 @@ export const products: Product[] = [
     features: ['Separate conditions on the engine side and the lens side of the lamp', 'High temperature and high humidity', 'Infrared radiation to simulate sunlight on the lens', 'Rain simulation on the lens side', 'Built around the lamp and the test the OEM specifies'],
     specs: [['Specimen', 'Automotive headlamps and lamp assemblies'], ['Conditions', 'Heat, humidity, infrared radiation, rain']],
     models: [{ label: 'Series', items: ['Fogging system'] }],
-    keywords: ['fogging', 'fog', 'mist', 'interior', 'automotive']
+    keywords: ['fogging', 'fog', 'mist', 'interior', 'automotive'],
+    brochure: B + '38'
   },
   {
     slug: 'solar-radiation', name: 'Solar Radiation Chambers', code: 'ESR', tier: 'catalog', group: 'Ingress, corrosion & light', gallery: 2,
@@ -282,7 +283,8 @@ export const products: Product[] = [
     features: ['Lamps chosen to the standard the test calls for', 'Temperature and humidity controlled together with the irradiation', 'Continuous sun simulation for accelerated tests', 'Standard, energy-saving and high-speed cooling versions', 'Large walk-in sizes built to order'],
     specs: [['Conditions', 'Temperature, humidity and solar irradiation'], ['Versions', 'Standard, energy-saving, high-speed cooling']],
     models: [{ label: 'Series', items: ['Solar radiation chamber'] }],
-    keywords: ['solar', 'sun', 'radiation', 'sunlight', 'irradiance', 'lamp', 'uv', 'weathering']
+    keywords: ['solar', 'sun', 'radiation', 'sunlight', 'irradiance', 'lamp', 'uv', 'weathering'],
+    brochure: B + '36'
   },
   {
     slug: 'thermomechanical', name: 'Thermomechanical Chamber', code: 'ETM', tier: 'catalog', group: 'Vibration & mechanical', gallery: 2,
@@ -291,7 +293,8 @@ export const products: Product[] = [
     features: ['Self-standing thermal chamber with built-in air-cooled refrigeration and control panel', 'Integrated mechanical structure with a hydraulic power pack and cylinder', 'Tensile and cantilever load tests on electrical insulators', 'Built to the insulator standard and the specimen size'],
     specs: [['Tests', 'Tensile and cantilever, at temperature'], ['Load', 'Hydraulic power pack and cylinder']],
     models: [{ label: 'Series', items: ['Thermomechanical chamber'] }],
-    keywords: ['thermomechanical', 'thermo mechanical', 'load', 'fatigue', 'stress']
+    keywords: ['thermomechanical', 'thermo mechanical', 'load', 'fatigue', 'stress'],
+    brochure: B + '37'
   },
   {
     slug: 'vacuum', name: 'Vacuum De-gassing Chambers', code: 'EVD', tier: 'catalog', group: 'Shock, altitude & vacuum', gallery: 1,

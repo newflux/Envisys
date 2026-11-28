@@ -502,34 +502,55 @@ export const details: Record<string, Detail> = {
       { title: 'Safety', points: ['EMI filter and surge protection on the incoming supply', 'Phase loss, reversal, under- and over-voltage protection', 'Mechanical and software high/low temperature cut-outs', 'Heater over-temperature protection', 'Mechanical and software high/low refrigerant pressure trips', 'Compressor winding, oil-level and discharge-temperature protection'] }
     ]
   },
+  // from the ETV-series model sheet (ETV-SERIES FINAL) and the ETV1400-70H-10K-W / ETV3000-70H-A technical offers (company-data/ETV).
+  // The ETV1400 offer prints a 950 mm interior height; the series sheet (newer) says 1050 mm, used here
   'vibration-chambers': {
     studio: {
-      headline: [["Temperature", "−70 to 180", "°C"], ["Humidity", "10 to 95", "% RH"], ["Volume", "150 to 1400", "L"], ["Ramp rate", "3 to 20", "°C/min, optional"]],
+      headline: [["Temperature", "−70 to 180", "°C"], ["Humidity", "10 to 98", "% RH"], ["Volume", "600 to 3000", "L"], ["Ramp rate", "3 to 10", "°C/min average"]],
       bars: [
         {"label": "Temperature", "unit": "°C", "min": -80, "max": 200, "from": -40, "to": 180, "ticks": [-80, -40, 0, 40, 80, 120, 160, 200], "ext": [-70, -40], "note": "Down to −70 °C on the 70T and 70H variants."},
-        {"label": "Humidity", "unit": "% RH", "min": 0, "max": 100, "from": 10, "to": 95, "ticks": [0, 20, 40, 60, 80, 100], "note": "Controlled humidity on the 40H and 70H variants."}
+        {"label": "Humidity", "unit": "% RH", "min": 0, "max": 100, "from": 10, "to": 98, "ticks": [0, 20, 40, 60, 80, 100], "note": "On the 40H and 70H variants, between 10 °C and 85 °C."}
       ],
       models: [
-        { name: "ETV150", volume: "150 L", w: 500, d: 400, h: 700 },
-        { name: "ETV300", volume: "300 L", w: 650, d: 600, h: 800 },
-        { name: "ETV600", volume: "600 L", w: 800, d: 850, h: 900 },
-        { name: "ETV950", volume: "950 L", w: 1000, d: 1000, h: 950 },
-        { name: "ETV1400", volume: "1400 L", w: 1100, d: 1350, h: 950 }
+        { name: "ETV600", volume: "600 L", w: 800, d: 850, h: 900, ext: "1160 × 2810 × 1280 mm (3K/5K shaker)" },
+        { name: "ETV950", volume: "950 L", w: 1000, d: 1000, h: 950, ext: "1355 × 3010 × 1330 mm (3K/5K shaker)" },
+        { name: "ETV1400", volume: "1400 L", w: 1100, d: 1350, h: 1050, ext: "1455 × 3410 × 1430 mm (3K/5K shaker)" },
+        { name: "ETV3000", volume: "3000 L", w: 1400, d: 1500, h: 1400, ext: "1680 × 4085 × 1995 mm (3K/5K shaker)", noise: "Below 75 dB(A) at 1 m" }
       ],
-      common: [["Temperature", "−40 / −70 to 180 °C"], ["Humidity", "10 to 95 % RH (H variants)"], ["Vibration", "Shaker interface, 3-axis, to the customer’s specification"], ["Supply", "415 V AC, 3 phase, 50/60 Hz, changed to suit the destination country"]]
+      perModel: {
+        ETV600: [['Outside, 10K shaker', '1160 × 3560 × 1605 mm'], ['Outside, 15K shaker', '1160 × 3560 × 1605 mm'], ['Outside, 20K shaker', '1160 × 3560 × 1605 mm']],
+        ETV950: [['Outside, 10K shaker', '1355 × 3660 × 1610 mm'], ['Outside, 15K shaker', '1355 × 3820 × 1610 mm'], ['Outside, 20K shaker', '1355 × 3870 × 1610 mm']],
+        ETV1400: [['Outside, 10K shaker', '1455 × 3660 × 1645 mm'], ['Outside, 15K shaker', '1455 × 3660 × 1645 mm'], ['Outside, 20K shaker', '1455 × 3660 × 1645 mm'], ['Water-cooled build (10K)', '10 °C/min average, 5 °C/min linear from +120 to −40 °C']],
+        ETV3000: [['Outside, 10K shaker', '1680 × 4385 × 1995 mm'], ['Outside, 15K shaker', '1680 × 4385 × 1995 mm'], ['Outside, 20K shaker', '1680 × 4385 × 1995 mm'], ['Air-cooled build', '3 °C/min average, 2 °C/min linear from +120 to −40 °C'], ['Live load', '2.0 kW at −40 °C during soaking']]
+      },
+      common: [
+        ['Temperature', '−40 / −70 to 180 °C'], ['Deviation in time', '±0.1 to ±1.2 °C at the control sensor'],
+        ['Uniformity', '1.5 °C below 1000 L, 2.0 °C to 2000 L, 2.5 °C above (IEC 60068-3-5)'],
+        ['Humidity', '10 to 98 % RH between 10 and 85 °C, ±3 % RH (H variants)'],
+        ['Ramp rate', '3 °C/min average air-cooled, up to 10 °C/min water-cooled (IEC 60068-3-5, empty chamber)'],
+        ['Refrigeration', 'Mechanical cascade, hermetic or semi-hermetic; R-449A / R-404A with R-23'],
+        ['Controller', '10.1″ multi-touch on Linux, 50 programs of 49 segments, Ethernet, USB, RS-232/485, CAN, VNC remote, PDF reports'],
+        ['Supply', '415 V AC ±5 %, 3 phase, 50/60 Hz, 4 wire + E'],
+        ['Room', 'Up to 35 °C; 600–1000 mm clear on three sides (air-cooled), 500–600 mm (water-cooled); 1″ BSP drain']
+      ]
     },
     lineup: [{
-      title: 'ETV series, models', cols: ['Model', 'Temperature', 'Humidity', 'Interior, W × D × H (mm)'],
+      title: 'ETV series, models', cols: ['Model', 'Interior, W × D × H (mm)', 'Outside with 3K/5K shaker', 'With 10K', 'With 15K', 'With 20K'],
       rows: [
-        ['ETV150-40T/70T 40H/70H', '−40 / −70 to 180 °C', '10 to 95 % RH', '500 × 400 × 700'],
-        ['ETV300-40T/70T 40H/70H', '−40 / −70 to 180 °C', '10 to 95 % RH', '650 × 600 × 800'],
-        ['ETV600-40T/70T 40H/70H', '−40 / −70 to 180 °C', '10 to 95 % RH', '800 × 850 × 900'],
-        ['ETV950-40T/70T 40H/70H', '−40 / −70 to 180 °C', '10 to 95 % RH', '1000 × 1000 × 950'],
-        ['ETV1400-40T/70T 40H/70H', '−40 / −70 to 180 °C', '10 to 95 % RH', '1100 × 1350 × 950']
+        ['ETV600-40T/70T 40H/70H', '800 × 850 × 900', '1160 × 2810 × 1280', '1160 × 3560 × 1605', '1160 × 3560 × 1605', '1160 × 3560 × 1605'],
+        ['ETV950-40T/70T 40H/70H', '1000 × 1000 × 950', '1355 × 3010 × 1330', '1355 × 3660 × 1610', '1355 × 3820 × 1610', '1355 × 3870 × 1610'],
+        ['ETV1400-40T/70T 40H/70H', '1100 × 1350 × 1050', '1455 × 3410 × 1430', '1455 × 3660 × 1645', '1455 × 3660 × 1645', '1455 × 3660 × 1645'],
+        ['ETV3000-40T/70T 40H/70H', '1400 × 1500 × 1400', '1680 × 4085 × 1995', '1680 × 4385 × 1995', '1680 × 4385 × 1995', '1680 × 4385 × 1995']
       ],
-      notes: ['Temperature ramp rates are optional, from 3 °C to 20 °C per minute.', 'Power supply: 415 V AC, 3 phase, 50/60 Hz, customisable to the destination country.']
+      notes: ['T models hold temperature only; H models add humidity. 40 and 70 are the low end, −40 or −70 °C.', 'Outside sizes in mm, W × D × H. The outside height changes with the height of the shaker.']
     }],
-    build: [{ title: 'Construction', points: ['Environmental chamber with a vibration shaker interface and HMI / PC-PLC control', 'Temperature, optional humidity, and 3-axis vibration to the customer’s specification', 'Interchangeable hood and interface that link shaker and chamber securely', 'Scissor-lift vertical motion on a hydraulic power pack', 'Horizontal positioning on castors with guide rails and a geared drive'] }]
+    build: [
+      { title: 'Construction', points: ['Cantilever mono-block, 2 mm CRCS powder-coated outside, stainless test space, X-ray welded and leak tested', 'Mineral-wool insulation; diagonally joined silicone door seals on isolation mounts', 'Nitrogen-filled, vacuum-glazed window with defog heater; LED lighting', '115 mm access ports on both sides; door-open sensor that stops the chamber'] },
+      { title: 'Moving to the shaker', points: ['Vertical travel on a built-in hydraulic power pack and cylinder, balanced against cantilever deflection', 'Horizontal travel on heavy-duty wheels and floor rails (grouted), driven by a geared motor', 'Both moved from a hand-held push-button remote', 'Flexible runs for cables and refrigeration lines between chamber and frame'] },
+      { title: 'Interface hoods', points: ['Interchangeable hoods for the slip table and the armature, or the chamber on its own', 'Thermal barrier and heating so the hood does not condense', 'Pull-action locks plus a permanent lock', 'Extra hoods for all three axes'] },
+      { title: 'Conditioning and humidity', points: ['Co-axial fan on a joint-free stainless extended shaft; heaters out of sight of the specimen', 'Inconel-sheathed or nichrome heaters on zero-crossing relays or thyristors', 'Self-pressurised humidity generator; refrigeration dehumidification with dew-point control', 'Condensation protection during thermal transfer for powered electronics'] },
+      { title: 'Safety', points: ['EMI filter and surge protection; phase, under- and over-voltage protection', 'Mechanical and software high/low temperature cut-outs; heater over-temperature trip', 'Refrigerant high/low pressure trips; compressor winding, oil and discharge-temperature protection'] }
+    ]
   },
   // from the EBS/ECS model sheet (saltspray - Sheet1), the EBS900 and ECS900 final offers, and the qualification report of a
   // cyclic ECS600 (company-data/SALT). The built units' sizes win where the sheet differs (ECS600: 900 × 800 × 850 as built).
@@ -690,80 +711,160 @@ export const details: Record<string, Detail> = {
       { title: 'Safety', points: ['MPCB and MCB on every power device; phase and voltage protection', 'EMI filter on the control circuit', 'Water-level float and automatic make-up valve'] }
     ]
   },
+  // from the EDC1000-IEC and EDC3375-IEC technical offers (company-data/DUST)
   dust: {
     studio: {
-      headline: [["Temperature", "Ambient to 50", "°C"], ["Volume", "1000 to 3375", "L"], ["Test", "IP6X dust", ""], ["Air", "Negative pressure", ""]],
+      headline: [["Standard", "IEC 60529", ""], ["Volume", "1000 to 3375", "L"], ["Test", "IP5X / IP6X dust", ""], ["Vacuum", "40 to 60", "volumes/h"]],
       bars: [],
       models: [
-        { name: "EDC 1000", volume: "1000 L", w: 1000, d: 1000, h: 1000 },
+        { name: "EDC 1000", volume: "1000 L", w: 1000, d: 1000, h: 1000, ext: "1200 × 1344 × 2350 mm (approx.)", load: "About 4 kW" },
         { name: "EDC 1500", volume: "1500 L", w: 1500, d: 1000, h: 1000 },
-        { name: "EDC 3375", volume: "3375 L", w: 1500, d: 1500, h: 1500 }
+        { name: "EDC 3375", volume: "3375 L", w: 1500, d: 1500, h: 1500, ext: "1700 × 1700 × 2550 mm (approx.)" }
       ],
-      common: [["Temperature", "Ambient to 50 °C"], ["Dust circulation", "Centrifugal blower with pre-heating and hopper re-vibration"], ["Supply", "415 V AC, 3 phase, 50/60 Hz, changed to suit the destination country"]],
-      na: ["pull", "heat", "uniformity", "envelope", "ramp"]
+      common: [
+        ['Standard', 'IEC 60529, IP5X and IP6X'], ['Dust', 'Talcum powder, 2 kg per m³ of test space, plus extra for the hopper and circulation pipes'],
+        ['Sieve', 'Square-mesh sieve to IEC 60529 (50 / 75 µm)'], ['Circulation', 'Closed loop on a high-velocity centrifugal blower, speed regulated'],
+        ['Vacuum', 'Two-stage pump, 40–60 volumes an hour, with flow meter and a hose to the specimen'],
+        ['Controller', '7″ colour touch screen, 20 programs of 20 segments, Ethernet, USB, VNC remote'],
+        ['Supply', '415 V AC ±10 %, 3 phase, 50 Hz, earth'], ['Room', '20 ± 5 °C']
+      ],
+      na: ['pull', 'heat', 'uniformity', 'envelope', 'ramp']
     },
     lineup: [{
-      title: 'EDC series, models', cols: ['Model', 'Temperature', 'Interior, W × D × H (mm)'],
-      rows: [['EDC 1000', 'Ambient to 50 °C', '1000 × 1000 × 1000'], ['EDC 1500', 'Ambient to 50 °C', '1500 × 1000 × 1000'], ['EDC 3375', 'Ambient to 50 °C', '1500 × 1500 × 1500']],
+      title: 'EDC series, models', cols: ['Model', 'Interior, W × D × H (mm)', 'Outside, W × D × H (mm)'],
+      rows: [['EDC 1000', '1000 × 1000 × 1000', '1200 × 1344 × 2350'], ['EDC 1500', '1500 × 1000 × 1000', 'On request'], ['EDC 3375', '1500 × 1500 × 1500', '1700 × 1700 × 2550']],
       notes: ['Power supply: 415 V AC, 3 phase, 50/60 Hz, customisable to the destination country.']
     }],
-    build: [{ title: 'Construction', points: ['Free-flow dust circulation on a centrifugal blower, with pre-heating and hopper re-vibration', 'Blower speed control for uniform floating dust', 'Oil-free vacuum system for the negative pressure of IP6X tests', 'Stainless-steel test enclosure with a viewing window'] }]
+    build: [
+      { title: 'Construction', points: ['2 mm CRCS powder-coated outside; brushed 18 swg stainless inside, unobstructed', 'Hopper floor that keeps the dust circulating; dust replacement port', 'Viewing window with a wiper; 65 mm port on the right side', 'One adjustable stainless rod shelf'] },
+      { title: 'Dust circulation', points: ['High-velocity centrifugal blower, flange-mounted direct-coupled motor, air-tight seals', 'Dust pre-heating for free flow; hopper vibration to lift settled dust', 'Blower speed control for a metered, even dust cloud', 'Closed loop through the IEC 60529 sieve'] },
+      { title: 'Vacuum for IP6X', points: ['Two-stage ultra-low vacuum pump', 'Flow meter and regulator for the extraction rate, 40–60 volumes an hour', 'Volumetric air-flow meter / counter', 'Flexible hose and port inside the chamber to connect to the specimen'] },
+      { title: 'Safety', points: ['MPCB / MCB on every 3-phase and 1-phase device', 'Single-phase, phase-reversal, under- and over-voltage protection', 'EMI protection for the control circuit'] }
+    ]
   },
+  // from the EA-series model table (image.png, Nov 2026) and the EA600-70H-5K-A / EA1400-40H-W technical offers (company-data/EA)
   eta: {
     studio: {
-      headline: [["Temperature", "−70 to 180", "°C"], ["Humidity", "10 to 95", "% RH"], ["Altitude", "Down to 10", "mbar"], ["Volume", "300 to 1400", "L"]],
+      headline: [["Temperature", "−70 to 180", "°C"], ["Humidity", "10 to 98", "% RH"], ["Altitude", "Down to 10", "mbar"], ["Ramp rate", "5 to 15", "K/min"]],
       bars: [
-        {"label": "Temperature", "unit": "°C", "min": -80, "max": 200, "from": -40, "to": 180, "ticks": [-80, -40, 0, 40, 80, 120, 160, 200], "ext": [-70, -40], "note": "Down to −70 °C on the 70T and 70H variants."},
-        {"label": "Humidity", "unit": "% RH", "min": 0, "max": 100, "from": 10, "to": 95, "ticks": [0, 20, 40, 60, 80, 100], "note": "Controlled humidity on the 40H and 70H variants."},
-        {"label": "Pressure", "unit": "mbar", "min": 0, "max": 1000, "from": 10, "to": 1000, "ticks": [0, 200, 400, 600, 800, 1000], "note": "Altitude simulation down to 10 mbar."}
+        {"label": "Temperature", "unit": "°C", "min": -80, "max": 200, "from": -35, "to": 180, "ticks": [-80, -40, 0, 40, 80, 120, 160, 200], "ext": [-70, -35], "note": "Down to −70 °C on the 70T and 70H variants (cascade refrigeration)."},
+        {"label": "Humidity", "unit": "% RH", "min": 0, "max": 100, "from": 10, "to": 98, "ticks": [0, 20, 40, 60, 80, 100], "note": "On the 35H and 70H variants, between 10 °C and 85 °C."},
+        {"label": "Pressure", "unit": "mbar", "min": 0, "max": 1000, "from": 10, "to": 1000, "ticks": [0, 200, 400, 600, 800, 1000], "note": "Ground to 10 mbar in 30 minutes; 1 mbar on request."}
       ],
       models: [
-        { name: "EA300", volume: "300 L", w: 650, d: 600, h: 800 },
-        { name: "EA600", volume: "600 L", w: 800, d: 850, h: 900 },
-        { name: "EA950", volume: "950 L", w: 1000, d: 1000, h: 950 },
-        { name: "EA1400", volume: "1400 L", w: 1100, d: 1350, h: 950 }
+        { name: "EA600", volume: "600 L", w: 800, d: 850, h: 900, ext: "1433 × 2720 × 2570 mm", cooling: "Air- or water-cooled" },
+        { name: "EA950", volume: "950 L", w: 1000, d: 1000, h: 950, cooling: "Water-cooled" },
+        { name: "EA1400", volume: "1400 L", w: 1100, d: 1350, h: 950, ext: "1625 × 3110 × 2705 mm", cooling: "Water-cooled" }
       ],
+      perModel: {
+        EA600: [['Ramp rate', '5 K/min'], ['Altitude', 'Ground to 10 mbar within 30 minutes'], ['Altitude with temperature', '−60 to +40 °C (70H build)']],
+        EA950: [['Ramp rate', '5, 10 or 15 K/min (5K, 10K, 15K models)'], ['Humidity models', 'Add an ambient compressor stage']],
+        EA1400: [['As built (40H)', '−40 to +180 °C, 3 °C/min'], ['Altitude', 'Ground to 1 mbar within 40 minutes'], ['Altitude with temperature', '−20 to +40 °C']]
+      },
       envelope: {
         x: { label: 'Temperature', unit: '°C', min: -80, max: 200, ticks: [-80, -40, 0, 40, 80, 120, 160, 200] },
-        y: { label: 'Pressure', unit: 'mbar', min: 10, max: 1013, log: true, ticks: [10, 30, 100, 300, 1013], top: 'sea level', tickLabels: { 10: '10 · ≈ 31 km', 100: '100 · ≈ 16 km', 300: '300 · ≈ 9 km', 1013: '1013 · ground' } },
+        y: { label: 'Pressure', unit: 'mbar', min: 1, max: 1013, log: true, ticks: [1, 10, 100, 300, 1013], top: 'sea level', tickLabels: { 1: '1 · ≈ 48 km', 10: '10 · ≈ 31 km', 100: '100 · ≈ 16 km', 300: '300 · ≈ 9 km', 1013: '1013 · ground' } },
         regions: [
-          { x0: -70, x1: -40, y0: 10, y1: 1013, label: '70T', tone: 'cold' },
-          { x0: -40, x1: 180, y0: 10, y1: 1013, label: 'Altitude with temperature', tone: 'main' }
+          { x0: -70, x1: 180, y0: 800, y1: 1013, label: 'Temperature and humidity at ground pressure', tone: 'ext' },
+          { x0: -60, x1: -20, y0: 10, y1: 1013, label: '70 models', tone: 'cold' },
+          { x0: -20, x1: 40, y0: 10, y1: 1013, label: 'Altitude with temperature', tone: 'main' },
+          { x0: -20, x1: 40, y0: 1, y1: 10, label: 'Down to 1 mbar (EA1400 build)', tone: 'opt' }
         ],
-        note: 'Combined altitude and temperature down to 10 mbar (about 31 km); altitude figures are the standard atmosphere.',
+        note: 'From the EA600 and EA1400 offers: altitude runs between −60 °C (70 models) or −20 °C and +40 °C; heights are the standard atmosphere.',
         title: 'Altitude and temperature, together',
         explain: [
-          'Left to right is temperature. Bottom to top is air pressure: the higher you go, the thinner the air, so the top of the graph is the ground and the bottom is about 31 km up.',
-          'The orange box is everything the chamber can hold at once: any temperature from −40 °C to +180 °C at any height from the ground to 10 mbar.',
-          'That is how a part is proven for an aircraft hold or a drone: thin, cold air, or thin, hot air, in one test. The blue end reaches −70 °C on 70T models.'
+          'Left to right is temperature. Bottom to top is air pressure: the higher you go, the thinner the air, so the top of the graph is the ground and the bottom is about 48 km up.',
+          'The grey band at the top is the chamber as a climatic chamber, at ground pressure: −70 °C to +180 °C, with humidity on the H models.',
+          'The orange box is altitude with temperature: any height down to 10 mbar between −20 °C and +40 °C. The blue part takes it to −60 °C on 70 models; the dashed part is the 1 mbar build.',
+          'Temperature is settled first, then the air is pumped out; while the chamber climbs, the temperature moves a little.'
         ]
       },
-      common: [["Temperature", "−40 / −70 to 180 °C"], ["Humidity", "10 to 95 % RH (H variants)"], ["Altitude", "Down to 10 mbar"], ["Supply", "415 V AC, 3 phase, 50/60 Hz, changed to suit the destination country"]]
+      common: [
+        ['Temperature', '−35 / −70 to 180 °C at ground pressure'], ['Deviation in time', '±0.1 to ±1.2 °C at the control sensor'],
+        ['Uniformity', '1.5 °C below 1000 L, 2.0 °C to 2000 L (IEC 60068-3-5)'],
+        ['Humidity', '10 to 98 % RH between 10 and 85 °C, ±3 % RH (H variants)'],
+        ['Altitude', 'Ground to 10 mbar, held within ±3 mbar'], ['Test modes', 'Temperature cycling, altitude cycling, temperature with humidity, temperature with altitude'],
+        ['Vacuum', 'Two-stage: rotary vane pump with a dry roots pump'],
+        ['Supply', '415 V AC ±5 %, 3 phase, 50/60 Hz, 4 wire + E'], ['Room', 'Up to 35 °C; 500–600 mm clear on three sides; 1″ BSP drain']
+      ]
     },
     lineup: [{
-      title: 'EA series, models', cols: ['Model', 'Temperature', 'Humidity', 'Interior, W × D × H (mm)'],
+      title: 'EA series, models', cols: ['Model', 'Ramp rate', 'Refrigeration', 'Compressor stage', 'Temperature', 'Humidity'],
       rows: [
-        ['EA300-40T/70T 40H/70H', '−40 / −70 to 180 °C', '10 to 95 % RH', '650 × 600 × 800'],
-        ['EA600-40T/70T 40H/70H', '−40 / −70 to 180 °C', '10 to 95 % RH', '800 × 850 × 900'],
-        ['EA950-40T/70T 40H/70H', '−40 / −70 to 180 °C', '10 to 95 % RH', '1000 × 1000 × 950'],
-        ['EA1400-40T/70T 40H/70H', '−40 / −70 to 180 °C', '10 to 95 % RH', '1100 × 1350 × 950']
+        { group: '600 L' },
+        ['EA600-35T-5K-W', '5 K/min', 'Air / water cooled', 'Single', '−35 to +180 °C', '—'],
+        ['EA600-35H-5K-W', '5 K/min', 'Air / water cooled', 'Single', '−35 to +180 °C', '10 to 98 % at 10 to 85 °C'],
+        ['EA600-70T-5K-W', '5 K/min', 'Air / water cooled', 'Cascade', '−70 to +180 °C', '—'],
+        ['EA600-70H-5K-W', '5 K/min', 'Air / water cooled', 'Cascade', '−70 to +180 °C', '10 to 98 % at 10 to 85 °C'],
+        { group: '950 L' },
+        ['EA950-35T-5K/10K/15K-W', '5, 10 or 15 K/min', 'Water cooled', 'Single', '−35 to +180 °C', '—'],
+        ['EA950-35H-5K/10K/15K-W', '5, 10 or 15 K/min', 'Water cooled', 'Single + ambient', '−35 to +180 °C', '10 to 98 % at 10 to 85 °C'],
+        ['EA950-70T-5K/10K/15K-W', '5, 10 or 15 K/min', 'Water cooled', 'Cascade', '−70 to +180 °C', '—'],
+        ['EA950-70H-5K/10K/15K-W', '5, 10 or 15 K/min', 'Water cooled', 'Cascade + ambient', '−70 to +180 °C', '10 to 98 % at 10 to 85 °C'],
+        { group: '1400 L' },
+        ['EA1400-40H-W (built)', '3 °C/min', 'Water cooled', 'Single', '−40 to +180 °C', '10 to 98 % at 10 to 85 °C']
       ],
-      notes: ['Altitude down to 10 mbar.', 'Temperature ramp rates are optional, from 3 °C to 20 °C per minute.', 'Power supply: 415 V AC, 3 phase, 50/60 Hz, customisable to the destination country.']
+      notes: ['T models hold temperature only; H models add humidity. The K figure is the ramp rate (5K = 5 K per minute); A is air-cooled, W water-cooled.', 'Water-cooled chambers need chilled water from the user.']
     }],
-    build: [{ title: 'Construction', points: ['Combined altitude, temperature and humidity (CATH) in a single test space', 'Mono-block construction with vacuum-tight stainless-steel interiors', 'Robust door locking and silicone-rubber sealing', 'Integrated feed-through connectors; humidity bypass and butterfly valves', 'Direct-coupled multi-vane rotary vacuum pump for stable pressure'] }]
+    build: [
+      { title: 'Construction', points: ['Mono-block on an I-section base frame, 2 mm CRCS powder coated', '10 mm stainless inner walls, so nothing bows under vacuum', 'Vacuum-tight D-type silicone door seal; square-threaded screw door locking', 'Heated viewing window; 115 mm feed-through on either side'] },
+      { title: 'Vacuum', points: ['Two-stage pump: rotary vane with a dry roots pump', 'Moisture trap in the line to protect the pump', 'In-line solenoid valve to hold the set altitude; equalising valve to set the climb rate', 'Manual bypass for a power failure; pressure transmitter for measurement and control'] },
+      { title: 'Humidity under vacuum', points: ['Pneumatic, vacuum-sealed humidity valve: shut under vacuum, open for climatic runs', 'Self-pressurised humidity generator with Inconel immersion heaters', 'Refrigeration dehumidification with dew-point control'] },
+      { title: 'Safety', points: ['EMI filter and surge protection; phase, under- and over-voltage protection', 'Mechanical and software high/low temperature cut-outs', 'Refrigerant high/low pressure trips; compressor protection', 'Door-open sensor that stops the chamber'] }
+    ]
   },
+  // from the ETB600-40H-A and ETB1400-70H-5K-W technical offers (company-data/BATTERY)
   battery: {
+    studio: {
+      headline: [["Temperature", "−70 to 180", "°C"], ["Humidity", "10 to 98", "% RH"], ["Hazard level", "Up to EUCAR 7", ""], ["Ramp rate", "3 to 5", "°C/min average"]],
+      bars: [
+        {"label": "Temperature", "unit": "°C", "min": -80, "max": 200, "from": -40, "to": 180, "ticks": [-80, -40, 0, 40, 80, 120, 160, 200], "ext": [-70, -40], "note": "Down to −70 °C on the 70T and 70H variants."},
+        {"label": "Humidity", "unit": "% RH", "min": 0, "max": 100, "from": 10, "to": 98, "ticks": [0, 20, 40, 60, 80, 100], "note": "On the H variants, between 10 °C and 85 °C."}
+      ],
+      models: [
+        { name: "ETB600", volume: "600 L", w: 800, d: 850, h: 900, ext: "1155 × 1960 × 2115 mm", cooling: "Air-cooled, single stage", noise: "75–82 dB(A) at 1 m" },
+        { name: "ETB1400", volume: "1400 L", w: 1100, d: 1350, h: 950, ext: "1460 × 2559 × 2320 mm", cooling: "Water-cooled, cascade" }
+      ],
+      perModel: {
+        ETB600: [['As built (40H)', '−40 to +180 °C'], ['Hazard level', 'Up to EUCAR 7'], ['Ramp rate', '3 °C/min average, 2 °C/min linear, +120 to −20 °C'], ['Access ports', '115 mm left, 65 mm right'], ['Mobility', '4″ heavy-duty castors with levelling pads']],
+        ETB1400: [['As built (70H)', '−70 to +180 °C'], ['Hazard level', 'Up to EUCAR 6'], ['Ramp rate', '5 °C/min average; 3 °C/min with 1 kW and 150 kg load, −30 to +90 °C']]
+      },
+      common: [
+        ['Temperature', '−40 / −70 to 180 °C'], ['Deviation in time', '±0.1 to ±1.2 °C at the control sensor'],
+        ['Uniformity', '1.5 °C below 1000 L, 2.0 °C to 2000 L (IEC 60068-3-5)'],
+        ['Humidity', '10 to 98 % RH between 10 and 85 °C, ±3 % RH (H variants)'],
+        ['Safety limit', 'Separate temperature safety controller, set to 120 °C'],
+        ['Controller', '10.1″ multi-touch on Linux, 50 programs of 49 segments, VNC remote, PDF reports'],
+        ['Supply', '415 V AC ±5 %, 3 phase, 50/60 Hz, 4 wire + E'], ['Room', 'Up to 35 °C; 600–1000 mm clear on three sides (air-cooled); 1″ BSP drain']
+      ]
+    },
     lineup: [{
       title: 'ETB series, models', cols: ['Model', 'Temperature', 'Humidity'],
-      rows: [['ETB150', '−40 / −70 to 180 °C', '10 to 95 % RH'], ['ETB300', '−40 / −70 to 180 °C', '10 to 95 % RH'], ['ETB600', '−40 / −70 to 180 °C', '10 to 95 % RH'], ['ETB950', '−40 / −70 to 180 °C', '10 to 95 % RH'], ['ETB1400', '−40 / −70 to 180 °C', '10 to 95 % RH']],
-      notes: ['Temperature ramp rates are optional, from 3 °C to 20 °C per minute.', 'Power supply: 415 V AC, 3 phase, 50/60 Hz, customisable to the destination country.']
+      rows: [['ETB150', '−40 / −70 to 180 °C', '10 to 98 % RH'], ['ETB300', '−40 / −70 to 180 °C', '10 to 98 % RH'], ['ETB600', '−40 / −70 to 180 °C', '10 to 98 % RH'], ['ETB950', '−40 / −70 to 180 °C', '10 to 98 % RH'], ['ETB1400', '−40 / −70 to 180 °C', '10 to 98 % RH']],
+      notes: ['T models hold temperature only; H models add humidity, between 10 and 85 °C.', 'Power supply: 415 V AC, 3 phase, 50/60 Hz, customisable to the destination country.']
     }],
-    build: [{ title: 'Safety built in', points: ['Reinforced environmental enclosure', 'Integrated CO₂ fire-suppression system', 'Automatic air-exchange system', 'Mechanical door locking and a fire-extinguisher interface', 'Pressure-relief port; gas-based fire detection and alarm', 'Status indication and a dedicated temperature safety controller, to contain thermal runaway'] }]
+    tables: [{ title: 'EUCAR hazard levels, what the chamber is built to contain', rows: [
+      ['0, no effect', 'No loss of function'],
+      ['1, passive protection activated', 'No defect, leakage, venting, fire, rupture, explosion or thermal runaway; the protection device needs repair'],
+      ['2, defect or damage', 'No leakage, venting, fire, rupture or explosion; the cell is damaged and needs repair'],
+      ['3, leakage', 'No venting, fire, rupture or explosion; less than 50 % of the electrolyte lost'],
+      ['4, venting', 'No fire, rupture or explosion; more than 50 % of the electrolyte lost'],
+      ['5, fire or flame', 'No rupture or explosion (no flying parts)'],
+      ['6, rupture', 'No explosion, but parts of the active mass are thrown out'],
+      ['7, explosion', 'The cell comes apart']
+    ] }],
+    build: [
+      { title: 'Fire', points: ['CO₂ suppression: two pre-filled liquid CO₂ cylinders on a solenoid line, flooding the chamber automatically when fire is detected (the CO₂ also cools)', 'More cylinders can be added in series; a manual extinguisher port as well', 'CO and O₂ electrochemical detectors in flameproof housings, plus an LEL monitor for combustible gas', 'O₂ sensors last about 1.5 years and are then replaced'] },
+      { title: 'Pressure and gas', points: ['Reversible pressure-relief flap that reseats when pressure falls', 'Mechanical relief port on top with a one-way valve that opens up to 90 %', 'Exhaust damper and blower that clear the chamber when a detector trips', 'Automatic purge with dry air or nitrogen after every test, out through the user’s wet scrubber'] },
+      { title: 'Door and status', points: ['Electromagnetic door lock while running, plus a safety chain if the latch fails', 'Three status lamps: amber ready, green running, red with alarm for a fault', 'Separate temperature safety controller at 120 °C', 'Door-open sensor that stops the chamber'] },
+      { title: 'Chamber', points: ['Mono-block on an I-section base, 2 mm CRCS outside, stainless test space, X-ray welded and leak tested', 'Mineral-wool insulation; diagonally joined silicone door seals', 'Nitrogen-filled, vacuum-glazed window with defog heater', 'Refrigeration: single stage (−40) or cascade (−70), R-449A / R-404A with R-23'] }
+    ],
+    notes: ['Scrubber, exhaust ducting to outside and the CO₂ cylinders are supplied by the user.']
   },
   // from the ETC 2TR–50TR installation-requirement sheets (company-data/ETC/specs); the full figures are in src/data/etc-specs.json (tools/etc_sheet.py)
   chillers: {
     studio: {
-      headline: [['Capacity', '2 – 50', 'TR'], ['Water flow', '20 – 500', 'LPM'], ['DM water tank', '40 – 1000', 'L'], ['Ambient', 'Up to 40', '°C']],
+      headline: [['Capacity', '2 – 60', 'TR'], ['Water flow', '20 – 600', 'LPM'], ['DM water tank', '40 – 1200', 'L'], ['Ambient', 'Up to 40', '°C']],
       bars: [],
       models: [
         { name: 'ETC2', volume: '2 TR', w: 700, d: 650, h: 1300, weight: '140 kg (approx.)', load: '4.0 kW (max)', noise: '75–78 dB(A) at 1 m' },
@@ -776,7 +877,8 @@ export const details: Record<string, Detail> = {
         { name: 'ETC25', volume: '25 TR', w: 1500, d: 1500, h: 2100, weight: '880 kg (approx.)', load: '27.7 kW (max)', noise: '76–80 dB(A) at 1 m' },
         { name: 'ETC30', volume: '30 TR', w: 2700, d: 1300, h: 1700, weight: '960 kg (approx.)', load: '35.6 kW (max)', noise: '76–80 dB(A) at 1 m' },
         { name: 'ETC40', volume: '40 TR', w: 3200, d: 1800, h: 2200, weight: '1100 kg (approx.)', load: '41 kW (max)', noise: '80–84 dB(A) at 1 m' },
-        { name: 'ETC50', volume: '50 TR', w: 3700, d: 1600, h: 2000, weight: '1250 kg (approx.)', load: '50.1 kW (max)', noise: '80–84 dB(A) at 1 m' }
+        { name: 'ETC50', volume: '50 TR', w: 3700, d: 1600, h: 2000, weight: '1250 kg (approx.)', load: '50.1 kW (max)', noise: '80–84 dB(A) at 1 m' },
+        { name: 'ETC60', volume: '60 TR', w: 3000, d: 2100, h: 2300, load: '78 kW rated' }
       ],
       perModel: {
         'ETC2': [['Water flow', '20 LPM at 3–4 bar'], ['DM water tank', '40 L per fill'], ['Heat rejected', '6,600 kcal/h'], ['Water in / out', '1″'], ['Clear space around', '1.0 m']],
@@ -789,16 +891,23 @@ export const details: Record<string, Detail> = {
         'ETC25': [['Water flow', '250 LPM at 3–4 bar'], ['DM water tank', '500 L per fill'], ['Heat rejected', '82,500 kcal/h'], ['Water in / out', '2″'], ['Clear space around', '1.5 m']],
         'ETC30': [['Water flow', '300 LPM at 3–4 bar'], ['DM water tank', '600 L per fill'], ['Heat rejected', '99,000 kcal/h'], ['Water in / out', '2″'], ['Clear space around', '1.5 m']],
         'ETC40': [['Water flow', '400 LPM at 3–4 bar'], ['DM water tank', '800 L per fill'], ['Heat rejected', '132,000 kcal/h'], ['Water in / out', '2½″'], ['Clear space around', '1.5 m']],
-        'ETC50': [['Water flow', '500 LPM at 3–4 bar'], ['DM water tank', '1000 L per fill'], ['Heat rejected', '165,000 kcal/h'], ['Water in / out', '2½″'], ['Clear space around', '1.5 m']]
+        'ETC50': [['Water flow', '500 LPM at 3–4 bar'], ['DM water tank', '1000 L per fill'], ['Heat rejected', '165,000 kcal/h'], ['Water in / out', '2½″'], ['Clear space around', '1.5 m']],
+        'ETC60': [['Capacity', '180,000 kcal/h'], ['Water flow', '600 LPM at 3–4 bar'], ['Water tank', '1200 L'], ['Water in / out', '3″ BSP'], ['Compressors', 'Hermetic scroll, double circuit, 400 V, 130 A'], ['Condenser', '4 fans, 60,000 CFM']]
       },
       common: [
         ['Supply', '415 V AC, 3 phase, 50/60 Hz, 3 wire + E'], ['Water', 'DM water, delivered at 3–4 bar'],
-        ['Condensers', 'Air-cooled, 1 to 10 by model'], ['Ambient', '15–40 °C, 10–90 % RH'], ['Sizes and weights', 'Approximate']
+        ['Condensers', 'Air-cooled fin and tube, 1 to 10 by model'], ['Ambient', '15–40 °C, 10–90 % RH'], ['Sizes and weights', 'Approximate'],
+        ['Water out', '15 °C ± 5 °C'], ['Compressors', 'Hermetic to 5 TR, hermetic scroll above; single circuit to 25 TR, double above'], ['Refrigerant', 'R407C or R22'], ['Evaporator', 'Brazed plate heat exchanger'], ['Pipe run', 'Designed for 10–15 m to the chamber and 10 m head; longer runs need a bigger pump']
       ],
       space: 'Outside size',
       rating: 'Capacity'
     },
-    build: [{ title: 'Construction', points: ['Hermetic scroll or reciprocating compressors', 'Finned-coil condensers with copper tubes and aluminium fins', 'Axial fans with die-cast aluminium blades', 'BPHE evaporators', 'Integrated storage tank with level sensors', 'Pressure switches, gauges and a compressor crankcase heater'] }]
+    tables: [{ title: 'Water to fill it with (DM water, plus 20–30 % glycol against icing)', rows: [['pH', '5 to 7'], ['Conductivity', '10 to 1000 µS'], ['Resistivity', '50,000 to 100,000 Ω·cm'], ['Total dissolved solids', 'Below 0.1 mg/L'], ['Total suspended solids', 'None'], ['Chlorides', '1.0 ppm at most']] }],
+    build: [
+      { title: 'Construction', points: ['Hermetic scroll or reciprocating compressors', 'Finned-coil condensers with copper tubes and aluminium fins, A-frame on top with exhaust fans', 'Axial fans with die-cast aluminium blades', 'BPHE evaporators', 'Heavy MS base frame, CRCA panels, sand blasted and weatherproof powder coated; 19 mm nitrile insulation', 'Pressure switches, gauges and a compressor crankcase heater'] },
+      { title: 'Tank and pump', points: ['Built-in SS 304, 16-gauge tank, TIG welded, 20–25 mm PU foam; outlet, inlet, make-up, drain and overflow', 'Horizontal multistage stainless pump in a closed loop, with dry-run and freeze protection', 'Bypass valve for flow and pressure, pressure gauge, suction valve and strainer', 'Chiller and chamber supplied separately; the pipes between them are the user’s'] },
+      { title: 'Control and safety', points: ['Digital temperature controller on the tank water', 'IP-sealed control panel, emergency stop on the door', 'MPCB / MCB, phase, voltage, EMI and surge protection', 'Low-water dry-run trip, antifreeze protection, high/low pressure cut-outs, compressor thermal and reverse-rotation protection'] }
+    ]
   },
   // from the ESC-series sheet (SUB ZERO.pdf, company-data/SUBZERO). Outside heights print as 'H 1200 +600mm': the base height plus a
   // second figure the sheet does not explain (lid or refrigeration section); the drawing uses the base height
@@ -843,26 +952,46 @@ export const details: Record<string, Detail> = {
     }],
     build: [{ title: 'Strip cooling, for razor blades', points: ['Temperature limits: Ambient to −80 °C', 'Strip passes: 2 or 4', 'Strip slot dimensions: 50 × 15 mm', 'Strip slot to slot: 12 mm', 'Ground to strip pass height: 700 mm', 'Maximum speed: 70 ft/min', 'Suitable for: Thickness 0.4 mm, width up to 15 mm'] }, { title: 'Construction', points: ['Strip-cooled deep freezers for sub-zero treatment of razor blades and automotive parts', 'Solid aluminium block heat exchanger with a circulation coil and brass strips', 'Glycol-based refrigerant system for uniform sub-zero conditioning', 'Two-channel digital set-point PID controllers: strip cooling and chamber set separately'] }]
   },
+  // from the EO-series model table (unnamed.png, Nov 2026) and the EO300-300T technical offer (Tecnical Details.pdf, company-data/OVEN)
   'ovens-dryers': {
     studio: {
-      headline: [["Oven temperature", "Up to 250", "°C"], ["Dryer temperature", "Up to 150", "°C"], ["Oven volume", "150 to 1400", "L"], ["Dryer trays", "12 to 192", ""]],
+      headline: [["Oven temperature", "Up to 250", "°C"], ["Dryer temperature", "Up to 150", "°C"], ["Oven volume", "150 to 3000", "L"], ["Dryer trays", "12 to 192", ""]],
       bars: [],
       models: [
         { name: "EO150", volume: "150 L", w: 550, d: 400, h: 700 },
-        { name: "EO300", volume: "300 L", w: 650, d: 600, h: 800 },
+        { name: "EO300", volume: "300 L", w: 650, d: 600, h: 800, ext: "1000 × 1265 × 1400 mm (approx., 300T build)" },
         { name: "EO600", volume: "600 L", w: 800, d: 850, h: 900 },
         { name: "EO950", volume: "950 L", w: 1000, d: 1000, h: 950 },
         { name: "EO1400", volume: "1400 L", w: 1100, d: 1350, h: 950 }
       ],
-      common: [["Oven temperature", "Up to 250 °C"], ["Dryer temperature", "Up to 150 °C (see the dryers in the full table)"], ["Supply", "415 V AC, 3 phase, 50/60 Hz, changed to suit the destination country"]],
+      perModel: {
+        EO300: [['300 °C build (EO300-300T)', '25 °C above ambient to 300 °C, ±1.0 °C, gradient ±1.5 °C, 2 °C/min']]
+      },
+      common: [
+        ["Oven temperature", "180T models: ambient + 20–30 °C to 180 °C, with a window. 250T models: to 250 °C, no window (EO950-250T to 200 °C)"],
+        ["300 °C", "Built to order (EO300-300T)"], ["Dryer temperature", "Up to 150 °C (see the dryers in the full table)"],
+        ["Control", "Single set-point microprocessor PID, heaters on zero-crossing relays"],
+        ["Supply", "400–415 V AC, 3 phase, 50/60 Hz, neutral and earth"]
+      ],
       space: "Oven interior",
       na: ["envelope"]
     },
     lineup: [
-      { title: 'EO series industrial ovens', cols: ['Model', 'Inner size (mm)'], rows: [['EO150-250T', '550 × 400 × 700'], ['EO300-250T', '650 × 600 × 800'], ['EO600-250T', '800 × 850 × 900'], ['EO950-250T', '1000 × 1000 × 950'], ['EO1400-250T', '1100 × 1350 × 950']], notes: ['Up to 250 °C.'] },
+      { title: 'EO series industrial ovens', cols: ['Model', 'Volume', 'Temperature', 'Window'], rows: [
+        { group: 'To 180 °C' },
+        ['EO150-180T', '150 L', 'Ambient + 20 to 180 °C', 'Yes'], ['EO300-180T', '300 L', 'Ambient + 20 to 180 °C', 'Yes'], ['EO600-180T', '600 L', 'Ambient + 20 to 180 °C', 'Yes'],
+        ['EO950-180T', '950 L', 'Ambient + 25 to 180 °C', 'Yes'], ['EO1400-180T', '1400 L', 'Ambient + 30 to 180 °C', 'Yes'], ['EO3000-180T', '3000 L', 'Ambient + 30 to 180 °C', 'Yes'],
+        { group: 'To 250 °C' },
+        ['EO150-250T', '150 L', 'Ambient + 20 to 250 °C', 'No'], ['EO300-250T', '300 L', 'Ambient + 20 to 250 °C', 'No'], ['EO600-250T', '600 L', 'Ambient + 20 to 250 °C', 'No'],
+        ['EO950-250T', '950 L', 'Ambient + 25 to 200 °C', 'No'], ['EO1400-250T', '1400 L', 'Ambient + 30 to 250 °C', 'No'], ['EO3000-250T', '3000 L', 'Ambient + 30 to 250 °C', 'No']
+      ], notes: ['Power supply: 415 V AC, 3 phase.', 'Inner sizes (W × D × H): EO150 550 × 400 × 700, EO300 650 × 600 × 800, EO600 800 × 850 × 900, EO950 1000 × 1000 × 950, EO1400 1100 × 1350 × 950 mm.'] },
       { title: 'ETD series industrial dryers', cols: ['Model', 'Trays', 'Inner size (mm)', 'Trolleys'], rows: [['ETD12-150T', '12', '840 × 460 × 920', '—'], ['ETD24-150T', '24', '840 × 920 × 920', '1'], ['ETD48-150T', '48', '1020 × 920 × 1830', '1'], ['ETD96-150T', '96', '2040 × 920 × 1830', '2'], ['ETD192-150T', '192', '2040 × 1830 × 1830', '4']], notes: ['Up to 150 °C.', 'Power supply: 415 V AC, 3 phase, 50/60 Hz, customisable to the destination country.'] }
     ],
-    build: [{ title: 'Built for', points: ['Curing, heat processing, ageing and annealing', 'Uniform temperature distribution and process stability', 'Energy efficiency; multiple capacities, customised to the process'] }]
+    build: [
+      { title: 'Built for', points: ['Curing, heat processing, ageing and annealing', 'Uniform temperature distribution and process stability', 'Energy efficiency; multiple capacities, customised to the process'] },
+      { title: 'Construction', points: ['Mono-block, CRCS powder-coated outside, high-grade stainless inside', 'Floor reinforced for distributed loads; adjustable stainless rod shelf', 'Silicone door seals on isolation mounts; compression cam locks with key interlock', '115 mm and 65 mm access ports; 4″ castors with levelling pads'] },
+      { title: 'Heating and safety', points: ['Co-axial fan on a stainless extended shaft; heaters in the plenum, out of sight of the load', 'Inconel-sheathed or nichrome heaters on zero-crossing relays or thyristors', 'Mechanical and software high/low temperature cut-outs; heater over-temperature trip', 'EMI filter, surge, phase and voltage protection'] }
+    ]
   },
   'e-motor': { tables: [{ title: 'Key figures', rows: [['Motor power', '10 kW to 200 kW'], ['Refrigeration', 'Common water-cooled remote unit'], ['Air delivery', 'Conditioned air through insulated flexible ducts'], ['Set-up', 'Standalone environmental chamber, several test volumes']] }] },
   // from the drop testing machine technical spec (company-data/DROP)

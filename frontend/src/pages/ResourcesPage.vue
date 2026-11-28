@@ -42,7 +42,7 @@
       <div class="rs-bro-l">
         <span class="ps-label rv"><i>+</i> Downloads</span>
         <h2 class="rs-h2 rv" style="--d: 0.06s">Brochures and data sheets.</h2>
-        <p class="rv" style="--d: 0.1s">Every range as a PDF brochure. A data sheet for each model is on its chamber page, under Technical data; drawings and manuals are added here as they are released.</p>
+        <p class="rv" style="--d: 0.1s">The Envisys catalogue as a PDF, whole or opened at the range you need. A data sheet for each model is on its chamber page, under Technical data; drawings and manuals are added here as they are released.</p>
       </div>
       <ul class="rs-list">
         <li v-for="(b, i) in brochures" :key="b.url" class="rv" :style="{ '--d': (i % 5) * 0.04 + 's' }">
@@ -73,7 +73,8 @@ const cat = ref('All')
 const lead = computed(() => blogs.value[0])
 const cats = computed(() => ['All', ...new Set(blogs.value.slice(1).map((b) => b.cat))])
 const rest = computed(() => blogs.value.slice(1).filter((b) => cat.value === 'All' || b.cat === cat.value))
-const brochures = [...new Map(products.filter((p) => p.brochure).map((p) => [p.brochure!, { url: p.brochure!, name: p.name }])).values()]
+// the whole company catalogue first, then each range opened at its own page in it
+const brochures = [{ url: '/brochures/envisys-brochure.pdf', name: 'Envisys catalogue, every range (40 pages)' }, ...new Map(products.filter((p) => p.brochure).map((p) => [p.brochure!, { url: p.brochure!, name: p.name }])).values()]
 </script>
 
 <style scoped>

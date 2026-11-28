@@ -103,16 +103,16 @@
               </div>
             </div>
 
-            <div class="ab-split">
+            <div class="ab-split ab-creds">
               <span class="ab-label rv">Certified</span>
               <ul class="ab-certs">
-                <li v-for="(c, i) in certs" :key="c.n" class="rv" :style="{ '--d': i * 0.07 + 's' }"><a :href="c.href" target="_blank" rel="noopener" data-cursor=""><b>{{ c.n }}</b><span>{{ c.d }}</span></a></li>
+                <li v-for="(c, i) in certs" :key="c.n" class="rv" :style="{ '--d': i * 0.07 + 's' }"><a :href="c.href" target="_blank" rel="noopener" data-cursor=""><b>{{ c.n }}</b><span>{{ c.d }}</span><i>View certificate ↗</i></a></li>
               </ul>
             </div>
-            <div class="ab-split">
+            <div class="ab-split ab-creds">
               <span class="ab-label rv">Awarded</span>
               <ul class="ab-certs ab-awards">
-                <li v-for="(w, i) in awards" :key="w.n" class="rv" :style="{ '--d': i * 0.05 + 's' }"><b>{{ w.n }}</b><span>{{ w.d }}</span></li>
+                <li v-for="(w, i) in awards" :key="w.n" class="rv" :style="{ '--d': i * 0.05 + 's' }"><b>{{ w.n.replace(/(\d)–(\d)/g, '$1\u2060–\u2060$2') }}</b><span>{{ w.d }}</span></li>
               </ul>
             </div>
           </section>
@@ -551,14 +551,17 @@ onUnmounted(() => {
 .ab-stat.in b { color: #7d7d78; }
 .ab-stat:hover b { color: var(--ink); transition-delay: 0s; transition-duration: 0.4s; }
 .ab-stat em { font-style: normal; font-size: 0.42em; }
-.ab-certs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1vw; }
-.ab-certs a { display: block; color: inherit; text-decoration: none; }
+/* certificates and awards: label on top, cards across the full width, plain readable type (customers are older) */
+.ab-creds { grid-template-columns: 1fr; gap: 3vh; }
+.ab-certs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2vw; }
+.ab-certs a { display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; }
 .ab-awards { grid-template-columns: repeat(4, 1fr); }
 .ab-split + .ab-split { margin-top: 6vh; }
-.ab-certs li { padding: 3vh 1.2vw 2.6vh; border: 1px solid rgba(10, 10, 12, 0.12); transition: background 0.5s ease, border-color 0.5s ease, color 0.5s ease, opacity 1s ease var(--d, 0s), transform 1.2s var(--ease) var(--d, 0s); }
+.ab-certs li { min-height: 24vh; padding: 3.6vh 1.8vw 3.2vh; border: 1px solid rgba(10, 10, 12, 0.14); border-radius: 18px; background: rgba(255, 255, 255, 0.55); transition: background 0.5s ease, border-color 0.5s ease, color 0.5s ease, opacity 1s ease var(--d, 0s), transform 1.2s var(--ease) var(--d, 0s); }
 .ab-certs li:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
-.ab-certs b { display: block; font-family: var(--font-display); font-weight: 400; font-size: clamp(14px, 1.3vw, 22px); letter-spacing: -0.04em; }
-.ab-certs span { display: block; margin-top: 1.4vh; font-family: var(--font-body); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.55; }
+.ab-certs b { display: block; font-family: 'Geist', sans-serif; font-weight: 400; font-size: clamp(20px, 1.75vw, 30px); line-height: 1.2; letter-spacing: -0.01em; }
+.ab-certs span { display: block; margin-top: 1.6vh; font-family: 'Geist', sans-serif; font-size: 16px; line-height: 1.45; opacity: 0.72; }
+.ab-certs i { margin-top: auto; padding-top: 3vh; font-style: normal; font-family: var(--font-body); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.6; }
 
 @media (max-width: 900px) {
   .ab-split, .ab-two { grid-template-columns: 1fr; gap: 3vh; }
@@ -566,7 +569,8 @@ onUnmounted(() => {
   .ab-bt { grid-column: auto !important; grid-row: auto !important; }
   .ab-ruler { display: none; }
   .ab-statgrid { grid-template-columns: 1fr; }
-  .ab-certs { grid-template-columns: 1fr 1fr; }
+  .ab-certs, .ab-awards { grid-template-columns: 1fr; gap: 12px; }
+  .ab-certs li { min-height: 0; padding: 22px; }
   .ab-frame { width: 80vw; }
   /* phone: the hero fits the screen under the browser bar, and the black between the slogan and the glow is shorter */
   .ab-hero { height: 100svh; }

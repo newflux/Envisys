@@ -420,6 +420,8 @@ export const stdFamily = (s: string) => {
 }
 export const stdFamilies = [...new Set(products.flatMap((p) => (p.standards ?? []).map(stdFamily)))].sort()
 
+// series the company does not rent out (their word), so their FAQ never offers a rental
+const noRent = new Set(['et'])
 /** Questions buyers ask, answered only from what the site already states for this series (no promised lead times or prices). */
 export function faqFor(p: Product): [string, string][] {
   const f: [string, string][] = [...(p.faq ?? [])]
@@ -427,7 +429,8 @@ export function faqFor(p: Product): [string, string][] {
   if (temp) f.push([`What temperature range does the ${p.name} cover?`, `${temp[1]}. The exact range depends on the model and variant; the specification on this page gives it model by model, and we confirm it for your test.`])
   if (p.standards?.length) f.push(['Which test standards can it run?', `It is built for tests such as ${p.standards.slice(0, 4).join(', ')}${p.standards.length > 4 ? ' and more' : ''}. Tell us your standard and clause and we will confirm the set-up.`])
   f.push(['Can it be built to a different size or specification?', 'Yes. Standard models come from the express factory; custom sizes, ranges and fixtures are built to your specification by the design team.'])
-  f.push(['Can I rent one, or have my product tested instead of buying?', 'Yes. Chambers are available on rent for short tests, and Vistara, our NABL-accredited lab in Peenya, Bengaluru, can run the test for you.'])
+  if (noRent.has(p.slug)) f.push(['Can I have my product tested instead of buying?', 'Yes. Vistara, our NABL-accredited lab in Peenya, Bengaluru, can run the test for you.'])
+  else f.push(['Can I rent one, or have my product tested instead of buying?', 'Yes. Chambers are available on rent for short tests, and Vistara, our NABL-accredited lab in Peenya, Bengaluru, can run the test for you.'])
   f.push(['Who services and calibrates it after the sale?', 'Envisys does, with engineers across India: calibration, AMCs, refurbishment, and buy-back when it is time to replace it.'])
   f.push(['How quickly can it be delivered?', 'It depends on the model. Some standard models are kept in stock in Bengaluru and ship quickly; larger and custom chambers are built to order. Ask us for the lead time on the model you need.'])
   return f

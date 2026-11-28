@@ -81,5 +81,28 @@ for f in sorted(glob.glob(os.path.join(SRC, 'ET-SERIES *K MODELS*.xlsx'))):
         assert rev, (f, low, [ws.title for ws in sheets])
         out.setdefault(rate, {})['-' + low] = parse(rev[-1])
         print(f'{rate:>3}K -{low}: {rev[-1].title!r:32} {out[rate]["-" + low]["models"]}')
+# Company corrections (Nov 2026 review), applied on every rerun: internal figures off the site, ET150 humidity from 10 °C (the
+# others from 20 °C; the sheets disagree), one 115 mm and one 65 mm port, no "other voltages" line, humidity heater shown by type
+DROP = ('Compressor capacity', 'Ambient Compressor capacity', 'Running current - Cooling', 'Ambient - Running current - Cooling',
+        'Ambient Running current - Cooling', 'Refrigerants quantity', 'Heater capacity', 'Heater running current',
+        'Humidity mode peak running current', 'Air flow motor details')
+for rate in out.values():
+    for sh in rate.values():
+        for sec in sh['sections']:
+            keep = []
+            for row in sec[1]:
+                lab = row[0].rstrip('.').strip()
+                if lab in DROP: continue
+                if lab.startswith('Relative Humidity Range'):
+                    row[1] = [re.sub(r'@\s*\d+\s*°C', '@ 10°C' if m.startswith('ET150') else '@ 20°C', v) for m, v in zip(sh['models'], row[1])]
+                elif lab.startswith('Port holes'):
+                    row[1] = ['One 115 mm port on the left and one 65 mm port on the right; more ports on request'] * len(row[1])
+                elif lab.startswith('Power Supply'):
+                    row[1] = [re.sub(r'[^\w()]*Optionally Available Voltage.*$', '', v) for v in row[1]]
+                elif lab == 'Humidity heater capacity':
+                    row[0], row[1] = 'Humidity heater type', ['Immersion heater in a stainless-steel humidity boiler'] * len(row[1])
+                keep.append(row)
+            sec[1] = keep
+        sh['sections'] = [s for s in sh['sections'] if s[1]]
 json.dump(out, open(OUT, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 print('wrote', os.path.normpath(OUT))

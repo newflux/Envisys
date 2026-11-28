@@ -261,7 +261,7 @@ export const details: Record<string, Detail> = {
       headline: [['Temperature', '−70 to 180', '°C'], ['Humidity', '10 to 98', '% RH'], ['Volume', '150 to 3000', 'L'], ['Ramp rate', '3 to 20', '°C/min, optional']],
       bars: [
         { label: 'Temperature', unit: '°C', min: -80, max: 200, from: -40, to: 180, ticks: [-80, -40, 0, 40, 80, 120, 160, 200], ext: [-70, -40], note: 'Down to −70 °C on the 70T and 70H variants.' },
-        { label: 'Humidity', unit: '% RH', min: 0, max: 100, from: 10, to: 98, ticks: [0, 20, 40, 60, 80, 100], note: 'Controlled humidity on the 40H and 70H variants.' }
+        { label: 'Humidity', unit: '% RH', min: 0, max: 100, from: 10, to: 98, ticks: [0, 20, 40, 60, 80, 100], note: 'On the H models, between 20 and 85 °C (from 10 °C on the ET150).' }
       ],
       // model figures: the standard 3 °C/min, −40 °C models (Revision 1 data sheets, src/data/et-specs.json); every variant is in Technical data
       models: [
@@ -275,11 +275,11 @@ export const details: Record<string, Detail> = {
       perModel: {
         ET150: [
           ['Temperature fluctuation', '± 1.2 °C, up to 150 °C'], ['Temperature gradient', '1.5 °C'],
-          ['Heating and cooling rate', '3 K/min standard; 5, 10, 15 or 20 K/min optional (IEC 60068-3-5)'],
-          ['Humidity range', '10 to 98 % RH, between 20 and 85 °C'], ['Humidity fluctuation', '± 3 % RH'], ['Humidity gradient', '5 % RH'],
+          ['Heating and cooling rate', '3 K/min standard; 5 or 10 K/min optional (IEC 60068-3-5)'],
+          ['Humidity range', '10 to 98 % RH, between 10 and 85 °C'], ['Humidity fluctuation', '± 3 % RH'], ['Humidity gradient', '5 % RH'],
           ['Current', '13 A or 19 A'], ['Supply', '415 V AC ± 5 %, 3 phase + N + E, plus instrumentation earth, 50/60 Hz'],
           ['Trays', '6 slots; 1 SS 304 tray supplied, more on request'], ['Floor and tray load', '50 kg floor, 20 kg per tray (evenly spread)'],
-          ['Viewing window', '360 × 460 mm'], ['Air circulation', '12-inch, 450 CFM fan, ½ HP'], ['Access ports', '2 × 115 mm, more on request'],
+          ['Viewing window', '360 × 460 mm'], ['Air circulation', '12-inch, 450 CFM fan'], ['Access ports', 'One 115 mm and one 65 mm, more on request'],
           ['Models', '40T / 70T, 40H / 70H, 40T-5K / 40H-5K (5 K/min)']
         ]
       },
@@ -290,17 +290,14 @@ export const details: Record<string, Detail> = {
           { x0: -70, x1: -40, y0: 0, y1: 6, label: '70T / 70H', tone: 'cold' },
           { x0: -40, x1: 180, y0: 0, y1: 6, label: 'Temperature range', tone: 'ext' },
           // humidity outlines from the Envisys ET-series humidity chart (TH Model), corners read on its 10-unit grid
-          { x0: 10, x1: 85, y0: 10, y1: 95, label: 'Humidity control (H models)', tone: 'main', poly: [[85, 10], [85, 88], [80, 95], [20, 95], [10, 90], [10, 60], [60, 10]] },
-          { x0: 10, x1: 60, y0: 10, y1: 60, label: 'Drier, with the dehumidifier option', tone: 'opt', poly: [[60, 10], [30, 10], [20, 13], [14, 20], [10, 30], [10, 60]] }
+          { x0: 10, x1: 85, y0: 10, y1: 95, label: 'Humidity control (H models), 10 to 85 °C', tone: 'main', poly: [[85, 10], [85, 88], [80, 95], [20, 95], [10, 90], [10, 60], [60, 10]] }
         ],
         note: 'Humidity outlines from the Envisys ET-series humidity chart; temperature from the ET150 technical sheet, −40 / −70 to 180 °C.',
-        points: [[20, 80], [20, 50], [50, 90], [85, 85], [85, 95], [60, 30], [65, 95], [60, 60], [45, 93], [30, 70], [40, 80], [25, 95], [50, 10], [80, 10]],
-        pointsLabel: 'Held and recorded on a delivered chamber',
         title: 'Where it can take your product',
         explain: [
           'Left to right is temperature, bottom to top is humidity. Every coloured box is a climate the chamber can hold.',
           'The long grey band: dry heat or cold, anywhere from −40 °C to +180 °C. The blue end reaches −70 °C on the 70T and 70H models.',
-          'The orange shape is humid air on the H models: 10 to 95 % humidity between 10 °C and 85 °C, as Envisys rates it. The dashed corner is extra-dry air at the cool end, with the dehumidifier option. That is where damp-heat and tropical tests run.'
+          'The orange shape is humid air on the H models: 10 to 95 % humidity between 10 °C and 85 °C on the ET150, and from 20 °C on the larger models. That is where damp-heat and tropical tests run.'
         ]
       },
       // from a real qualification report (PQR ET/25-26/235, a 1500-litre ET1500-70H-5K, water-cooled, April 2026); customer name kept private
@@ -334,7 +331,7 @@ export const details: Record<string, Detail> = {
         tests: [
           ['Temperature cycles', '−70 to 180 °C and back; −45 to 155 °C and back'],
           ['Step cycle', '−70, 70, 140, 180 and back to −70 °C, holding at each step'],
-          ['Linear ramps', '3 °C per minute, 120 to −40 °C and 70 to −40 °C, both ways'],
+          ['Linear ramps', '3 °C per minute, 120 to −40 °C, both ways'],
           ['Cold dwell', 'Long holds at −70 °C and −40 °C'],
           ['Humidity', '14 held points, from 20 °C at 50 % to 85 °C at 95 % and 80 °C at 10 % RH'],
           ['Customer profiles', 'Four of the customer’s own test cycles, run in full'],
@@ -342,29 +339,29 @@ export const details: Record<string, Detail> = {
           ['Inspection', 'Every part checked against the drawing and bill of materials: size, materials, wiring, safety']
         ],
         facts: [['Noise, measured', '71.8 dB(A) at 1 m'], ['Over-temperature cut-out', '185 °C, independent of the controller'], ['Low-temperature cut-out', '−75 °C'], ['Safety thermostat', '200 °C'], ['Connection', 'Ethernet, with RS-485 and RS-232']],
-        parts: [['Compressors', 'Frascold'], ['Switchgear', 'Siemens'], ['Relays', 'Omron'], ['Humidity sensor', 'E+E'], ['Temperature sensor', 'Tempco'], ['Refrigeration valves', 'Saginomiya'], ['Air heaters', 'Inconel'], ['Interior', 'SS 304']],
-        note: 'From qualification report ET/25-26/235 (April 2026).'
+        parts: [['Compressors', 'Frascold'], ['Switchgear', 'Siemens'], ['PLC (add-on)', 'Siemens'], ['Relays', 'Omron'], ['Humidity sensor', 'Non-condensing type'], ['Temperature sensor', 'Tempco'], ['Refrigeration valves', 'Branded solenoid'], ['Air heaters', 'Inconel'], ['Interior', 'SS 304']],
+        note: 'Tests from qualification report ET/25-26/235 (April 2026).'
       },
-      common: [['Temperature', '−40 / −70 to 180 °C'], ['Control accuracy', '±1.2 °C up to 150 °C (±1 °C on the 10 to 20 °C/min models)'], ['Humidity', '10 to 98 % RH at 20 to 85 °C, ±3 % RH (H variants)'], ['Ramp rate', '3 °C per minute standard; 5, 10, 15 or 20 °C per minute versions'], ['Controller', '10-inch colour touch screen'], ['Supply', '415 V AC ±5 %, 3 phase + N + PE + instrumentation earth, 50/60 Hz; other voltages to suit the destination country']],
-      extra: { shelves: '6 to 12 tray slots by model; one SS 304 square-tube tray supplied, more on request', ports: '115 mm on each side as standard, more on request', utilities: '1-inch BSP gravity drain; demineralised or RO water at 0.5 to 2 kg/cm² for humidity', ambient: '15 to 35 °C and 10 to 90 % RH, no condensation (above that it runs, but the ramp rate is not guaranteed)', heat: '35,000 to 90,000 Btu/hr on the air-cooled 3 °C/min models; far less on the water-cooled fast-ramp models' },
+      common: [['Temperature', '−40 / −70 to 180 °C'], ['Control accuracy', '±1.2 °C up to 150 °C (±1 °C on the 10 to 20 °C/min models)'], ['Humidity', '10 to 98 % RH at 20 to 85 °C (10 to 85 °C on the ET150), ±3 % RH (H variants)'], ['Ramp rate', '3 °C per minute standard; ET150 5 or 10, ET300 and ET600 up to 15, ET950 and larger up to 20 °C per minute'], ['Controller', '10-inch colour touch screen'], ['Supply', '415 V AC ±5 %, 3 phase + N + PE + instrumentation earth, 50/60 Hz']],
+      extra: { shelves: '6 to 12 tray slots by model; one SS 304 square-tube tray supplied, more on request', ports: 'One 115 mm and one 65 mm port as standard, more on request', utilities: '1-inch BSP gravity drain; demineralised or RO water at 0.5 to 2 kg/cm² for humidity', ambient: '15 to 35 °C and 10 to 90 % RH, no condensation (above that it runs, but the ramp rate is not guaranteed)', heat: '35,000 to 90,000 Btu/hr on the air-cooled 3 °C/min models; far less on the water-cooled faster-ramp models' },
     },
     lineup: [{
-      title: 'ET series, models', cols: ['Model', 'Temperature', 'Humidity', 'Interior, W × D × H (mm)'],
+      title: 'ET series, models', cols: ['Model', 'Temperature', 'Humidity', 'Interior, W × D × H (mm)', 'Ramp rates', 'Floor load, 3 / 5 °C/min', 'Floor load, faster models'],
       rows: [
-        ['ET150-40T/70T & 40H/70H', '−40 / −70 to 180 °C', '10 to 98 % RH', '550 × 400 × 700'],
-        ['ET300-40T/70T & 40H/70H', '−40 / −70 to 180 °C', '10 to 98 % RH', '650 × 600 × 800'],
-        ['ET600-40T/70T & 40H/70H', '−40 / −70 to 180 °C', '10 to 98 % RH', '800 × 850 × 900'],
-        ['ET950-40T/70T & 40H/70H', '−40 / −70 to 180 °C', '10 to 98 % RH', '1000 × 1000 × 950'],
-        ['ET1400-40T/70T & 40H/70H', '−40 / −70 to 180 °C', '10 to 98 % RH', '1100 × 1350 × 950'],
-        ['ET3000-40T/70T & 40H/70H', '−40 / −70 to 180 °C', '10 to 98 % RH', '1400 × 1500 × 1400']
+        ['ET150-40T/70T & 40H/70H', '−40 / −70 to 180 °C', '10 to 98 % RH at 10 to 85 °C', '550 × 400 × 700', '3, 5, 10 °C/min', '50 kg', '—'],
+        ['ET300-40T/70T & 40H/70H', '−40 / −70 to 180 °C', '10 to 98 % RH at 20 to 85 °C', '650 × 600 × 800', 'Up to 15 °C/min', '60–70 kg', '70 kg'],
+        ['ET600-40T/70T & 40H/70H', '−40 / −70 to 180 °C', '10 to 98 % RH at 20 to 85 °C', '800 × 850 × 900', 'Up to 15 °C/min', '80 kg', '100 kg'],
+        ['ET950-40T/70T & 40H/70H', '−40 / −70 to 180 °C', '10 to 98 % RH at 20 to 85 °C', '1000 × 1000 × 950', 'Up to 20 °C/min', '80 kg', '100–120 kg'],
+        ['ET1400-40T/70T & 40H/70H', '−40 / −70 to 180 °C', '10 to 98 % RH at 20 to 85 °C', '1100 × 1350 × 950', 'Up to 20 °C/min', '100 kg', '120–160 kg'],
+        ['ET3000-40T/70T & 40H/70H', '−40 / −70 to 180 °C', '10 to 98 % RH at 20 to 85 °C', '1400 × 1500 × 1400', 'Up to 20 °C/min', '150 kg', '150–200 kg']
       ],
-      notes: ['Power supply: 415 V AC, 3 phase, 50/60 Hz, customisable to the destination country.', 'Temperature ramp rates are optional, from 3 °C to 20 °C per minute.']
+      notes: ['Power supply: 415 V AC ±5 %, 3 phase, 50/60 Hz.', '3 °C per minute is the standard, slower ramp; the faster versions carry more load on the floor (evenly spread). Full figures per model in the data sheets above.']
     }],
     // from the Revision 1 data sheets and the qualification report
     build: [
-      { title: 'Body and door', points: ['Stainless-steel (SS 304) test space; powder-coated CRCS outer panels', 'Double silicone door seal with die-cast aluminium hinges and locks', 'Heated, LED-lit viewing window: 360 × 460 mm (ET150 to ET950), 460 × 660 mm (ET1400, ET3000)', 'Two 115 mm cable ports, one each side; more on request'] },
-      { title: 'Climate systems', points: ['Single-stage refrigeration on R-404A for −40 °C; cascade on R-449A and R-23 for −70 °C; low-GWP refrigerants on request', 'Air-cooled condenser on the 3 °C/min models, water-cooled on the fast-ramp models', 'Stainless-steel rod heaters (spring heater banks on the −70 °C fast-ramp models)', 'Humidity from a stainless-steel boiler on demineralised or RO water'] },
-      { title: 'Air and control', points: ['12 to 18-inch circulation fans, 450 to 1,200 CFM by model', '10-inch colour touch-screen controller with Ethernet, RS-485 and RS-232', 'Independent over- and under-temperature cut-outs and a safety thermostat', 'Square-tube SS 304 trays on 6 to 12 slots'] }
+      { title: 'Body and door', points: ['Stainless-steel (SS 304) test space; powder-coated CRCS outer panels', 'Double silicone door seal with die-cast aluminium hinges and locks', 'Heated, LED-lit viewing window: 360 × 460 mm (ET150 to ET950), 460 × 660 mm (ET1400, ET3000)', 'One 115 mm and one 65 mm cable port; more on request', 'Square-tube SS 304 trays on 6 to 12 slots'] },
+      { title: 'Climate systems', points: ['Ramp rates by model: ET150 3, 5 or 10 °C/min; ET300 up to 15 °C/min; ET950 up to 20 °C/min', 'Single-stage refrigeration on R-404A for −40 °C; cascade on R-449A and R-23 for −70 °C; low-GWP refrigerants on request', 'Air-cooled condenser on the 3 °C/min (slow-ramp) models, water-cooled on the faster ones', 'Stainless-steel rod heaters (spring heater banks on the −70 °C faster-ramp models)', 'Humidity from a stainless-steel boiler on demineralised or RO water'] },
+      { title: 'Instrumentation and safety', points: ['10-inch colour touch-screen controller with Ethernet, RS-485 and RS-232', 'Multi-user access with password protection', 'On-demand compressor activation', 'Built-in condensation protection logic', 'Profile delayed-start scheduling', 'Built-in history graph view', 'Automatic PDF reports for profiles and tests', 'High and low temperature safety protection'] }
     ]
   },
   // from the EWS series sheet (EWS-SERIES.pdf) and the EWS12K-65H-W and EWM36K-60T-P technical offers (company-data/WALKIN)

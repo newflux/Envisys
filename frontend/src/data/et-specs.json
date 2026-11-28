@@ -225,23 +225,13 @@
        ]
       ],
       [
-       "Air flow motor details",
-       [
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft"
-       ]
-      ],
-      [
        "Port holes",
        [
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)"
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request"
        ]
       ],
       [
@@ -292,11 +282,11 @@
       [
        "Power Supply requirement",
        [
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site"
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)"
        ]
       ],
       [
@@ -425,46 +415,6 @@
        ]
       ],
       [
-       "Compressor capacity",
-       [
-        "5.5KWx 1 (S8-42Y)",
-        "7.5KWx 1 (S10-52Y)",
-        "11KWx 1 (S15)",
-        "11KWx 1 (V15-71Y)",
-        "22KWx 1 (Z30-126Y)"
-       ]
-      ],
-      [
-       "Running current - Cooling.",
-       [
-        "10A",
-        "14.5A",
-        "18A",
-        "22A",
-        "35A"
-       ]
-      ],
-      [
-       "Ambient Compressor capacity",
-       [
-        "3.2 KW (MTZ44-HJ)",
-        "3.2 KW (MTZ44-HJ)",
-        "3.2 KW (MTZ44-HJ)",
-        "3.2 KW (MTZ44-HJ)",
-        "3.6KW (MTZ50-HK)"
-       ]
-      ],
-      [
-       "Ambient - Running current - Cooling.",
-       [
-        "6A",
-        "6A",
-        "6A",
-        "6A",
-        "7.3A"
-       ]
-      ],
-      [
        "Refrigerants",
        [
         "R-404A for 40T/40H",
@@ -483,16 +433,6 @@
         "Low GWP alternate refrigerents will be supplied based on the customer requirements",
         "Low GWP alternate refrigerents will be supplied based on the customer requirements"
        ]
-      ],
-      [
-       "Refrigerants quantity",
-       [
-        "3.6 Kgs",
-        "4.3 Kgs",
-        "5.2 Kgs",
-        "6.8 Kgs",
-        "8.6Kgs"
-       ]
       ]
      ]
     ],
@@ -508,26 +448,6 @@
         "Stainless steel Rod heater",
         "Stainless steel Rod heater"
        ]
-      ],
-      [
-       "Heater capacity",
-       [
-        "1KW X 12 = 12kw",
-        "2KW X 6 & 1KW X 3 = 15kw",
-        "2KW X 9 = 18kw",
-        "2KW X 9 = 21kw & 1KW X3NO",
-        "3KW X 12 = 36kw"
-       ]
-      ],
-      [
-       "Heater running current.",
-       [
-        "17A/ Phase",
-        "22A/phase",
-        "26A/phase",
-        "32A/Phase",
-        "54A/Phase"
-       ]
       ]
      ]
     ],
@@ -535,23 +455,13 @@
      "Humidity system",
      [
       [
-       "Humidity heater capacity",
+       "Humidity heater type",
        [
-        "1kw x 2no",
-        "2 kw x 2no",
-        "2 kw x 2",
-        "2 kw x 2",
-        "2 kw x 3"
-       ]
-      ],
-      [
-       "Humidity mode peak running current.",
-       [
-        "30A/phase",
-        "40A",
-        "42A",
-        "53A",
-        "76A"
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler"
        ]
       ]
      ]
@@ -801,23 +711,13 @@
        ]
       ],
       [
-       "Air flow motor details",
-       [
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft"
-       ]
-      ],
-      [
        "Port holes",
        [
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)"
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request"
        ]
       ],
       [
@@ -868,11 +768,11 @@
       [
        "Power Supply requirement",
        [
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site"
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)"
        ]
       ],
       [
@@ -1001,46 +901,6 @@
        ]
       ],
       [
-       "Compressor capacity",
-       [
-        "5.5KWx 2 (S8-42Y)",
-        "7.5KWx 2 (S10-52Y)",
-        "11KWx 2 (S15)",
-        "11KWx 2 (V15-71Y)",
-        "22KWx 2 (Z30-126Y)"
-       ]
-      ],
-      [
-       "Running current - Cooling.",
-       [
-        "10A",
-        "14.5A",
-        "18A",
-        "22A",
-        "35A"
-       ]
-      ],
-      [
-       "Ambient Compressor capacity",
-       [
-        "3.2 KW (MTZ44-HJ)",
-        "3.2 KW (MTZ44-HJ)",
-        "3.2 KW (MTZ44-HJ)",
-        "3.2 KW (MTZ44-HJ)",
-        "3.6KW (MTZ50-HK)"
-       ]
-      ],
-      [
-       "Ambient Running current - Cooling.",
-       [
-        "6A",
-        "6A",
-        "6A",
-        "6A",
-        "7.3A"
-       ]
-      ],
-      [
        "Refrigerants",
        [
         "R449A/R-23 for 70T/70H",
@@ -1059,16 +919,6 @@
         "Low GWP alternate refrigerents will be supplied based on the customer requirements",
         "Low GWP alternate refrigerents will be supplied based on the customer requirements"
        ]
-      ],
-      [
-       "Refrigerants quantity",
-       [
-        "3.6/2.2 Kgs.",
-        "4.0/2.6 Kgs.",
-        "5.2/3.0 Kgs.",
-        "6.8/3.4 Kgs.",
-        "8.6/3.8 Kgs."
-       ]
       ]
      ]
     ],
@@ -1084,26 +934,6 @@
         "SPRING TYPE HEATER BANK",
         "SPRING TYPE HEATER BANK"
        ]
-      ],
-      [
-       "Heater capacity",
-       [
-        "1KW X 12 = 12kw",
-        "2KW X 6 & 1KW X 3 = 15kw",
-        "2KW X 9 = 18kw",
-        "2KW X 9 = 21kw & 1KW X3NO",
-        "3KW X 12 = 36kw"
-       ]
-      ],
-      [
-       "Heater running current.",
-       [
-        "17A/ Phase",
-        "22A/phase",
-        "26A/phase",
-        "32A/Phase",
-        "54A/Phase"
-       ]
       ]
      ]
     ],
@@ -1111,23 +941,13 @@
      "Humidity system",
      [
       [
-       "Humidity heater capacity",
+       "Humidity heater type",
        [
-        "1kw x 2no",
-        "2 kw x 2no",
-        "2 kw x 2",
-        "2 kw x 2",
-        "2 kw x 3"
-       ]
-      ],
-      [
-       "Humidity mode peak running current.",
-       [
-        "30A/phase",
-        "40A/Phase",
-        "42A/phase",
-        "53A/phase",
-        "76A/phase"
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler"
        ]
       ]
      ]
@@ -1358,21 +1178,12 @@
        ]
       ],
       [
-       "Air flow motor details",
-       [
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft"
-       ]
-      ],
-      [
        "Port holes",
        [
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)"
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request"
        ]
       ],
       [
@@ -1419,10 +1230,10 @@
       [
        "Power Supply requirement",
        [
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site"
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)"
        ]
       ],
       [
@@ -1539,42 +1350,6 @@
        ]
       ],
       [
-       "Compressor capacity",
-       [
-        "11KWx 2 (V15-71Y)",
-        "15KWx 1 (V20-84Y)",
-        "22KWx 1 (Z30-126Y)",
-        "30KWx 1 (Z40-154Y)"
-       ]
-      ],
-      [
-       "Running current - Cooling.",
-       [
-        "22A/phase",
-        "28A/phase",
-        "35A",
-        "44A"
-       ]
-      ],
-      [
-       "Ambient Compressor capacity",
-       [
-        "3.2 KW (MTZ44-HJ)",
-        "3.2 KW (MTZ44-HJ)",
-        "3.2 KW (MTZ44-HJ)",
-        "3.6KW (MTZ50-HK)"
-       ]
-      ],
-      [
-       "Ambient - Running current - Cooling.",
-       [
-        "5.6A",
-        "5.6A",
-        "5.6A",
-        "7.3A"
-       ]
-      ],
-      [
        "Refrigerants",
        [
         "R-404A",
@@ -1591,15 +1366,6 @@
         "Low GWP alternate refrigerents will be supplied based on the customer requirements",
         "Low GWP alternate refrigerents will be supplied based on the customer requirements"
        ]
-      ],
-      [
-       "Refrigerants quantity",
-       [
-        "4.6 Kgs",
-        "5.6 Kgs",
-        "7.4 Kgs",
-        "9.0Kgs"
-       ]
       ]
      ]
     ],
@@ -1614,24 +1380,6 @@
         "Stainless steel Rod heater",
         "Stainless steel Rod heater"
        ]
-      ],
-      [
-       "Heater capacity",
-       [
-        "2KW X 9 = 18kw & 1KW X3NO",
-        "2kw-12= 24 KW & 1kw-3No's = 27KW",
-        "3KW X 12 = 36kw",
-        "3KW X 15 & 1KW X 1 = 48 KW"
-       ]
-      ],
-      [
-       "Heater running current.",
-       [
-        "32A/Phase",
-        "40A",
-        "54A/Phase",
-        "75A"
-       ]
       ]
      ]
     ],
@@ -1639,21 +1387,12 @@
      "Humidity system",
      [
       [
-       "Humidity heater capacity",
+       "Humidity heater type",
        [
-        "2 kw x 2",
-        "2 kw x 2",
-        "2kw x 2",
-        "2kw x 3"
-       ]
-      ],
-      [
-       "Humidity mode peak running current.",
-       [
-        "45A",
-        "58A",
-        "70A",
-        "98A"
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler"
        ]
       ]
      ]
@@ -1881,21 +1620,12 @@
        ]
       ],
       [
-       "Air flow motor details",
-       [
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft"
-       ]
-      ],
-      [
        "Port holes",
        [
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)"
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request"
        ]
       ],
       [
@@ -1942,10 +1672,10 @@
       [
        "Power Supply requirement",
        [
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site"
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)"
        ]
       ],
       [
@@ -2062,42 +1792,6 @@
        ]
       ],
       [
-       "Compressor capacity",
-       [
-        "11KWx 2 (V15-71Y)",
-        "15KWx 1 (V20-84Y)",
-        "22KWx 1 (Z30-126Y)",
-        "30KWx 1 (Z40-154Y)"
-       ]
-      ],
-      [
-       "Running current - Cooling.",
-       [
-        "22A/phase",
-        "28A/phase",
-        "35A",
-        "44A"
-       ]
-      ],
-      [
-       "Ambient Compressor capacity",
-       [
-        "3.2 KW (MTZ44-HJ)",
-        "3.2 KW (MTZ44-HJ)",
-        "3.2 KW (MTZ44-HJ)",
-        "3.6KW (MTZ50-HK)"
-       ]
-      ],
-      [
-       "Ambient - Running current - Cooling.",
-       [
-        "5.6A",
-        "5.6A",
-        "5.6A",
-        "7.3A"
-       ]
-      ],
-      [
        "Refrigerants",
        [
         "R-404A",
@@ -2114,15 +1808,6 @@
         "Low GWP alternate refrigerents will be supplied based on the customer requirements",
         "Low GWP alternate refrigerents will be supplied based on the customer requirements"
        ]
-      ],
-      [
-       "Refrigerants quantity",
-       [
-        "4.6 Kgs",
-        "5.6 Kgs",
-        "7.4 Kgs",
-        "9.0Kgs"
-       ]
       ]
      ]
     ],
@@ -2137,24 +1822,6 @@
         "Stainless steel Rod heater",
         "Stainless steel Rod heater"
        ]
-      ],
-      [
-       "Heater capacity",
-       [
-        "2KW X 9 = 18kw & 1KW X3NO",
-        "2kw-12= 24 KW & 1kw-3No's = 27KW",
-        "3KW X 12 = 36kw",
-        "3KW X 15 & 1KW X 1 = 48 KW"
-       ]
-      ],
-      [
-       "Heater running current.",
-       [
-        "32A/Phase",
-        "40A",
-        "54A/Phase",
-        "75A"
-       ]
       ]
      ]
     ],
@@ -2162,21 +1829,12 @@
      "Humidity system",
      [
       [
-       "Humidity heater capacity",
+       "Humidity heater type",
        [
-        "2 kw x 2",
-        "2 kw x 2",
-        "2kw x 2",
-        "2kw x 3"
-       ]
-      ],
-      [
-       "Humidity mode peak running current.",
-       [
-        "45A",
-        "58A",
-        "70A",
-        "98A(Approx)"
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler"
        ]
       ]
      ]
@@ -2385,19 +2043,11 @@
        ]
       ],
       [
-       "Air flow motor details",
-       [
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft"
-       ]
-      ],
-      [
        "Port holes",
        [
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)"
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request"
        ]
       ],
       [
@@ -2440,9 +2090,9 @@
       [
        "Power Supply requirement",
        [
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site"
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)"
        ]
       ],
       [
@@ -2547,38 +2197,6 @@
        ]
       ],
       [
-       "Compressor capacity",
-       [
-        "22KWx 1 (Z30-126Y)",
-        "30KWx 1 (Z40-154Y)",
-        "52KW X 1 (W70-228Y)"
-       ]
-      ],
-      [
-       "Running current - Cooling.",
-       [
-        "35A",
-        "44A",
-        "75A"
-       ]
-      ],
-      [
-       "Ambient Compressor capacity",
-       [
-        "3.2 KW (MTZ44-HJ)",
-        "3.2 KW (MTZ44-HJ)",
-        "3.6KW (MTZ50-HK)"
-       ]
-      ],
-      [
-       "Ambient Running current - Cooling.",
-       [
-        "5.6A",
-        "5.6A",
-        "7.3A"
-       ]
-      ],
-      [
        "Refrigerants",
        [
         "R-404A",
@@ -2593,14 +2211,6 @@
         "Low GWP alternate refrigerents will be supplied based on the customer requirements",
         "Low GWP alternate refrigerents will be supplied based on the customer requirements"
        ]
-      ],
-      [
-       "Refrigerants quantity",
-       [
-        "6.0 Kgs",
-        "8.0 Kgs",
-        "10.0Kgs"
-       ]
       ]
      ]
     ],
@@ -2614,22 +2224,6 @@
         "Stainless steel Rod heater",
         "Stainless steel Rod heater"
        ]
-      ],
-      [
-       "Heater capacity",
-       [
-        "3KW X 12 = 36kw",
-        "3KW X 15 & 1KW X 1 = 48 KW",
-        "3KW X 21 = 63KW"
-       ]
-      ],
-      [
-       "Heater running current.",
-       [
-        "54A/Phase",
-        "75A",
-        "94.5"
-       ]
       ]
      ]
     ],
@@ -2637,19 +2231,11 @@
      "Humidity system",
      [
       [
-       "Humidity heater capacity",
+       "Humidity heater type",
        [
-        "2kw x 2",
-        "2kw x 3",
-        "2kw x 2"
-       ]
-      ],
-      [
-       "Humidity mode peak running current.",
-       [
-        "70A",
-        "98A",
-        "112A"
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler"
        ]
       ]
      ]
@@ -2855,19 +2441,11 @@
        ]
       ],
       [
-       "Air flow motor details",
-       [
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft"
-       ]
-      ],
-      [
        "Port holes",
        [
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)"
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request"
        ]
       ],
       [
@@ -2910,9 +2488,9 @@
       [
        "Power Supply requirement",
        [
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site"
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)"
        ]
       ],
       [
@@ -3017,38 +2595,6 @@
        ]
       ],
       [
-       "Compressor capacity",
-       [
-        "22KWx 2 (Z30-126Y)",
-        "30KWx 2 (Z40-154Y)",
-        "52KW X 2 (W70-228Y)"
-       ]
-      ],
-      [
-       "Running current - Cooling.",
-       [
-        "70A",
-        "90A",
-        "75A"
-       ]
-      ],
-      [
-       "Ambient Compressor capacity",
-       [
-        "3.2 KW (MTZ44-HJ)",
-        "3.2 KW (MTZ44-HJ)",
-        "3.6KW (MTZ50-HK)"
-       ]
-      ],
-      [
-       "Ambient Running current - Cooling.",
-       [
-        "5.6A",
-        "5.6A",
-        "7.3A"
-       ]
-      ],
-      [
        "Refrigerants",
        [
         "R-449A / R23",
@@ -3063,14 +2609,6 @@
         "Low GWP alternate refrigerents will be supplied based on the customer requirements",
         "Low GWP alternate refrigerents will be supplied based on the customer requirements"
        ]
-      ],
-      [
-       "Refrigerants quantity",
-       [
-        "6.0/4.0 Kgs.",
-        "8.0/4.5 Kgs.",
-        "10.0/5.0Kgs."
-       ]
       ]
      ]
     ],
@@ -3084,22 +2622,6 @@
         "Stainless steel Rod heater",
         "Stainless steel Rod heater"
        ]
-      ],
-      [
-       "Heater capacity",
-       [
-        "3KW X 12 = 36kw",
-        "3KW X 15 & 1KW X 1 = 48 KW",
-        "3KW X 21 = 63KW"
-       ]
-      ],
-      [
-       "Heater running current.",
-       [
-        "54A/Phase",
-        "75A",
-        "94.5"
-       ]
       ]
      ]
     ],
@@ -3107,19 +2629,11 @@
      "Humidity system",
      [
       [
-       "Humidity heater capacity",
+       "Humidity heater type",
        [
-        "2kw x 2",
-        "2kw x 3",
-        "2kw x 2"
-       ]
-      ],
-      [
-       "Humidity mode peak running current.",
-       [
-        "70A",
-        "98A",
-        "112A"
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler"
        ]
       ]
      ]
@@ -3250,7 +2764,7 @@
       [
        "Relative Humidity Range",
        [
-        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 10°C to 85 °C",
         "10%RH to 98%RH @ 20°C to 85 °C",
         "10%RH to 98%RH @ 20°C to 85 °C",
         "10%RH to 98%RH @ 20°C to 85 °C",
@@ -3379,25 +2893,14 @@
        ]
       ],
       [
-       "Air flow motor details",
-       [
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft"
-       ]
-      ],
-      [
        "Port holes",
        [
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)"
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request"
        ]
       ],
       [
@@ -3452,12 +2955,12 @@
       [
        "Power Supply requirement",
        [
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site"
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)"
        ]
       ],
       [
@@ -3598,28 +3101,6 @@
        ]
       ],
       [
-       "Compressor capacity",
-       [
-        "1.7KWx 1",
-        "1.7KWx 1",
-        "2.8KWx 1",
-        "2.8KWx 1",
-        "3.7KWx 1",
-        "5.5KWx 1"
-       ]
-      ],
-      [
-       "Running current - Cooling.",
-       [
-        "4.8A",
-        "4.8A",
-        "8A",
-        "8A",
-        "10A",
-        "16A"
-       ]
-      ],
-      [
        "Refrigerants",
        [
         "R-404A",
@@ -3640,17 +3121,6 @@
         "Low GWP alternate refrigerents will be supplied based on the customer requirements",
         "Low GWP alternate refrigerents will be supplied based on the customer requirements"
        ]
-      ],
-      [
-       "Refrigerants quantity",
-       [
-        "1.8 Kgs",
-        "2.5 Kgs",
-        "3.2 Kgs",
-        "4.3 Kgs",
-        "4.8 Kgs",
-        "7.7 Kgs"
-       ]
       ]
      ]
     ],
@@ -3667,28 +3137,6 @@
         "Stainless steel Rod heater",
         "Stainless steel Rod heater"
        ]
-      ],
-      [
-       "Heater capacity",
-       [
-        "1KW X 3",
-        "1KW X 4",
-        "1.5KW X 3",
-        "2.0KW X 3",
-        "1.5KW X 3 & 1KW X 3",
-        "2KW X 3 & 1KW X 3"
-       ]
-      ],
-      [
-       "Heater running current.",
-       [
-        "4 A/phase",
-        "4A/phase",
-        "6.5 A",
-        "8.2A",
-        "10A",
-        "13A"
-       ]
       ]
      ]
     ],
@@ -3696,25 +3144,14 @@
      "Humidity system",
      [
       [
-       "Humidity heater capacity",
+       "Humidity heater type",
        [
-        "1 kw x 2",
-        "1 kw x 2",
-        "1 kw x 2",
-        "2 kw x 2",
-        "2 kw x 2",
-        "2 kw x 2"
-       ]
-      ],
-      [
-       "Humidity mode peak running current.",
-       [
-        "18A/Phase",
-        "20A/Phase",
-        "25A/Phase",
-        "28A/Phase",
-        "35A",
-        "45A"
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler"
        ]
       ]
      ]
@@ -3846,7 +3283,7 @@
       [
        "Relative Humidity Range",
        [
-        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 10°C to 85 °C",
         "10%RH to 98%RH @ 20°C to 85 °C",
         "10%RH to 98%RH @ 20°C to 85 °C",
         "10%RH to 98%RH @ 20°C to 85 °C",
@@ -3975,25 +3412,14 @@
        ]
       ],
       [
-       "Air flow motor details",
-       [
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft"
-       ]
-      ],
-      [
        "Port holes",
        [
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)"
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request"
        ]
       ],
       [
@@ -4048,12 +3474,12 @@
       [
        "Power Supply requirement",
        [
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site"
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)"
        ]
       ],
       [
@@ -4194,28 +3620,6 @@
        ]
       ],
       [
-       "Compressor capacity",
-       [
-        "1.7KWx 2",
-        "1.7KWx 2",
-        "2.8KWx 2",
-        "2.8KWx 2",
-        "3.7KWx 2",
-        "5.5KWx 2"
-       ]
-      ],
-      [
-       "Running current - Cooling.",
-       [
-        "10A",
-        "10A",
-        "16A",
-        "16A",
-        "20 A",
-        "32A"
-       ]
-      ],
-      [
        "Refrigerants",
        [
         "High stage-R-449A / low stage-R-23",
@@ -4236,17 +3640,6 @@
         "Low GWP alternate refrigerents will be supplied based on the customer requirements",
         "Low GWP alternate refrigerents will be supplied based on the customer requirements"
        ]
-      ],
-      [
-       "Refrigerants quantity",
-       [
-        "1.8/1.2 Kgs",
-        "1.8/1.2 Kgs",
-        "3.5/1.6 Kgs",
-        "3.5/1.6 Kgs",
-        "4.8kg/1.8Kgs.",
-        "7.7/2.2 Kgs."
-       ]
       ]
      ]
     ],
@@ -4263,28 +3656,6 @@
         "Stainless steel Rod heater",
         "Stainless steel Rod heater"
        ]
-      ],
-      [
-       "Heater capacity",
-       [
-        "1KW X 3",
-        "1KW X 4",
-        "1.5KW X 3",
-        "2.0KW X 3",
-        "1.5KW X 3 & 1KW X 3",
-        "2KW X 3 & 1KW X 3"
-       ]
-      ],
-      [
-       "Heater running current.",
-       [
-        "4 A/phase",
-        "4A/phase",
-        "6.5 A",
-        "8.2A",
-        "10A",
-        "13A"
-       ]
       ]
      ]
     ],
@@ -4292,25 +3663,14 @@
      "Humidity system",
      [
       [
-       "Humidity heater capacity",
+       "Humidity heater type",
        [
-        "1 kw x 2",
-        "1 kw x 2",
-        "1 kw x 2",
-        "2 kw x 2",
-        "2 kw x 2",
-        "2 kw x 2"
-       ]
-      ],
-      [
-       "Humidity mode peak running current.",
-       [
-        "22A/Phase",
-        "22A/Phase",
-        "32A/Phase",
-        "40A",
-        "48A",
-        "65A"
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler"
        ]
       ]
      ]
@@ -4445,11 +3805,11 @@
        "Relative Humidity Range",
        [
         "10%RH to 98%RH @ 10°C to 85 °C",
-        "10%RH to 98%RH @ 10°C to 85 °C",
-        "10%RH to 98%RH @ 10°C to 85 °C",
-        "10%RH to 98%RH @ 10°C to 85 °C",
-        "10%RH to 98%RH @ 10°C to 85 °C",
-        "10%RH to 98%RH @ 10°C to 85 °C"
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C"
        ]
       ],
       [
@@ -4573,25 +3933,14 @@
        ]
       ],
       [
-       "Air flow motor details",
-       [
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft"
-       ]
-      ],
-      [
        "Port holes",
        [
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)"
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request"
        ]
       ],
       [
@@ -4646,12 +3995,12 @@
       [
        "Power Supply requirement",
        [
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site"
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)"
        ]
       ],
       [
@@ -4781,28 +4130,6 @@
        ]
       ],
       [
-       "Compressor capacity",
-       [
-        "1.7KWx 1",
-        "1.7KWx 1",
-        "2.8KWx 1",
-        "3.7KWx 1",
-        "5.5KWx 1",
-        "6.5 KW"
-       ]
-      ],
-      [
-       "Running current - Cooling.",
-       [
-        "4.8A",
-        "4.8A",
-        "8A",
-        "10A",
-        "16A",
-        "20A"
-       ]
-      ],
-      [
        "Refrigerants",
        [
         "R-404A",
@@ -4823,17 +4150,6 @@
         "Low GWP alternate refrigerents will be supplied based on the customer requirements",
         "Low GWP alternate refrigerents will be supplied based on the customer requirements"
        ]
-      ],
-      [
-       "Refrigerants quantity",
-       [
-        "1.8 Kgs",
-        "2.5 Kgs",
-        "3.2 Kgs",
-        "4.8 Kgs",
-        "4.8kg",
-        "5.2KGS"
-       ]
       ]
      ]
     ],
@@ -4850,28 +4166,6 @@
         "Stainless steel Rod heater",
         "Stainless steel Rod heater"
        ]
-      ],
-      [
-       "Heater capacity",
-       [
-        "1KW X 3",
-        "1KW X 4",
-        "2.0KW X 3",
-        "1.5KW X 3 & 1KW X 3",
-        "2KW X 3 & 1KW X 3",
-        "2KW X 6"
-       ]
-      ],
-      [
-       "Heater running current.",
-       [
-        "4 A/phase",
-        "4A/phase",
-        "8.2A",
-        "10A",
-        "13A/phase",
-        "17/phase"
-       ]
       ]
      ]
     ],
@@ -4879,25 +4173,14 @@
      "Humidity system",
      [
       [
-       "Humidity heater capacity",
+       "Humidity heater type",
        [
-        "1 kw x 2",
-        "1 kw x 2",
-        "1 kw x 2",
-        "1 kw x 2",
-        "2 kw x 2",
-        "2 kw x 2"
-       ]
-      ],
-      [
-       "Humidity mode peak running current.",
-       [
-        "16A/Phase",
-        "19A/Phase",
-        "26A/Phase",
-        "32A",
-        "45A",
-        "55A"
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler"
        ]
       ]
      ]
@@ -5030,11 +4313,11 @@
        "Relative Humidity Range",
        [
         "10%RH to 98%RH @ 10°C to 85 °C",
-        "10%RH to 98%RH @ 10°C to 85 °C",
-        "10%RH to 98%RH @ 10°C to 85 °C",
-        "10%RH to 98%RH @ 10°C to 85 °C",
-        "10%RH to 98%RH @ 10°C to 85 °C",
-        "10%RH to 98%RH @ 10°C to 85 °C"
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C",
+        "10%RH to 98%RH @ 20°C to 85 °C"
        ]
       ],
       [
@@ -5158,25 +4441,14 @@
        ]
       ],
       [
-       "Air flow motor details",
-       [
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft",
-        "1/2 HP 3P-4 Pole 400MM L Shaft"
-       ]
-      ],
-      [
        "Port holes",
        [
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)",
-        "By Default 1 Number 115mm diameter on LH side and one 115mm diameter on RH side. (Optionally we can provide additional ports at additional cost)"
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request",
+        "One 115 mm port on the left and one 65 mm port on the right; more ports on request"
        ]
       ],
       [
@@ -5231,12 +4503,12 @@
       [
        "Power Supply requirement",
        [
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site",
-        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH) · Optionally Available Voltage (VAC) and Frequency (Hz) Depending on the Country/Installation Site"
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)",
+        "415VAC ±5%, 3-PHASE, 50/60Hz, 3WIRE + N+ PE + IE (INSTRUMENTATION EARTH)"
        ]
       ],
       [
@@ -5366,28 +4638,6 @@
        ]
       ],
       [
-       "Compressor capacity",
-       [
-        "1.7KWx 1",
-        "1.7KWx 1",
-        "2.8KWx 1",
-        "3.7KWx 1",
-        "5.5KWx 1",
-        "6.5 KW"
-       ]
-      ],
-      [
-       "Running current - Cooling.",
-       [
-        "4.8A",
-        "4.8A",
-        "8A",
-        "10A",
-        "16A",
-        "20A"
-       ]
-      ],
-      [
        "Refrigerants",
        [
         "R-449A/R-23",
@@ -5408,17 +4658,6 @@
         "Low GWP alternate refrigerents will be supplied based on the customer requirements",
         "Low GWP alternate refrigerents will be supplied based on the customer requirements"
        ]
-      ],
-      [
-       "Refrigerants quantity",
-       [
-        "1.8/1.3 Kgs",
-        "2.5/1.6 Kgs",
-        "3.2/1.8Kgs",
-        "4.8/2.0 Kgs",
-        "4.8kg/3.2Kgs.",
-        "5.2/3.5 Kgs."
-       ]
       ]
      ]
     ],
@@ -5435,28 +4674,6 @@
         "Stainless steel Rod heater",
         "Stainless steel Rod heater"
        ]
-      ],
-      [
-       "Heater capacity",
-       [
-        "1KW X 3",
-        "1KW X 4",
-        "2.0KW X 3",
-        "1.5KW X 3 & 1KW X 3",
-        "2KW X 3 & 1KW X 3",
-        "2KW X 6"
-       ]
-      ],
-      [
-       "Heater running current.",
-       [
-        "4 A/phase",
-        "4A/phase",
-        "8.2A",
-        "10A",
-        "13A/phase",
-        "17/phase"
-       ]
       ]
      ]
     ],
@@ -5464,25 +4681,14 @@
      "Humidity system",
      [
       [
-       "Humidity heater capacity",
+       "Humidity heater type",
        [
-        "1 kw x 2",
-        "1 kw x 2",
-        "1 kw x 2",
-        "1 kw x 2",
-        "2 kw x 2",
-        "2 kw x 2"
-       ]
-      ],
-      [
-       "Humidity mode peak running current.",
-       [
-        "22A/Phase",
-        "25A/Phase",
-        "34A/Phase",
-        "42A",
-        "62A",
-        "75A"
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler",
+        "Immersion heater in a stainless-steel humidity boiler"
        ]
       ]
      ]

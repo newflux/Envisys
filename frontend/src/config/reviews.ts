@@ -13,4 +13,4 @@ export const reviews: Review[] = [
 
 // the overall Google rating, shown once the company confirms it (null hides it; never estimated)
 export const googleRating: { stars: number; count: number } | null = null
-export const googleReviewsUrl = 'https://www.google.com/maps/search/?api=1&query=Envisys+Technologies+Peenya+Bengaluru'
+export const googleReviewsUrl = 'https://www.google.com/maps?cid=8464615901895528958' // the company's own Google listing (from its reviews link)

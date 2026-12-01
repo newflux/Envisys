@@ -1155,8 +1155,9 @@ defineExpose({
 @media (min-width: 801px) { html[data-navhid] .Header_brandLogo__AXo7t { opacity: 0; transform: translateY(-14px); pointer-events: none; } }  /* phones keep it: their colour band already sits behind it */
 .Header_brandLogo__AXo7t .lg { filter: drop-shadow(0 0 0.6px rgba(255, 255, 255, 0.55)) drop-shadow(0 0 10px rgba(255, 255, 255, 0.22)); }
 /* over a dark section: the unchanged logo on a white plate (set by logoTone in the script) */
-.Header_brandLogo__AXo7t .nav-brand { border-radius: 12px; transition: background-color 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease; }
-html[data-logo-plate] .Header_brandLogo__AXo7t .nav-brand { background: #fff; padding: 8px 14px; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35); }
+/* the plate sits on the link, never on the logo itself: the logo is two stacked layers (ENVI / SYS) and padding on it shifts one */
+.Header_brandLogo__AXo7t { border-radius: 12px; transition: background-color 0.35s ease, box-shadow 0.35s ease; }
+html[data-logo-plate] .Header_brandLogo__AXo7t { background: #fff; box-shadow: 0 0 0 8px #fff, 0 6px 26px 8px rgba(0, 0, 0, 0.35); }
 html[data-logo-plate] .Header_brandLogo__AXo7t .lg { filter: none; }
 
 

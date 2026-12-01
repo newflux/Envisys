@@ -25,3 +25,6 @@ html .Header_topBar__t3Nfy, html .Header_header__qBw1J { padding-top: max(24.7px
 @media (max-width: 640px) { #app p { font-size: max(15px, 1em); line-height: 1.55; } }
 
 /* Type v2 (Monument / Teko / Rajdhani mix) retired Dec 2026: one display face, 'Envisys Display', everywhere. */
+
+/* low-end devices (utils/device.ts): backdrop blur is the costliest effect on weak or software graphics, so it goes */
+html.low-end * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }

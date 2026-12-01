@@ -549,23 +549,21 @@ function logoTone(y: number, force = false) {
   if (!force && Math.abs(y - toneY) < 60) return
   toneY = y
   const lum = (() => {
+    // the stack under the logo, top first; only page-wide layers count (backgrounds, films, the 3D canvas), not the buttons and
+    // cards that scroll past underneath
     for (const e of document.elementsFromPoint(60, 40) as HTMLElement[]) {
-      if (headerRef.value?.contains(e) || e.closest('header, nav')) continue
-      let n: HTMLElement | null = e
-      while (n) {
-        const cs = getComputedStyle(n)
-        const m = cs.backgroundColor.match(/rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)/)
-        const g = cs.backgroundImage.includes('gradient') && cs.backgroundImage.match(/rgba?\((\d+), (\d+), (\d+)/)
-        const c = m && (m[4] === undefined || +m[4] > 0.5) ? m : g
-        if (c) return (0.2126 * +c[1] + 0.7152 * +c[2] + 0.0722 * +c[3]) / 255
-        if (n.tagName === 'CANVAS' || n.tagName === 'VIDEO') return 0   // the 3D scenes and films are dark
-        n = n.parentElement
-      }
+      if (headerRef.value?.contains(e) || e.closest('header, nav, [class*="Header_"], [class*="Nav_"]')) continue  // the phone band behind the logo too
+      if (e.closest("button, a, input, select, textarea") || e.getBoundingClientRect().width < innerWidth * 0.6) continue
+      if (e.tagName === 'CANVAS' || e.tagName === 'VIDEO') return 0   // the 3D scenes and films are dark
+      const cs = getComputedStyle(e)
+      const m = cs.backgroundColor.match(/rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)/)
+      const g = cs.backgroundImage.includes('gradient') && cs.backgroundImage.match(/rgba?\((\d+), (\d+), (\d+)/)
+      const c = m && (m[4] === undefined || +m[4] > 0.5) ? m : g
+      if (c) return (0.2126 * +c[1] + 0.7152 * +c[2] + 0.0722 * +c[3]) / 255
     }
-    return 0 // nothing painted: the page background is the dark body
+    return null // nothing readable (inner pages paint their cover in a pseudo-element): the page's theme decides
   })()
-  // inner pages paint their cover in a way this cannot read: there the dark theme (.ps-cover.dark) decides; the landing is measured
-  const dark = location.pathname === '/' ? lum < 0.4 : !!document.querySelector('.ps-cover.dark')
+  const dark = lum === null ? !!document.querySelector('.ps-cover.dark') : lum < 0.4
   document.documentElement.toggleAttribute('data-logo-plate', dark)
 }
 function watchScroll() {

@@ -67,7 +67,7 @@
     <div id="__layout"><div id="scroller" class="layout" data-v-314f53c6><main class="layout__page" data-v-314f53c6><div class="main-page" data-v-314f53c6><div class="start-screen-wrapper" data-v-34202237><div class="start-screen night-mode" ref="startScreenRef" data-v-34202237><div class="start-screen__canvas-wrapper" data-v-741cd722 data-v-34202237>
 
   <!-- FIXED CANVAS WRAP -->
-  <div class="canvas-fixed-wrap">    <TresCanvas v-if="sceneOn" ref="tresCanvasRef" window-size :clear-color="'#050609'" :clear-alpha="1" :tone-mapping="THREE.NeutralToneMapping" :tone-mapping-exposure="1.12" :pixel-ratio="pixelRatio" :antialias="true" power-preference="high-performance">
+  <div class="canvas-fixed-wrap">    <TresCanvas v-if="sceneOn" ref="tresCanvasRef" window-size :clear-color="'#050609'" :clear-alpha="1" :tone-mapping="THREE.NeutralToneMapping" :tone-mapping-exposure="1.12" :pixel-ratio="pixelRatio" :antialias="!lowEnd" power-preference="high-performance">
       <TresPerspectiveCamera ref="cameraRef" :fov="30" :near="0.5" :far="250" />
       
       <!-- Fog (Soft cold bluish-ash atmospheric gallery void, slightly brightened) -->
@@ -302,7 +302,7 @@
   </div><!-- /canvas-fixed-wrap -->
 
 </div></div></div></div></main>
-<ReticleCursor />
+<component :is="Cursor" v-if="Cursor" />
 </div></div>
   </div>
 </template>
@@ -333,7 +333,7 @@ import PhaseFourText from './components/PhaseFourText.vue'
 import ChamberStatement from './components/ChamberStatement.vue'
 import TempGauge from './components/TempGauge.vue'
 import TrustSection from './components/TrustSection.vue'
-import ReticleCursor from './components/ReticleCursor.vue'
+import { Cursor, lowEnd } from './utils/device'
 import { CH_FROM, chCascade } from './utils/splitChars'
 
 extend({ Text })
@@ -739,7 +739,7 @@ function generateTextures() {
 }
 
 onMounted(() => {
-  pixelRatio.value = Math.min(window.devicePixelRatio || 1, isMobile.value ? 1.75 : 1.5)
+  pixelRatio.value = lowEnd ? 1 : Math.min(window.devicePixelRatio || 1, isMobile.value ? 1.75 : 1.5)
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
   if (prefersReducedMotion) {
@@ -908,7 +908,7 @@ const cameraRef       = ref<any>(null)
 const sceneOn = ref(false)
 window.addEventListener('preloader:logo', () => { sceneOn.value = true }, { once: true })
 setTimeout(() => { sceneOn.value = true }, 6000)
-const reflRes = ref(isMobile.value ? 384 : 512) // mirrored-floor resolution; steps down on weak GPUs, never removed
+const reflRes = ref(lowEnd ? 256 : isMobile.value ? 384 : 512) // mirrored-floor resolution; steps down on weak GPUs, never removed
 const mouseSpotLightRef = ref<any>(null)
 const fleetL          = ref<any>(null)
 const fleetCenter     = ref<any>(null)
@@ -1233,13 +1233,14 @@ onMounted(() => {
       if (loop) covered ? loop.stop() : loop.start()
     }
     // Adaptive Pixel Ratio Rule
-    if (!covered && pixelRatio.value > 1) {
+    // steps down while frames run slow against the best seen, or below 45 fps outright (a weak GPU is slow from the start)
+    if (!covered && pixelRatio.value > 0.75) {
       frameCount++
       const now = performance.now()
       if (now - lastFpsTime >= 2000) {
         const fps = (frameCount * 1000) / (now - lastFpsTime)
         bestFps = Math.max(bestFps, fps)
-        if (fps < bestFps * 0.85) pixelRatio.value = Math.max(1, pixelRatio.value - 0.25)
+        if (fps < bestFps * 0.85 || fps < 45) pixelRatio.value = Math.max(0.75, pixelRatio.value - 0.25)
         frameCount = 0
         lastFpsTime = now
       }

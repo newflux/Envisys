@@ -11,7 +11,7 @@
     <Navbar ref="navbarRef" @build-click="contactOpen = true" />
     <ScrollBar />
     <ContactPanel :open="contactOpen" :prefill="prefill" @close="contactOpen = false" />
-    <ReticleCursor />
+    <component :is="Cursor" v-if="Cursor" />
   </div>
 </template>
 
@@ -22,7 +22,7 @@ import Lenis from 'lenis'
 import Navbar from './Navbar.vue'
 import ScrollBar from './ScrollBar.vue'
 import ContactPanel from './ContactPanel.vue'
-import ReticleCursor from './ReticleCursor.vue'
+import { Cursor } from '../utils/device'
 import SiteFooter from './SiteFooter.vue'
 
 const props = defineProps<{ title: string; dark?: boolean; blue?: boolean }>()

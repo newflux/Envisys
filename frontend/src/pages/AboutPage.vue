@@ -133,7 +133,7 @@
     <Navbar ref="navbarRef" @build-click="contactOpen = true" />
     <ScrollBar />
     <ContactPanel :open="contactOpen" @close="contactOpen = false" />
-    <ReticleCursor />
+    <component :is="Cursor" v-if="Cursor" />
   </div>
 </template>
 
@@ -144,7 +144,7 @@ import Lenis from 'lenis'
 import Navbar from '../components/Navbar.vue'
 import ScrollBar from '../components/ScrollBar.vue'
 import ContactPanel from '../components/ContactPanel.vue'
-import ReticleCursor from '../components/ReticleCursor.vue'
+import { Cursor } from '../utils/device'
 import SiteFooter from '../components/SiteFooter.vue'
 import NextUp from '../components/NextUp.vue'
 import AboutBuilding from '../components/AboutBuilding.vue'

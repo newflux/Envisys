@@ -21,11 +21,33 @@ const pages: Record<string, () => Promise<typeof import('./App.vue')>> = {
 // It starts on the visitor's first scroll, tap, key or mouse move, so it stays off the page-load path (its script and cookies
 // arrived during load before). shortcut: sessions with no interaction at all go unrecorded; its cookies are switched off in the
 // Clarity dashboard (Settings, Setup, Cookies), not here.
-if (import.meta.env.PROD && location.hostname !== 'localhost') {
+const live = import.meta.env.PROD && location.hostname !== 'localhost'
+// Cookie choice (privacy policy): Clarity uses cookies only after "Accept"; "Decline" keeps it cookieless. Asked once, stored in
+// this browser; the footer's Cookies link asks again. (Clarity's dashboard must have cookies on and consent mode required.)
+const KEY = 'envisys-cookies'
+const choice = () => { try { return localStorage.getItem(KEY) } catch { return null } }
+let clarityOn = false
+const applyConsent = () => { if (clarityOn && choice()) Clarity.consentV2({ ad_Storage: 'denied', analytics_Storage: choice() === 'yes' ? 'granted' : 'denied' }) }
+if (live) {
   const ev = ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart', 'scroll'] as const
-  const start = () => { ev.forEach((e) => removeEventListener(e, start)); Clarity.init('zdlb48i7f7') }
+  const start = () => { ev.forEach((e) => removeEventListener(e, start)); Clarity.init('zdlb48i7f7'); clarityOn = true; applyConsent() }
   ev.forEach((e) => addEventListener(e, start, { passive: true, once: true }))
+  // real visitors' load times (Core Web Vitals) per page, in the Vercel dashboard; cookieless, served from this site
+  import('@vercel/speed-insights').then(({ injectSpeedInsights }) => injectSpeedInsights())
 }
+function cookieNotice() {
+  if (document.getElementById('ck')) return
+  const el = document.createElement('div')
+  el.id = 'ck'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Cookies')
+  el.innerHTML = `<style>#ck{position:fixed;left:16px;bottom:16px;z-index:2147483000;max-width:min(420px,calc(100vw - 32px));box-sizing:border-box;padding:20px 22px;border-radius:18px;background:#0d1626;color:#e9eef5;font:15px/1.5 Geist,Helvetica,Arial,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.35)}#ck p{margin:0 0 14px}#ck a{color:#9cc3ff}#ck div{display:flex;gap:10px}#ck button{margin:0;flex:1;padding:12px 16px;border-radius:40px;border:1px solid rgba(255,255,255,.3);background:transparent;color:inherit;font:inherit;cursor:pointer}#ck button.y{background:#fff;border-color:#fff;color:#0d1626}</style>
+<p>We use cookies to see how visitors use the site and to make it better. See our <a href="/privacy">privacy policy</a>.</p><div><button type="button" class="n">Decline</button><button type="button" class="y">Accept</button></div>`
+  const pick = (v: string) => { try { localStorage.setItem(KEY, v) } catch { /* private mode: asked again next visit */ } el.remove(); applyConsent() }
+  el.querySelector('.y')!.addEventListener('click', () => pick('yes'))
+  el.querySelector('.n')!.addEventListener('click', () => pick('no'))
+  document.body.appendChild(el)
+}
+if (!choice()) addEventListener('load', () => setTimeout(cookieNotice, 1500), { once: true }) // after load: never the page's largest paint
+addEventListener('envisys:cookies', cookieNotice)
 
 // Big photos decoded on the scroll path froze scrolling for 150-350 ms as each came into view; async decoding lets the frame go
 // out first and the picture follow a frame later. Set on every <img> the pages add.

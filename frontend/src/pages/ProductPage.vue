@@ -244,7 +244,7 @@ onUnmounted(() => gsap.ticker.remove(tick))
 /* ───────── the hero: one chamber, credits, quotes ───────── */
 .pd-hero { position: relative; height: 100vh; min-height: 640px; overflow: hidden; color: #0d2340; }
 /* the giant name sits behind the photograph; both arrive on load, the letters rising one after another */
-.pd-giant { position: absolute; left: 50%; top: 12vh; z-index: 0; margin: 0; padding-top: 0.06em; overflow: hidden; transform: translate3d(-50%, 0, 0); white-space: nowrap; font-weight: 400; font-family: var(--font-display); line-height: 0.85; letter-spacing: -0.02em; color: #0d2340; opacity: 0.92; pointer-events: none; }
+.pd-giant { position: absolute; left: 50%; top: 12vh; z-index: 0; margin: 0; padding-top: 0.06em; overflow: hidden; transform: translate3d(-50%, 0, 0); white-space: nowrap; font-weight: 400; font-family: var(--font-brand); line-height: 0.85; letter-spacing: -0.06em; color: #0d2340; opacity: 0.92; pointer-events: none; }
 .pd-giant span { display: inline-block; transform: translateY(105%); clip-path: inset(0 0 0 0); transition: transform 1.1s cubic-bezier(0.2, 0.9, 0.2, 1) calc(var(--k) * 0.03s + 0.15s); }
 .pd-hero.in .pd-giant span { transform: none; }
 .pd-shot { position: absolute; left: 50%; bottom: 7vh; z-index: 1; height: 66vh; transform: translate3d(-50%, 0, 0); will-change: transform; }

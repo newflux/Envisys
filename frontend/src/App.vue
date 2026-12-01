@@ -1595,7 +1595,8 @@ onMounted(() => {
   }
   // The model is unpacked and measured only once the preloader's logo has drawn itself (that work blocks the page for ~1 s and
   // made the logo stutter). The file itself is already downloading (preloaded by main.ts).
-  const logoDrawn = new Promise<void>(res => { window.addEventListener('preloader:logo', () => res(), { once: true }); setTimeout(res, 6000) })
+  // the silent preloader of the weakest tier (window.__poster) signals at mount, before this listener exists: don't wait for it
+  const logoDrawn = new Promise<void>(res => { if ((window as any).__poster) return res(); window.addEventListener('preloader:logo', () => res(), { once: true }); setTimeout(res, 6000) })
   logoDrawn.then(() => loader.load(chamberModel, (gltf: any) => {
     // Keep the Blender materials; only their colours are set (finish, above)
     gltf.scene.traverse((child: any) => {

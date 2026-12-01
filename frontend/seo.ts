@@ -249,7 +249,7 @@ const shell = (p: Page) => {
   return `<div id="shell" aria-hidden="true"${dark ? ' class="dark"' : ''}><style>#shell{display:none}html.tier-low #shell{display:block;position:fixed;inset:0;z-index:2147482000;background:linear-gradient(180deg,#e4eef9,#d3e3f4 60%,#c9dcf0);color:#0d2340;transition:opacity .35s ease}html.tier-low #shell.dark{background:#08090c;color:#f3f6fa}#shell.off{opacity:0;pointer-events:none}
 #shell .sh-logo{position:absolute;left:22px;top:22px;width:118px;border-radius:12px}
 #shell .sh-h{position:absolute;left:5vw;top:22vh;max-width:14em;margin:0;font:400 clamp(34px,5vw,92px)/1.02 'Envisys Display',Helvetica,Arial,sans-serif;letter-spacing:-.02em}
-#shell .sh-giant{position:absolute;left:50%;top:12vh;margin:0;transform:translateX(-50%);white-space:nowrap;font-family:'Envisys Display',Helvetica,Arial,sans-serif;line-height:.85;letter-spacing:-.02em;opacity:.92}
+#shell .sh-giant{position:absolute;left:50%;top:12vh;margin:0;transform:translateX(-50%);white-space:nowrap;font-family:'Monument Extended',Helvetica,Arial,sans-serif;line-height:.85;letter-spacing:-.06em;opacity:.92}
 #shell .sh-photo{position:absolute;left:50%;bottom:7vh;height:66vh;max-width:46vw;transform:translateX(-50%);object-fit:contain;filter:drop-shadow(0 34px 34px rgba(13,35,64,.3))}
 @media (max-width:800px){#shell .sh-giant{display:none}#shell .sh-photo{bottom:24svh;height:36svh;max-width:80vw}#shell .sh-logo{width:104px}}</style><img class="sh-logo" src="${dark ? '/brand/envisys-logo-reverse.svg' : '/brand/envisys-logo.svg'}" width="118" height="44" alt="">${giant}</div>`
 }

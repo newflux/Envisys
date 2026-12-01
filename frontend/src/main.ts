@@ -70,35 +70,44 @@ const boot = () => (pages[path] ?? (product ? () => import('./pages/ProductPage.
   app.mount('#app')
 })
 
-// The landing opens on a still of its 3D hero (#poster, written by seo.ts). The live page (three.js, the scene, its intro) loads on
-// the first move, scroll, touch or key, plays its intro hidden under the still (the preloader runs silent: window.__poster), and the
-// still dissolves when the intro is done, or at once if the visitor scrolls. ?noposter loads straight away (tools/poster.cjs).
+// Weakest tier: the landing opens on a still of its 3D hero (#poster, written by seo.ts). The live page (three.js, the scene) loads
+// once the page is idle or on the first move, scroll, touch or key (the preloader runs silent: window.__poster), and the still
+// dissolves as soon as the scene is ready, so the hero intro plays live. ?noposter loads straight away (tools/poster.cjs).
 const poster = document.getElementById('poster')
-if (poster && tier !== 'low' || location.search.includes('noposter')) {
-  // mid and high: start fetching the model, its decoder and the 3D word's font now, then the usual preloader takes the screen
+// start fetching the model, its decoder and the 3D word's font as the app starts
+const preload3d = () => {
   for (const [href, as, type] of [[chamberModel, 'fetch'], ['/draco/draco_decoder.wasm', 'fetch'], ['/fonts/MonumentExtended-Ultrabold.woff', 'font', 'font/woff']]) {
     const l = document.createElement('link'); l.rel = 'preload'; l.href = href; l.as = as; l.crossOrigin = ''; if (type) l.type = type; document.head.appendChild(l)
   }
+}
+if (poster && tier !== 'low' || location.search.includes('noposter')) {
+  preload3d() // then the usual preloader takes the screen
   poster?.classList.add('pz-live') // the white stage only, no static logo: the preloader draws the logo itself
   boot().then(() => requestAnimationFrame(() => poster?.remove()))
 } else if (poster) {
   ;(window as any).__poster = true
   const ev = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'keydown', 'scroll'] as const
+  let started = false
   const go = () => {
+    if (started) return; started = true
     ev.forEach((e) => removeEventListener(e, go))
     poster.classList.add('pz-wait')
+    preload3d()
     boot().then(() => {
       scrollTo(0, 0)
       let gone = false
       const off = () => { if (gone) return; gone = true; poster.classList.add('pz-off'); setTimeout(() => poster.remove(), 900) }
-      addEventListener('preloader:done', () => {
-        setTimeout(off, 2800) // the ENVISYS laser reveal and the hero text entrance have played
-        ;['wheel', 'touchmove', 'keydown'].forEach((e) => addEventListener(e, off, { once: true, passive: true }))
-      }, { once: true })
-      setTimeout(off, 30000) // never cover the page for good
+      addEventListener('preloader:done', () => setTimeout(off, 300), { once: true }) // the hero intro then plays live, as on every other device
+      setTimeout(off, 15000) // never cover the page for good
     })
   }
   ev.forEach((e) => addEventListener(e, go, { passive: true }))
+  // with a real graphics chip (2 cores / 2 GB / Data Saver) don't wait for a touch: start once the still has painted and the page is
+  // idle. Software graphics (no working GPU driver; also Google's test machines) wait for the visitor, or the page would lock up.
+  if (document.documentElement.dataset.gl !== 'sw') {
+    const idle = () => 'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 200)
+    if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true })
+  }
 } else boot().then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
   // inner pages, weakest tier: the HTML first screen (seo.ts shell) gives way once the app has drawn
   const sh = document.getElementById('shell')

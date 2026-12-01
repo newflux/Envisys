@@ -333,7 +333,7 @@ import PhaseFourText from './components/PhaseFourText.vue'
 import ChamberStatement from './components/ChamberStatement.vue'
 import TempGauge from './components/TempGauge.vue'
 import TrustSection from './components/TrustSection.vue'
-import { Cursor, lowEnd } from './utils/device'
+import { Cursor, lowEnd, chamberModel } from './utils/device'
 import { CH_FROM, chCascade } from './utils/splitChars'
 
 extend({ Text })
@@ -1594,9 +1594,9 @@ onMounted(() => {
     root.children.forEach((c: any) => { c.position.y -= b.min.y; c.position.z -= cz })
   }
   // The model is unpacked and measured only once the preloader's logo has drawn itself (that work blocks the page for ~1 s and
-  // made the logo stutter). The file itself is already downloading (preloaded in index.html).
+  // made the logo stutter). The file itself is already downloading (preloaded by main.ts).
   const logoDrawn = new Promise<void>(res => { window.addEventListener('preloader:logo', () => res(), { once: true }); setTimeout(res, 6000) })
-  logoDrawn.then(() => loader.load('/models/et950.glb', (gltf: any) => {
+  logoDrawn.then(() => loader.load(chamberModel, (gltf: any) => {
     // Keep the Blender materials; only their colours are set (finish, above)
     gltf.scene.traverse((child: any) => {
       if (child.isMesh) {

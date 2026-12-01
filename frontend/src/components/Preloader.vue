@@ -309,6 +309,16 @@ function startAnimation() {
 }
 
 onMounted(() => {
+  // poster start (main.ts): the still of the hero already covers the screen, so no white stage, no logo, no smoke. Start the 3D now
+  // and hand over as soon as its first frame is compiled.
+  if ((window as any).__poster) {
+    if (loaderRootRef.value) loaderRootRef.value.style.display = 'none'
+    isFinished.value = true
+    window.dispatchEvent(new Event('preloader:logo'))
+    const done = () => emit('complete')
+    ;(window as any).__sceneReady ? done() : window.addEventListener('scene:ready', done, { once: true })
+    return
+  }
   initWaveShader()
   resizeAll()
   window.addEventListener('resize', resizeAll)

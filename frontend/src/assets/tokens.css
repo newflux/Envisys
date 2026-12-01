@@ -26,5 +26,7 @@ html .Header_topBar__t3Nfy, html .Header_header__qBw1J { padding-top: max(24.7px
 
 /* Type v2 (Monument / Teko / Rajdhani mix) retired Dec 2026: one display face, 'Envisys Display', everywhere. */
 
-/* low-end devices (utils/device.ts): backdrop blur is the costliest effect on weak or software graphics, so it goes */
-html.low-end * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+/* the weakest devices only (utils/device.ts, tier low; mid and high keep everything): backdrop blur is the costliest effect on
+   weak or software graphics, and entrance animations only stutter there, so content is simply shown at once */
+html.tier-low * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html.tier-low .ps-root .rv, html.tier-low .pd-photo, html.tier-low .pd-giant span { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; }

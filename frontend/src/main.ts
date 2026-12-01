@@ -1,5 +1,6 @@
 import { createApp } from 'vue'
 import Clarity from '@microsoft/clarity'
+import { tier, chamberModel } from './utils/device'
 import './assets/icomat.css'
 import './assets/style.css'
 import './assets/tokens.css'
@@ -62,12 +63,43 @@ if (path.startsWith('/blog/')) pages[path] = () => import('./pages/BlogPage.vue'
 if (path === '/verticals/express') pages[path] = () => import('./pages/ExpressPage.vue')
 else if (vertical) pages[path] = () => import('./pages/VerticalPage.vue')
 const landing = !pages[path] && !product
-;(pages[path] ?? (product ? () => import('./pages/ProductPage.vue') : () => import('./App.vue')))().then(async ({ default: Root }) => {
+const boot = () => (pages[path] ?? (product ? () => import('./pages/ProductPage.vue') : () => import('./App.vue')))().then(async ({ default: Root }) => {
   const app = createApp(Root)
   // only the landing page draws with TresJS; importing it here keeps three.js out of every other page
   if (landing) app.use((await import('@tresjs/core')).default)
   app.mount('#app')
 })
+
+// The landing opens on a still of its 3D hero (#poster, written by seo.ts). The live page (three.js, the scene, its intro) loads on
+// the first move, scroll, touch or key, plays its intro hidden under the still (the preloader runs silent: window.__poster), and the
+// still dissolves when the intro is done, or at once if the visitor scrolls. ?noposter loads straight away (tools/poster.cjs).
+const poster = document.getElementById('poster')
+if (poster && tier !== 'low' || location.search.includes('noposter')) {
+  // mid and high: start fetching the model, its decoder and the 3D word's font now, then the usual preloader takes the screen
+  for (const [href, as, type] of [[chamberModel, 'fetch'], ['/draco/draco_decoder.wasm', 'fetch'], ['/fonts/MonumentExtended-Ultrabold.woff', 'font', 'font/woff']]) {
+    const l = document.createElement('link'); l.rel = 'preload'; l.href = href; l.as = as; l.crossOrigin = ''; if (type) l.type = type; document.head.appendChild(l)
+  }
+  poster?.classList.add('pz-live') // the white stage only, no static logo: the preloader draws the logo itself
+  boot().then(() => requestAnimationFrame(() => poster?.remove()))
+} else if (poster) {
+  ;(window as any).__poster = true
+  const ev = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'keydown', 'scroll'] as const
+  const go = () => {
+    ev.forEach((e) => removeEventListener(e, go))
+    poster.classList.add('pz-wait')
+    boot().then(() => {
+      scrollTo(0, 0)
+      let gone = false
+      const off = () => { if (gone) return; gone = true; poster.classList.add('pz-off'); setTimeout(() => poster.remove(), 900) }
+      addEventListener('preloader:done', () => {
+        setTimeout(off, 2800) // the ENVISYS laser reveal and the hero text entrance have played
+        ;['wheel', 'touchmove', 'keydown'].forEach((e) => addEventListener(e, off, { once: true, passive: true }))
+      }, { once: true })
+      setTimeout(off, 30000) // never cover the page for good
+    })
+  }
+  ev.forEach((e) => addEventListener(e, go, { passive: true }))
+} else boot()
 
 // The scroll timeline binds to DOM nodes once, so a hot-swapped component would be left
 // orphaned (invisible). In dev, reload the whole page after every update instead.

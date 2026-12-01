@@ -14,9 +14,17 @@ const softwareGl = (() => {
   } catch { return true }
 })()
 
-export const lowEnd = (nav.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 4 || !!nav.connection?.saveData
-  || matchMedia('(prefers-reduced-motion: reduce)').matches || softwareGl
+const cores = nav.hardwareConcurrency ?? 8, mem = nav.deviceMemory ?? 8
+// low: no graphics chip, 2 cores, 2 GB or Data Saver: the landing opens on its still and starts the 3D on the first interaction.
+// mid: 4 cores or 4 GB (or reduced motion): the full experience at once, with the lighter chamber model and lighter settings.
+// high: everything as designed.
+export const tier: 'low' | 'mid' | 'high' = softwareGl || cores <= 2 || mem <= 2 || nav.connection?.saveData ? 'low'
+  : cores <= 4 || mem <= 4 || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'mid' : 'high'
+export const lowEnd = tier !== 'high'
+/** the chamber model: the lighter build (same parts and materials, 37 % of the geometry) below the high tier */
+export const chamberModel = tier === 'high' ? '/models/et950.glb' : '/models/et950_m.glb'
 document.documentElement.classList.toggle('low-end', lowEnd)
+document.documentElement.classList.toggle('tier-low', tier === 'low') // CSS: no blur, no entrance animations (tokens.css)
 
 // the custom cursor only means something with a mouse: touch screens never download it
 export const Cursor = matchMedia('(hover: hover) and (pointer: fine)').matches ? defineAsyncComponent(() => import('../components/ReticleCursor.vue')) : null

@@ -42,7 +42,7 @@ const org = {
 // each page's structured data is read alone, so the company is named in full wherever it is the author or publisher
 const orgRef = { '@type': 'Organization', '@id': `${SITE}/#org`, name: BRAND, url: SITE }
 
-interface Page { path: string; title: string; desc: string; crumbs?: [string, string][]; ld?: object[]; body: string; date?: string; hero?: string; type?: string }
+interface Page { path: string; title: string; desc: string; crumbs?: [string, string][]; ld?: object[]; body: string; date?: string; hero?: string; type?: string; poster?: boolean }
 
 // width and height of a WebP or JPEG in public/, read from its header, so photos in the plain HTML reserve their space
 const sizeOf = (src: string): [number, number] | undefined => {
@@ -146,7 +146,7 @@ export function pages(blogDir: string): Page[] {
     .sort((x, y) => +new Date(y.date) - +new Date(x.date))
   const intro = (t: string) => `<p>${esc(t)}</p>`
   const list: Page[] = [
-    { path: '/', title: 'Envisys | Environmental Test Chambers, Bengaluru, India', desc: 'Environmental test chambers built in Bengaluru: temperature and humidity, thermal shock, altitude, salt spray, UV and walk-in rooms, with testing and service.',
+    { path: '/', poster: true, title: 'Envisys | Environmental Test Chambers, Bengaluru, India', desc: 'Environmental test chambers built in Bengaluru: temperature and humidity, thermal shock, altitude, salt spray, UV and walk-in rooms, with testing and service.',
       ld: [{ ...org, '@context': 'https://schema.org' }, { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE}/#site`, name: 'Envisys', url: SITE, publisher: { '@id': `${SITE}/#org` }, inLanguage: 'en' }],
       body: `<h1>Environmental test chambers, designed and built in Bengaluru</h1>${intro('Temperature and humidity, thermal shock, altitude, vibration, salt spray, UV and walk-in rooms: Envisys designs, builds and services test chambers in Peenya, Bengaluru, and runs testing, rentals and refurbishment across India.')}`
         + range() + sec('Ways to work with us', ul(verticals.map((v) => a(to(v), `${v.name}: ${v.short}`)))) },
@@ -205,7 +205,36 @@ const foot = `<footer><p><strong>${BRAND} Pvt Ltd</strong>, ${ADDRESS.street}, $
 const crumbNav = (c?: [string, string][]) => (c ? `<nav aria-label="Breadcrumb"><ol>${[['Home', '/'], ...c].map(([t, h]) => `<li>${a(h, t)}</li>`).join('')}</ol></nav>` : '')
 // prefetch an internal page when the visitor hovers its link (not prerender: the 3D pages should not start drawing unseen)
 const SPECULATION = `<script type="speculationrules">${JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/*\\.*' } }] }, eagerness: 'moderate' }] })}</script>`
-const STYLE = `<style>#app>.seo{max-width:900px;margin:0 auto;padding:120px 24px 80px;font:17px/1.6 system-ui,sans-serif;color:#0d2340;opacity:0;animation:seo-in .3s 2.5s forwards}#app>.seo a{color:#c94e0b}#app>.seo h1{font-size:2.2em;line-height:1.15}#app>.seo img{max-width:100%;height:auto}#app>.seo ul,#app>.seo ol{padding-left:1.2em}@keyframes seo-in{to{opacity:1}}</style>`
+const STYLE = `<style>#app>.seo{max-width:900px;margin:0 auto;padding:120px 24px 80px;background:#fff;font:17px/1.6 system-ui,sans-serif;color:#0d2340;opacity:0;animation:seo-in .3s 2.5s forwards}#app>.seo a{color:#c94e0b}#app>.seo h1{font-size:2.2em;line-height:1.15}#app>.seo img{max-width:100%;height:auto}#app>.seo ul,#app>.seo ol{padding-left:1.2em}@keyframes seo-in{to{opacity:1}}</style>`
+
+// The landing opens on a still of its own 3D hero (tools/poster.cjs captures it) with the real logo and hero text over it, after the
+// preloader's logo rises on white (CSS only, no JavaScript). The live 3D loads on the visitor's first move, scroll, touch or key
+// (main.ts) and the still dissolves once the scene's intro has played. Google's test and slow devices get the still: no 3D while the
+// page loads, the look unchanged. It is a fixed overlay (removing it shifts nothing); scrolling waits for the live page; without
+// JavaScript the plain content shows (noscript).
+const POSTER = `<div id="poster"><style>
+html:has(#poster:not(.pz-off)){overflow:hidden}#poster{position:fixed;inset:0;overflow:hidden;background:#050609;color:#fff;z-index:2147482000}#poster.pz-off{opacity:0;transition:opacity .8s ease;pointer-events:none}
+#poster picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pz-logo{position:absolute;left:22px;top:22px;width:118px;padding:7px 10px;border-radius:12px;background:#fff;box-shadow:0 6px 26px rgba(0,0,0,.35)}
+.pz-eye{position:absolute;left:72px;top:100px;display:flex;gap:12px;align-items:center;font:11px/1 AkkuratMono,ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.pz-eye i{width:6px;height:6px;background:#ff6a1a}.pz-eye b{width:28px;height:1px;background:rgba(255,255,255,.5)}
+.pz-h{position:absolute;left:24px;bottom:28px;margin:0;font:400 clamp(20px,1.9vw,30px)/1.1 'Envisys Display',Helvetica,Arial,sans-serif;letter-spacing:-.02em}
+.pz-t{position:absolute;right:66px;top:52%;max-width:390px;margin:0;font:13px/1.35 AkkuratMono,ui-monospace,monospace;color:#fff}.pz-t span{display:block;margin-top:12px;color:rgba(255,255,255,.6)}
+.pz-in{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse 110% 85% at 50% 40%,#fff 0%,#f5f6f8 35%,#d7dae0 60%,#7a7e87 82%,#25272c 94%,#050505 100%);animation:pz-lift .55s ease 2.4s forwards}
+#poster.pz-live .pz-in{animation:none}#poster.pz-live .pz-in img{display:none}
+.pz-in img{width:min(320px,60vw);clip-path:inset(0 0 100% 0);transform:translateY(18px);animation:pz-rise 1.1s cubic-bezier(.2,.9,.2,1) .6s forwards}
+.pz-bar{position:absolute;left:50%;bottom:22px;width:160px;height:2px;margin-left:-80px;background:rgba(255,255,255,.18);opacity:0;transition:opacity .3s}.pz-bar b{display:block;height:100%;width:30%;background:#ff6a1a;animation:pz-load 1.2s ease-in-out infinite}
+#poster.pz-wait .pz-bar{opacity:1}
+@keyframes pz-rise{to{clip-path:inset(0);transform:none}}@keyframes pz-lift{to{opacity:0;visibility:hidden}}@keyframes pz-load{0%{margin-left:0}50%{margin-left:70%}100%{margin-left:0}}
+@media (max-width:800px){.pz-logo{width:104px}.pz-eye{left:24px;top:96px}.pz-t{display:none}.pz-h{font-size:24px;bottom:40px}}
+@media (prefers-reduced-motion:reduce){.pz-in{display:none}}
+</style><picture><source media="(max-width: 800px)" srcset="/media/poster-phone.webp" type="image/webp"><img src="/media/poster-1600.webp" srcset="/media/poster-1600.webp 1600w, /media/poster-2560.webp 2560w" sizes="(min-aspect-ratio: 32/27) calc(100vh * 2.37), 100vw" width="2560" height="1080" alt="An Envisys ET950 environmental test chamber in a dark test hall" fetchpriority="high" decoding="async"></picture>
+<img class="pz-logo" src="/brand/envisys-logo.svg" width="118" height="44" alt="Envisys">
+<div class="pz-eye"><i></i>01<b></b>Environmental test systems</div>
+<p class="pz-t">Pioneering environmental test chambers and simulation systems engineered for extreme reliability.<span>Empowering aerospace, automotive, and defense to test without limits.</span></p>
+<p class="pz-h">Reimagining<br>the environment.</p>
+<i class="pz-bar"><b></b></i>
+<div class="pz-in" aria-hidden="true"><img src="/brand/envisys-logo.svg" alt=""></div></div>`
 
 /** The page: its head (title, description, canonical, share tags, structured data) and its content, swapped into the built index.html. */
 export function headFor(html: string, p: Page, opts: { noindex?: boolean } = {}) {
@@ -228,12 +257,14 @@ export function headFor(html: string, p: Page, opts: { noindex?: boolean } = {})
     set(/<meta name="twitter:image" content="[^"]*">/, `<meta name="twitter:image" content="${SITE}${p.hero}">`)
   }
   // no-JavaScript visitors see the content at once instead of the old full-screen notice
-  set(/<noscript>[\s\S]*?<\/noscript>/, '<noscript><style>#app>.seo{opacity:1!important;animation:none!important}</style></noscript>')
+  set(/<noscript>[\s\S]*?<\/noscript>/, '<noscript><style>#app>.seo{opacity:1!important;animation:none!important}#poster{display:none!important}html{overflow:auto!important}</style></noscript>')
+  if (p.poster) set(/<body>/, `<body>${POSTER}`)
   set(/<div id="app"><\/div>/, `<div id="app"><div class="seo">${nav}${crumbNav(p.crumbs)}<main>${p.body}</main>${foot}</div></div>`)
   const head = opts.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">\n${ld.map((o) => `<script type="application/ld+json" data-seo>${ldJson(o)}</script>`).join('\n')}`
   // the page's main photo starts downloading with the HTML, before the app asks for it
   const hero = p.hero ? `<link rel="preload" as="image" href="${p.hero}" fetchpriority="high">\n` : ''
-  return html.replace('</head>', () => `${hero}${head}\n${STYLE}\n${SPECULATION}\n</head>`)
+  const still = p.poster ? '<link rel="preload" as="image" href="/media/poster-phone.webp" media="(max-width: 800px)" fetchpriority="high">\n<link rel="preload" as="image" imagesrcset="/media/poster-1600.webp 1600w, /media/poster-2560.webp 2560w" imagesizes="(min-aspect-ratio: 32/27) calc(100vh * 2.37), 100vw" media="(min-width: 801px)" fetchpriority="high">\n' : ''
+  return html.replace('</head>', () => `${hero}${still}${head}\n${STYLE}\n${SPECULATION}\n</head>`)
 }
 
 export const seoPlugin = {

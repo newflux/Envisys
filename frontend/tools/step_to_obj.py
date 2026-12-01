@@ -56,6 +56,17 @@ def walk(l, loc, path):
 roots = Sequence_TDF_Label(); st.GetFreeShapes(roots)
 for i in range(1, roots.Length() + 1):
     walk(roots.Value(i), TopLoc_Location(), [])
+# STEP_ROT (env): swing parts about a vertical hinge before meshing, as 'regex@x,z@degrees' in the file's own millimetres, ';'-separated
+# (the EWS27K export has both doors standing open; they are swung shut about their hinges)
+from OCP.gp import gp_Trsf, gp_Ax1, gp_Pnt, gp_Dir
+import math
+for spec in filter(None, os.environ.get('STEP_ROT', '').split(';')):
+    rx, xz, deg = spec.split('@'); hx, hz = (float(v) for v in xz.split(','))
+    t = gp_Trsf(); t.SetRotation(gp_Ax1(gp_Pnt(hx, 0, hz), gp_Dir(0, 1, 0)), math.radians(float(deg)))
+    pat = re.compile(rx); n = 0
+    for k, (path, shape) in enumerate(parts):
+        if pat.search(path): parts[k] = (path, shape.Moved(TopLoc_Location(t))); n += 1
+    print(f'swung {n} parts ({rx}) by {deg} deg')
 print(f'{len(parts)} parts kept')
 
 with open(out, 'w') as f:

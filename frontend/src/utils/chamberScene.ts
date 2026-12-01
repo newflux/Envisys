@@ -11,14 +11,17 @@ import { sliceWarm } from './warm'
  * A series without its own 3D model stands in the row as its photograph (`image`), never as another product's model.
  * `update(f)` takes the scroll position in chambers (1.5 = halfway from the 2nd to the 3rd).
  */
-export function createChamberScene(canvas: HTMLCanvasElement, items: { url?: string; image?: string; scale: number }[], small = false, haze = 0xd6e4f3) {
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !small, powerPreference: 'high-performance' })
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.25 : 1.75))
+// opts.lite (mid-range devices and phones): pixel ratio 1, no antialias, a smaller shadow map, no self-shadowing on the chambers (the
+// floor shadow stays). opts.photos (the weakest tier: every slot is a photograph, lit by nothing): no studio environment, no shadows.
+export function createChamberScene(canvas: HTMLCanvasElement, items: { url?: string; image?: string; scale: number; dx?: number }[], small = false, haze = 0xd6e4f3, opts: { lite?: boolean; photos?: boolean } = {}) {
+  const lite = small || !!opts.lite
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !lite, powerPreference: 'high-performance' })
+  renderer.setPixelRatio(lite ? Math.min(window.devicePixelRatio || 1, small ? 1.25 : 1) : Math.min(window.devicePixelRatio || 1, 1.75))
   renderer.outputColorSpace = THREE.SRGBColorSpace
   // neutral tone mapping keeps the white panels white
   renderer.toneMapping = THREE.NeutralToneMapping
   renderer.toneMappingExposure = 1
-  renderer.shadowMap.enabled = !small
+  renderer.shadowMap.enabled = !small && !opts.photos
   renderer.shadowMap.type = THREE.PCFSoftShadowMap
 
   const scene = new THREE.Scene()
@@ -30,7 +33,7 @@ export function createChamberScene(canvas: HTMLCanvasElement, items: { url?: str
   scene.environmentIntensity = 1
   scene.environmentRotation.y = Math.PI // three.js reads a panorama half a turn from Blender; this matches the test renders
   // One environment bake, not two: the chambers wait for the captured studio (a 512 px file); the generated studio is only the fallback.
-  const envReady = new Promise<void>((res) => {
+  const envReady = opts.photos ? Promise.resolve() : new Promise<void>((res) => {
     new HDRLoader().load('/hdr/studio_512.hdr', (t: any) => {
       t.mapping = THREE.EquirectangularReflectionMapping
       scene.environment = pmrem.fromEquirectangular(t).texture; t.dispose(); res()
@@ -39,8 +42,8 @@ export function createChamberScene(canvas: HTMLCanvasElement, items: { url?: str
 
   // a soft key from the front left that travels with the camera, so every chamber is lit the same way
   const key = new THREE.DirectionalLight(0xffffff, 1.1) // mostly for the floor shadow; the studio does the modelling
-  key.castShadow = !small
-  key.shadow.mapSize.set(2048, 2048)
+  key.castShadow = !small && !opts.photos
+  key.shadow.mapSize.set(lite ? 1024 : 2048, lite ? 1024 : 2048)
   key.shadow.radius = 8
   key.shadow.bias = -0.0003
   key.shadow.normalBias = 0.02
@@ -90,7 +93,8 @@ export function createChamberScene(canvas: HTMLCanvasElement, items: { url?: str
     if (!files.has(url)) files.set(url, new Promise((res, rej) => loader.load(url, (g: any) => {
       g.scene.traverse((o: any) => {
         if (!o.isMesh) return
-        o.castShadow = o.receiveShadow = !small
+        o.castShadow = !small
+        o.receiveShadow = !lite
         const m = o.material
         // the touchscreen shows a live controller page, lit like a real screen: readable, not glaring
         if (m.name === 'HMI_Screen') { m.color.set(0x000000); m.emissive.set(0xffffff); m.emissiveMap = hmi.tex; m.emissiveIntensity = 0.85; m.roughness = 0.12; m.needsUpdate = true }
@@ -123,7 +127,7 @@ export function createChamberScene(canvas: HTMLCanvasElement, items: { url?: str
     const box = new THREE.Box3().setFromObject(m), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3())
     const k = s.h / size.y
     m.scale.setScalar(k)
-    m.position.set(-c.x * k, -box.min.y * k, -c.z * k)
+    m.position.set(-c.x * k + (s.dx ?? 0), -box.min.y * k, -c.z * k) // dx: a sideways nudge (the walk-in on a phone)
     s.spin.add(m)
     s.model = m
     s.blob.scale.set(size.x * k * 1.7, size.z * k * 1.35, 1)
@@ -209,6 +213,7 @@ export function createChamberScene(canvas: HTMLCanvasElement, items: { url?: str
   let cx = 0, cy = 0, now = 0, dt = 1 / 60
   const hmi = screenUI()
   // f: scroll position in chambers; px, py: pointer, -1..1; t: seconds
+  let lastSig = '', drawn = 0
   function update(f: number, px: number, py: number, t: number) {
     resize()
     dt = Math.min(0.05, Math.max(0.001, t - now || 1 / 60))
@@ -221,6 +226,8 @@ export function createChamberScene(canvas: HTMLCanvasElement, items: { url?: str
     camera.position.set(x - 1.3 + cx, 1.75 + mid * 0.7 - cy, dist)
     look.set(x + (tall ? 0 : -0.35) + cx * 0.3, H * 0.44, 0)
     camera.lookAt(look)
+    // photographs only (weakest tier, software graphics: a frame costs ~85 ms): draw only while the view is still moving, so the page goes idle
+    if (opts.photos) { const sig = `${camera.position.x.toFixed(3)},${camera.position.y.toFixed(3)},${camera.position.z.toFixed(3)},${w},${h}`; if (sig === lastSig && drawn > 2) return; lastSig = sig; drawn++ }
     key.position.set(x - 4, 7, 6); key.target.position.set(x, 0, 0)
     rim.position.set(x + 6, 4, -5); rim.target.position.set(x, 1, 0)
 

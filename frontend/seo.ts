@@ -42,7 +42,7 @@ const org = {
 // each page's structured data is read alone, so the company is named in full wherever it is the author or publisher
 const orgRef = { '@type': 'Organization', '@id': `${SITE}/#org`, name: BRAND, url: SITE }
 
-interface Page { path: string; title: string; desc: string; crumbs?: [string, string][]; ld?: object[]; body: string; date?: string; hero?: string; type?: string; poster?: boolean }
+interface Page { path: string; title: string; desc: string; crumbs?: [string, string][]; ld?: object[]; body: string; date?: string; hero?: string; heroSm?: string; type?: string; poster?: boolean }
 
 // width and height of a WebP or JPEG in public/, read from its header, so photos in the plain HTML reserve their space
 const sizeOf = (src: string): [number, number] | undefined => {
@@ -150,7 +150,7 @@ export function pages(blogDir: string): Page[] {
       ld: [{ ...org, '@context': 'https://schema.org' }, { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE}/#site`, name: 'Envisys', url: SITE, publisher: { '@id': `${SITE}/#org` }, inLanguage: 'en' }],
       body: `<h1>Environmental test chambers, designed and built in Bengaluru</h1>${intro('Temperature and humidity, thermal shock, altitude, vibration, salt spray, UV and walk-in rooms: Envisys designs, builds and services test chambers in Peenya, Bengaluru, and runs testing, rentals and refurbishment across India.')}`
         + range() + sec('Ways to work with us', ul(verticals.map((v) => a(to(v), `${v.name}: ${v.short}`)))) },
-    { path: '/products', title: 'Environmental test chambers: the full range | Envisys', desc: `${products.length} series of test chambers built in Bengaluru: climatic, thermal shock, altitude, vibration, salt spray, UV and walk-in rooms, standard or custom.`, crumbs: [['Products', '/products']], ld: [webPage('CollectionPage', '/products', 'Environmental test chambers: the full range', { mainEntity: { '@type': 'ItemList', numberOfItems: products.length, itemListElement: products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/products/${p.slug}`, name: p.name })) } })],
+    { path: '/products', hero: '/p/et/hero.webp', heroSm: '/p/et/hero-408.webp', title: 'Environmental test chambers: the full range | Envisys', desc: `${products.length} series of test chambers built in Bengaluru: climatic, thermal shock, altitude, vibration, salt spray, UV and walk-in rooms, standard or custom.`, crumbs: [['Products', '/products']], ld: [webPage('CollectionPage', '/products', 'Environmental test chambers: the full range', { mainEntity: { '@type': 'ItemList', numberOfItems: products.length, itemListElement: products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/products/${p.slug}`, name: p.name })) } })],
       body: `<h1>Environmental test chambers: the full range</h1>${intro(`${products.length} series, standard or built to your specification.`)}${range()}` },
     { path: '/standards', title: 'Test standards and the chambers that run them | Envisys', desc: 'IEC 60068, MIL-STD-810, JESD22, ISO 16750, RTCA DO-160 and more: what each test standard asks for, and which Envisys chambers run it.', crumbs: [['Standards', '/standards']], ld: [webPage('CollectionPage', '/standards', 'Test standards and the chambers that run them')],
       body: `<h1>Test standards and the chambers that run them</h1>${ul(standards.map((s) => `${a(`/standards/${s.slug}`, `${s.family}: ${s.title}`)}. ${esc(s.what)}`))}` },
@@ -245,7 +245,10 @@ const shell = (p: Page) => {
   const h1 = (p.body.match(/<h1>([\s\S]*?)<\/h1>/)?.[1] ?? '').replace(/<[^>]+>/g, '')
   const product = p.path.startsWith('/products/') && p.hero
   const dark = p.path === '/about'
-  const giant = product ? `<p class="sh-giant" style="font-size:min(13vw,${(92 / Math.max(6, h1.length)).toFixed(2)}vw)">${esc(h1.toUpperCase())}</p><img class="sh-photo" src="${p.hero}" alt="" fetchpriority="high">` : `<p class="sh-h">${esc(h1)}</p>`
+  const giant = product ? `<p class="sh-giant" style="font-size:min(13vw,${(92 / Math.max(6, h1.length)).toFixed(2)}vw)">${esc(h1.toUpperCase())}</p><img class="sh-photo" src="${p.hero}" alt="" fetchpriority="high">`
+    // the range page opens on its first chamber's photograph, where the show starts
+    : p.path === '/products' && p.hero ? `<img class="sh-photo" src="${p.hero}"${p.heroSm ? ` srcset="${p.heroSm} 408w, ${p.hero} 816w" sizes="(max-width: 800px) 40vw, 28vw"` : ''} alt="" fetchpriority="high">`
+    : `<p class="sh-h">${esc(h1)}</p>`
   return `<div id="shell" aria-hidden="true"${dark ? ' class="dark"' : ''}><style>#shell{display:none}html.tier-low #shell{display:block;position:fixed;inset:0;z-index:2147482000;background:linear-gradient(180deg,#e4eef9,#d3e3f4 60%,#c9dcf0);color:#0d2340;transition:opacity .35s ease}html.tier-low #shell.dark{background:#08090c;color:#f3f6fa}#shell.off{opacity:0;pointer-events:none}
 #shell .sh-logo{position:absolute;left:22px;top:22px;width:118px;border-radius:12px}
 #shell .sh-h{position:absolute;left:5vw;top:22vh;max-width:14em;margin:0;font:400 clamp(34px,5vw,92px)/1.02 'Envisys Display',Helvetica,Arial,sans-serif;letter-spacing:-.02em}
@@ -282,7 +285,8 @@ export function headFor(html: string, p: Page, opts: { noindex?: boolean } = {})
   set(/<div id="app"><\/div>/, `<div id="app"><div class="seo">${nav}${crumbNav(p.crumbs)}<main>${p.body}</main>${foot}</div></div>`)
   const head = opts.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">\n${ld.map((o) => `<script type="application/ld+json" data-seo>${ldJson(o)}</script>`).join('\n')}`
   // the page's main photo starts downloading with the HTML, before the app asks for it
-  const hero = p.hero ? `<link rel="preload" as="image" href="${p.hero}" fetchpriority="high">\n` : ''
+  // a smaller copy where the page shows the photo small (the range page): phones fetch a fifth of the bytes
+  const hero = p.heroSm ? `<link rel="preload" as="image" href="${p.hero}" imagesrcset="${p.heroSm} 408w, ${p.hero} 816w" imagesizes="(max-width: 800px) 40vw, 28vw" fetchpriority="high">\n` : p.hero ? `<link rel="preload" as="image" href="${p.hero}" fetchpriority="high">\n` : ''
   const still = p.poster ? '<link rel="preload" as="image" href="/media/poster-phone.webp" media="(max-width: 800px)" fetchpriority="high">\n<link rel="preload" as="image" imagesrcset="/media/poster-1600.webp 1600w, /media/poster-2560.webp 2560w" imagesizes="(min-aspect-ratio: 32/27) calc(100vh * 2.37), 100vw" media="(min-width: 801px)" fetchpriority="high">\n' : ''
   return html.replace('</head>', () => `${hero}${still}${head}\n${STYLE}\n${SPECULATION}\n</head>`)
 }

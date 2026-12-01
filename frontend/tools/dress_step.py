@@ -299,6 +299,18 @@ sc = bpy.context.scene
 sc.render.engine = 'CYCLES'; sc.cycles.samples = 48; sc.cycles.device = 'CPU'
 sc.render.bake.margin = 6
 bpy.ops.object.bake(type='AO')
+# the bake's sampling grain is invisible on screen but compresses badly (the AO texture came out ~690 KB instead of ~80 KB): smooth it
+# with two small box blurs (a soft Gaussian, well inside the 6 px bake margin, so islands don't bleed into each other)
+import numpy as np
+_px = np.empty(AO * AO * 4, np.float32); img.pixels.foreach_get(_px); _px = _px.reshape(AO, AO, 4)
+_r = int(os.environ.get('CH_AO_BLUR', '2'))
+def _box(a, ax):
+    c = np.cumsum(np.pad(a, [(_r + 1, _r) if i == ax else (0, 0) for i in range(2)], mode='edge'), axis=ax)
+    return (np.take(c, range(2 * _r + 1, c.shape[ax]), axis=ax) - np.take(c, range(0, c.shape[ax] - 2 * _r - 1), axis=ax)) / (2 * _r + 1)
+_ch = _px[..., 0]
+for _ in range(2): _ch = _box(_box(_ch, 0), 1)
+_px[..., 0] = _px[..., 1] = _px[..., 2] = _ch
+img.pixels.foreach_set(_px.ravel())
 img.filepath_raw = os.path.join(HERE, 'ao_' + os.path.basename(OUT).replace('.glb', '.png')); img.file_format = 'PNG'; img.save()
 log.append('ao baked')
 

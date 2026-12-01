@@ -1053,6 +1053,10 @@ const baseCameraTarget = new Vector3()
 const projVecA         = new Vector3()
 const projVecC         = new Vector3()
 const projVecB         = new Vector3()
+// world height of each fleet tag's anchor: a little above that chamber's own top (set as the models load), so the tag's hairline
+// and the dotted line between tags never touch a roof, whatever the chamber's size
+const fleetTop = [3.7, 3.7, 3.7]
+const TAG_GAP = 0.45
 let targetMouseOffsetX = 0
 let targetMouseOffsetY = 0
 let mouseOffsetX = 0
@@ -1539,10 +1543,10 @@ onMounted(() => {
           const w = window.innerWidth
           const h = window.innerHeight
           
-          // Project at top of each chamber (Y = 3.25) so tag and 24px hairline sit directly above roof:
-          projVecA.set(scrollProxy.cloneAx, 3.25, scrollProxy.cloneAz).project(cam)
-          projVecC.set(0, 3.25, 0).project(cam)
-          projVecB.set(scrollProxy.cloneBx, 3.25, scrollProxy.cloneBz).project(cam)
+          // Project just above the top of each chamber so the tag and its hairline stand clear of the roof:
+          projVecA.set(scrollProxy.cloneAx, fleetTop[0] + scrollProxy.cloneAy, scrollProxy.cloneAz).project(cam)
+          projVecC.set(0, fleetTop[1], 0).project(cam)
+          projVecB.set(scrollProxy.cloneBx, fleetTop[2] + scrollProxy.cloneBy, scrollProxy.cloneBz).project(cam)
 
           fleetOverviewRef.value.setProjectedAnchors([
             { x: (projVecA.x * 0.5 + 0.5) * w, y: (-projVecA.y * 0.5 + 0.5) * h },
@@ -1613,8 +1617,8 @@ onMounted(() => {
   // Measured inner walls (cavBox) and back plate (hitZ) of each chamber model, from the ray tests in the loader below; refresh an entry
   // from window.__cavity after a model change (a changed model gets a new key and is simply measured again)
   const CAVITY: Record<string, { min: number[]; max: number[]; hitZ: number }> = {
-    '/models/et950.glb|123410': { min: [-0.496051, 0.909237, -0.13505], max: [0.495968, 1.94608, 0.911077], hitZ: -0.058995 },
-    '/models/et950_m.glb|30214': { min: [-0.496004, 0.909384, -0.135633], max: [0.495958, 1.946199, 0.910907], hitZ: -0.059563 }
+    '/models/et950.glb|43469': { min: [-0.495981, 0.863535, -0.13503], max: [0.495971, 1.901001, 0.911022], hitZ: -0.059009 },
+    '/models/et950_m.glb|17776': { min: [-0.495982, 0.863498, -0.135288], max: [0.495985, 1.900981, 0.911207], hitZ: -0.059306 }
   }
   // The model is unpacked and measured only once the preloader's logo has drawn itself (that work blocks the page for ~1 s and
   // made the logo stutter). The file itself is already downloading (preloaded by main.ts).
@@ -1747,6 +1751,7 @@ onMounted(() => {
     }
 
     baseSizeY = size.y
+    fleetTop[1] = -2.05 + size.y + TAG_GAP
     const center = new Vector3(); box.getCenter(center)
     center.multiplyScalar(2.5); center.add(new Vector3(0,-2.05,0))
     baseCameraTarget.copy(center)
@@ -1798,9 +1803,12 @@ onMounted(() => {
       })
       put(m.scene)
     }, undefined, () => put(gltf.scene.clone(true)))
+    // shown at 2.5x, standing on the floor at -2.05. byDoor: measure the door instead of the whole model (the ETS300's hot-zone door
+    // reaches the top of its body, while its basket rods stand far above it and would lift the tag off the screen)
+    const topOf = (s: any, byDoor = false) => { s.updateMatrixWorld(true); const d = byDoor && s.getObjectByName('Door'); return -2.05 + new Box3().setFromObject(d || s).max.y * 2.5 + TAG_GAP }
     if (!isMobile.value) { // phones skip the fleet phase, so no side chambers
-      side('/models/ets300_m.glb', (s) => { cloneA.value = s })
-      side('/models/em64_m.glb', (s) => { cloneB.value = s })
+      side('/models/ets300_m.glb', (s) => { cloneA.value = s; fleetTop[0] = topOf(s, true) })
+      side('/models/em64_m.glb', (s) => { cloneB.value = s; fleetTop[2] = topOf(s) })
     }
     transitionChamber.value = gltf.scene.clone(true)
 

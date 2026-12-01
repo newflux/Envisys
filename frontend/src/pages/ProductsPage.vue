@@ -151,6 +151,10 @@ import { createSmoke } from '../utils/smokeWave'
 import { products, mainProducts, catalogue, img, models, quotesFor, stdFamilies, stdFamily, searchProducts, type Product } from '../config/products'
 
 // how tall each chamber stands, relative to the others, so a bench model reads smaller than a walk-in room
+// a photograph stands in for the model (weakest tier, series without one): the walk-in's photo is wide and short, so it gets more height
+const photoScale: Record<string, number> = { 'walk-in': 0.82 }
+// phones (portrait): the walk-in model is wider than the screen at its desktop size
+const scaleSm: Record<string, number> = { 'walk-in': 0.34 }
 const scale: Record<string, number> = { et: 0.9, ets: 0.9, eta: 0.84, mini: 0.74, 'walk-in': 0.5 } // eta: the EA600 is deep (2.6 m), so it stands a little smaller to clear the quotes; walk-in: the EWS27K with its doors open and its refrigeration unit is 2.4x as wide as it is tall
 
 const stages = [
@@ -169,7 +173,7 @@ const showRef = ref<HTMLElement | null>(null)
 const glRef = ref<HTMLCanvasElement | null>(null)
 const cloudRef = ref<HTMLElement | null>(null)
 const cloudSmokeRef = ref<HTMLCanvasElement | null>(null)
-const plDone = ref(false)
+const plDone = ref(tier === 'low') // the weakest tier opens straight on the page: no smoke intro to wait through
 // the landing page's preloader smoke, without the logo, plays on arrival
 const onLoaded = () => { plDone.value = true; (window as any).lenisInstance?.start(); greet(); if (std.value) (window as any).lenisInstance?.scrollTo('.bx', { duration: 1.6 }) }
 // once the smoke has gone and the model is in, the chamber swings round to face you
@@ -327,7 +331,8 @@ function splitWords(el: HTMLElement) {
 }
 onMounted(() => {
   small = window.matchMedia('(max-width: 800px)').matches
-  setTimeout(() => (window as any).lenisInstance?.stop(), 0) // held while the smoke plays; the page shell creates its scroller just after this runs
+  if (plDone.value) setTimeout(onLoaded, 0) // weakest tier: no smoke, the page is ready at once
+  else setTimeout(() => (window as any).lenisInstance?.stop(), 0) // held while the smoke plays; the page shell creates its scroller just after this runs
   document.querySelectorAll<HTMLElement>('[data-words]').forEach(splitWords)
   lines = [...document.querySelectorAll<HTMLElement>('.ty-top, .st li > i')]
   if (glRef.value) {
@@ -335,11 +340,11 @@ onMounted(() => {
     // graphics chip, 2 cores / 2 GB) shows each chamber's photograph in the same place, as series without a model do
     chambers = createChamberScene(glRef.value, mainProducts.map((p) => {
       const m = tier === 'low' ? undefined : models[p.slug]
-      return m ? { url: small || lowEnd ? m.replace('.glb', '_m.glb') : m, scale: scale[p.slug] ?? 0.8 } : { image: img(p, 'hero'), scale: scale[p.slug] ?? 0.8 }
-    }), small)
+      return m ? { url: small || lowEnd ? m.replace('.glb', '_m.glb') : m, scale: (small && scaleSm[p.slug]) || (scale[p.slug] ?? 0.8), dx: small && p.slug === 'walk-in' ? -0.8 : 0 } : { image: img(p, 'hero'), scale: photoScale[p.slug] ?? scale[p.slug] ?? 0.8 }
+    }), small, undefined, { lite: lowEnd, photos: tier === 'low' })
     chambers.ready.then(() => { (window as any).__pagePending = false; window.dispatchEvent(new Event('page:ready')); loaded.value = true; greet() })
   }
-  if (cloudSmokeRef.value) cloud = createSmoke(cloudSmokeRef.value, false, small)
+  if (cloudSmokeRef.value) cloud = createSmoke(cloudSmokeRef.value, false, small || tier === 'low') // phones and the weakest tier: plain veils, not WebGL smoke
   window.addEventListener('pointermove', onMove, { passive: true })
   gsap.ticker.add(tick)
 })

@@ -12,6 +12,7 @@ import { products, faqFor, img, type Product } from './src/config/products'
 import { verticals, to } from './src/config/verticals'
 import { details, type Lineup } from './src/config/details'
 import { units, lines, regional, distributors, socials } from './src/config/contact'
+import { rowsFrom, STOCK_CSV, type StockRow } from './src/utils/stock'
 import { legal } from './src/config/legal'
 import { standards, chambersFor, standardUrl } from './src/config/standards'
 
@@ -135,6 +136,11 @@ const productBody = (p: Product) => {
     + `<p>Ask for a quote on the ${esc(p.name)}: ${a(`mailto:${EMAIL}?subject=${encodeURIComponent(`Quote: ${p.name}`)}`, EMAIL)} or ${a(`tel:${PHONE.replace(/\s/g, '')}`, PHONE)}</p>`
 }
 
+// the live stock sheet, read once at build (closeBundle) so crawlers see the models too; the page itself reads it live
+let stock: StockRow[] = []
+const stockTable = () => !stock.length ? '' : sec('Live stock', `<table><thead><tr><th>Model</th><th>Type</th><th>Volume</th><th>Temperature</th><th>Availability</th></tr></thead><tbody>${stock.map((r) =>
+  `<tr><td>${r.slug ? a(`/products/${r.slug}`, r.model) : esc(r.model)}</td><td>${esc(r.product)}</td><td>${esc(r.volume)} L</td><td>${esc(r.temp)} °C</td><td>${r.qty > 0 ? 'In stock' : 'Built to order'}${r.days != null ? `, ready to dispatch in ${r.days} days` : ''}</td></tr>`).join('')}</tbody></table>`)
+
 export function pages(blogDir: string): Page[] {
   const posts = readdirSync(blogDir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(`${blogDir}/${f}`, 'utf8')))
     .sort((x, y) => +new Date(y.date) - +new Date(x.date))
@@ -154,8 +160,8 @@ export function pages(blogDir: string): Page[] {
       body: `<h1>Industries we build test chambers for</h1>${intro('Automotive parts, EV batteries, aerospace and defence equipment, electronics and semiconductors, solar and materials: each proved in the climate it will meet.')}${range()}` },
     { path: '/about', title: `About · ${BRAND}`, desc: 'Envisys Technologies Pvt. Ltd. designs, builds and services environmental test chambers in Peenya, Bengaluru, and runs Vistara, its NABL-accredited test lab.', crumbs: [['About', '/about']], ld: [webPage('AboutPage', '/about', `About ${BRAND}`, { mainEntity: org })],
       body: `<h1>About Envisys</h1>${intro('Envisys Technologies Private Limited (incorporated in 2014) designs, builds and services environmental test chambers from its manufacturing units in Peenya Industrial Estate, Bengaluru, with Vistara, its NABL-accredited test lab, next door and engineers across India. Its founders bring more than forty years of combined experience in designing, building and servicing test chambers.')}${sec('Certified', ul([['ISO 9001:2015, quality management', '/certificates/iso-9001-2015.pdf'], ['ISO 14001:2015, environmental management', '/certificates/iso-14001-2015.pdf'], ['ISO 45001:2018, occupational health and safety', '/certificates/iso-45001-2018.pdf'], ['CE statement of compliance (TÜV Intercert)', '/certificates/ce.jpg'], ['NABL accreditation to ISO/IEC 17025:2017 for Vistara – Envisys Test Lab (TC-16215)', '/certificates/nab-certificate-envisys.jpg']].map(([t, h]) => a(h, t))))}${sec('Awarded', ul(['CII National Shining MSME Awards 2026: Gold category', 'ELCINA Awards 2021–22 and 2020–21: Business Excellence certificate of merit, SME category', 'India 5000 Best MSME Award 2020: Quality Excellence', 'defEnnovation Award 2019: Excellence in Manufacturing, MSME category', 'ELCINA Awards 2018–19: Entrepreneurial Excellence', 'HCL Technologies 2019: Best Supplier Award'].map(esc)))}${sec('Offices', ul([...units.map((u) => `${esc(u.name)}: ${esc(u.addr)}`), ...regional.map((r) => `${esc(r.city)} (${esc(r.region)}): ${esc(r.addr)}`)]))}${sec('Ways to work with us', ul(verticals.map((v) => a(to(v), `${v.name}: ${v.short}`))))}${range()}` },
-    { path: '/in-stock', title: `Test chambers in stock, ready to ship | ${BRAND}`, desc: 'Standard Envisys test chambers kept in stock in Bengaluru and shipped fast across India and abroad.', crumbs: [['In stock', '/in-stock']],
-      body: `<h1>Test chambers in stock, ready to ship</h1>${intro('Standard models kept in stock in Bengaluru and delivered across India in 10–15 days, and shipped abroad.')}<p>${a('/verticals/express', 'The express factory')}</p>${range()}` },
+    { path: '/in-stock', title: `Test chambers in stock, ready to ship | ${BRAND}`, desc: 'Standard Envisys test chambers in stock in Bengaluru, delivered across India in 10–15 days: live list of models, sizes and dispatch times.', crumbs: [['In stock', '/in-stock']],
+      body: `<h1>Test chambers in stock, ready to ship</h1>${intro('Standard models kept in stock in Bengaluru and delivered across India in 10–15 days, and shipped abroad.')}${stockTable()}<p>${a('/verticals/express', 'The express factory')}</p>${range()}` },
     { path: '/contact', title: 'Contact Envisys: sales, testing, service, rentals', desc: 'Envisys Technologies, SB-58 Peenya, Bengaluru: phone and email for sales, testing, after-sales service and rentals, plus regional offices and distributors.', crumbs: [['Contact', '/contact']], ld: [webPage('ContactPage', '/contact', 'Contact Envisys', { mainEntity: org })],
       body: `<h1>Contact Envisys</h1>${sec('Bengaluru', ul(units.map((u) => `<strong>${esc(u.name)}</strong>: ${esc(u.addr)}`)))}${sec('Who to call', ul(lines.map((l) => `<strong>${esc(l.what)}</strong>: ${a(`tel:${l.phone.replace(/\s/g, '')}`, l.phone)} · ${a(`mailto:${l.email}`, l.email)}`)))}${sec('Regional offices', ul(regional.map((r) => `<strong>${esc(r.city)}, ${esc(r.region)}</strong>: ${esc(r.addr)}, ${esc(r.phone)}`)))}${sec('Distributors', ul(distributors.map((d) => `<strong>${esc(d.area)}</strong>: ${d.phone ? `${esc(d.phone)} · ` : ''}${a(`mailto:${d.email}`, d.email)}`)))}${sec('Follow', ul(socials.map((x) => a(x.href, x.n))))}` },
     ...legal.map((d) => ({ path: d.path, title: `${d.title} | ${BRAND}, Bengaluru`, desc: descOf(d.lead, `${d.title} for the Envisys Technologies website, Bengaluru.`), crumbs: [[d.title, d.path]] as [string, string][],
@@ -232,7 +238,9 @@ export function headFor(html: string, p: Page, opts: { noindex?: boolean } = {})
 
 export const seoPlugin = {
   name: 'seo-pages', apply: 'build' as const, enforce: 'post' as const,
-  closeBundle() {
+  async closeBundle() {
+    stock = await fetch(STOCK_CSV, { signal: AbortSignal.timeout(8000) }).then((r) => (r.ok ? r.text() : '')).then(rowsFrom).catch(() => [])
+    console.log(`seo: ${stock.length} stock rows`)
     const base = readFileSync('dist/index.html', 'utf8')
     // the security policy allows the inline speculation rules by hash: a changed rule must update vercel.json too
     const specHash = `sha256-${createHash('sha256').update(SPECULATION.slice(SPECULATION.indexOf('>') + 1, -'</script>'.length)).digest('base64')}`

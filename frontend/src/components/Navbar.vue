@@ -564,7 +564,9 @@ function logoTone(y: number, force = false) {
     }
     return 0 // nothing painted: the page background is the dark body
   })()
-  document.documentElement.toggleAttribute('data-logo-plate', lum < 0.4)
+  // inner pages paint their cover in a way this cannot read: there the dark theme (.ps-cover.dark) decides; the landing is measured
+  const dark = location.pathname === '/' ? lum < 0.4 : !!document.querySelector('.ps-cover.dark')
+  document.documentElement.toggleAttribute('data-logo-plate', dark)
 }
 function watchScroll() {
   const sc = document.getElementById('scroller')

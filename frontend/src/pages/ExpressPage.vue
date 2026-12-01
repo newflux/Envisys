@@ -59,7 +59,7 @@
     <section id="ex-board" class="ex-board">
       <div class="ex-board-top">
         <div><span class="ex-eye rv"><i></i>In stock</span><h2 class="rv" style="--d: 0.05s">Ready when you are.</h2></div>
-        <span class="ex-demo rv">Sample board · live stock coming soon</span>
+        <span class="ex-demo rv">Live from our stock sheet · <a href="/in-stock" data-cursor="">full list</a></span>
       </div>
       <div class="ex-tools rv">
         <div class="ex-chips"><button v-for="s in ['All', ...series]" :key="s" :class="{ on: sf === s }" data-cursor="" @click="sf = s">{{ s }}</button></div>
@@ -70,9 +70,9 @@
         <div v-for="(r, k) in rows" :key="r.model" class="ex-tr" :style="{ '--k': k }">
           <span>{{ r.series }}</span><span class="ex-flap">{{ r.model }}</span>
           <span class="st" :class="r.k"><i></i>{{ r.status }}</span>
-          <button data-cursor="" @click="contact()">Order</button>
+          <button data-cursor="" @click="contact(`Please send an offer for the ${r.model}.`)">Order</button>
         </div>
-        <p v-if="!rows.length" class="ex-none">No model matches “{{ mq }}”.</p>
+        <p v-if="!rows.length" class="ex-none">{{ live.length ? `No model matches “${mq}”.` : 'Reading the stock sheet…' }}</p>
       </div>
     </section>
 
@@ -116,6 +116,7 @@ import NextUp from '../components/NextUp.vue'
 import VMotif from '../components/VMotif.vue'
 import { vertical, to } from '../config/verticals'
 import { products } from '../config/products'
+import { loadStock, type StockRow } from '../utils/stock'
 
 const points: [string, string][] = [
   ['In stock', 'Built ahead, not after the order.'],
@@ -142,16 +143,14 @@ const stage = ref(0), di = ref(0)
 const demo = computed(() => demos[di.value])
 let timer = 0
 
-// the stock board: standard models from the product list. Statuses are a SAMPLE until live stock is connected.
-const std = ['et', 'mini', 'ets', 'battery', 'ovens-dryers'].map((s) => products.find((p) => p.slug === s)!)
-const series = std.map((p) => p.code === 'EO' ? 'EO / ETD' : p.code)
-const allRows = std.flatMap((p, k) => p.models[0].items.concat(p.slug === 'ovens-dryers' ? p.models[1].items : []).map((m) => {
-  let h = 0; for (const c of m) h = (h * 31 + c.charCodeAt(0)) >>> 0
-  const k2 = h % 5
-  return { series: series[k], model: m, ...(k2 < 2 ? { status: 'In stock', k: 'ok' } : k2 < 4 ? { status: 'Ships in 7 days', k: 'soon' } : { status: 'Made to order', k: 'mto' }) }
-}))
+// the stock board: live rows from the company's stock sheet (utils/stock.ts), the same list as /in-stock
+const live = ref<StockRow[]>([])
+loadStock().then((r) => { live.value = r }, () => {})
+const allRows = computed(() => live.value.map((r) => ({ series: products.find((p) => p.slug === r.slug)?.code ?? r.product, model: r.model,
+  ...(r.qty > 0 ? { status: 'In stock', k: 'ok' } : r.days != null && r.days <= 15 ? { status: `Ships in ${r.days} days`, k: 'soon' } : { status: r.days != null ? `Built to order · ${r.days} days` : 'Built to order', k: 'mto' }) })))
+const series = computed(() => [...new Set(allRows.value.map((r) => r.series))])
 const sf = ref('All'), mq = ref('')
-const rows = computed(() => allRows.filter((r) => (sf.value === 'All' || r.series === sf.value) && r.model.toLowerCase().includes(mq.value.trim().toLowerCase())).slice(0, 12))
+const rows = computed(() => allRows.value.filter((r) => (sf.value === 'All' || r.series === sf.value) && r.model.toLowerCase().includes(mq.value.trim().toLowerCase())).slice(0, 12))
 
 // the map: India as a field of dots, routes out of Bengaluru to the four regional offices
 const MW = 760, MH = 820

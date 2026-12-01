@@ -49,8 +49,10 @@
       </div>
     </div>
     <!-- company identity as Indian companies show it (Companies Act s.12; registered office as on the MCA register) -->
-    <p class="fn-legal">Envisys Technologies Private Limited &middot; CIN U74900KA2014PTC073998 &middot; Registered office: SB-58, 2nd Cross Road, 1st Stage, Peenya Industrial Estate, Bengaluru 560058, Karnataka, India</p>
-    <p class="fn-credit">Designed by <a href="https://santosh-v-portfolio.vercel.app/" target="_blank" rel="noopener">Santosh V</a></p>
+    <div class="fn-sub">
+      <p class="fn-legal">Envisys Technologies Pvt. Ltd. &middot; CIN U74900KA2014PTC073998 &middot; Regd. office: SB-58, 2nd Cross Road, 1st Stage, Peenya Industrial Estate, Bengaluru 560058</p>
+      <p class="fn-credit">Designed by <a href="https://santosh-v-portfolio.vercel.app/" target="_blank" rel="noopener">Santosh V</a></p>
+    </div>
   </footer>
 </template>
 
@@ -236,9 +238,10 @@ onUnmounted(() => gsap.ticker.remove(tick))
 .fn-probe b { display: inline-block; min-width: 9ch; font-weight: 400; color: rgba(233, 238, 245, 0.5); transition: color 0.2s linear; }
 .fn-probe.on { color: rgba(233, 238, 245, 0.7); }
 .fn-base-r { display: flex; justify-content: flex-end; align-items: center; gap: 22px; }
-.fn-legal { position: relative; z-index: 2; margin: 2vh 0 0; font-family: var(--font-body); font-size: 12px; line-height: 1.5; letter-spacing: 0.04em; color: rgba(233, 238, 245, 0.6); }
-.fn-credit { position: relative; z-index: 2; margin: 1.2vh 0 0; font-family: var(--font-body); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(233, 238, 245, 0.32); }
-.fn-credit a { color: rgba(233, 238, 245, 0.5); text-decoration: none; }
+.fn-sub { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 3vw; margin-top: 1.2vh; font-family: var(--font-body); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; }
+.fn-legal { margin: 0; color: rgba(233, 238, 245, 0.55); }
+.fn-credit { margin: 0; color: rgba(233, 238, 245, 0.5); }
+.fn-credit a { color: rgba(233, 238, 245, 0.72); text-decoration: none; }
 .fn-credit a:hover { color: rgba(233, 238, 245, 0.85); }
 .fn-base-r .fn-a { color: rgba(233, 238, 245, 0.6); }
 .fn-social { display: inline-flex; align-items: center; gap: 10px; }

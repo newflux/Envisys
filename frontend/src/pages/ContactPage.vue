@@ -20,7 +20,7 @@
       <div class="ct-grid">
         <div v-for="(l, k) in lines" :key="l.what" class="ct-card rv" :style="{ '--d': k * 0.04 + 's' }">
           <b>{{ l.what }}</b>
-          <a :href="`tel:${l.phone.replace(/\s/g, '')}`" data-cursor="">{{ l.phone }}</a>
+          <a v-if="l.phone" :href="`tel:${l.phone.replace(/\s/g, '')}`" data-cursor="">{{ l.phone }}</a>
           <a :href="`mailto:${l.email}`" data-cursor="">{{ l.email }}</a>
         </div>
       </div>

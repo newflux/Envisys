@@ -47,7 +47,8 @@ function cookieNotice() {
   el.querySelector('.n')!.addEventListener('click', () => pick('no'))
   document.body.appendChild(el)
 }
-if (!choice()) addEventListener('load', () => setTimeout(cookieNotice, 1500), { once: true }) // after load: never the page's largest paint
+// shown with the first paint, as consent notices are: shown later, its text became the page's "largest paint" (Google timed the home at 3-5 s)
+if (!choice()) cookieNotice()
 addEventListener('envisys:cookies', cookieNotice)
 
 // Big photos decoded on the scroll path froze scrolling for 150-350 ms as each came into view; async decoding lets the frame go

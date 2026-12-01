@@ -14,7 +14,7 @@
 
       <!-- Heading (White, Semi-bold, large) with Line Mask Entrance -->
       <div class="callout-line-mask">
-        <h3 class="callout-heading callout-line">{{ item.heading }}</h3>
+        <h2 class="callout-heading callout-line">{{ item.heading }}</h2>
       </div>
 
       <!-- The 'Vanishing Line' Divider -->

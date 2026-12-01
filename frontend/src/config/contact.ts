@@ -4,13 +4,14 @@ export const units = [
   { name: 'Testing service unit (Vistara – Envisys Test Lab, NABL accredited)', addr: 'SB-118, 3rd Cross Road, 1st Stage, Peenya Industrial Estate, Bengaluru 560058, Karnataka, India' }
 ]
 
-export const lines: { what: string; phone: string; email: string }[] = [
+export const lines: { what: string; phone?: string; email: string }[] = [
   { what: 'Buy a chamber', phone: '+91 99000 14150', email: 'enquiry@envisystech.com' },
   { what: 'Testing services', phone: '+91 73378 72579', email: 'testlab@envisystech.com' },
   { what: 'After-sales service', phone: '+91 73535 99800', email: 'services@envisystech.com' },
   { what: 'Rentals', phone: '+91 96066 97688', email: 'help@envisystech.com' },
   { what: 'Supply materials to us', phone: '+91 97408 12791', email: 'purchase@envisystech.com' },
-  { what: 'Careers', phone: '+91 73378 72577', email: 'hrd@envisystech.com' }
+  { what: 'Careers', phone: '+91 73378 72577', email: 'hrd@envisystech.com' },
+  { what: 'Business development', email: 'smartsolutions@envisystech.com' } // from the client (Dec 2026)
 ]
 
 export const regional = [

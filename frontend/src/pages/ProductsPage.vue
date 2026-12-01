@@ -3,7 +3,7 @@
     <!-- on arrival: the landing page's smoke fills the screen, then sinks away to reveal the scene -->
     <Teleport to="body"><Preloader v-if="!plDone" smoke-only @complete="onLoaded" /></Teleport>
     <!-- 1 · the flagships as 3D models, standing in a row; the camera glides along it with the scroll, pulling back between two -->
-    <section class="hx" ref="showRef" :style="{ height: (mainProducts.length + 1) * 100 + 'vh' }">
+    <section class="hx" ref="showRef" data-no-dock :style="{ height: (mainProducts.length + 1) * 100 + 'vh' }">
       <div class="hx-pin">
         <img class="hx-poster" :class="{ gone: loaded }" :src="img(active, 'hero')" alt="" aria-hidden="true" />
         <canvas class="hx-gl" ref="glRef" :class="{ hov }" :data-cursor="hov ? (hov === 1 ? 'OPEN' : 'NEXT') : undefined"

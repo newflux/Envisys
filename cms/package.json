@@ -1,0 +1,27 @@
+{
+  "name": "envisys-cms",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "import-blog": "sanity exec scripts/import-blog.ts --with-user-token",
+    "backup": "sanity dataset export production backups/production.tar.gz"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^6.26.0",
+    "styled-components": "^6.1.0"
+  },
+  "devDependencies": {
+    "@portabletext/block-tools": "^6.0.9",
+    "@sanity/schema": "^6.26.0",
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^26.6.11",
+    "jsdom": "^26.0.0",
+    "typescript": "^5.8.0"
+  }
+}

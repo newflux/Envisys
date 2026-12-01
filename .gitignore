@@ -53,3 +53,6 @@ frontend/public/videos/C0512.mp4
 .vercel
 company-data/
 company-data.zip
+
+# client documents with credentials (never commit)
+*.docx

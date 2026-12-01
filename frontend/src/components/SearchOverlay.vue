@@ -11,12 +11,25 @@
           <h2 class="so-h">Find your chamber</h2>
           <label class="so-field">
             <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4" /><path d="M13 13l5 5" stroke="currentColor" stroke-width="1.4" /></svg>
-            <input ref="inp" v-model="q" type="text" placeholder="Describe your test, or type a model or standard: damp heat, ET950, IEC 60529" autocomplete="off" spellcheck="false" @keydown.down.prevent="move(1)" @keydown.up.prevent="move(-1)" @keydown.enter.prevent="go(sel)" />
+            <input ref="inp" v-model="q" type="text" placeholder="Ask anything, or type a model or standard: damp heat, ET950, IEC 60529" autocomplete="off" spellcheck="false" @keydown.down.prevent="move(1)" @keydown.up.prevent="move(-1)" @keydown.enter.prevent="enter" />
             <kbd>Esc</kbd>
           </label>
 
-          <!-- with nothing typed: a guided pick (what you test, and to which standard). The box above is where an AI assistant
-               will answer in plain words later; the guided pick and the results list stay as they are under it. -->
+          <!-- a question (three words or more, or a question mark): Envisys AI answers above the product matches, with links into this
+               site and a way to carry on the conversation at envisys.ai (the key stays on the server: api/ask.js) -->
+          <section v-if="ai.state !== 'off'" class="so-ai" aria-live="polite">
+            <header>
+              <span class="so-ai-badge"><i></i>Envisys AI</span>
+              <a class="so-ai-go" :href="`https://envisys.ai/?q=${encodeURIComponent(ai.q)}`" target="_blank" rel="noopener" data-cursor="">Continue with AI <span>↗</span></a>
+            </header>
+            <div v-if="ai.state === 'loading'" class="so-ai-sk" aria-label="Thinking"><span></span><span></span><span></span></div>
+            <template v-else>
+              <p class="so-ai-sum" :class="{ out: !ai.inScope }">{{ typed }}</p>
+              <div v-if="ai.links.length" class="so-ai-links"><a v-for="l in ai.links" :key="l.url" :href="l.url" data-cursor="">{{ l.title }}</a></div>
+            </template>
+          </section>
+
+          <!-- with nothing typed: a guided pick (what you test, and to which standard) -->
           <div v-if="!q.trim()" class="so-find">
             <span class="so-lab">Or pick what you test</span>
             <div class="so-chips">
@@ -78,9 +91,48 @@ const std = ref('')
 const picked = computed(() => products.filter((p) => (!test.value || tests.find((t) => t.t === test.value)!.s.includes(p.slug)) && (!std.value || p.standards?.some((s) => stdFamily(s) === std.value))))
 const hits = computed(() => (q.value.trim() ? searchProducts(q.value) : test.value || std.value ? picked.value.map((product) => ({ product, score: 0, models: [] as string[] })) : []).slice(0, 7))
 watch([q, test, std], () => { sel.value = 0 })
+
+// Envisys AI: asked when the visitor pauses on something that reads as a question; answers are kept for the visit
+type Answer = { summary: string; links: { title: string; url: string }[]; in_scope: boolean }
+const ai = ref<{ state: 'off' | 'loading' | 'done'; q: string; summary: string; links: Answer['links']; inScope: boolean }>({ state: 'off', q: '', summary: '', links: [], inScope: true })
+const typed = ref('')
+const asked = new Map<string, Answer>()
+const isQuestion = (s: string) => s.includes('?') || s.split(/\s+/).filter(Boolean).length >= 3
+let timer = 0, seq = 0
+async function ask(question: string) {
+  const id = ++seq
+  ai.value = { state: 'loading', q: question, summary: '', links: [], inScope: true }
+  try {
+    const d: Answer = asked.get(question) ?? await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question }) }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    asked.set(question, d)
+    if (id !== seq) return
+    ai.value = { state: 'done', q: question, summary: d.summary, links: d.links ?? [], inScope: d.in_scope !== false }
+    reveal(d.summary)
+  } catch { if (id === seq) ai.value.state = 'off' } // not configured (local dev) or unavailable: the product search alone, no error box
+}
+// the answer types itself out (about 25 ms a word); reduced motion shows it at once
+function reveal(text: string) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { typed.value = text; return }
+  const words = text.split(' '), id = seq
+  let n = 0
+  const step = () => { if (id !== seq) return; typed.value = words.slice(0, ++n).join(' '); if (n < words.length) setTimeout(step, 25) }
+  step()
+}
+watch(q, (v) => {
+  clearTimeout(timer)
+  const s = v.trim()
+  if (!isQuestion(s)) { seq++; ai.value.state = 'off'; return }
+  timer = window.setTimeout(() => ask(s), 700)
+})
+// Enter: open the highlighted product; a question nobody has asked yet is asked straight away instead
+function enter() {
+  const s = q.value.trim()
+  if (hits.value.length && !(isQuestion(s) && ai.value.state === 'off')) return go(sel.value)
+  if (isQuestion(s)) { clearTimeout(timer); ask(s) }
+}
 watch(() => props.open, async (v) => {
   const l = (window as any).lenisInstance
-  if (v) { l?.stop(); await nextTick(); setTimeout(() => inp.value?.focus(), 250) } else { l?.start(); q.value = ''; test.value = ''; std.value = '' }
+  if (v) { l?.stop(); await nextTick(); setTimeout(() => inp.value?.focus(), 250) } else { l?.start(); q.value = ''; test.value = ''; std.value = ''; seq++; ai.value.state = 'off' }
 })
 const move = (d: number) => { if (hits.value.length) sel.value = (sel.value + d + hits.value.length) % hits.value.length }
 function go(i: number) {
@@ -108,6 +160,28 @@ function go(i: number) {
 .so-field input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: inherit; font-family: var(--font-body); font-size: clamp(14px, 1.2vw, 18px); }
 .so-field input::placeholder { color: rgba(244, 244, 242, 0.38); }
 .so-field kbd { font-family: var(--font-body); font-size: 10px; letter-spacing: 0.1em; padding: 5px 8px; border-radius: 5px; border: 1px solid rgba(255, 255, 255, 0.2); opacity: 0.55; }
+
+/* Envisys AI: a panel a step lighter than the sheet, an orange thread down its left edge */
+.so-ai { position: relative; margin-top: 3vh; padding: 22px 26px 22px 30px; border-radius: 14px; background: linear-gradient(180deg, #16161b, #111114); border: 1px solid rgba(255, 255, 255, 0.08); overflow: hidden; }
+.so-ai::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, #ff6a1a, rgba(255, 106, 26, 0.15)); }
+.so-ai header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.so-ai-badge { display: inline-flex; align-items: center; gap: 9px; font-family: var(--font-body); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #ffb48a; }
+.so-ai-badge i { width: 7px; height: 7px; border-radius: 50%; background: #ff6a1a; box-shadow: 0 0 12px #ff6a1a; animation: so-pulse 1.6s ease-in-out infinite; }
+@keyframes so-pulse { 50% { opacity: 0.35; } }
+.so-ai-go { margin: 0; padding: 9px 16px; border-radius: 40px; background: #f4f4f2; color: #0a0a0c; text-decoration: none; font: 500 14px 'Geist', sans-serif; white-space: nowrap; transition: background 0.3s ease; }
+.so-ai-go:hover { background: #ff8a4a; }
+.so-ai-go span { display: inline-block; margin-left: 4px; }
+.so-ai-sum { margin: 0; font-family: 'Geist', sans-serif; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.55; color: #f4f4f2; }
+.so-ai-sum.out { color: rgba(244, 244, 242, 0.6); }
+.so-ai-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.so-ai-links a { padding: 8px 14px; border-radius: 40px; border: 1px solid rgba(255, 255, 255, 0.18); color: inherit; text-decoration: none; font: 14px 'Geist', sans-serif; transition: border-color 0.3s ease, background 0.3s ease; }
+.so-ai-links a:hover { border-color: #ff8a4a; background: rgba(255, 106, 26, 0.1); }
+.so-ai-sk { display: flex; flex-direction: column; gap: 10px; }
+.so-ai-sk span { height: 14px; border-radius: 7px; background: linear-gradient(90deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06)); background-size: 200% 100%; animation: so-sk 1.2s linear infinite; }
+.so-ai-sk span:nth-child(2) { width: 88%; } .so-ai-sk span:nth-child(3) { width: 56%; }
+@keyframes so-sk { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .so-ai-badge i, .so-ai-sk span { animation: none; } }
+@media (max-width: 700px) { .so-ai { padding: 18px 18px 18px 22px; } .so-ai header { flex-wrap: wrap; } }
 
 .so-find { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 4vh; }
 .so-lab { font-family: var(--font-body); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.5; }

@@ -14,7 +14,7 @@
         </header>
 
         <form v-if="!sent" class="cp-form" novalidate @submit.prevent="submit">
-          <p class="cp-lead cp-in">Tell us what you need to test. We will come back with the right chamber, or build one around it.</p>
+          <p class="cp-lead cp-in">Tell us what you need to test. An application engineer in Bengaluru replies within one working day with the right chamber, or a design built around your test.</p>
 
           <fieldset class="cp-in">
             <legend>Chamber</legend>
@@ -33,17 +33,25 @@
             </label>
           </div>
 
+          <label class="cp-trap" aria-hidden="true">Website <input v-model="trap" name="website" tabindex="-1" autocomplete="off" /></label>
+          <p v-if="failed" class="cp-err">{{ failed }}</p>
           <!-- DPDP Act 2023 notice: what the details are for, before the visitor sends them -->
           <p class="cp-consent cp-in">By sending, you agree that Envisys may use these details to answer your request and follow up on it. See our <a href="/privacy" target="_blank" rel="noopener">privacy policy</a>; to withdraw, write to enquiry@envisystech.com.</p>
-          <button class="cp-send cp-in" type="submit">
-            <span>Send request</span>
+          <button class="cp-send cp-in" type="submit" :disabled="sending">
+            <span>{{ sending ? 'Sending…' : 'Send request' }}</span>
             <svg viewBox="0 0 10 10"><path d="M1 9L9 1M3 1h6v6" fill="none" stroke="currentColor" stroke-width="1.3" /></svg>
           </button>
         </form>
 
         <div v-else class="cp-done">
-          <h3>Your request is ready.</h3>
-          <p>It has opened in your email app, addressed to enquiry@envisystech.com. Send it from there and the team will pick it up.</p>
+          <template v-if="sentBy === 'server'">
+            <h3>Thank you, it is with our team.</h3>
+            <p>An application engineer will reply to {{ form.email }} within one working day. For anything urgent, call +91 99000 14150.</p>
+          </template>
+          <template v-else>
+            <h3>Your request is ready.</h3>
+            <p>It has opened in your email app, addressed to enquiry@envisystech.com. Send it from there and the team will pick it up.</p>
+          </template>
           <button class="cp-again" type="button" @click="sent = false">Edit the request</button>
         </div>
 
@@ -76,27 +84,39 @@ const fields: { k: Key; label: string; type?: string; auto?: string; req?: boole
 const form = reactive<Record<Key, string>>({ name: '', company: '', email: '', phone: '', range: '', message: '' })
 const errors = reactive<Partial<Record<Key, string>>>({})
 const picked = ref<string[]>([])
-const sent = ref(false)
+const sent = ref(false), sending = ref(false), failed = ref(''), trap = ref('')
+const sentBy = ref<'server' | 'mail'>('mail')
 let lastPrefill = ''
 
 function toggle(c: string) {
   picked.value = picked.value.includes(c) ? picked.value.filter((x) => x !== c) : [...picked.value, c]
 }
 
-// shortcut: no backend yet, so the request is handed to the visitor's email app; swap for a form endpoint when there is one
-function submit() {
+// Sent by the site (api/quote.js emails the sales inbox); where that is not set up yet, or it fails, the request opens in the
+// visitor's email app instead, so no enquiry is ever lost
+async function submit() {
   delete errors.name
   delete errors.email
+  failed.value = ''
   if (!form.name) errors.name = 'Please add your name'
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) errors.email = 'Please add a valid email'
   if (errors.name || errors.email) return
+  sending.value = true
+  try {
+    const r = await fetch('/api/quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...form, chambers: picked.value.join(', '), page: location.pathname, website: trap.value }) })
+    if (r.ok) { sentBy.value = 'server'; sent.value = true; return }
+    if (r.status === 400 || r.status === 429) { failed.value = (await r.json().catch(() => ({}))).error || 'Please check the form.'; return }
+  } catch { /* offline or not deployed: the email app below */ } finally { sending.value = false }
+  mailApp()
+}
+function mailApp() {
   const body = [
     `Name: ${form.name}`, `Company: ${form.company || '-'}`, `Email: ${form.email}`, `Phone: ${form.phone || '-'}`,
     `Chamber: ${picked.value.join(', ') || '-'}`, `Range: ${form.range || '-'}`, '', form.message
   ].join('\n')
   const subject = `Quote request${form.company ? ` · ${form.company}` : ''}`
   window.location.href = `mailto:enquiry@envisystech.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-  sent.value = true
+  sentBy.value = 'mail'; sent.value = true
 }
 
 function close() {
@@ -125,8 +145,8 @@ watch(() => props.open, async (o) => {
 .cp-panel {
   position: absolute; top: 20px; right: 20px; bottom: 20px; width: min(640px, calc(100vw - 40px));
   display: flex; flex-direction: column; padding: 22px 26px 20px; border-radius: 14px; overflow: auto; outline: none;
-  color: #eef2f7; background: linear-gradient(180deg, #07111f 0%, #0b1a30 55%, #182640 100%);
-  border: 1px solid rgba(255, 255, 255, 0.06); box-shadow: 0 40px 120px rgba(0, 0, 0, 0.5);
+  color: #eef2f7; background: #0c0e12;
+  border: 1px solid rgba(255, 255, 255, 0.07); border-top: 3px solid #ff6a1a; box-shadow: 0 40px 120px rgba(0, 0, 0, 0.5);
   transform: translateX(calc(100% + 40px)); transition: transform 0.85s cubic-bezier(0.7, 0, 0.2, 1);
 }
 .cp.open .cp-panel { transform: none; }
@@ -159,25 +179,25 @@ watch(() => props.open, async (o) => {
 .cp.open .cp-send { transition-delay: 0.68s; }
 
 .cp-form { display: flex; flex-direction: column; gap: 3vh; }
-.cp-lead { margin: 0; max-width: 40ch; font-family: var(--font-body); font-size: 13px; line-height: 1.55; color: rgba(238, 242, 247, 0.7); }
+.cp-lead { margin: 0; max-width: 46ch; font-family: 'Geist', sans-serif; font-size: 16px; line-height: 1.5; color: rgba(238, 242, 247, 0.78); }
 
 fieldset { margin: 0; padding: 0; border: 0; }
-legend { padding: 0; margin-bottom: 14px; font-family: var(--font-body); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
+legend { padding: 0; margin-bottom: 12px; font: 500 14px 'Geist', sans-serif; color: rgba(255, 255, 255, 0.7); }
 .cp-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.cp-chip { padding: 10px 16px; border-radius: 40px; border: 1px solid rgba(255, 255, 255, 0.2); background: none; color: #eef2f7; font-family: var(--font-body); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease, transform 0.35s cubic-bezier(0.2, 0.9, 0.2, 1); }
+.cp-chip { margin: 0; padding: 10px 16px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.03); color: #eef2f7; font: 15px 'Geist', sans-serif; cursor: pointer; transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease, transform 0.35s cubic-bezier(0.2, 0.9, 0.2, 1); }
 .cp-chip:hover { border-color: rgba(255, 255, 255, 0.5); transform: translateY(-2px); }
-.cp-chip.on { background: #fff; color: #0b1a30; border-color: #fff; }
+.cp-chip.on { background: #ff6a1a; color: #0c0e12; border-color: #ff6a1a; }
 
 /* floating labels on a hairline that fills from the left when the field is focused */
 .cp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6vh 22px; }
 .cp-field { position: relative; display: block; padding-top: 16px; }
 .cp-field.full { grid-column: 1 / -1; }
-.cp-field input, .cp-field textarea { width: 100%; padding: 8px 0 10px; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.2); background: none; color: #fff; font-family: var(--font-display); font-size: 15px; letter-spacing: -0.02em; outline: none; resize: none; }
-.cp-field span { position: absolute; left: 0; top: 24px; font-family: var(--font-body); font-size: 12px; letter-spacing: 0.04em; color: rgba(238, 242, 247, 0.55); pointer-events: none; transform-origin: left top; transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.2, 1), color 0.3s ease; }
-.cp-field span i { font-style: normal; color: #7fb2e8; margin-left: 2px; }
+.cp-field input, .cp-field textarea { width: 100%; padding: 8px 0 10px; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.2); background: none; color: #fff; font: 17px 'Geist', sans-serif; outline: none; resize: none; }
+.cp-field span { position: absolute; left: 0; top: 24px; font: 15px 'Geist', sans-serif; color: rgba(238, 242, 247, 0.55); pointer-events: none; transform-origin: left top; transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.2, 1), color 0.3s ease; }
+.cp-field span i { font-style: normal; color: #ff8a4a; margin-left: 2px; }
 .cp-field input:focus ~ span, .cp-field input:not(:placeholder-shown) ~ span,
 .cp-field textarea:focus ~ span, .cp-field textarea:not(:placeholder-shown) ~ span { transform: translateY(-22px) scale(0.84); color: rgba(238, 242, 247, 0.8); }
-.cp-field b { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #fff; transform: scaleX(0); transform-origin: left; transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.2, 1); }
+.cp-field b { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #ff8a4a; transform: scaleX(0); transform-origin: left; transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.2, 1); }
 .cp-field textarea ~ b { bottom: 4px; }
 .cp-field input:focus ~ b, .cp-field textarea:focus ~ b { transform: scaleX(1); }
 .cp-field.bad b { background: #ff8a6a; transform: scaleX(1); }
@@ -185,17 +205,20 @@ legend { padding: 0; margin-bottom: 14px; font-family: var(--font-body); font-si
 
 .cp-consent { margin: 0; max-width: 34em; font-family: 'Geist', sans-serif; font-size: 13px; line-height: 1.45; color: rgba(255, 255, 255, 0.72); }
 .cp-consent a { color: #fff; }
-.cp-send { align-self: flex-start; position: relative; overflow: hidden; isolation: isolate; display: inline-flex; align-items: center; gap: 18px; padding: 20px 34px; border: 0; border-radius: 40px; background: #fff; color: #0b1a30; font-family: var(--font-body); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
-.cp-send::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #cfe3f6; transform: translateY(101%); transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1); }
+.cp-send { margin: 0; align-self: flex-start; position: relative; overflow: hidden; isolation: isolate; display: inline-flex; align-items: center; gap: 14px; padding: 17px 30px; border: 0; border-radius: 40px; background: #ff6a1a; color: #0c0e12; font: 600 16px 'Geist', sans-serif; cursor: pointer; }
+.cp-send:disabled { opacity: 0.7; cursor: wait; }
+.cp-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.cp-err { margin: 0; font: 15px 'Geist', sans-serif; color: #ff8a6a; }
+.cp-send::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #fff; transform: translateY(101%); transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1); }
 .cp-send:hover::before { transform: none; }
 .cp-send svg { width: 12px; height: 12px; transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.2, 1); }
 .cp-send:hover svg { transform: translate(3px, -3px); }
 
 .cp-done h3 { margin: 0 0 16px; font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 2vw, 32px); letter-spacing: -0.02em; }
-.cp-done p { margin: 0; max-width: 42ch; font-family: var(--font-body); font-size: 13px; line-height: 1.6; color: rgba(238, 242, 247, 0.7); }
+.cp-done p { margin: 0; max-width: 44ch; font: 16px/1.55 'Geist', sans-serif; color: rgba(238, 242, 247, 0.78); }
 .cp-again { margin-top: 28px; padding: 0; border: 0; background: none; color: #fff; font-family: var(--font-body); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 
-.cp-foot { margin-top: auto; padding-top: 28px; display: flex; justify-content: space-between; gap: 16px; font-family: var(--font-body); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
+.cp-foot { margin-top: auto; padding-top: 28px; display: flex; justify-content: space-between; gap: 16px; font: 14px 'Geist', sans-serif; color: rgba(255, 255, 255, 0.6); }
 .cp-foot a { color: #fff; text-decoration: none; }
 .cp-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
 

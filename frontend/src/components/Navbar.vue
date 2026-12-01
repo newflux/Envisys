@@ -1,6 +1,7 @@
 <template>
   <div class="navbar-root">
     <SearchOverlay :open="searchOpen" @close="searchOpen = false" />
+    <FloatDock @ask="searchOpen = true" />
     <!-- softens whatever is behind the open menu, so the page never fights with it -->
     <div class="Nav_scrim" :class="{ on: isCompanyOpen || isProductsOpen }" aria-hidden="true"></div>
     <!-- Top Bar with Left Brand Logo & Mobile Trigger -->
@@ -303,6 +304,7 @@ import gsap from 'gsap'
 import { scrollToTop } from '../utils/scrollTop'
 // opens on demand: loads beside the page, not before its first paint (it renders closed, exactly as before)
 const SearchOverlay = defineAsyncComponent(() => import('./SearchOverlay.vue'))
+const FloatDock = defineAsyncComponent(() => import('./FloatDock.vue'))
 import BrandMark from './BrandMark.vue'
 import { VISTARA_URL } from '../config/verticals'
 import { products, groups, img } from '../config/products'

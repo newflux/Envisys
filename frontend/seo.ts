@@ -293,7 +293,8 @@ export function headFor(html: string, p: Page, opts: { noindex?: boolean } = {})
 
 export const seoPlugin = {
   name: 'seo-pages', apply: 'build' as const, enforce: 'post' as const,
-  async closeBundle() {
+  async closeBundle(error?: Error) {
+    if (error) return // the bundle itself failed: leave its error to be reported, write nothing
     stock = await fetch(STOCK_CSV, { signal: AbortSignal.timeout(8000) }).then((r) => (r.ok ? r.text() : '')).then(rowsFrom).catch(() => [])
     console.log(`seo: ${stock.length} stock rows`)
     const base = readFileSync('dist/index.html', 'utf8')

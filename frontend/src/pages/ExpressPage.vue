@@ -250,10 +250,11 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: c
 .ex-order li small { display: block; margin-top: 2px; font-family: 'Geist', sans-serif; font-size: 15px; color: rgba(238, 243, 250, 0.62); }
 
 /* the floor photo */
-.ex-film { position: relative; padding: 4vh 0 0; }
-.ex-film figure { margin: 0; height: 88vh; overflow: hidden; clip-path: inset(30% 12% round 28px); }
+/* the whole photograph, never cropped: as wide as fits while its full height stays within the screen */
+.ex-film { position: relative; width: min(100%, 150vh); margin: 0 auto; padding: 4vh 0 0; }
+.ex-film figure { margin: 0; aspect-ratio: 1400 / 933; overflow: hidden; clip-path: inset(30% 12% round 28px); }
 .ex-film img { width: 100%; height: 100%; object-fit: cover; }
-.ex-film p { position: absolute; left: 5vw; bottom: 8vh; margin: 0; font-family: var(--font-display); font-size: clamp(30px, 4vw, 76px); line-height: 1; letter-spacing: -0.02em; color: #fff; text-shadow: 0 10px 40px rgba(0, 0, 0, 0.45); }
+.ex-film p { position: absolute; left: 5%; bottom: 8vh; margin: 0; font-family: var(--font-display); font-size: clamp(30px, 4vw, 76px); line-height: 1; letter-spacing: -0.02em; color: #fff; text-shadow: 0 10px 40px rgba(0, 0, 0, 0.45); }
 
 /* 2 · two factories */
 .ex-two { padding: 18vh 5vw 8vh; display: flex; flex-direction: column; gap: 3vh; }
@@ -330,7 +331,6 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: c
 @media (max-width: 900px) {
   .ex-hero { grid-template-columns: 1fr; padding-top: 22vh; gap: 6vh; }
   .ex-crumb { top: 13vh; }
-  .ex-film figure { height: 60vh; }
   .ex-split, .ex-steps ol { grid-template-columns: 1fr; gap: 16px; }
   .ex-pts { grid-template-columns: 1fr 1fr; gap: 6vw; }
   .ex-board { margin: 6vh 2vw; padding: 6vh 6vw; }

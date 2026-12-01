@@ -15,6 +15,7 @@
     <div v-if="!smokeOnly" ref="logoStageRef" class="preloader-logo-stage">
       <BrandMark ref="brandRef" full class="preloader-logo" />
     </div>
+    <button v-if="!smokeOnly && skippable" class="pl-skip" type="button" @click="skip">Skip intro</button>
   </div>
 </template>
 
@@ -49,6 +50,18 @@ const logoStageRef = ref<HTMLElement | null>(null)
 const isFinished = ref(false)
 const holding = ref(false)
 const pct = ref(4)
+// The logo intro plays in full once a day; within that day the landing opens on the drawn logo (only the wait for the 3D remains).
+// Tap "Skip intro", or press Esc, to jump past it at any time.
+const SEEN = 'envisys-intro', DAY = 864e5
+const seenToday = (() => { try { return Date.now() - Number(localStorage.getItem(SEEN) || 0) < DAY } catch { return false } })()
+const skippable = ref(false)
+let skipAt = 0
+function skip() {
+  skippable.value = false
+  removeEventListener('keydown', onKey)
+  if (masterTl && masterTl.time() < skipAt) masterTl.seek(skipAt - 0.001, false) // callbacks on the way still fire (the hold for the 3D)
+}
+const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') skip() }
 const onProgress = (e: any) => { pct.value = Math.max(pct.value, Math.round(e.detail * 100)) }
 
 let tweens: gsap.core.Tween[] = []
@@ -233,6 +246,7 @@ function startAnimation() {
 
   // 2. Exact Icomat Smoke Wave: rises organically from left & right towards center
   const smokeStartTime = props.smokeOnly ? 0.25 : 1.85 // after the logo has landed and held for a beat
+  skipAt = smokeStartTime
 
   masterTl.fromTo(
     waveState,
@@ -306,6 +320,12 @@ function startAnimation() {
     },
     smokeStartTime + 1.35
   )
+
+  if (!props.smokeOnly) {
+    try { localStorage.setItem(SEEN, String(Date.now())) } catch { /* private mode: the full intro every time */ }
+    if (seenToday) skip()
+    else { skippable.value = true; addEventListener('keydown', onKey); masterTl.call(() => { skippable.value = false; removeEventListener('keydown', onKey) }, [], smokeStartTime) }
+  }
 }
 
 onMounted(() => {
@@ -331,6 +351,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  removeEventListener('keydown', onKey)
   if (animationFrameId) cancelAnimationFrame(animationFrameId)
   if (masterTl) masterTl.kill()
   tweens.forEach(t => t.kill())
@@ -339,6 +360,8 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
+.pl-skip { position: absolute; z-index: 12; margin: 0; right: 28px; bottom: 26px; padding: 10px 18px; border: 1px solid rgba(14, 15, 18, 0.25); border-radius: 30px; background: transparent; color: #0e0f12; font-family: var(--font-body); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: background 0.3s ease, color 0.3s ease; }
+.pl-skip:hover, .pl-skip:focus-visible { background: #0e0f12; color: #fff; }
 .pl-bar { position: absolute; z-index: 11; left: 50%; top: 61%; width: min(220px, 46vw); height: 2px; transform: translateX(-50%); background: rgba(127, 127, 127, 0.28); overflow: hidden; }
 .pl-bar b { display: block; height: 100%; background: #ff6a13; transition: width 0.25s ease-out; }
 .envisys-preloader-root {

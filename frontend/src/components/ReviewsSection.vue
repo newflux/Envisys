@@ -1,5 +1,5 @@
 <template>
-  <!-- Home, on black after the customer cards: the Google reviews running past in two rows (opposite directions, pause on hover),
+  <!-- Home, on black after the customer cards: the Google reviews running past in one row (pause on hover),
        and a way to read them all on Google. Reduced motion: the rows sit still and scroll by hand. -->
   <section class="gr-root" aria-labelledby="gr-h">
     <div class="gr-top">
@@ -11,10 +11,10 @@
       <a class="gr-all" :href="googleReviewsUrl" target="_blank" rel="noopener" data-cursor="">Read all reviews on Google <span>↗</span></a>
     </div>
 
-    <div v-for="(row, ri) in rows" :key="ri" class="gr-lane" :class="{ rev: ri === 1 }">
-      <ul class="gr-track" :style="{ '--dur': `${row.length * 11}s` }">
+    <div class="gr-lane">
+      <ul class="gr-track" :style="{ '--dur': `${reviews.length * 11}s` }">
         <!-- the list twice: the track moves by half its width and loops without a seam; the copy is hidden from screen readers -->
-        <li v-for="(r, k) in [...row, ...row]" :key="k" class="gr-card" :aria-hidden="k >= row.length ? 'true' : undefined">
+        <li v-for="(r, k) in [...reviews, ...reviews]" :key="k" class="gr-card" :aria-hidden="k >= reviews.length ? 'true' : undefined">
           <i class="gr-q" aria-hidden="true">“</i>
           <blockquote>{{ r.text }}</blockquote>
           <footer><b>{{ r.name }}</b><span>{{ r.sector }}</span><em>Google review</em></footer>
@@ -26,8 +26,6 @@
 
 <script setup lang="ts">
 import { reviews, googleRating, googleReviewsUrl } from '../config/reviews'
-// two lanes, each with every review, the second starting further along so the same quote never sits above itself
-const rows = [reviews, [...reviews.slice(2), ...reviews.slice(0, 2)]]
 </script>
 
 <style scoped>
@@ -46,9 +44,7 @@ const rows = [reviews, [...reviews.slice(2), ...reviews.slice(0, 2)]]
 
 /* the lanes: an endless drift; edges fade into the black */
 .gr-lane { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.gr-lane + .gr-lane { margin-top: 18px; }
 .gr-track { list-style: none; margin: 0; padding: 0; display: flex; gap: 18px; width: max-content; animation: gr-run var(--dur) linear infinite; }
-.gr-lane.rev .gr-track { animation-direction: reverse; }
 .gr-lane:hover .gr-track { animation-play-state: paused; }
 @keyframes gr-run { to { transform: translateX(calc(-50% - 9px)); } }
 .gr-card { position: relative; flex: none; width: clamp(300px, 30vw, 460px); display: flex; flex-direction: column; gap: 3vh; padding: 34px 32px 28px; border-top: 1px solid rgba(255, 255, 255, 0.22); background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0)); transition: background 0.4s ease, border-color 0.4s ease; }

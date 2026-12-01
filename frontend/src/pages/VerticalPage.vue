@@ -20,8 +20,13 @@
       </section>
 
       <!-- 2 · one sentence, lit word by word -->
-      <section class="vp-intro" ref="leadRef">
+      <section class="vp-intro" :class="{ duo: motifOffer }" ref="leadRef">
         <p class="vp-big"><span v-for="(w, k) in words" :key="k" :style="{ opacity: lit(k) }" v-html="hy(w)"></span></p>
+        <!-- refurbishment: the offer drawn as a motif (buy-back loop) sits beside the sentence; the photographed ones stay below -->
+        <article v-if="motifOffer" class="vp-panel rv">
+          <span class="vp-panel-m"><VMotif kind="loop" /></span>
+          <em>0{{ v.offer.indexOf(motifOffer) + 1 }}</em><b>{{ motifOffer.t }}</b><small>{{ motifOffer.d }}</small>
+        </article>
       </section>
 
       <!-- the second photograph, where there is one -->
@@ -80,10 +85,9 @@
         </div>
 
         <!-- refurbishment: three ways to a second life -->
-        <div v-else class="vp-three">
-          <article v-for="(o, k) in v.offer" :key="o.t" class="vp-panel rv" :style="{ '--d': k * 0.1 + 's' }">
-            <img v-if="o.img" :src="o.img" alt="" />
-            <span v-else class="vp-panel-m"><VMotif kind="loop" /></span>
+        <div v-else class="vp-three" :class="{ duo: motifOffer }">
+          <article v-for="(o, k) in v.offer.filter((x) => x.img)" :key="o.t" class="vp-panel rv" :style="{ '--d': k * 0.1 + 's' }">
+            <img :src="o.img" alt="" />
             <em>0{{ k + 1 }}</em><b>{{ o.t }}</b><small>{{ o.d }}</small>
           </article>
         </div>
@@ -154,6 +158,7 @@ const stepP = ref(0), stepOn = ref(0), leadP = ref(0)
 const words = v ? v.text.split(' ') : []
 const lit = (k: number) => Math.min(1, Math.max(0.14, (leadP.value * (words.length + 3) - k) / 3)).toFixed(3)
 // where the subject sits across the photograph: a narrow screen crops to it
+const motifOffer = v?.id === 'refurb' ? v.offer.find((o) => !o.img) : undefined
 const focus = ({ testing: 24, rentals: 44, aftersales: 64, refurb: 40 } as Record<string, number>)[id] ?? 50
 const clamp = (x: number) => Math.min(1, Math.max(0, x))
 // the header logo turns white while the hero photograph is under it (PageShell reads html.hx-dark)
@@ -280,6 +285,8 @@ onUnmounted(() => { gsap.ticker.remove(tick); document.documentElement.classList
 .vp-svc span { padding: 12px 18px; border-radius: 30px; background: rgba(255, 255, 255, 0.65); font-family: 'Geist', sans-serif; font-size: 17px; }
 
 .vp-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4vw; }
+.vp-three.duo { grid-template-columns: repeat(2, 1fr); }
+.vp-intro.duo { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); max-width: none; }
 .vp-panel { display: flex; flex-direction: column; gap: 1.4vh; padding: 14px 14px 30px; border-radius: 28px; background: rgba(255, 255, 255, 0.6); border: 1px solid rgba(13, 35, 64, 0.08); }
 .vp-panel img, .vp-panel-m { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; margin-bottom: 2vh; }
 .vp-panel-m { display: grid; place-items: center; background: #dce9f6; }
@@ -327,10 +334,10 @@ onUnmounted(() => { gsap.ticker.remove(tick); document.documentElement.classList
 .vp-ask .ps-pill { padding: 16px 24px; font-size: 12px; }
 
 @media (max-width: 900px) {
-  .vp-intro { grid-template-columns: 1fr; gap: 6vh; padding-top: 12vh; }
+  .vp-intro, .vp-intro.duo { grid-template-columns: 1fr; gap: 6vh; padding-top: 12vh; }
   .vp-photo img { object-position: var(--fx) 50%; }
   .vp-band { height: 44vh; margin: 0 4vw; }
-  .vp-two, .vp-tests, .vp-cols, .vp-care, .vp-three { grid-template-columns: 1fr; gap: 16px; }
+  .vp-two, .vp-tests, .vp-cols, .vp-care, .vp-three, .vp-three.duo { grid-template-columns: 1fr; gap: 16px; }
   .vp-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
   .vp-test, .vp-col, .vp-card { padding: 22px; }
   .vp-seal { width: 60vw; }

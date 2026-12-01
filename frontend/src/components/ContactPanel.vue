@@ -33,6 +33,8 @@
             </label>
           </div>
 
+          <!-- DPDP Act 2023 notice: what the details are for, before the visitor sends them -->
+          <p class="cp-consent cp-in">By sending, you agree that Envisys may use these details to answer your request and follow up on it. See our <a href="/privacy" target="_blank" rel="noopener">privacy policy</a>; to withdraw, write to enquiry@envisystech.com.</p>
           <button class="cp-send cp-in" type="submit">
             <span>Send request</span>
             <svg viewBox="0 0 10 10"><path d="M1 9L9 1M3 1h6v6" fill="none" stroke="currentColor" stroke-width="1.3" /></svg>
@@ -181,6 +183,8 @@ legend { padding: 0; margin-bottom: 14px; font-family: var(--font-body); font-si
 .cp-field.bad b { background: #ff8a6a; transform: scaleX(1); }
 .cp-field em { position: absolute; left: 0; top: 100%; margin-top: 6px; font-style: normal; font-family: var(--font-body); font-size: 11px; color: #ff8a6a; }
 
+.cp-consent { margin: 0; max-width: 34em; font-family: 'Geist', sans-serif; font-size: 13px; line-height: 1.45; color: rgba(255, 255, 255, 0.72); }
+.cp-consent a { color: #fff; }
 .cp-send { align-self: flex-start; position: relative; overflow: hidden; isolation: isolate; display: inline-flex; align-items: center; gap: 18px; padding: 20px 34px; border: 0; border-radius: 40px; background: #fff; color: #0b1a30; font-family: var(--font-body); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
 .cp-send::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #cfe3f6; transform: translateY(101%); transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1); }
 .cp-send:hover::before { transform: none; }

@@ -5,7 +5,8 @@
 /frontend/dist
 /frontend/dist-dbg
 /frontend/sources
-/frontend/tools
+/frontend/tools/*
+!/frontend/tools/sanity-pull.mjs
 /frontend/graphify-out
 /frontend/.env.local
 /frontend/.vercel

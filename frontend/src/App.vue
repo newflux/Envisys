@@ -1593,6 +1593,12 @@ onMounted(() => {
     const b = new Box3().setFromObject(root), cz = (b.min.z + b.max.z) / 2 - 0.04
     root.children.forEach((c: any) => { c.position.y -= b.min.y; c.position.z -= cz })
   }
+  // Measured inner walls (cavBox) and back plate (hitZ) of each chamber model, from the ray tests in the loader below; refresh an entry
+  // from window.__cavity after a model change (a changed model gets a new key and is simply measured again)
+  const CAVITY: Record<string, { min: number[]; max: number[]; hitZ: number }> = {
+    '/models/et950.glb|43471': { min: [-0.495981, 0.863535, -0.13503], max: [0.495971, 1.901001, 0.911022], hitZ: -0.059009 },
+    '/models/et950_m.glb|17714': { min: [-0.495982, 0.863498, -0.135288], max: [0.495985, 1.900981, 0.911207], hitZ: -0.059306 }
+  }
   // The model is unpacked and measured only once the preloader's logo has drawn itself (that work blocks the page for ~1 s and
   // made the logo stutter). The file itself is already downloading (preloaded by main.ts).
   // the silent preloader of the weakest tier (window.__poster) signals at mount, before this listener exists: don't wait for it
@@ -1655,7 +1661,13 @@ onMounted(() => {
     // bars and blocks beside the fire window, and they come apart as the camera moves. Rays from the middle of the space find its true inner
     // walls (the farthest first hit, so a rail that sticks out of a wall is not taken for the wall); the liner's shader then skips whatever lies
     // inside them. The walls themselves, on the boundary, stay, and so does a thin lip at the front.
-    if (cavity) {
+    // The ray tests below take ~0.4 s of blocking work at every visit, and their result only depends on the model file: known models
+    // use the stored result (CAVITY, keyed by file and the liner's vertex count, so a changed model is measured again).
+    const cavKey = cavity ? `${chamberModel}|${cavity.geometry.attributes.position.count}` : ''
+    const known = CAVITY[cavKey]
+    let cavBox: any = null
+    if (cavity && known) cavBox = new Box3(new Vector3().fromArray(known.min), new Vector3().fromArray(known.max))
+    else if (cavity) {
       const rc = new THREE.Raycaster(), mat = cavity.material, side = mat.side
       mat.side = THREE.DoubleSide
       const c = cb.getCenter(new Vector3()), sz = cb.getSize(new Vector3()), span = [-0.32, -0.12, 0.12, 0.32]
@@ -1669,7 +1681,11 @@ onMounted(() => {
       }
       const e = 0.004, xp = reach(new Vector3(1, 0, 0), 1, 2), xn = reach(new Vector3(-1, 0, 0), 1, 2), yp = reach(new Vector3(0, 1, 0), 0, 2), yn = reach(new Vector3(0, -1, 0), 0, 2), zn = reach(new Vector3(0, 0, -1), 0, 1)
       mat.side = side
-      const box = new Box3(new Vector3(c.x - xn + e, c.y - yn + e, c.z - zn + e), new Vector3(c.x + xp - e, c.y + yp - e, cb.max.z - 0.03))
+      cavBox = new Box3(new Vector3(c.x - xn + e, c.y - yn + e, c.z - zn + e), new Vector3(c.x + xp - e, c.y + yp - e, cb.max.z - 0.03))
+      ;(window as any).__cavity = { key: cavKey, min: cavBox.min.toArray(), max: cavBox.max.toArray() } // to refresh CAVITY after a model change
+    }
+    if (cavity && cavBox) {
+      const box = cavBox
       // the same rule for the black hardware inside (shelf posts standing on the floor): its box reaches a little below the floor
       let hw: any = null
       gltf.scene.traverse((o: any) => { if (o.isMesh && o.material?.name === 'Hardware_Black' && o.parent?.name === 'Chamber') hw = o })
@@ -1691,7 +1707,8 @@ onMounted(() => {
     // The visible interior back (fan plate + shelf) sits well in front of the cavity's rear bound,
     // so find the nearest surface by casting rays from inside the cavity toward the back.
     let hitZ = cb.min.z
-    {
+    if (known) hitZ = known.hitZ
+    else {
       const rc = new THREE.Raycaster()
       const midY = (cb.min.y + cb.max.y) / 2, startZ = cb.max.z - 0.25
       const spanX = (cb.max.x - cb.min.x) * 0.3, spanY = (cb.max.y - cb.min.y) * 0.3
@@ -1702,6 +1719,7 @@ onMounted(() => {
         if (hit) nearest = Math.max(nearest, hit.point.z)
       })
       if (nearest > -Infinity) hitZ = nearest
+      if ((window as any).__cavity) (window as any).__cavity.hitZ = hitZ
     }
     const portalZ = hitZ * 2.5 + 0.04
     portalCamZ = portalZ + 2.2 // distance at which the window fills the frame (incl. wide viewports)
@@ -2063,7 +2081,7 @@ function holdRender() {
       // once the sections cover the screen the landing scene is invisible: draw nothing, mirror pass included (it kept ~2000 calls/s going)
       if (document.documentElement.dataset.covered === '1') return
       const rt = this.getRenderTarget()
-      if (!(window as any).__sceneReady && !warming && rt === null) return
+      if (!(window as any).__sceneReady && !warming) return // held: no draw at all, the mirror's render-target pass included
       // The mirror pass draws the scene into a render target, which would compile every material a second time (a different shader
       // variant). It is blurred and faint, so it draws with plain same-colour materials instead: same look, half the shader work.
       if (rt !== null && sc === ctx.scene.value && cam !== cameraRef.value && !location.search.includes("noovr")) {
@@ -2100,10 +2118,14 @@ async function warmShaders() {
   const ctx = tresCanvasRef.value?.context, r = ctx?.renderer?.instance, sc = ctx?.scene?.value, cam = cameraRef.value?.value ?? cameraRef.value
   if (!r || !sc || !cam) return releaseRender()
   const frame = () => new Promise<void>(res => requestAnimationFrame(() => res()))
-  warming = true
-  // one material per task, the page breathes in between (so the preloader animates and its bar moves)
-  await sliceWarm(r, sc, cam, (s2: any, c2: any) => origRender.call(r, s2, c2), (p: number) => window.dispatchEvent(new CustomEvent('scene:progress', { detail: p })))
+  // one material per step, the page breathes in between (so the preloader animates and its bar moves). `warming` stays off meanwhile:
+  // the render loop must not draw in those pauses (a full draw of the scene compiled everything in one 3-4 s task)
+  // the mirrored floor draws into a render target, which needs its own variant of each shader: warm those too (any small target
+  // gives the same variant), skipping the materials the mirror pass hides (no name: tunnel walls, ceiling)
+  const rt = new THREE.WebGLRenderTarget(4, 4)
+  await sliceWarm(r, sc, cam, (s2: any, c2: any) => origRender.call(r, s2, c2), (p: number) => window.dispatchEvent(new CustomEvent('scene:progress', { detail: p })), { rt, rtSkip: (m: any) => !m.name })
   // then a few real frames through the 1 px scissor: the mirror pass and the small programs (text, dust)
+  warming = true
   r.setScissorTest(true); r.setScissor(0, 0, 1, 1)
   ctx.loop?.start()
   await frame(); await frame(); await frame()
@@ -2113,17 +2135,14 @@ async function warmShaders() {
   releaseRender()
   window.dispatchEvent(new Event('shaders:warm'))
   setTimeout(adaptQuality, 1500)
-  // phase B: hidden groups, one per task
+  // phase B: hidden groups, material by material (each shown only inside its own warm-up step)
   await new Promise(res => setTimeout(res, 1200))
   for (const g of [...sc.children]) {
     if (g.visible) continue
-    g.visible = true
-    r.setScissorTest(true); r.setScissor(0, 0, 1, 1)
-    try { origRender.call(r, sc, cam) } catch { /* warm-up only */ }
-    r.setScissorTest(false)
-    g.visible = false
+    await sliceWarm(r, sc, cam, (s2: any, c2: any) => origRender.call(r, s2, c2), undefined, { only: g, rt, rtSkip: (m: any) => !m.name, show: (on) => { g.visible = on } })
     await new Promise(res => setTimeout(res, 250))
   }
+  rt.dispose()
   window.dispatchEvent(new Event('shaders:warm'))
 }
 

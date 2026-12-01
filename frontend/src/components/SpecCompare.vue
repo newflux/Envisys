@@ -23,9 +23,9 @@
             <th scope="row">{{ r.label }}</th>
             <td v-for="(c, i) in cols" :key="i" :class="{ na: r.get(model(c)) === NA }">{{ r.get(model(c)) }}</td>
           </tr>
-          <tr v-if="rows.length > KEY" class="sc-more">
+          <tr class="sc-more">
             <th scope="row"></th>
-            <td :colspan="cols.length"><button data-cursor="" :aria-expanded="all" @click="all = !all">{{ all ? 'Show fewer' : `Show all ${rows.length} specifications` }}</button></td>
+            <td :colspan="cols.length"><button v-if="rows.length > KEY" data-cursor="" :aria-expanded="all" @click="all = !all">{{ all ? 'Show fewer' : `Show all ${rows.length} specifications` }}</button><button class="sc-pdf" data-cursor="" @click="compare">Download this comparison (PDF)</button></td>
           </tr>
           <tr class="sc-act">
             <th scope="row"></th>
@@ -40,7 +40,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import type { Studio, StudioModel } from '../config/details'
-import { openDataSheet } from '../utils/dataSheet'
+import { openSheetPdf, openComparison } from '../utils/dataSheet'
 
 const props = defineProps<{ s: Studio; series: string; brochure?: string; num: string }>()
 const NA = 'On request'
@@ -70,7 +70,12 @@ const rows = computed(() => {
   return all.filter((r) => props.s.models.some((m) => r.get(m) !== NA))
 })
 const shown = computed(() => (all.value ? rows.value : rows.value.slice(0, KEY)))
-const sheet = (name: string) => openDataSheet({ series: props.series, s: props.s, m: model(name), brochure: props.brochure })
+// the model's PDF data sheet (tools/datasheets.mjs); a model without one yet gets the printable page
+const sheet = (name: string) => openSheetPdf(name, { series: props.series, s: props.s, m: model(name), brochure: props.brochure })
+// the chosen models side by side, every specification, saved as a PDF from the print dialog
+const compare = () => openComparison({ series: props.series, title: `${props.series} comparison`,
+  models: cols.value.map((c) => ({ code: c, meaning: model(c).volume })),
+  sections: [['', rows.value.map((r) => [r.label, cols.value.map((c) => r.get(model(c)))] as [string, string[]])]] })
 </script>
 
 <style scoped>
@@ -88,6 +93,7 @@ tbody tr + tr th, tbody tr + tr td { border-top: 1px solid rgba(13, 35, 64, 0.12
 td.na { opacity: 0.45; }
 .sc-act td { padding-top: 18px; padding-bottom: 22px; }
 .sc-more button { padding: 0; border: 0; background: none; color: #e0560c; font: 600 15px 'Geist', sans-serif; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.sc-more .sc-pdf { margin-left: 28px; }
 .sc-dl { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border: 0; border-radius: 40px; background: #0d2340; color: #fff; font: 13px 'Geist Mono', monospace; letter-spacing: 0.06em; cursor: pointer; }
 .sc-dl:hover { background: #ff6a1a; }
 .sc-dl svg { width: 10px; height: 10px; }

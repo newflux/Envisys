@@ -139,7 +139,7 @@ import gsap from 'gsap'
 import LineChart from './LineChart.vue'
 import { PER_MODEL, pendingCards } from '../config/details'
 import type { Studio, Lineup } from '../config/details'
-import { openDataSheet } from '../utils/dataSheet'
+import { openSheetPdf } from '../utils/dataSheet'
 
 const props = defineProps<{ s: Studio; lineup?: Lineup[]; features: string[]; group: string; series: string; brochure?: string; sel: string }>()
 const emit = defineEmits<{ (e: 'pick', name: string): void; (e: 'ask'): void }>()
@@ -150,7 +150,7 @@ const model = computed(() => props.s.models[cur.value])
 const spaceName = computed(() => props.s.space ?? 'Interior')
 const choose = (i: number) => { cur.value = i; emit('pick', props.s.models[i].name) }
 const ask = () => { emit('pick', model.value.name); emit('ask') }
-const sheet = () => openDataSheet({ series: props.series, s: props.s, m: model.value, brochure: props.brochure })
+const sheet = () => openSheetPdf(model.value.name, { series: props.series, s: props.s, m: model.value, brochure: props.brochure })
 
 // the table view: the brochure's own tables, or, for a series without one, the models themselves
 const tables = computed<Lineup[]>(() => props.lineup ?? [{

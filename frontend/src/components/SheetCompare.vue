@@ -42,7 +42,7 @@
         <tbody>
           <tr class="sc-more">
             <th scope="row"></th>
-            <td :colspan="cols.length"><button data-cursor="" :aria-expanded="all" @click="all = !all">{{ all ? 'Show the key figures only' : `Show all ${total} specifications` }}</button></td>
+            <td :colspan="cols.length"><button data-cursor="" :aria-expanded="all" @click="all = !all">{{ all ? 'Show the key figures only' : `Show all ${total} specifications` }}</button><button class="sc-pdf" data-cursor="" @click="compare">Download this comparison (PDF)</button></td>
           </tr>
           <tr class="sc-act">
             <th scope="row"></th>
@@ -57,21 +57,17 @@
 
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
-import { openDataSheet } from '../utils/dataSheet'
+import { openSheetPdf, openComparison } from '../utils/dataSheet'
 import { modelShots } from '../config/products'
-
-type Sheet = { models: string[]; hmodels: string[]; sections: [string, [string, string[]][]][]; notes: string[] }
+import { SRC_INFO, short, meaning, rowsFor, sheetFor, type Sheet } from '../utils/officialSheets'
 const props = defineProps<{ src: 'et' | 'em' | 'vib' | 'etfs' | 'etc'; series: string; brochure?: string; num: string }>()
 const data = ref<Record<string, Record<string, Sheet>> | null>(null)
 // each series loads only its own sheets
-const SRC = {
-  et: { file: () => import('../data/et-specs.json'), axis: 'Ramp rate', unit: ' °C/min', tag: 'Official data sheets · revision 1', source: 'the Envisys ET-series data sheet, revision 1', img: '/p/et/hero.webp' },
-  em: { file: () => import('../data/em-specs.json'), axis: 'Format', unit: '', tag: 'Official data sheet', source: 'the Envisys EM-series model sheet', img: '/p/mini/hero.webp' },
-  vib: { file: () => import('../data/vib-specs.json'), axis: 'Force range', unit: '', tag: 'Official technical specification', source: 'the Envisys electrodynamic vibration shaker technical specification', img: '/p/vibration-shakers/hero.webp' },
-  etfs: { file: () => import('../data/etfs-specs.json'), axis: 'Condenser', unit: '', tag: 'Official technical offer · V1 revision 2', source: 'the Envisys ETFS V1 technical offer, revision 2', img: '/p/temperature-forcing/hero.webp' },
-  etc: { file: () => import('../data/etc-specs.json'), axis: 'Capacity', unit: '', tag: 'Official installation sheets', source: 'the Envisys ETC installation-requirement sheets', img: '/p/chillers/hero.webp' },
+const FILES = {
+  et: () => import('../data/et-specs.json'), em: () => import('../data/em-specs.json'), vib: () => import('../data/vib-specs.json'),
+  etfs: () => import('../data/etfs-specs.json'), etc: () => import('../data/etc-specs.json'),
 }
-const cfg = SRC[props.src]
+const cfg = { ...SRC_INFO[props.src], file: FILES[props.src] }
 const axis = cfg.axis
 const rate = ref(''), low = ref(''), all = ref(false), kind = ref<'T' | 'H'>('H')
 cfg.file().then((m) => { data.value = m.default as any; rate.value = rates.value[0] })
@@ -83,38 +79,24 @@ const cur = computed(() => data.value?.[rate.value]?.[low.value])
 const n = matchMedia('(max-width: 640px)').matches ? 2 : 3   // phones compare two
 const cols = ref<number[]>([])
 watch(cur, (s) => { if (s) cols.value = s.models.slice(0, n).map((_, i) => i) }, { immediate: true })
-const short = (code: string) => (/^E[TM]\d/.test(code) ? code.split('-')[0] : code) // ET150-40H -> ET150; shaker systems keep their full code
 // the exact product: the T code, or the H code when the sheet lists one
 const isH = computed(() => kind.value === 'H' && !!cur.value?.hmodels.length)
 const code = (c: number) => (isH.value && cur.value?.hmodels[c]) || cur.value!.models[c]
-// ET150-40H-5K -> "150 litres · down to −40 °C · temperature and humidity · 5 °C/min"; EM64-30T-D -> "... · bench top"
-function meaning(c: string) {
-  const v = c.match(/^EVS-(\d{3})-(\d{3})(-W)?/) // EVS-090-450-W-96K -> "90 kN sine force · 450 mm armature · water-cooled"
-  if (v) return `${+v[1]} kN sine force · ${v[2]} mm armature · ${v[3] ? 'water' : 'air'}-cooled`
-  const f = c.match(/^ETFS(\d+)$/)
-  if (f) return `${f[1]} W cooling at 0 °C · +50 to −40 °C at the chip`
-  const ch = c.match(/^ETC([\d.]+)$/) // ETC7.5 -> "7.5 TR cooling · 75 LPM of water"
-  if (ch) return `${ch[1]} TR cooling · ${+ch[1] * 10} LPM of water`
-  const m = c.match(/^E([TM])(\d+)-(\d+)([TH])(?:-(\d+)K)?(-D)?$/)
-  if (!m) return ''
-  const tail = m[1] === 'T' ? `${m[5] ?? 3} °C/min` : m[6] ? 'bench top' : 'floor model'
-  return `${m[2]} litres · down to −${m[3]} °C · ${m[4] === 'H' ? 'temperature and humidity' : 'temperature only'} · ${tail}`
-}
-// humidity rows only belong to the H models
-const HUM = /humidity|water/i
 // key figures first; "show all" opens every section of the sheet
 const KEY = /^(Working Volume|Temperature Range|Control accuracy|Temperature Uniformity|Temperature (Heating|Cooling) Rate|Live load|Relative Humidity Range|Interior|Exterior|Chamber weight|Total weight|Connected Load|Condenser|Max Noise|Armature|Sine force|Random force|Shock force|Acceleration|Velocity|Displacement|Useful frequency|Moving element|Internal load|Amplifier power|Shaker body|Shaker dimensions|Cooling power|Thermal head|External dimensions|Net weight|Temperature transition|Maximum power|Cooling capacity|Water flow|DM water tank|Max heat rejected)/i
-const forKind = computed(() => (cur.value?.sections ?? []).map(([t, rows]) => [t, isH.value || !(props.src === 'et' || props.src === 'em') ? rows : rows.filter(([l]) => !HUM.test(t + ' ' + l))] as [string, [string, string[]][]]))
+const forKind = computed(() => (cur.value ? rowsFor(props.src, cur.value, isH.value) : []))
 const shown = computed(() => forKind.value.map(([t, rows]) => [t, all.value ? rows : rows.filter(([l]) => KEY.test(l))] as [string, [string, string[]][]]).filter(([, r]) => r.length))
 const total = computed(() => forKind.value.reduce((a, [, r]) => a + r.length, 0))
+// the model's PDF data sheet (tools/datasheets.mjs); a model without one yet gets the printable page
 const sheet = (c: number) => {
-  const s = forKind.value
-  openDataSheet({ series: props.series, brochure: props.brochure, sheet: {
-    code: code(c), model: short(code(c)), meaning: meaning(code(c)), image: location.origin + (modelShots[short(code(c))] ?? cfg.img), source: cfg.source,
-    sections: s.map(([t, rows]) => [t, rows.map(([l, v]) => [l, v[c] || 'On request'] as [string, string])] as [string, [string, string][]]).filter(([, r]) => r.length),
-    notes: cur.value!.notes
-  } })
+  const d = sheetFor(props.src, cur.value!, c, isH.value, modelShots, location.origin)
+  openSheetPdf(d.code, { series: props.series, brochure: props.brochure, sheet: d })
 }
+// the models side by side as it stands (every specification, not only the key figures), saved as a PDF from the print dialog
+const compare = () => openComparison({ series: props.series, title: `${props.series} comparison`, source: cfg.source,
+  models: cols.value.map((c) => ({ code: code(c), meaning: meaning(code(c)) })),
+  sections: forKind.value.map(([t, rows]) => [t, rows.map(([l, v]) => [l, cols.value.map((c) => v[c] || 'On request')] as [string, string[]])] as [string, [string, string[]][]]).filter(([, r]) => r.length),
+  notes: cur.value!.notes })
 </script>
 
 <style scoped>
@@ -138,6 +120,7 @@ tbody td { padding: 11px 20px; font-size: 15.5px; line-height: 1.45; vertical-al
 tbody tr + tr th, tbody tr + tr td { border-top: 1px solid rgba(13, 35, 64, 0.1); }
 .sc-sec th { padding-top: 22px; font-weight: 600; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.9; color: #c94e0b; }
 td.na { opacity: 0.45; }
+.sc-more .sc-pdf { margin-left: 28px; }
 .sc-more button { padding: 0; border: 0; background: none; color: #c94e0b; font: 600 15px 'Geist', sans-serif; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .sc-act td { padding-top: 18px; padding-bottom: 22px; }
 .sc-dl { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border: 0; border-radius: 40px; background: #0d2340; color: #fff; font: 13px 'Geist Mono', monospace; letter-spacing: 0.06em; cursor: pointer; }

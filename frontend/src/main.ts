@@ -99,7 +99,12 @@ if (poster && tier !== 'low' || location.search.includes('noposter')) {
     })
   }
   ev.forEach((e) => addEventListener(e, go, { passive: true }))
-} else boot()
+} else boot().then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
+  // inner pages, weakest tier: the HTML first screen (seo.ts shell) gives way once the app has drawn
+  const sh = document.getElementById('shell')
+  if (!sh) return
+  sh.classList.add('off'); setTimeout(() => sh.remove(), 400)
+})))
 
 // The scroll timeline binds to DOM nodes once, so a hot-swapped component would be left
 // orphaned (invisible). In dev, reload the whole page after every update instead.

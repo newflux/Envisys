@@ -113,7 +113,7 @@ const shown = computed(() => (tab.value === 'Brochures' ? brochureGroups : sheet
 .rs-lead-img img { width: 100%; height: 100%; object-fit: contain; transition: transform 1.2s var(--ease); }
 .rs-lead-a:hover img { transform: scale(1.04); }
 .rs-lead-tx { display: flex; flex-direction: column; gap: 2vh; padding: 2vh 2vw 2vh 0; }
-.rs-meta { font-family: var(--font-body); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.55; }
+.rs-meta { font-family: var(--font-body); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.75; }
 .rs-lead-tx h2 { margin: 0; font-weight: 400; font-family: 'Geist', sans-serif; font-size: clamp(24px, 2.4vw, 44px); line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
 .rs-lead-tx p { margin: 0; font-family: var(--font-body); font-size: 12px; line-height: 1.7; opacity: 0.75; }
 .rs-more { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-body); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; transition: gap 0.4s ease; }

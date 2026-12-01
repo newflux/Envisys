@@ -3,7 +3,7 @@
 import { defineAsyncComponent } from 'vue'
 
 const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } }
-const softwareGl = (() => {
+const softwareGl = document.documentElement.dataset.gl ? document.documentElement.dataset.gl === 'sw' : (() => {
   try {
     const gl = document.createElement('canvas').getContext('webgl')
     if (!gl) return true

@@ -298,10 +298,11 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch, onMounted, onUnmounted } from 'vue'
+import { ref, watch, onMounted, onUnmounted, defineAsyncComponent } from 'vue'
 import gsap from 'gsap'
 import { scrollToTop } from '../utils/scrollTop'
-import SearchOverlay from './SearchOverlay.vue'
+// opens on demand: loads beside the page, not before its first paint (it renders closed, exactly as before)
+const SearchOverlay = defineAsyncComponent(() => import('./SearchOverlay.vue'))
 import BrandMark from './BrandMark.vue'
 import { VISTARA_URL } from '../config/verticals'
 import { products, groups, img } from '../config/products'

@@ -236,6 +236,24 @@ html:has(#poster:not(.pz-off)){overflow:hidden}#poster{position:fixed;inset:0;ov
 <i class="pz-bar"><b></b></i>
 <div class="pz-in" aria-hidden="true"><img src="/brand/envisys-logo.svg" alt=""></div></div>`
 
+// The device tier, decided before anything paints (the same rules as src/utils/device.ts, which reads data-gl instead of testing the
+// graphics again): html.tier-low on the weakest devices and Google's test machines. Allowed in the CSP by its hash (checked at build).
+const TIER = `<script>(function(){var d=document.documentElement,n=navigator,sw=1;try{var g=document.createElement('canvas').getContext('webgl');if(g){var e=g.getExtension('WEBGL_debug_renderer_info'),r=e?String(g.getParameter(e.UNMASKED_RENDERER_WEBGL)):'';sw=/swiftshader|llvmpipe|softpipe|software|basic render/i.test(r)?1:0;var l=g.getExtension('WEBGL_lose_context');l&&l.loseContext()}}catch(x){}d.dataset.gl=sw?'sw':'hw';if(sw||(n.hardwareConcurrency||8)<=2||(n.deviceMemory||8)<=2||(n.connection&&n.connection.saveData))d.classList.add('tier-low')})()</script>`
+// Inner pages on the weakest tier: the first screen comes straight from the HTML (logo, the page's title, a product's photo, laid out
+// like the real hero) while the app starts; main.ts fades it out once the app has drawn. Every other device never shows it.
+const shell = (p: Page) => {
+  const h1 = (p.body.match(/<h1>([\s\S]*?)<\/h1>/)?.[1] ?? '').replace(/<[^>]+>/g, '')
+  const product = p.path.startsWith('/products/') && p.hero
+  const dark = p.path === '/about'
+  const giant = product ? `<p class="sh-giant" style="font-size:min(13vw,${(92 / Math.max(6, h1.length)).toFixed(2)}vw)">${esc(h1.toUpperCase())}</p><img class="sh-photo" src="${p.hero}" alt="" fetchpriority="high">` : `<p class="sh-h">${esc(h1)}</p>`
+  return `<div id="shell" aria-hidden="true"${dark ? ' class="dark"' : ''}><style>#shell{display:none}html.tier-low #shell{display:block;position:fixed;inset:0;z-index:2147482000;background:linear-gradient(180deg,#e4eef9,#d3e3f4 60%,#c9dcf0);color:#0d2340;transition:opacity .35s ease}html.tier-low #shell.dark{background:#08090c;color:#f3f6fa}#shell.off{opacity:0;pointer-events:none}
+#shell .sh-logo{position:absolute;left:22px;top:22px;width:118px;border-radius:12px}#shell.dark .sh-logo{padding:7px 10px;background:#fff}
+#shell .sh-h{position:absolute;left:5vw;top:22vh;max-width:14em;margin:0;font:400 clamp(34px,5vw,92px)/1.02 'Envisys Display',Helvetica,Arial,sans-serif;letter-spacing:-.02em}
+#shell .sh-giant{position:absolute;left:50%;top:12vh;margin:0;transform:translateX(-50%);white-space:nowrap;font-family:'Envisys Display',Helvetica,Arial,sans-serif;line-height:.85;letter-spacing:-.02em;opacity:.92}
+#shell .sh-photo{position:absolute;left:50%;bottom:7vh;height:66vh;max-width:46vw;transform:translateX(-50%);object-fit:contain;filter:drop-shadow(0 34px 34px rgba(13,35,64,.3))}
+@media (max-width:800px){#shell .sh-giant{display:none}#shell .sh-photo{bottom:24svh;height:36svh;max-width:80vw}#shell .sh-logo{width:104px}}</style><img class="sh-logo" src="/brand/envisys-logo.svg" width="118" height="44" alt="">${giant}</div>`
+}
+
 /** The page: its head (title, description, canonical, share tags, structured data) and its content, swapped into the built index.html. */
 export function headFor(html: string, p: Page, opts: { noindex?: boolean } = {}) {
   const url = SITE + (p.path === '/' ? '/' : p.path)
@@ -259,6 +277,8 @@ export function headFor(html: string, p: Page, opts: { noindex?: boolean } = {})
   // no-JavaScript visitors see the content at once instead of the old full-screen notice
   set(/<noscript>[\s\S]*?<\/noscript>/, '<noscript><style>#app>.seo{opacity:1!important;animation:none!important}#poster{display:none!important}html{overflow:auto!important}</style></noscript>')
   if (p.poster) set(/<body>/, `<body>${POSTER}`)
+  else if (p.path !== '/404') set(/<body>/, `<body>${shell(p)}`)
+  set(/<head[^>]*>/, `<head>\n${TIER}`)
   set(/<div id="app"><\/div>/, `<div id="app"><div class="seo">${nav}${crumbNav(p.crumbs)}<main>${p.body}</main>${foot}</div></div>`)
   const head = opts.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">\n${ld.map((o) => `<script type="application/ld+json" data-seo>${ldJson(o)}</script>`).join('\n')}`
   // the page's main photo starts downloading with the HTML, before the app asks for it
@@ -276,6 +296,8 @@ export const seoPlugin = {
     // the security policy allows the inline speculation rules by hash: a changed rule must update vercel.json too
     const specHash = `sha256-${createHash('sha256').update(SPECULATION.slice(SPECULATION.indexOf('>') + 1, -'</script>'.length)).digest('base64')}`
     if (!readFileSync('vercel.json', 'utf8').includes(specHash)) throw new Error(`seo: add '${specHash}' to script-src in vercel.json`)
+    const tierHash = `sha256-${createHash('sha256').update(TIER.slice('<script>'.length, -'</script>'.length)).digest('base64')}`
+    if (!readFileSync('vercel.json', 'utf8').includes(tierHash)) throw new Error(`seo: add '${tierHash}' to script-src in vercel.json`)
     const list = pages('public/blog')
     for (const p of list) {
       const file = p.path === '/' ? 'dist/index.html' : `dist${p.path}.html`

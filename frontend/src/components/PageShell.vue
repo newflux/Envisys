@@ -16,12 +16,13 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, nextTick } from 'vue'
+import { ref, onMounted, onUnmounted, nextTick, defineAsyncComponent } from 'vue'
 import gsap from 'gsap'
 import Lenis from 'lenis'
 import Navbar from './Navbar.vue'
 import ScrollBar from './ScrollBar.vue'
-import ContactPanel from './ContactPanel.vue'
+// opens on demand: loads beside the page, not before its first paint
+const ContactPanel = defineAsyncComponent(() => import('./ContactPanel.vue'))
 import { Cursor } from '../utils/device'
 import SiteFooter from './SiteFooter.vue'
 

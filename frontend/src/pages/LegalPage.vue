@@ -3,7 +3,7 @@
   <PageShell :title="doc?.title ?? 'Legal'" blue>
     <article v-if="doc" class="lg">
       <span class="lg-l rv">Envisys Technologies</span>
-      <h1 class="lg-h rv" style="--d: 0.06s">{{ doc.title }}</h1>
+      <h1 class="lg-h">{{ doc.title }}</h1>
       <p class="lg-lead rv" style="--d: 0.1s">{{ doc.lead }}</p>
       <p class="lg-date rv" style="--d: 0.12s">Last updated {{ doc.updated }}</p>
       <section v-for="s in doc.sections" :key="s.h" class="lg-s rv">

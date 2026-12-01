@@ -69,17 +69,23 @@ export const verticals: Vertical[] = [
   {
     id: 'testing', name: 'Testing Services', short: 'An accredited lab, next door.', motif: 'instrument',
     img: '/media/verticals/testing.jpg', img2: '/media/verticals/testing-2.jpg', tags: [[16, 32, 'ipx.spray.rig'], [46, 36, 'test.chamber'], [65, 56, 'water.circuit']], external: VISTARA_URL, cta: 'Book a test',
-    text: 'Vistara, our lab in Peenya, is NABL-accredited for environmental testing.',
+    text: 'Vistara – Envisys Test Lab, our lab in Peenya, is NABL-accredited for environmental testing.',
+    // from the company catalogue (Vistara page) and the lab's opening announcement (August 2024)
+    blocks: [
+      { eye: 'The lab', h: 'Vistara – Envisys Test Lab', p: 'Where engineering expertise meets certified reliability: Vistara delivers environmental and reliability testing backed by Envisys’ experience in designing test chambers. As an NABL-accredited facility (ISO/IEC 17025:2017, certificate TC-16215), it offers both certified and non-certified testing, to help products meet global performance, durability and compliance standards.',
+        items: [{ t: 'Opened', d: 'August 2024, at SB-118, 1st Stage, Peenya Industrial Estate, Bengaluru, next to the Envisys factory' }, { t: 'Size', d: 'A 6,000 sq ft facility' }, { t: 'Tests', d: 'Hot and cold temperature, humidity, dust, vibration, rain and corrosion' }, { t: 'Sectors', d: 'Automotive, electronics, aerospace, defence and emerging technologies' }] }
+    ],
+    stepText: ['Tell us the product, the standard and the test profile.', 'We confirm the chamber, fixtures, schedule and whether you need a certified (NABL) report.', 'Your parts run in the lab’s chambers, monitored and logged.', 'You get the data and a test report, NABL-certified where the test is in scope.'],
     offer: [
       { t: 'Temperature & humidity', d: 'MIL-810 · DO-160 · IEC 60068-2' },
-      { t: 'Salt spray', d: 'ASTM B-117 · ISO 9227' },
+      { t: 'Salt spray', d: 'ASTM B117 · ISO 9227' },
       { t: 'Dust', d: 'IP, IEC 60529' },
       { t: 'Rain', d: 'IP, up to 3500 L' },
       { t: 'HALT & HASS', d: 'Stress screening' },
       { t: 'Prototype', d: 'Material analysis' }
     ],
     steps: ['Send the brief', 'Plan', 'Test', 'Report'],
-    facts: [{ v: 'NABL', l: 'Accredited' }, { v: '3500 L', l: 'Largest rain chamber' }]
+    facts: [{ v: 'NABL', l: 'Accredited' }, { v: '6,000 sq ft', l: 'Lab floor' }, { v: '3500 L', l: 'Largest rain chamber' }]
   },
   {
     id: 'rentals', name: 'Rentals', short: 'Short test? Rent the chamber.', motif: 'calendar',

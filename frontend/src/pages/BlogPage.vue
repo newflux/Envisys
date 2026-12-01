@@ -8,7 +8,7 @@
         <div class="bp-meta"><span class="bp-cat">{{ post.cat }}</span><span>{{ post.date }}</span><span>{{ mins }} min read</span></div>
         <h1>{{ post.title }}</h1>
       </header>
-      <figure v-if="post.img" class="bp-hero"><img :src="post.img" :alt="post.title" /></figure>
+      <figure v-if="post.img" class="bp-hero"><img :src="post.img" :alt="post.title" :width="post.imgW" :height="post.imgH" /></figure>
       <div class="bp-body" v-html="post.html"></div>
       <aside class="bp-cta">
         <p>Need a chamber for this kind of test, or the test done for you?</p>
@@ -16,7 +16,8 @@
       </aside>
     </article>
     <section v-else-if="missing" class="bp bp-miss"><h1>That article has moved.</h1><a class="ps-pill" href="/resources"><span>All articles</span></a></section>
-    <section v-else class="bp" aria-busy="true"></section>
+    <!-- while the article loads it holds more than a screen, so the footer never jumps into view and back (layout shift) -->
+    <section v-else class="bp" style="min-height: 160vh" aria-busy="true"></section>
 
     <section v-if="post && more.length" class="bp-more">
       <span class="bp-meta">More to read</span>
@@ -35,7 +36,7 @@ import { ref, computed } from 'vue'
 import PageShell from '../components/PageShell.vue'
 import index from '../data/blogs.json'
 
-interface Post { title: string; date: string; cat: string; img: string; html: string; excerpt: string }
+interface Post { title: string; date: string; cat: string; img: string; imgW?: number; imgH?: number; html: string; excerpt: string }
 const slug = location.pathname.replace(/\/+$/, '').split('/')[2] ?? ''
 const post = ref<Post | null>(null)
 const missing = ref(false)

@@ -3,7 +3,7 @@
   <PageShell title="In stock" blue v-slot="{ contact }">
     <section class="is">
       <span class="is-l rv">In stock</span>
-      <h1 class="is-h rv" style="--d: 0.06s">Standard chambers, ready to ship.</h1>
+      <h1 class="is-h">Standard chambers, ready to ship.</h1>
       <p class="is-p rv" style="--d: 0.12s">The chart of models we keep in stock is being put together. Until it is here, ask us what is ready today.</p>
       <button class="ps-pill rv" style="--d: 0.18s" data-cursor="" @click="contact()"><span>Ask what is in stock</span></button>
     </section>

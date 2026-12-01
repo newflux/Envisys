@@ -2,7 +2,7 @@
   <PageShell title="Resources" v-slot="{ contact }">
     <section class="rs-open">
       <span class="ps-label rv"><i>+</i> Resources</span>
-      <h1 class="rs-h rv" style="--d: 0.06s">Read before you test.</h1>
+      <h1 class="rs-h">Read before you test.</h1>
       <p class="rs-sub rv" style="--d: 0.12s">Guides from the Envisys engineers on choosing, renting and running environmental test equipment, and the brochures for every range.</p>
     </section>
 

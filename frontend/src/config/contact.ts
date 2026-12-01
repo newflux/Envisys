@@ -1,7 +1,7 @@
 // Contact details, as published on the company's own contact page (envisystech.com/contact-us). Used by /contact, the footer and seo.ts.
 export const units = [
   { name: 'Manufacturing unit and head office', addr: 'SB-58, 2nd Cross Road, 1st Stage, Peenya Industrial Estate, Bengaluru 560058, Karnataka, India' },
-  { name: 'Testing service unit (Envisys Test Lab, NABL accredited)', addr: 'SB-118, 3rd Cross Road, 1st Stage, Peenya Industrial Estate, Bengaluru 560058, Karnataka, India' }
+  { name: 'Testing service unit (Vistara – Envisys Test Lab, NABL accredited)', addr: 'SB-118, 3rd Cross Road, 1st Stage, Peenya Industrial Estate, Bengaluru 560058, Karnataka, India' }
 ]
 
 export const lines: { what: string; phone: string; email: string }[] = [

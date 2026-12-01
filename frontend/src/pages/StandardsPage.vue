@@ -4,7 +4,7 @@
   <PageShell :title="s ? `${s.family} · Test standards` : 'Test standards'" blue v-slot="{ contact }">
     <section v-if="!s" class="st-sec">
       <div class="st-top rv"><span>(01)</span><span>Test standards</span><span>{{ standards.length }} standards</span></div>
-      <h1 class="st-h rv">Find a chamber by the standard you test to.</h1>
+      <h1 class="st-h">Find a chamber by the standard you test to.</h1>
       <ul class="st-ix">
         <li v-for="(x, i) in standards" :key="x.slug" class="rv" :style="{ '--d': (i % 6) * 0.03 + 's' }">
           <a :href="`/standards/${x.slug}`" data-cursor="">
@@ -19,11 +19,12 @@
         <div class="st-top rv"><span><a href="/standards" data-cursor="">Test standards</a></span><span>{{ s.title }}</span><span>{{ list.length }} {{ list.length === 1 ? 'chamber' : 'chambers' }}</span></div>
         <div class="st-row">
           <div>
-            <h1 class="st-h rv">{{ s.family }}</h1>
+            <h1 class="st-h">{{ s.family }}</h1>
             <p class="st-what rv">{{ s.what }}</p>
           </div>
           <div class="rv" style="--d: 0.08s">
             <p class="st-body">{{ s.body }}</p>
+            <dl v-if="s.conditions.length" class="st-cond"><template v-for="[k, v] in s.conditions" :key="k"><dt>{{ k }}</dt><dd>{{ v }}</dd></template></dl>
             <button class="ps-pill" data-cursor="" @click="contact(`We need to test to ${s.family}. `)"><span>Ask about a {{ s.family }} test</span><svg viewBox="0 0 10 10"><path d="M1 9L9 1M3 1h6v6" fill="none" stroke="currentColor" stroke-width="1.3" /></svg></button>
           </div>
         </div>
@@ -65,6 +66,10 @@ if (!document.querySelector('link[rel=canonical]')) document.title = s ? `${s.fa
 .st-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5vw; align-items: end; margin-top: 4vh; }
 .st-what { margin: 0; font-family: 'Geist', sans-serif; font-size: clamp(18px, 1.5vw, 24px); line-height: 1.45; }
 .st-body { margin: 0 0 4vh; font-family: 'Geist', sans-serif; font-size: 17px; line-height: 1.65; }
+.st-cond { display: grid; grid-template-columns: minmax(140px, 38%) 1fr; gap: 10px 18px; margin: 0 0 4vh; padding-top: 2.5vh; border-top: 1px solid rgba(13, 35, 64, 0.15); font-family: 'Geist', sans-serif; font-size: 16px; line-height: 1.5; }
+.st-cond dt { font-weight: 600; }
+.st-cond dd { margin: 0; }
+@media (max-width: 700px) { .st-cond { grid-template-columns: 1fr; gap: 2px; } .st-cond dd { margin-bottom: 10px; } }
 .st-ix { margin: 4vh 0 0; padding: 0; list-style: none; border-top: 1px solid rgba(13, 35, 64, 0.15); }
 .st-ix a { display: grid; grid-template-columns: minmax(160px, 0.7fr) 1.3fr auto; gap: 2vw; align-items: baseline; padding: 2.2vh 0; border-bottom: 1px solid rgba(13, 35, 64, 0.15); color: inherit; text-decoration: none; transition: padding 0.35s ease, color 0.3s ease; }
 .st-ix a:hover { padding-left: 12px; color: #e0560c; }

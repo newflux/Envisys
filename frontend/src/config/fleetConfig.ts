@@ -15,7 +15,7 @@ export interface FleetBenefit {
 export interface ChamberUnitConfig {
   order: string           // 01, 02, 03
   model: string           // ET-350, ET-950, EO-1000
-  volume: string          // 350L, 950L, [placeholder]
+  volume: string          // 350L, 950L, 8–27 m³
   tempRange: string       // -70°C to +180°C
   title: string
   subtitle: string
@@ -86,7 +86,7 @@ export const defaultFleetConfig: FleetOverviewConfig = {
     {
       order: '03',
       model: 'EO-1000',
-      volume: '[placeholder]',
+      volume: '8–27 m³',
       tempRange: '-60°C to +150°C',
       title: 'High-Capacity Walk-In Chamber',
       subtitle: 'HIGH-CAPACITY WALK-IN CHAMBER',

@@ -3,7 +3,7 @@
   <PageShell title="Contact" blue v-slot="{ contact }">
     <section class="ct">
       <span class="ct-l rv">Contact</span>
-      <h1 class="ct-h rv" style="--d: 0.06s">Talk to the people who build it.</h1>
+      <h1 class="ct-h">Talk to the people who build it.</h1>
       <p class="ct-p rv" style="--d: 0.1s">Write or call the team you need. For a quotation, tell us what you test and the standard it runs to.</p>
       <button class="ps-pill rv" style="--d: 0.14s" data-cursor="" @click="contact()"><span>Send an enquiry</span><svg viewBox="0 0 10 10"><path d="M1 9L9 1M3 1h6v6" fill="none" stroke="currentColor" stroke-width="1.3" /></svg></button>
     </section>

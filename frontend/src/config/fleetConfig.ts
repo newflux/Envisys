@@ -2,7 +2,7 @@
  * Swarm / Chamber Matrix Configuration for Phase 3
  * Specifications & Content Model
  * - Kept strictly uniform, clean monochrome styling
- * - Product naming: ET-350, ET-950, EO-1000 with 01, 02, 03 indexing
+ * - Product naming: ETS-300, ET-950, EM-64 with 01, 02, 03 indexing (the three real models on the home stage, Dec 2026)
  * - Spec strip attributes: index, model, volume, tempRange
  * - Benefits array preserved in content data (unused for now)
  */
@@ -61,14 +61,14 @@ export const defaultFleetConfig: FleetOverviewConfig = {
   chambers: [
     {
       order: '01',
-      model: 'ET-350',
-      volume: '350L',
-      tempRange: '-70°C to +180°C',
-      title: 'Compact Environmental Chamber',
-      subtitle: 'ENVIRONMENTAL TEST CHAMBER',
-      desc: 'Compact precision simulation chamber engineered for high-frequency thermal cycling and sensor qualification in tight laboratory footprints.',
-      spec1: 'HUMIDITY: 10% to 98% RH',
-      spec2: 'CONTROLLER: ET-Touch 5.7" HMI',
+      model: 'ETS-300',
+      volume: '300L',
+      tempRange: '-65°C to +200°C',
+      title: 'Thermal Shock Chamber',
+      subtitle: 'THERMAL SHOCK CHAMBER',
+      desc: 'Moves the test specimen between a hot zone and a cold zone in under 10 seconds, to find the point where materials and joints fail.',
+      spec1: 'TRANSFER: under 10 s',
+      spec2: 'RECOVERY: under 5 min',
       defaultAnchor: { x: 20.0, y: 44.0 }
     },
     {
@@ -85,14 +85,14 @@ export const defaultFleetConfig: FleetOverviewConfig = {
     },
     {
       order: '03',
-      model: 'EO-1000',
-      volume: '8–27 m³',
+      model: 'EM-64',
+      volume: '64L',
       tempRange: '-60°C to +150°C',
-      title: 'High-Capacity Walk-In Chamber',
-      subtitle: 'HIGH-CAPACITY WALK-IN CHAMBER',
-      desc: 'Heavy-capacity walk-in environmental suite designed for large automotive battery assemblies, aerospace structures, and long-duration endurance validation.',
-      spec1: 'HUMIDITY: 10% to 98% RH',
-      spec2: 'CONTROLLER: ET-Touch 10.4" Multi-Zone HMI',
+      title: 'Mini Environmental Chamber',
+      subtitle: 'MINI ENVIRONMENTAL CHAMBER',
+      desc: 'Full climate in a small footprint, for component-level testing in laboratories short on space.',
+      spec1: 'HUMIDITY: 35% to 95% RH',
+      spec2: 'CONTROLLER: 7" colour multitouch',
       defaultAnchor: { x: 80.0, y: 44.0 }
     }
   ]

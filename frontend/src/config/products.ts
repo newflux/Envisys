@@ -447,7 +447,7 @@ export const img = (p: Product, f: 'hero' | 'lines' | `g${number}`) => `/p/${p.s
 // the 3D model for each main chamber (phones load the `_m.glb` cut), dressed in Blender (tools/step_to_obj.py + tools/dress_step.py) and Draco-compressed.
 // Only series with their own model are listed; the others show their photograph in the same place, so no page ever
 // shows another product. Add each series here as its STEP file is converted.
-export const models: Record<string, string> = { et: '/models/et950.glb', eta: '/models/ea600.glb' }
+export const models: Record<string, string> = { et: '/models/et950.glb', eta: '/models/ea600.glb', ets: '/models/ets300.glb', mini: '/models/em64.glb', 'walk-in': '/models/ews27k.glb' }
 // photographs of individual models, by family (a model code without its variant suffix: EM64-30T → EM64).
 // Families without one show 'Photograph to follow'.
 // a model's own photograph (cut out, from the product shoots in public/pics), keyed by the name its card shows

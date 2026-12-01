@@ -1,7 +1,7 @@
 # Converts a chamber's STEP assembly into a clean OBJ for Blender, one object per part, in metres.
 # It meshes the real CAD surfaces (so no cracks, curves where the CAD has curves) and skips the parts nobody sees:
 # the refrigeration, fan and electrics inside the body. The cavity seen through the door window stays.
-# usage: python tools/step_to_obj.py <in.STEP> <out.obj> [deflection_mm=1.2]
+# usage: python tools/step_to_obj.py <in.STEP> <out.obj> [deflection_mm=1.2]   (env STEP_SKIP: a regex of part names to leave out)
 import sys, re, time
 from OCP.STEPCAFControl import STEPCAFControl_Reader
 from OCP.TDocStd import TDocStd_Document
@@ -18,7 +18,9 @@ from OCP.TopAbs import TopAbs_FACE, TopAbs_REVERSED
 from OCP.TopoDS import TopoDS
 from OCP.IFSelect import IFSelect_RetDone
 
-SKIP = re.compile(r'NTZ136|RCT|Compressor Tray|CONDENSER|L CLAMP|Motor Rib|Electrical Assy|Insulation Cover|Insltn|STIFFNER|Stiffner|Top Rib|MOTOR HAT|'
+import os
+# STEP_SKIP (env) replaces the list below, e.g. only fasteners when tools/dress_step.py culls the hidden parts itself (CH_CULL=1)
+SKIP = re.compile(os.environ['STEP_SKIP'], re.I) if os.environ.get('STEP_SKIP') else re.compile(r'NTZ136|RCT|Compressor Tray|CONDENSER|L CLAMP|Motor Rib|Electrical Assy|Insulation Cover|Insltn|STIFFNER|Stiffner|Top Rib|MOTOR HAT|'
                   r'Drain Tray|Supp|PROXIMITY|SENSING|MAGNETIC|DZLM|Gasket Flange|Fan|FAN|HC -|Plainum|Condenser Holder|Duct Sheet|'
                   r'CHASSIS  - OBA|Compressor|Tray Holder|Mtg|INCH|DOOR LEVEL PLATFORM|Rear Panel - ICA|SP - ICSA|COIL|HEATER|EVA - |NUT|door_ins', re.I)
 
@@ -78,4 +80,15 @@ with open(out, 'w') as f:
                 if flip: b, c = c, b
                 f.write(f'f {a + vbase - 1} {b + vbase - 1} {c + vbase - 1}\n')
             vbase += tri.NbNodes(); tris += tri.NbTriangles()
+    # STEP_ADD (env): plain sheets the CAD file leaves out, as 'name:x0,y0,z0,x1,y1,z1' boxes in the file's own millimetres, ';'-separated
+    # (the ET950's export has its rear access door's stiffeners but not the door sheet itself, which left the back open)
+    for spec in filter(None, os.environ.get('STEP_ADD', '').split(';')):
+        nm, nums = spec.split(':'); x0, y0, z0, x1, y1, z1 = (float(v) * 0.001 for v in nums.split(','))
+        f.write(f'o {nm}\n')
+        for x, y, z in [(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0), (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)]:
+            f.write(f'v {x:.5f} {y:.5f} {z:.5f}\n')
+        for a, b, c, d in [(1, 4, 3, 2), (5, 6, 7, 8), (1, 2, 6, 5), (2, 3, 7, 6), (3, 4, 8, 7), (4, 1, 5, 8)]:
+            f.write(f'f {a + vbase - 1} {b + vbase - 1} {c + vbase - 1}\nf {a + vbase - 1} {c + vbase - 1} {d + vbase - 1}\n')
+        vbase += 8; tris += 12
+        print('added', nm)
 print(f'{tris} triangles, {time.time() - t0:.0f}s')

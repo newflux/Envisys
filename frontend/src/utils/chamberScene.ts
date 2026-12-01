@@ -104,7 +104,7 @@ export function createChamberScene(canvas: HTMLCanvasElement, items: { url?: str
     return files.get(url)!
   }
   const photo = new THREE.TextureLoader()
-  const ready = Promise.all([envReady, ...slots.map(async (s) => {
+  const fill = async (s: (typeof slots)[number]) => {
     if (!s.url) {
       // the photograph, standing on the floor and facing the row, its own colours untouched by the lights
       const tex: any = await photo.loadAsync(s.image!)
@@ -140,7 +140,11 @@ export function createChamberScene(canvas: HTMLCanvasElement, items: { url?: str
       s.edge = { x: right ? bb.min.x : bb.max.x, z: bb.max.z, y0: bb.min.y, y1: bb.max.y }
     }
     s.group.visible = true
-  })])
+  }
+  // The page opens once the first chamber is in (5 models at once held the preloader for seconds); the rest load after it, one by
+  // one, and are warmed in small steps behind the page. A chamber reached before its model is in shows nothing until it arrives.
+  const ready = Promise.all([envReady, fill(slots[0])])
+  const rest = ready.then(async () => { for (const s of slots.slice(1)) await fill(s).catch(() => {}) })
 
   // cold mist: on hover it spills from the gap of the opened door, falls (it is colder than the room) and spreads over the floor
   const soft = (n: number, blobs: number, seed: number) => {
@@ -319,6 +323,8 @@ export function createChamberScene(canvas: HTMLCanvasElement, items: { url?: str
     slots.forEach((s) => { s.group.visible = true })
     await sliceWarm(renderer, scene, camera, undefined, (p: number) => window.dispatchEvent(new CustomEvent('scene:progress', { detail: p })))
     slots.forEach((s, i) => { s.group.visible = vis[i] })
+    // the later chambers, as they arrive: their shaders compile material by material while the page runs (update() resets visibility every frame)
+    rest.then(async () => { for (const s of slots.slice(1)) if (s.model) await sliceWarm(renderer, scene, camera, undefined, undefined, { only: s.group, show: (on) => { if (on) s.group.visible = true } }) })
   })
 
   return { ready: warmed, update, pick, spin, release, hover, intro, dispose }

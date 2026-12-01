@@ -47,6 +47,8 @@ M = {
 # by part name: the door's front cladding and the lower front centre are the black strip; the cavity is steel
 RULES = [
     (r'Cladding_-_DA|Bottom_Cladding_-_SA|Mid_Panel_-_DA', 'black'),
+    # ETS (thermal shock): both doors' glass/plain cladding and the lower door's panels; EM: door, HMI and bottom cladding (matched above)
+    (r'Glass_Clad_-_|Door_Cladding_BO|Mid_Panel_BO', 'black'),
     # EA (altitude) series: the door's glass cladding, the HMI surround and the base are the black; hinges and locks are hardware
     (r'Glass_Clad_-_DA|L_Frame_Cladding|HMI_CLADDING|UB_Base|FRONT_LEG|FRAME_-_UBA|GUSSET|FRAME_-_CA_', 'black'),
     (r'DOOR_HINGE|EA_HINGE|EA_LOCK|DHFM|CIRCLIP|PIVOT_ROD', 'hw'),
@@ -80,9 +82,42 @@ if abs(lo.z) > 0.05:
     log.append('lifted onto the floor')
 log.append(f'bounds {tuple(round(v, 3) for v in lo)} → {tuple(round(v, 3) for v in hi)}')
 
+# CH_CULL=1: keep only the parts that can be seen from outside. Parallel rays are cast at the whole chamber from ~150 directions
+# (none from below the floor); a part that no ray ever hits first (refrigeration, ducts, insulation, fasteners behind panels) goes.
+# Rays pass the door window's opening (the glass is added after this), so the cavity seen through it stays, and so does every
+# outer panel, the back included.
+if os.environ.get('CH_CULL'):
+    from mathutils.bvhtree import BVHTree as _BVH
+    dg = bpy.context.evaluated_depsgraph_get()
+    verts, polys, owner = [], [], []
+    for pi, o in enumerate(parts):
+        me = o.evaluated_get(dg).to_mesh(); mw = o.matrix_world; base = len(verts)
+        verts.extend(mw @ v.co for v in me.vertices)
+        for f in me.polygons: polys.append([base + i for i in f.vertices]); owner.append(pi)
+        o.evaluated_get(dg).to_mesh_clear()
+    tree = _BVH.FromPolygons(verts, polys)
+    ctr = (lo + hi) / 2; R = (hi - lo).length / 2
+    seen = set(); N = int(os.environ.get('CH_CULL_DIRS', '150')); G = int(os.environ.get('CH_CULL_GRID', '110'))
+    for k in range(N):
+        zf = 1 - 2 * (k + 0.5) / N
+        if zf > 0.35: continue  # rays pointing up come from below the floor: nobody looks from there
+        r_ = math.sqrt(max(0, 1 - zf * zf)); ph = k * math.pi * (3 - math.sqrt(5))
+        d = Vector((r_ * math.cos(ph), r_ * math.sin(ph), zf)).normalized()
+        u = d.orthogonal().normalized(); v = d.cross(u)
+        for i in range(G):
+            for j in range(G):
+                o_ = ctr - d * (R * 2) + u * ((i + 0.5) / G * 2 - 1) * R + v * ((j + 0.5) / G * 2 - 1) * R
+                hit = tree.ray_cast(o_, d)
+                if hit[2] is not None: seen.add(owner[hit[2]])
+    gone = [o for pi, o in enumerate(parts) if pi not in seen]
+    tris_gone = sum(len(o.data.polygons) for o in gone)
+    for o in gone: bpy.data.objects.remove(o, do_unlink=True)
+    parts = [o for pi, o in enumerate(parts) if pi in seen]
+    log.append(f'cull: kept {len(parts)}, removed {len(gone)} hidden parts ({tris_gone} faces)')
+
 # the window: a pane of tinted glass across the glass frame's opening, just behind its front face
-gf = [o for o in parts if 'GF_-_' in o.name]
-if gf:
+gf = [o for o in parts if 'GF_-_' in o.name or 'Glass_Frame_-_' in o.name]  # EM names its window frame 'Glass Frame'
+if gf and not os.environ.get('CH_NOGLASS'):  # CH_NOGLASS: doors modelled open (EWS walk-in), one pane would float across the opening
     a, b = bbox(gf)
     front_y = a.y  # Blender: -Y is the front after the axis conversion
     bpy.ops.mesh.primitive_plane_add(size=1, location=((a.x + b.x) / 2, front_y + 0.012, (a.z + b.z) / 2), rotation=(math.pi / 2, 0, 0))
@@ -162,7 +197,7 @@ for o in [o for o in parts if o.data.materials and o.data.materials[0] == M['bla
 if engraved: log.append(f'door lettering painted ({engraved} faces)')
 
 screen = None
-for c in [o for o in parts if re.search(r'Cladding_-_DA|Glass_Clad_-_DA|HMI_CLADDING', o.name)]:  # the door's upper and lower cladding (EA: the glass cladding and the HMI surround)
+for c in [o for o in parts if re.search(r'Cladding_-_DA|Glass_Clad_-_|HMI_CLADDING', o.name)]:  # the door's upper and lower cladding (EA: the glass cladding and the HMI surround)
     tree = BVHTree.FromObject(c, bpy.context.evaluated_depsgraph_get())
     ca, cb = bbox([c])
     step = 0.004
@@ -203,6 +238,8 @@ for c in [o for o in parts if re.search(r'Cladding_-_DA|Glass_Clad_-_DA|HMI_CLAD
         top = max([gb.z] + [b[3] for b in loops if b[2] > gb.z - 0.05])
         cw = cb.x - ca.x
         place_logo(ca.x + cw * 0.22, cb.x - cw * 0.22, top + 0.012, cb.z - 0.012, ymin)
+    # the touchscreen in its own HMI cladding (EM: above the window; ETS: between the doors): its largest opening
+    if not below and screen is None and 'HMI' in c.name.upper() and loops: below = [loops[0]]
     if below and screen is None:
         x0, x1, z0, z1 = below[0]
         bpy.ops.mesh.primitive_plane_add(size=1, location=((x0 + x1) / 2, ymin + 0.006, (z0 + z1) / 2), rotation=(math.pi / 2, 0, 0))

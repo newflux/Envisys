@@ -145,12 +145,13 @@ import Preloader from '../components/Preloader.vue'
 import NextUp from '../components/NextUp.vue'
 import VideoSlot from '../components/VideoSlot.vue'
 import { createChamberScene } from '../utils/chamberScene'
+import { tier, lowEnd } from '../utils/device'
 ;(window as any).__pagePending = true // the smoke preloader holds until the 3D scene is ready (see Preloader)
 import { createSmoke } from '../utils/smokeWave'
 import { products, mainProducts, catalogue, img, models, quotesFor, stdFamilies, stdFamily, searchProducts, type Product } from '../config/products'
 
 // how tall each chamber stands, relative to the others, so a bench model reads smaller than a walk-in room
-const scale: Record<string, number> = { et: 0.9, ets: 0.9, eta: 0.84, mini: 0.74, 'walk-in': 0.7 } // eta: the EA600 is deep (2.6 m), so it stands a little smaller to clear the quotes
+const scale: Record<string, number> = { et: 0.9, ets: 0.9, eta: 0.84, mini: 0.74, 'walk-in': 0.5 } // eta: the EA600 is deep (2.6 m), so it stands a little smaller to clear the quotes; walk-in: the EWS27K with its doors open and its refrigeration unit is 2.4x as wide as it is tall
 
 const stages = [
   { t: 'Design and build', d: 'Standard chambers, or built to your specification by a dedicated design and development team.' },
@@ -330,10 +331,11 @@ onMounted(() => {
   document.querySelectorAll<HTMLElement>('[data-words]').forEach(splitWords)
   lines = [...document.querySelectorAll<HTMLElement>('.ty-top, .st li > i')]
   if (glRef.value) {
-    // phones load a lighter cut of each model (tools/dress_step.py with CH_TRIS=80000)
+    // phones and mid-range devices load the lighter cut of each model (tools/dress_step.py, CH_TRIS=80000-90000); the weakest tier (no
+    // graphics chip, 2 cores / 2 GB) shows each chamber's photograph in the same place, as series without a model do
     chambers = createChamberScene(glRef.value, mainProducts.map((p) => {
-      const m = models[p.slug]
-      return m ? { url: small ? m.replace('.glb', '_m.glb') : m, scale: scale[p.slug] ?? 0.8 } : { image: img(p, 'hero'), scale: scale[p.slug] ?? 0.8 }
+      const m = tier === 'low' ? undefined : models[p.slug]
+      return m ? { url: small || lowEnd ? m.replace('.glb', '_m.glb') : m, scale: scale[p.slug] ?? 0.8 } : { image: img(p, 'hero'), scale: scale[p.slug] ?? 0.8 }
     }), small)
     chambers.ready.then(() => { (window as any).__pagePending = false; window.dispatchEvent(new Event('page:ready')); loaded.value = true; greet() })
   }

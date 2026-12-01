@@ -170,6 +170,10 @@
       <TresPointLight v-if="!lean" ref="fleetCenter" :position="[0, 2, 16]" :intensity="0" color="#e6ebf3" :distance="45" />
       <TresPointLight v-if="!lean" ref="fleetR" :position="[14, 2, 14]" :intensity="0" color="#e6ebf3" :distance="45" />
 
+      <!-- Front key: a soft studio light from above the camera onto the hero chamber, so its white front reads bright against the dark
+           tunnel (the rim lights above only catch its edges) -->
+      <TresSpotLight :position="[0, 7.5, 13]" :angle="0.3" :penumbra="1" :intensity="140" color="#fff6ee" />
+
       <!-- Interactive Mouse Spotlight -->
       <TresSpotLight 
         ref="mouseSpotLightRef" 
@@ -1570,7 +1574,7 @@ onMounted(() => {
   }
   const liteMesh = (o: any) => { o.material = Array.isArray(o.material) ? o.material.map(lite) : lite(o.material) }
   const finish = (mat: any) => {
-    if (mat.name === 'Powder_White') { mat.color.setRGB(0.6, 0.607, 0.615); mat.envMapIntensity = 0.7; mat.roughness = 0.55; if ('clearcoat' in mat) mat.clearcoat = 0.08 }
+    if (mat.name === 'Powder_White') { mat.color.setRGB(0.74, 0.748, 0.757); mat.envMapIntensity = 0.95; mat.roughness = 0.55; if ('clearcoat' in mat) mat.clearcoat = 0.08 }
     else if (mat.name === 'HMI_Screen') { mat.map = null; mat.color.set(0x000000); mat.emissive.set(0xffffff); mat.emissiveMap = hmi.tex; mat.emissiveIntensity = 0.8; mat.roughness = 0.5; mat.metalness = 0; mat.needsUpdate = true } // the same live controller page the products page paints on its door
     else if (mat.name === 'Logo_Silver') { mat.color.setRGB(0.88, 0.89, 0.9); mat.metalness = 0.35; mat.roughness = 0.35 } // full metal mirrors the dark tunnel and the letters vanish
     else if (mat.name === 'Gloss_Black') { mat.color.setRGB(0.014, 0.015, 0.017); mat.roughness = 0.88; mat.metalness = 0; if ('clearcoat' in mat) mat.clearcoat = 0; mat.envMapIntensity = 0.45 } // matte: the pointer's torch must not show as a hot spot on it
@@ -1609,8 +1613,8 @@ onMounted(() => {
   // Measured inner walls (cavBox) and back plate (hitZ) of each chamber model, from the ray tests in the loader below; refresh an entry
   // from window.__cavity after a model change (a changed model gets a new key and is simply measured again)
   const CAVITY: Record<string, { min: number[]; max: number[]; hitZ: number }> = {
-    '/models/et950.glb|43471': { min: [-0.495981, 0.863535, -0.13503], max: [0.495971, 1.901001, 0.911022], hitZ: -0.059009 },
-    '/models/et950_m.glb|17714': { min: [-0.495982, 0.863498, -0.135288], max: [0.495985, 1.900981, 0.911207], hitZ: -0.059306 }
+    '/models/et950.glb|123410': { min: [-0.496051, 0.909237, -0.13505], max: [0.495968, 1.94608, 0.911077], hitZ: -0.058995 },
+    '/models/et950_m.glb|30214': { min: [-0.496004, 0.909384, -0.135633], max: [0.495958, 1.946199, 0.910907], hitZ: -0.059563 }
   }
   // The model is unpacked and measured only once the preloader's logo has drawn itself (that work blocks the page for ~1 s and
   // made the logo stutter). The file itself is already downloading (preloaded by main.ts).
@@ -1779,20 +1783,12 @@ onMounted(() => {
     const door = gltf.scene.getObjectByName('Door')
     if (door) { doorSwing.node = door; doorSwing.q.copy(door.quaternion) }
 
-    // Side units are small on screen: they use the lighter mobile build of the same chamber so the fleet phase
-    // (3 chambers + mirrored floor pass) stays as light as the hero. Falls back to the full mesh.
-    const useFullClones = () => {
-      cloneA.value = gltf.scene.clone(true)
-      cloneB.value = gltf.scene.clone(true)
-    }
-    if (!isMobile.value) loader.load('/models/et950_m.glb', (lod: any) => { // phones skip the fleet phase, so no side chambers
-      // Guard: if the main model was replaced and this LOD is stale, fall back to the full mesh.
-      // (compare unscaled sizes: by now the main scene sits in the world at 2.5x, which always failed this check)
-      seat(lod.scene)
-      const b = new Box3().setFromObject(lod.scene)
-      const sa = size.clone().divideScalar(2.5), sb = new Vector3(); b.getSize(sb)
-      if (sa.distanceTo(sb) > 0.03 * sa.length()) { useFullClones(); return }
-      lod.scene.traverse((child: any) => {
+    // The fleet's side units are the other real models, at true size beside the ET950: the ETS300 thermal shock on the left and the
+    // EM64 mini on the right (labels in config/fleetConfig.ts). They are small on screen, so they load the lighter phone cuts, which
+    // keeps the fleet phase (3 chambers + mirrored floor pass) as light as the hero. If one fails, the ET950 stands in.
+    const side = (url: string, put: (s: any) => void) => loader.load(url, (m: any) => {
+      seat(m.scene)
+      m.scene.traverse((child: any) => {
         if (!child.isMesh) return
         child.castShadow = true
         child.receiveShadow = false
@@ -1800,9 +1796,12 @@ onMounted(() => {
         const mats = Array.isArray(child.material) ? child.material : [child.material]
         mats.forEach((mat: any) => { if (mat) { mat.fog = false; mat.depthWrite = true; finish(mat) } })
       })
-      cloneA.value = lod.scene.clone(true)
-      cloneB.value = lod.scene.clone(true)
-    }, undefined, useFullClones)
+      put(m.scene)
+    }, undefined, () => put(gltf.scene.clone(true)))
+    if (!isMobile.value) { // phones skip the fleet phase, so no side chambers
+      side('/models/ets300_m.glb', (s) => { cloneA.value = s })
+      side('/models/em64_m.glb', (s) => { cloneB.value = s })
+    }
     transitionChamber.value = gltf.scene.clone(true)
 
     buildScrollTimeline()

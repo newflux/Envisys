@@ -98,12 +98,12 @@ onUnmounted(() => { gsap.ticker.remove(tick); wipe?.kill() })
 .in-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, 0.62), transparent 58%), linear-gradient(0deg, rgba(0, 0, 0, 0.5), transparent 40%); pointer-events: none; z-index: 4; }
 
 .in-head { position: absolute; left: 5vw; top: 13vh; z-index: 5; max-width: 46vw; }
-.in-title { margin: 0; display: flex; flex-direction: column; font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 3.6vw, 68px); line-height: 1.04; letter-spacing: -0.045em; }
+.in-title { margin: 0; display: flex; flex-direction: column; font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 3.6vw, 68px); line-height: 1.04; letter-spacing: -0.02em; }
 .in-t1 { color: rgba(255, 255, 255, 0.6); }
 .in-t2 { animation: in-rise 0.9s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
 @keyframes in-rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 .in-line { margin: 22px 0 0; max-width: 34ch; font-family: var(--font-body); font-size: clamp(13px, 1vw, 16px); line-height: 1.55; color: rgba(255, 255, 255, 0.78); animation: in-rise 0.9s cubic-bezier(0.2, 0.9, 0.2, 1) 0.12s both; }
-.in-more { display: inline-block; margin-top: 26px; color: #fff; font-family: var(--font-display); font-size: clamp(14px, 1.2vw, 20px); letter-spacing: -0.03em; text-decoration: underline; text-underline-offset: 4px; pointer-events: auto; }
+.in-more { display: inline-block; margin-top: 26px; color: #fff; font-family: var(--font-display); font-size: clamp(14px, 1.2vw, 20px); letter-spacing: -0.02em; text-decoration: underline; text-underline-offset: 4px; pointer-events: auto; }
 .in-more span { display: inline-block; transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.2, 1); }
 .in-more:hover span { transform: translateX(5px); }
 

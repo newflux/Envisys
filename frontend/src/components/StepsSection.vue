@@ -103,7 +103,7 @@ onUnmounted(() => {
 .st-head { position: absolute; left: 5vw; right: 5vw; top: 13vh; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
 .st-head span { font-family: var(--font-body); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.55; }
 .st-w { font-style: normal; display: inline-block; margin: 0 0.13em; }
-.st-head h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 3.8vw, 72px); line-height: 1.04; letter-spacing: -0.04em; }
+.st-head h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 3.8vw, 72px); line-height: 1.04; letter-spacing: -0.02em; }
 
 .st-track { position: absolute; left: 5vw; bottom: 12vh; display: flex; gap: 2vw; will-change: transform; }
 .st-card { flex: none; width: clamp(220px, 21vw, 400px); }

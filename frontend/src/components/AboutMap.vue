@@ -284,7 +284,7 @@ onUnmounted(() => { gsap.ticker.remove(tick); io?.disconnect() })
 
 .am-head { position: absolute; left: 4vw; bottom: 9vh; width: min(400px, 80vw); pointer-events: none; }
 .am-head span { font-family: var(--font-body); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.55; }
-.am-head h3 { margin: 1.4vh 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 2.8vw, 52px); line-height: 1.02; letter-spacing: -0.05em; }
+.am-head h3 { margin: 1.4vh 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 2.8vw, 52px); line-height: 1.02; letter-spacing: -0.02em; }
 .am-head p { margin: 0; font-family: var(--font-body); font-size: 13px; line-height: 1.55; color: rgba(255, 255, 255, 0.78); }
 
 .am-legend { position: absolute; right: 4vw; top: 50%; translate: 0 -50%; display: flex; flex-direction: column; gap: 22px; text-align: right; }

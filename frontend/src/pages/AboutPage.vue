@@ -461,7 +461,7 @@ onUnmounted(() => {
 /* a slight zoom that eases back to the true frame as the page loads */
 @keyframes ab-settle { from { scale: 1.07; } }
 .ab-hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.22) 0, transparent 22%, transparent 70%, rgba(0, 0, 0, 0.55) 100%); }
-.ab-h1 { position: absolute; left: 2.2vw; right: 5vw; bottom: 5vh; margin: 0; display: flex; flex-direction: column; font-family: var(--font-display); font-weight: 400; font-size: clamp(18px, 2vw, 38px); line-height: 1.08; letter-spacing: -0.05em; color: #fff; }
+.ab-h1 { position: absolute; left: 2.2vw; right: 5vw; bottom: 5vh; margin: 0; display: flex; flex-direction: column; font-family: var(--font-display); font-weight: 400; font-size: clamp(18px, 2vw, 38px); line-height: 1.08; letter-spacing: -0.02em; color: #fff; }
 .ab-mask { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
 .ab-mask i { display: block; font-style: normal; transform: translateY(108%); }
 .ready .ab-mask i { animation: ab-up 1.3s var(--ease) var(--d) forwards; }
@@ -482,12 +482,12 @@ onUnmounted(() => {
 .ab-beat.dk { min-height: 105vh; }
 .ab-beat-img { min-height: 140vh; }
 .ab-beat-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; filter: saturate(0.85) contrast(1.1) brightness(0.72); /* its own colours, darkened under the type: the blue floor carries the brand blue */ will-change: transform, opacity; mask-image: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent); -webkit-mask-image: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent); }
-.ab-say { position: relative; margin: 0; max-width: 23em; text-align: center; font-family: var(--font-display); font-weight: 400; font-size: clamp(18px, 1.9vw, 34px); line-height: 1.22; letter-spacing: -0.045em; }
+.ab-say { position: relative; margin: 0; max-width: 23em; text-align: center; font-family: var(--font-display); font-weight: 400; font-size: clamp(18px, 1.9vw, 34px); line-height: 1.22; letter-spacing: -0.02em; }
 .ab-w { opacity: 0.18; }
 
 /* 2 · what we make */
 .ab-who { padding: 20vh 5vw 18vh; text-align: center; }
-.ab-h2 { margin: 0; text-align: center; font-family: var(--font-display); font-weight: 400; font-size: clamp(18px, 1.8vw, 32px); line-height: 1.1; letter-spacing: -0.045em; }
+.ab-h2 { margin: 0; text-align: center; font-family: var(--font-display); font-weight: 400; font-size: clamp(18px, 1.8vw, 32px); line-height: 1.1; letter-spacing: -0.02em; }
 .ab-frame { position: relative; width: min(34vw, 520px); aspect-ratio: 1.6; margin: 7vh auto 12vh; border: 1px solid rgba(10, 10, 12, 0.12); background: repeating-linear-gradient(90deg, rgba(10, 10, 12, 0.06) 0 1px, transparent 1px 25%); }
 .ab-frame-img { position: absolute; inset: 10% 12%; overflow: hidden; will-change: clip-path, transform; }
 .ab-frame-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -507,7 +507,7 @@ onUnmounted(() => {
 .ab-glow-in { position: sticky; top: 0; height: 100vh; }
 .ab-wave { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .ab-glow-txt { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5vh; text-align: center; opacity: 0; will-change: opacity; }
-.ab-glow-t { margin: 0; font-family: var(--font-display); font-size: clamp(22px, 2.5vw, 46px); line-height: 1.15; letter-spacing: -0.045em; }
+.ab-glow-t { margin: 0; font-family: var(--font-display); font-size: clamp(22px, 2.5vw, 46px); line-height: 1.15; letter-spacing: -0.02em; }
 .ab-pill { position: relative; overflow: hidden; isolation: isolate; display: inline-flex; align-items: center; gap: 16px; padding: 18px 30px; border: 0; border-radius: 40px; background: rgba(255, 255, 255, 0.92); color: #0b1b33; font-family: var(--font-body); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: background 0.6s ease, color 0.6s ease; }
 .ab-pill.light { background: var(--ink); color: #fff; }
 .ab-pill::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #cfe3f6; transform: translateY(101%); transition: transform 0.5s var(--ease); }

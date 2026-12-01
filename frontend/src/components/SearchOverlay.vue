@@ -101,7 +101,7 @@ function go(i: number) {
 .so-x { position: absolute; right: 0; top: 4vh; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.08); color: inherit; cursor: pointer; transition: background 0.3s ease, transform 0.5s ease; }
 .so-x:hover { background: rgba(255, 255, 255, 0.18); transform: rotate(90deg); }
 .so-x svg { width: 11px; height: 11px; }
-.so-h { margin: 0 0 4vh; text-align: center; font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 3vw, 52px); letter-spacing: -0.05em; line-height: 1.05; }
+.so-h { margin: 0 0 4vh; text-align: center; font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 3vw, 52px); letter-spacing: -0.02em; line-height: 1.05; }
 .so-field { display: flex; align-items: center; gap: 16px; padding: 0 22px; height: 68px; border-radius: 14px; background: #101013; border: 1px solid rgba(255, 138, 74, 0.55); box-shadow: 0 0 0 4px rgba(255, 106, 26, 0.08), 0 20px 50px rgba(0, 0, 0, 0.45); transition: box-shadow 0.4s ease, border-color 0.4s ease; }
 .so-field:focus-within { border-color: #ff8a4a; box-shadow: 0 0 0 5px rgba(255, 106, 26, 0.16), 0 20px 50px rgba(0, 0, 0, 0.45); }
 .so-field svg { width: 20px; height: 20px; flex: none; opacity: 0.75; }
@@ -128,7 +128,7 @@ function go(i: number) {
 .so-th { width: 74px; height: 74px; flex: none; border-radius: 8px; background: linear-gradient(180deg, #d9d9d6, #f1f1ef); display: grid; place-items: center; overflow: hidden; }
 .so-th img { max-width: 86%; max-height: 86%; object-fit: contain; }
 .so-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.so-tx b { font-weight: 400; font-family: var(--font-display); font-size: clamp(16px, 1.4vw, 22px); letter-spacing: -0.04em; }
+.so-tx b { font-weight: 400; font-family: var(--font-display); font-size: clamp(16px, 1.4vw, 22px); letter-spacing: -0.02em; }
 .so-tx small { font-family: var(--font-body); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.5; }
 .so-tx span { display: flex; flex-wrap: wrap; gap: 6px; }
 .so-tx span i { font-style: normal; font-family: var(--font-body); font-size: 10px; letter-spacing: 0.08em; padding: 3px 8px; border-radius: 4px; background: rgba(255, 138, 74, 0.16); color: #ffb48a; }

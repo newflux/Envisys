@@ -202,7 +202,7 @@ onUnmounted(() => { gsap.ticker.remove(tick); clearInterval(timer); document.doc
 <style scoped>
 .ex-eye { display: inline-flex; align-items: center; gap: 12px; font-family: 'Geist Mono', monospace; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(13, 35, 64, 0.7); }
 .ex-eye i { width: 8px; height: 8px; border-radius: 50%; background: #ff6a1a; box-shadow: 0 0 0 5px rgba(255, 106, 26, 0.18); }
-h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 5vw, 96px); line-height: 1; letter-spacing: -0.055em; color: #0d2340; }
+h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 5vw, 96px); line-height: 1; letter-spacing: -0.02em; color: #0d2340; }
 .ex-cta { display: inline-flex; align-items: center; gap: 14px; padding: 18px 28px; border: 0; border-radius: 40px; background: #ff6a1a; color: #0a0a0c; font-family: 'Geist Mono', monospace; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: background 0.4s ease, gap 0.4s ease; }
 .ex-cta:hover { background: #ff8a4a; gap: 20px; }
 .ex-cta svg { width: 10px; height: 10px; }
@@ -218,7 +218,7 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: c
 .ex-badge i { width: 8px; height: 8px; border-radius: 50%; background: #0a0a0c; animation: ex-pulse 1.4s ease-in-out infinite; }
 @keyframes ex-pulse { 50% { opacity: 0.25; } }
 @keyframes ex-fade { from { opacity: 0; } }
-.ex-h { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(40px, 6vw, 118px); line-height: 0.96; letter-spacing: -0.06em; }
+.ex-h { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(40px, 6vw, 118px); line-height: 0.96; letter-spacing: -0.02em; }
 .ex-ln { display: block; overflow: hidden; padding-bottom: 0.07em; }
 .ex-ln > span { display: block; animation: ex-up 1.3s cubic-bezier(0.2, 0.9, 0.2, 1) both; animation-delay: calc(0.45s + var(--k) * 0.12s); }
 .ex-ln:last-child > span { color: #ff6a1a; }
@@ -233,7 +233,7 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: c
 @keyframes ex-card { from { opacity: 0; transform: translateY(40px) rotate(2deg) scale(0.96); } }
 .ex-order header { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; padding-bottom: 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
 .ex-order header span { grid-column: 1 / -1; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(238, 243, 250, 0.6); }
-.ex-order header b { font-family: var(--font-display); font-weight: 400; font-size: 26px; letter-spacing: -0.04em; }
+.ex-order header b { font-family: var(--font-display); font-weight: 400; font-size: 26px; letter-spacing: -0.02em; }
 .ex-order header small { align-self: center; padding: 6px 12px; border-radius: 20px; background: rgba(156, 205, 255, 0.16); color: #b9dcff; font-family: 'Geist', sans-serif; font-size: 15px; }
 .ex-track { position: relative; height: 4px; margin: 26px 12px 22px 0; border-radius: 4px; background: rgba(255, 255, 255, 0.12); }
 .ex-track > i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: linear-gradient(90deg, #8ec5ff, #ff6a1a); transition: width 0.9s cubic-bezier(0.2, 0.9, 0.2, 1); }
@@ -254,7 +254,7 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: c
 .ex-film { position: relative; padding: 4vh 0 0; }
 .ex-film figure { margin: 0; height: 88vh; overflow: hidden; clip-path: inset(30% 12% round 28px); }
 .ex-film img { width: 100%; height: 100%; object-fit: cover; }
-.ex-film p { position: absolute; left: 5vw; bottom: 8vh; margin: 0; font-family: var(--font-display); font-size: clamp(30px, 4vw, 76px); line-height: 1; letter-spacing: -0.05em; color: #fff; text-shadow: 0 10px 40px rgba(0, 0, 0, 0.45); }
+.ex-film p { position: absolute; left: 5vw; bottom: 8vh; margin: 0; font-family: var(--font-display); font-size: clamp(30px, 4vw, 76px); line-height: 1; letter-spacing: -0.02em; color: #fff; text-shadow: 0 10px 40px rgba(0, 0, 0, 0.45); }
 
 /* 2 · two factories */
 .ex-two { padding: 18vh 5vw 8vh; display: flex; flex-direction: column; gap: 3vh; }
@@ -265,12 +265,12 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: c
 .ex-mot { width: 100%; max-height: 38vh; margin: 2vh 0 1vh; }
 .ex-tag { align-self: flex-start; padding: 8px 14px; border-radius: 30px; background: rgba(13, 35, 64, 0.08); font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
 .on .ex-tag { background: #ff6a1a; color: #0a0a0c; font-weight: 600; }
-.ex-split b { font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 2.4vw, 44px); letter-spacing: -0.05em; }
+.ex-split b { font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 2.4vw, 44px); letter-spacing: -0.02em; }
 .ex-split p { margin: 0; font-family: 'Geist', sans-serif; font-size: clamp(18px, 1.3vw, 22px); line-height: 1.5; opacity: 0.8; }
 .ex-pts { list-style: none; margin: 10vh 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2vw; color: #0d2340; }
 .ex-pts li { display: flex; flex-direction: column; gap: 1.4vh; padding-top: 3vh; }
 .ex-pts em { font-style: normal; font-family: 'Geist Mono', monospace; font-size: 14px; color: #ff6a1a; }
-.ex-pts b { font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 2vw, 36px); letter-spacing: -0.045em; line-height: 1.1; }
+.ex-pts b { font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 2vw, 36px); letter-spacing: -0.02em; line-height: 1.1; }
 .ex-pts span { font-family: 'Geist', sans-serif; font-size: 18px; line-height: 1.5; opacity: 0.72; }
 
 /* 3 · stock board: the navy moment */
@@ -305,7 +305,7 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: c
 .ex-map-tx { display: flex; flex-direction: column; gap: 3vh; }
 .ex-map-tx p { margin: 0; max-width: 24em; font-family: 'Geist', sans-serif; font-size: clamp(18px, 1.4vw, 24px); line-height: 1.5; opacity: 0.8; }
 .ex-map-tx dl { display: flex; gap: 4vw; margin: 2vh 0 0; }
-.ex-map-tx dt { margin-bottom: 1.2vh; line-height: 1; font-family: var(--font-display); font-size: clamp(36px, 4vw, 76px); letter-spacing: -0.05em; color: #ff6a1a; }
+.ex-map-tx dt { margin-bottom: 1.2vh; line-height: 1; font-family: var(--font-display); font-size: clamp(36px, 4vw, 76px); letter-spacing: -0.02em; color: #ff6a1a; }
 .ex-map-tx dd { margin: 0; font-family: 'Geist', sans-serif; font-size: 18px; opacity: 0.7; }
 .ex-svg { width: 100%; height: auto; max-height: 86vh; overflow: visible; }
 .ex-dots circle { fill: rgba(13, 35, 64, 0.22); }
@@ -324,8 +324,8 @@ h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: c
 .ex-steps ol { list-style: none; margin: 6vh 0 4vh; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6vw; }
 .ex-steps li { display: flex; flex-direction: column; gap: 2vh; padding: 4vh 2vw 5vh; border-radius: 28px; background: rgba(255, 255, 255, 0.6); border: 1px solid rgba(13, 35, 64, 0.08); color: #0d2340; transition: background 0.4s ease, transform 0.6s cubic-bezier(0.2, 0.9, 0.2, 1); }
 .ex-steps li:hover { background: #fff; transform: translateY(-6px); }
-.ex-steps em { font-style: normal; font-family: var(--font-display); font-size: clamp(48px, 5vw, 96px); line-height: 1; letter-spacing: -0.05em; color: #ff6a1a; }
-.ex-steps b { line-height: 1.12; font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 2vw, 36px); letter-spacing: -0.045em; }
+.ex-steps em { font-style: normal; font-family: var(--font-display); font-size: clamp(48px, 5vw, 96px); line-height: 1; letter-spacing: -0.02em; color: #ff6a1a; }
+.ex-steps b { line-height: 1.12; font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 2vw, 36px); letter-spacing: -0.02em; }
 .ex-steps p { margin: 0; font-family: 'Geist', sans-serif; font-size: clamp(18px, 1.3vw, 22px); line-height: 1.5; opacity: 0.75; }
 
 @media (max-width: 900px) {

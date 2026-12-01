@@ -10,19 +10,10 @@
   src: url('/fonts/AkkuratMono.woff2') format('woff2');
 }
 
-@font-face {
-  font-display: swap;
-  font-family: 'Monument Extended';
-  font-weight: 800 900;
-  src: url('/fonts/MonumentExtended-Ultrabold.woff') format('woff');
-}
-
-@font-face {
-  font-display: swap;
-  font-family: 'Monument Extended';
-  font-weight: 400;
-  src: url('/fonts/MonumentExtended-Regular.woff') format('woff');
-}
+/* Display face (client, Dec 2026): Helvetica-like Geist instead of the wide Monument Extended. Every heading rule says weight 400,
+   so weights up to 650 map to Geist SemiBold and heavier ones to Geist Bold (no faux bold). Geist is OFL (public/fonts/Geist-OFL.txt). */
+@font-face { font-display: swap; font-family: 'Envisys Display'; font-weight: 100 650; src: url('/fonts/Geist-SemiBold.woff2') format('woff2'); }
+@font-face { font-display: swap; font-family: 'Envisys Display'; font-weight: 651 900; src: url('/fonts/Geist-Bold.woff2') format('woff2'); }
 
 @font-face {
   font-family: 'Geist';
@@ -42,7 +33,7 @@
 
 :root {
   /* Global Brand Typography Hierarchy */
-  --font-display: 'Monument Extended', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Envisys Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-primary: 'LayGrotesk-Semibold', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'AkkuratMono', 'SF Mono', Menlo, monospace;
 

@@ -92,7 +92,7 @@ onUnmounted(() => {
   font-family: var(--font-display);
   font-size: clamp(24px, 3.4vw, 64px);
   line-height: 1.12;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   color: var(--cs-ink);
   text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35);
 }

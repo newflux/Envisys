@@ -203,9 +203,9 @@ onUnmounted(() => { window.removeEventListener('resize', layout); gsap.ticker.re
 .vd-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; color: #0d2340; touch-action: pan-y; user-select: none; cursor: grab; }
 .vd-stage:active { cursor: grabbing; }
 .vd-head { position: absolute; left: 5vw; top: 16vh; z-index: 20; width: 21vw; min-width: 200px; display: flex; flex-direction: column; gap: 2vh; animation: vd-fade 1s ease 0.2s both; }
-.vd-head h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(20px, 1.7vw, 32px); line-height: 1.1; letter-spacing: -0.05em; }
+.vd-head h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(20px, 1.7vw, 32px); line-height: 1.1; letter-spacing: -0.02em; }
 .vd-count { position: absolute; right: 5vw; top: 16vh; z-index: 20; display: flex; align-items: baseline; gap: 10px; font-family: 'Geist Mono', monospace; }
-.vd-count b { font-family: var(--font-display); font-weight: 400; font-size: clamp(44px, 4.4vw, 84px); letter-spacing: -0.06em; line-height: 1; }
+.vd-count b { font-family: var(--font-display); font-weight: 400; font-size: clamp(44px, 4.4vw, 84px); letter-spacing: -0.02em; line-height: 1; }
 .vd-count span { font-size: 16px; opacity: 0.55; }
 .vd-hint-m { display: none; }
 .vd-hint { position: absolute; right: 5vw; top: calc(16vh + clamp(56px, 5.4vw, 100px)); z-index: 20; margin: 0; text-align: right; font-family: 'Geist Mono', monospace; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.55; }
@@ -235,7 +235,7 @@ onUnmounted(() => { window.removeEventListener('resize', layout); gsap.ticker.re
 .vd-info { position: absolute; left: 50%; top: calc(var(--cy) - var(--r) + var(--r) * 0.2); z-index: 20; width: min(calc(var(--r) * 1.05), 600px); translate: -50% 0; text-align: center; }
 .vd-info-in { display: flex; flex-direction: column; align-items: center; gap: 1vh; }
 .vd-tagline { font-family: 'Geist', sans-serif; font-size: clamp(15px, 1.05vw, 19px); opacity: 0.75; }
-.vd-info h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, min(2.4vw, 4.8vh), 42px); line-height: 1; letter-spacing: -0.055em; text-wrap: balance; }
+.vd-info h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, min(2.4vw, 4.8vh), 42px); line-height: 1; letter-spacing: -0.02em; text-wrap: balance; }
 .vd-chips { list-style: none; margin: 0.4vh 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .vd-chips li { padding: 8px 14px; border-radius: 30px; background: rgba(13, 35, 64, 0.07); font-family: 'Geist', sans-serif; font-size: 15px; }
 .vd-open { display: inline-flex; align-items: center; gap: 10px; margin-top: 0.8vh; padding: 14px 22px; border-radius: 40px; background: #0d2340; color: #fff; font-family: 'Geist Mono', monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; transition: background 0.4s ease, gap 0.4s ease, color 0.4s ease; }
@@ -249,7 +249,7 @@ onUnmounted(() => { window.removeEventListener('resize', layout); gsap.ticker.re
 .vx { padding: 6vh 2vw; }
 .vx-in { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 3vw; align-items: center; padding: 12vh 4vw; border-radius: clamp(28px, 4vw, 64px); color: #eef3fa; background-color: #0b1d36; background-image: linear-gradient(rgba(214, 228, 243, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(214, 228, 243, 0.05) 1px, transparent 1px); background-size: 40px 40px; }
 .vx-text { display: flex; flex-direction: column; gap: 3vh; }
-.vx h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 3.4vw, 64px); line-height: 1.02; letter-spacing: -0.055em; }
+.vx h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 3.4vw, 64px); line-height: 1.02; letter-spacing: -0.02em; }
 .vx ul { list-style: none; margin: 2vh 0 0; padding: 0; border-top: 1px solid rgba(214, 228, 243, 0.14); }
 .vx li { border-bottom: 1px solid rgba(214, 228, 243, 0.14); }
 .vx li a { display: grid; grid-template-columns: 44px 1fr auto; align-items: baseline; gap: 12px; padding: 2.2vh 0; color: inherit; text-decoration: none; opacity: 0.55; transition: opacity 0.3s ease, padding 0.5s cubic-bezier(0.2, 0.9, 0.2, 1); }
@@ -271,7 +271,7 @@ onUnmounted(() => { window.removeEventListener('resize', layout); gsap.ticker.re
 
 /* 3 · tell us what you need */
 .vn { display: flex; flex-direction: column; gap: 3vh; padding: 16vh 5vw 8vh; color: #0d2340; }
-.vn h2 { margin: 0 0 3vh; font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 4.6vw, 88px); line-height: 1; letter-spacing: -0.055em; }
+.vn h2 { margin: 0 0 3vh; font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 4.6vw, 88px); line-height: 1; letter-spacing: -0.02em; }
 .vn ul { list-style: none; margin: 0 0 4vh; padding: 0; border-top: 1px solid rgba(13, 35, 64, 0.16); }
 .vn li { border-bottom: 1px solid rgba(13, 35, 64, 0.16); }
 .vn a { display: grid; grid-template-columns: 1fr auto 18px; align-items: center; gap: 3vw; padding: 3vh 0; color: inherit; text-decoration: none; transition: padding 0.6s cubic-bezier(0.2, 0.9, 0.2, 1), color 0.4s ease; }

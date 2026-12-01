@@ -59,14 +59,14 @@ import { units, lines, regional, distributors, socials } from '../config/contact
 <style scoped>
 .ct { display: flex; flex-direction: column; align-items: flex-start; gap: 3vh; padding: 22vh 5vw 6vh; color: #0d2340; }
 .ct-l { font-family: var(--font-body); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; }
-.ct-h { margin: 0; max-width: 13em; font-weight: 400; font-family: var(--font-display); font-size: clamp(36px, 5.4vw, 98px); line-height: 1; letter-spacing: -0.055em; }
+.ct-h { margin: 0; max-width: 13em; font-weight: 400; font-family: var(--font-display); font-size: clamp(36px, 5.4vw, 98px); line-height: 1; letter-spacing: -0.02em; }
 .ct-p { margin: 0; max-width: 36em; font-family: 'Geist', sans-serif; font-size: 18px; line-height: 1.55; opacity: 0.85; }
 .ct-sec { padding: 7vh 5vw 2vh; color: #0d2340; }
-.ct-sec h2 { margin: 0 0 3vh; font-weight: 400; font-family: var(--font-display); font-size: clamp(26px, 2.8vw, 48px); letter-spacing: -0.05em; }
+.ct-sec h2 { margin: 0 0 3vh; font-weight: 400; font-family: var(--font-display); font-size: clamp(26px, 2.8vw, 48px); letter-spacing: -0.02em; }
 .ct-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2vw; }
 .ct-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .ct-card { display: flex; flex-direction: column; gap: 1vh; padding: 3.2vh 1.6vw; border-radius: 22px; background: rgba(255, 255, 255, 0.6); border: 1px solid rgba(13, 35, 64, 0.08); font-family: 'Geist', sans-serif; font-size: 16px; line-height: 1.45; }
-.ct-card b { font-family: var(--font-display); font-weight: 400; font-size: clamp(18px, 1.4vw, 24px); letter-spacing: -0.04em; line-height: 1.15; margin-bottom: 0.6vh; }
+.ct-card b { font-family: var(--font-display); font-weight: 400; font-size: clamp(18px, 1.4vw, 24px); letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 0.6vh; }
 .ct-card a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(13, 35, 64, 0.25); align-self: flex-start; }
 .ct-card a:hover { color: #ff6a1a; border-color: #ff6a1a; }
 .ct-soc { display: flex; flex-wrap: wrap; gap: 12px; }

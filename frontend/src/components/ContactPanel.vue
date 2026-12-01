@@ -138,7 +138,7 @@ watch(() => props.open, async (o) => {
 
 .cp-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 3.4vh; }
 .cp-eyebrow { display: block; margin-bottom: 12px; font-family: var(--font-body); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
-.cp-head h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 2.8vw, 46px); letter-spacing: -0.05em; line-height: 1; }
+.cp-head h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 2.8vw, 46px); letter-spacing: -0.02em; line-height: 1; }
 .cp-x { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border: 0; border-radius: 8px; background: rgba(255, 255, 255, 0.1); color: #fff; cursor: pointer; transition: background 0.3s ease, transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1); }
 .cp-x:hover { background: rgba(255, 255, 255, 0.2); transform: rotate(90deg); }
 .cp-x svg { width: 13px; height: 13px; }
@@ -187,7 +187,7 @@ legend { padding: 0; margin-bottom: 14px; font-family: var(--font-body); font-si
 .cp-send svg { width: 12px; height: 12px; transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.2, 1); }
 .cp-send:hover svg { transform: translate(3px, -3px); }
 
-.cp-done h3 { margin: 0 0 16px; font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 2vw, 32px); letter-spacing: -0.04em; }
+.cp-done h3 { margin: 0 0 16px; font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 2vw, 32px); letter-spacing: -0.02em; }
 .cp-done p { margin: 0; max-width: 42ch; font-family: var(--font-body); font-size: 13px; line-height: 1.6; color: rgba(238, 242, 247, 0.7); }
 .cp-again { margin-top: 28px; padding: 0; border: 0; background: none; color: #fff; font-family: var(--font-body); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 

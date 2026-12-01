@@ -542,10 +542,35 @@ function updateBand(y: number) {
   const rgb = pick(6) || pick(window.innerWidth - 6)
   document.documentElement.style.setProperty('--band', rgb || '5, 6, 9')
 }
+// The logo is navy and may not be recoloured (registered trademark). Over a dark section it sits on a white plate instead
+// (html[data-logo-plate], CSS below): the colour behind the logo is read from the first element under it that is not the header.
+let toneY = -1e9
+function logoTone(y: number, force = false) {
+  if (!force && Math.abs(y - toneY) < 60) return
+  toneY = y
+  const lum = (() => {
+    for (const e of document.elementsFromPoint(60, 40) as HTMLElement[]) {
+      if (headerRef.value?.contains(e) || e.closest('header, nav')) continue
+      let n: HTMLElement | null = e
+      while (n) {
+        const cs = getComputedStyle(n)
+        const m = cs.backgroundColor.match(/rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)/)
+        const g = cs.backgroundImage.includes('gradient') && cs.backgroundImage.match(/rgba?\((\d+), (\d+), (\d+)/)
+        const c = m && (m[4] === undefined || +m[4] > 0.5) ? m : g
+        if (c) return (0.2126 * +c[1] + 0.7152 * +c[2] + 0.0722 * +c[3]) / 255
+        if (n.tagName === 'CANVAS' || n.tagName === 'VIDEO') return 0   // the 3D scenes and films are dark
+        n = n.parentElement
+      }
+    }
+    return 0 // nothing painted: the page background is the dark body
+  })()
+  document.documentElement.toggleAttribute('data-logo-plate', lum < 0.4)
+}
 function watchScroll() {
   const sc = document.getElementById('scroller')
   const y = (window as any).lenisInstance?.scroll ?? sc?.scrollTop ?? 0
   updateBand(y)
+  logoTone(y)
   if (!introDone) return
   const dy = y - lastY
   lastY = y
@@ -574,8 +599,10 @@ onMounted(() => {
     gsap.set(navBgRef.value, { transformOrigin: 'right center' })
   }
   gsap.ticker.add(watchScroll)
+  toneTimer = window.setInterval(() => logoTone(toneY, true), 1000) // scenes change without scrolling (preloader, films)
 })
-onUnmounted(() => { gsap.ticker.remove(watchScroll); document.documentElement.removeAttribute('data-scrolled'); document.documentElement.removeAttribute('data-navhid') })
+let toneTimer = 0
+onUnmounted(() => { gsap.ticker.remove(watchScroll); clearInterval(toneTimer); document.documentElement.removeAttribute('data-scrolled'); document.documentElement.removeAttribute('data-navhid'); document.documentElement.removeAttribute('data-logo-plate') })
 
 defineExpose({
   animIn,
@@ -1127,6 +1154,10 @@ defineExpose({
 .Header_brandLogo__AXo7t { transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.2, 0.9, 0.2, 1); }
 @media (min-width: 801px) { html[data-navhid] .Header_brandLogo__AXo7t { opacity: 0; transform: translateY(-14px); pointer-events: none; } }  /* phones keep it: their colour band already sits behind it */
 .Header_brandLogo__AXo7t .lg { filter: drop-shadow(0 0 0.6px rgba(255, 255, 255, 0.55)) drop-shadow(0 0 10px rgba(255, 255, 255, 0.22)); }
+/* over a dark section: the unchanged logo on a white plate (set by logoTone in the script) */
+.Header_brandLogo__AXo7t .nav-brand { border-radius: 12px; transition: background-color 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease; }
+html[data-logo-plate] .Header_brandLogo__AXo7t .nav-brand { background: #fff; padding: 8px 14px; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35); }
+html[data-logo-plate] .Header_brandLogo__AXo7t .lg { filter: none; }
 
 
 /* In stock is live inventory: a small orange dot that breathes */
@@ -1157,7 +1188,7 @@ defineExpose({
   .Header_header__qBw1J.is-mobile-open .Nav_label__EHdHO,
   .Header_header__qBw1J.is-mobile-open .Nav_label__EHdHO .line-mask,
   .Header_header__qBw1J.is-mobile-open .Nav_label__EHdHO .line { background: none !important; box-shadow: none !important; text-shadow: none !important; filter: none !important; }
-  .Header_header__qBw1J.is-mobile-open .Nav_label__EHdHO .line { font-family: var(--font-display), sans-serif; font-size: 23px !important; line-height: 1.15 !important; letter-spacing: -0.03em; text-transform: capitalize; }
+  .Header_header__qBw1J.is-mobile-open .Nav_label__EHdHO .line { font-family: var(--font-display), sans-serif; font-size: 23px !important; line-height: 1.15 !important; letter-spacing: -0.02em; text-transform: capitalize; }
   /* the list starts under the logo (it was centred, and a tall list rose up behind the logo) */
   .Header_header__qBw1J.is-mobile-open { align-items: flex-start !important; }
   .Header_header__qBw1J.is-mobile-open .Nav_wrapper__EfAHX { height: auto !important; overflow: visible !important; }

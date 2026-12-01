@@ -152,7 +152,7 @@ onUnmounted(() => {
   font-family: var(--font-display);
   font-weight: 400;
   line-height: 1;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.02em;
   color: #0d2340;
   will-change: transform, opacity;
 }

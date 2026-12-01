@@ -103,7 +103,7 @@ const shown = computed(() => (tab.value === 'Brochures' ? brochureGroups : sheet
 
 <style scoped>
 .rs-open { padding: 24vh 5vw 9vh; display: flex; flex-direction: column; gap: 3vh; }
-.rs-h { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 6vw, 112px); line-height: 0.98; letter-spacing: -0.06em; }
+.rs-h { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 6vw, 112px); line-height: 0.98; letter-spacing: -0.02em; }
 .rs-sub { margin: 2vh 0 0; max-width: 34em; font-family: var(--font-body); font-size: clamp(12px, 0.95vw, 15px); line-height: 1.7; opacity: 0.72; }
 
 .rs-lead { padding: 0 2.2vw 12vh; }
@@ -142,7 +142,7 @@ const shown = computed(() => (tab.value === 'Brochures' ? brochureGroups : sheet
 
 .rs-bro { display: grid; grid-template-columns: 1fr 1.6fr; gap: 4vw; padding: 12vh 5vw 14vh; border-top: 1px solid rgba(10, 10, 12, 0.14); margin: 0 2.2vw; }
 .rs-bro-l { display: flex; flex-direction: column; gap: 2.4vh; position: sticky; top: 14vh; align-self: start; }
-.rs-h2 { margin: 0; font-weight: 400; font-family: var(--font-display); font-size: clamp(26px, 3.2vw, 58px); line-height: 1.02; letter-spacing: -0.05em; }
+.rs-h2 { margin: 0; font-weight: 400; font-family: var(--font-display); font-size: clamp(26px, 3.2vw, 58px); line-height: 1.02; letter-spacing: -0.02em; }
 .rs-bro-l p { margin: 0; font-family: 'Geist', sans-serif; font-size: 17px; line-height: 1.55; opacity: 0.75; }
 .rs-dl { display: flex; flex-direction: column; gap: 5vh; }
 .rs-cat { display: flex; flex-direction: column; gap: 1.4vh; padding: 4.4vh 2.4vw; border-radius: 22px; background: #0d2340; color: #fff; text-decoration: none; transition: transform 0.5s var(--ease), background 0.4s ease; }

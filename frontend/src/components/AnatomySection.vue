@@ -410,7 +410,7 @@ onUnmounted(() => {
 .an-steps { position: absolute; left: 5vw; bottom: 9vh; width: min(22vw, 340px); height: 0; pointer-events: none; }
 .an-step { position: absolute; left: 0; bottom: 0; opacity: 0; }
 .an-eyebrow { display: block; margin-bottom: 18px; font-family: var(--font-body); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
-.an-step h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 2.3vw, 44px); line-height: 1.04; letter-spacing: -0.045em; }
+.an-step h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 2.3vw, 44px); line-height: 1.04; letter-spacing: -0.02em; }
 .an-step p { margin: 20px 0 0; max-width: 32ch; font-family: var(--font-body); font-size: clamp(12px, 0.95vw, 14px); line-height: 1.55; color: rgba(255, 255, 255, 0.62); }
 
 .an-count { position: absolute; right: 5vw; top: 14vh; display: flex; align-items: center; gap: 12px; font-family: var(--font-body); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
@@ -421,7 +421,7 @@ onUnmounted(() => {
 
 .an-next { position: absolute; left: 5vw; right: 5vw; top: 50%; transform: translateY(-50%); text-align: center; color: #0d2340; visibility: hidden; }
 .an-next span { display: block; margin-bottom: 26px; font-family: var(--font-body); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.55; }
-.an-next h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(32px, 5.4vw, 104px); line-height: 1.02; letter-spacing: -0.05em; text-wrap: balance; }
+.an-next h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(32px, 5.4vw, 104px); line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
 .an-next i { font-style: normal; display: inline-block; margin: 0 0.13em; opacity: 0; }
 
 @media (max-width: 800px) {

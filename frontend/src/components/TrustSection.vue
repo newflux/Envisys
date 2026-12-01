@@ -258,7 +258,7 @@ onUnmounted(() => gsap.ticker.remove(tick))
   font-weight: 400;
   font-size: clamp(30px, 3.9vw, 74px);
   line-height: 1.06;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
 }
 
 .tr-label { font-family: var(--font-body); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.7; margin-bottom: 26px; }
@@ -286,7 +286,7 @@ onUnmounted(() => gsap.ticker.remove(tick))
 .tr-film { position: relative; margin: 0 -5vw; } /* full bleed, edge to edge */
 
 .tr-info { display: grid; grid-template-columns: 1fr 1fr; gap: 44px 4vw; margin-top: 4vh; }
-.tr-block h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(18px, 1.6vw, 28px); letter-spacing: -0.04em; line-height: 1.05; }
+.tr-block h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(18px, 1.6vw, 28px); letter-spacing: -0.02em; line-height: 1.05; }
 .tr-block i { display: block; width: 28px; height: 1px; background: currentColor; opacity: 0.7; margin: 18px 0 16px; }
 .tr-block p { margin: 0; font-family: var(--font-body); font-size: clamp(11px, 0.9vw, 14px); line-height: 1.55; max-width: 34ch; opacity: 0.85; }
 

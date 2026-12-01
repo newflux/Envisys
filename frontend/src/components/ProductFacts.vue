@@ -31,7 +31,7 @@ defineProps<{ p: Product; num: string }>()
 .pf-top { position: relative; display: grid; grid-template-columns: 8.333vw 1fr auto; gap: 2vw; padding-top: 14px; font-family: var(--font-body); font-size: 13px; letter-spacing: 0.08em; opacity: 0.7; }
 .pf-top::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: currentColor; opacity: 0.35; }
 .pf-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 4vw; margin-top: 6vh; }
-.pf-col h3 { margin: 0 0 2.4vh; font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 1.9vw, 32px); letter-spacing: -0.03em; }
+.pf-col h3 { margin: 0 0 2.4vh; font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 1.9vw, 32px); letter-spacing: -0.02em; }
 .pf-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(13, 35, 64, 0.15); }
 .pf-list li { padding: 1.6vh 0 1.6vh 22px; border-bottom: 1px solid rgba(13, 35, 64, 0.15); position: relative; font-family: 'Geist', sans-serif; font-size: 16px; line-height: 1.5; }
 .pf-list li::before { content: ''; position: absolute; left: 2px; top: calc(1.6vh + 0.6em); width: 8px; height: 8px; border-radius: 50%; background: #ff6a1a; }

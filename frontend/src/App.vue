@@ -87,13 +87,13 @@
         <Lightformer :intensity="5.0" :position="[3.8, 1, -1.5]" :scale="[0.4, 7, 1]" :rotation="[0, -Math.PI/3, 0]" color="#bccbe2" />
       </Environment>
 
-      <!-- Background 3D Text Effect (ENVISYS in Monument Extended with Seamless Looping Video Inside) -->
+      <!-- Background 3D Text Effect (ENVISYS in the display face with Seamless Looping Video Inside) -->
       <TresGroup ref="bgTextGroupRef" :position="[0, 5.1, -15]" :scale="scrollProxy.textScale * textK">
         <!-- Solid white base text for guaranteed legibility -->
         <TresText
           ref="bgTextRef"
           text="ENVISYS"
-          font="/fonts/MonumentExtended-Ultrabold.woff"
+          font="/fonts/Geist-Bold.ttf"
           :fontSize="9.5"
           :letterSpacing="0.02"
           color="white"
@@ -108,7 +108,7 @@
           v-if="textVideoMatA"
           ref="bgTextVideoRefA"
           text="ENVISYS"
-          font="/fonts/MonumentExtended-Ultrabold.woff"
+          font="/fonts/Geist-Bold.ttf"
           :fontSize="9.5"
           :letterSpacing="0.02"
           :material="textVideoMatA"
@@ -121,7 +121,7 @@
           v-if="textVideoMatB"
           ref="bgTextVideoRefB"
           text="ENVISYS"
-          font="/fonts/MonumentExtended-Ultrabold.woff"
+          font="/fonts/Geist-Bold.ttf"
           :fontSize="9.5"
           :letterSpacing="0.02"
           :material="textVideoMatB"
@@ -138,7 +138,7 @@
           v-for="w in p4Words"
           :key="w.text"
           :text="w.text"
-          font="/fonts/MonumentExtended-Regular.woff"
+          font="/fonts/Geist-Bold.ttf"
           :fontSize="0.9"
           :letterSpacing="-0.035"
           :material="w.mat"
@@ -2404,13 +2404,13 @@ html.ci-open .Hero_text__cn7Li { opacity: 0 !important; transition: opacity 0.25
 .info-index { max-width: calc(100% - 56px); display: flex; align-items: center; gap: 10px; font-family: 'Geist Mono', monospace; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 2.4vh; }
 .info-index i { width: 8px; height: 8px; border-radius: 50%; background: #ff6a1a; box-shadow: 0 0 0 5px rgba(255, 106, 26, 0.2); }
 .info-index span { opacity: 0.6; }
-.info-title { margin: 0 0 3vh; display: flex; flex-direction: column; gap: 6px; font-family: var(--font-display); font-weight: 400; line-height: 0.95; letter-spacing: -0.055em; }
+.info-title { margin: 0 0 3vh; display: flex; flex-direction: column; gap: 6px; font-family: var(--font-display); font-weight: 400; line-height: 0.95; letter-spacing: -0.02em; }
 .info-title small { font-family: 'Geist Mono', monospace; font-size: 13px; letter-spacing: 0.2em; opacity: 0.6; }
 .info-title > span { font-size: clamp(40px, 4.6vw, 84px); }
 .info-title .hy { font-family: 'Geist', sans-serif; font-style: normal; font-weight: 600; letter-spacing: 0; padding: 0 0.04em; }
 .info-stat { display: flex; flex-direction: column; gap: 6px; margin-bottom: 3vh; }
 .info-stat small { font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.6; }
-.info-stat b { font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 2.2vw, 40px); letter-spacing: -0.04em; color: #ff8a4a; }
+.info-stat b { font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 2.2vw, 40px); letter-spacing: -0.02em; color: #ff8a4a; }
 .info-desc { margin: 0 0 3vh; font-size: clamp(16px, 1.15vw, 19px); line-height: 1.55; opacity: 0.85; }
 .info-specs { margin: 0 0 4vh; width: 100%; border-top: 1px solid rgba(238, 243, 250, 0.16); }
 .info-specs div { display: flex; justify-content: space-between; gap: 16px; padding: 1.5vh 0; border-bottom: 1px solid rgba(238, 243, 250, 0.16); }

@@ -203,9 +203,9 @@ onUnmounted(() => {
 .ts-bar { --c: #0d2340; position: absolute; left: 5vw; right: 5vw; top: 13vh; height: 2px; }
 .ts-bar::before { content: ''; position: absolute; inset: 0; background: var(--c); opacity: 0.16; }
 .ts-bar i { position: absolute; inset: 0; background: var(--c); opacity: 0.85; transform-origin: left; transform: scaleX(0); }
-.ts-trusted { position: absolute; right: 5vw; top: calc(13vh - 34px); width: min(34vw, 640px); font-family: var(--font-display); font-size: clamp(16px, 1.3vw, 24px); letter-spacing: -0.03em; }
+.ts-trusted { position: absolute; right: 5vw; top: calc(13vh - 34px); width: min(34vw, 640px); font-family: var(--font-display); font-size: clamp(16px, 1.3vw, 24px); letter-spacing: -0.02em; }
 
-.ts-title { position: absolute; left: 5vw; top: 50%; transform: translateY(-50%); margin: 0; display: flex; flex-direction: column; font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 4.6vw, 88px); line-height: 1.02; letter-spacing: -0.05em; }
+.ts-title { position: absolute; left: 5vw; top: 50%; transform: translateY(-50%); margin: 0; display: flex; flex-direction: column; font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 4.6vw, 88px); line-height: 1.02; letter-spacing: -0.02em; }
 .ts-line { --hi: #0d2340; --lo: #0d2340; display: block; background: linear-gradient(180deg, var(--hi) 10%, var(--lo) 105%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-bottom: 0.06em; }
 
 /* on the light page: black cards. Once the page behind them is dark (.dark): graphite bars and a light open card */
@@ -224,7 +224,7 @@ onUnmounted(() => {
 .ts-open { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.7s cubic-bezier(0.2, 0.9, 0.2, 1); }
 .ts-card.on .ts-open { grid-template-rows: 1fr; }
 .ts-inner { overflow: hidden; min-height: 0; }
-.ts-inner blockquote { margin: 0; padding: 14vh 0 22px; font-family: var(--font-display); font-size: clamp(16px, 1.45vw, 26px); line-height: 1.22; letter-spacing: -0.035em; opacity: 0; transform: translateY(12px); transition: opacity 0.5s ease 0.15s, transform 0.7s cubic-bezier(0.2, 0.9, 0.2, 1) 0.15s; }
+.ts-inner blockquote { margin: 0; padding: 14vh 0 22px; font-family: var(--font-display); font-size: clamp(16px, 1.45vw, 26px); line-height: 1.22; letter-spacing: -0.02em; opacity: 0; transform: translateY(12px); transition: opacity 0.5s ease 0.15s, transform 0.7s cubic-bezier(0.2, 0.9, 0.2, 1) 0.15s; }
 .ts-inner cite { display: block; margin-bottom: 20px; font-style: normal; font-family: var(--font-body); font-size: 11px; letter-spacing: 0.1em; opacity: 0; transition: opacity 0.5s ease 0.3s; }
 .ts-card.on blockquote { opacity: 1; transform: none; }
 .ts-card.on cite { opacity: 0.55; }

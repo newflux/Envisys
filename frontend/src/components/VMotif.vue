@@ -78,7 +78,7 @@ const loopNodes: [string, number, number, number, number, string][] = [['Buy', 2
 .vm-small { font-size: 12px; fill-opacity: 0.5; }
 .vm-fade { animation: vm-fade 6s ease infinite; }
 @keyframes vm-fade { 0%, 40% { opacity: 0; } 55%, 85% { opacity: 1; } 100% { opacity: 0; } }
-.vm-big { font-family: var(--font-display); font-size: 34px; letter-spacing: -0.04em; fill: var(--mi); }
+.vm-big { font-family: var(--font-display); font-size: 34px; letter-spacing: -0.02em; fill: var(--mi); }
 .vm-mid { font-size: 22px; }
 .vm-pin { fill: #fff; stroke: var(--mi); stroke-width: 2; }
 .vm-pin.end { fill: var(--ma); stroke: var(--ma); }

@@ -46,7 +46,6 @@ const lenisTick = (t: number) => lenis?.raf(t * 1000)
 
 onMounted(async () => {
   if (!document.querySelector('link[rel=canonical]')) document.title = `${props.title} · Envisys Technologies`
-  document.documentElement.classList.add('type-v2') // revision 1 type on every inner page (assets/tokens.css)
   lenis = new Lenis({ wrapper: scrollerRef.value!, content: pageRef.value!, eventsTarget: window, lerp: 0.085, smoothWheel: true })
   ;(window as any).lenisInstance = lenis
   // links like /resources#downloads: the page scrolls in its own container, so the browser cannot jump to the anchor itself

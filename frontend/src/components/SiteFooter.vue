@@ -202,7 +202,7 @@ onUnmounted(() => gsap.ticker.remove(tick))
 .fn-ftop { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-start; gap: 4vw; }
 .fn-eyebrow { display: block; margin-bottom: 2.4vh; font-family: var(--font-body); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(233, 238, 245, 0.45); opacity: var(--rp); }
 /* each line of the statement slides up out of its own mask as the cover lifts */
-.fn-say { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 2.5vw, 44px); line-height: 1; letter-spacing: -0.05em; color: #fff; }
+.fn-say { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 2.5vw, 44px); line-height: 1; letter-spacing: -0.02em; color: #fff; }
 .fn-say span { display: block; overflow: hidden; padding-bottom: 0.06em; }
 .fn-say i { display: block; font-style: normal; transform: translateY(calc((1 - var(--rp)) * 105%)); }
 .fn-flead { display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: 2.4vw; row-gap: 2vh; }
@@ -219,7 +219,7 @@ onUnmounted(() => gsap.ticker.remove(tick))
 .fn-a:hover::after { transform: scaleX(1); transform-origin: left; }
 
 /* wordmark: a hairline outline across the full width, filled with the cold → hot ramp only where the probe is */
-.fn-mark { position: relative; z-index: 1; margin: auto -0.5vw 0; padding-top: 4vh; font-family: var(--font-display); font-size: min(17.2vw, 38vh); line-height: 0.74; letter-spacing: -0.03em; white-space: nowrap; user-select: none; transform: translateY(calc((1 - var(--rp)) * 50%)); }
+.fn-mark { position: relative; z-index: 1; margin: auto -0.5vw 0; padding-top: 4vh; font-family: var(--font-display); font-size: min(17.2vw, 38vh); line-height: 0.74; letter-spacing: -0.02em; white-space: nowrap; user-select: none; transform: translateY(calc((1 - var(--rp)) * 50%)); }
 .fn-mark span { display: block; }
 .fn-mark-line { color: transparent; -webkit-text-stroke: 1px rgba(214, 226, 238, 0.32); }
 .fn-mark-heat { position: absolute; inset: 0; color: transparent; background: linear-gradient(90deg, #7fb2e8 0%, #d6e2ee 50%, #ff6a1a 100%); -webkit-background-clip: text; background-clip: text;

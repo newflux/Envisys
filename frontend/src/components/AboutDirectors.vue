@@ -77,7 +77,7 @@ onUnmounted(() => gsap.ticker.remove(tick))
 .af-shot.on { opacity: 1; }
 .af-shot img { position: absolute; left: 50%; bottom: 0; height: 100%; width: auto; translate: -50% 0; object-fit: contain; object-position: bottom; }
 .af-shot span { font-family: var(--font-body); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.6; }
-.af-lead { position: absolute; left: 2.2vw; top: 12vh; margin: 0; font-family: var(--font-display); font-size: clamp(20px, 2.1vw, 38px); line-height: 1.1; letter-spacing: -0.045em; }
+.af-lead { position: absolute; left: 2.2vw; top: 12vh; margin: 0; font-family: var(--font-display); font-size: clamp(20px, 2.1vw, 38px); line-height: 1.1; letter-spacing: -0.02em; }
 .af-thumbs { position: absolute; left: 2.2vw; bottom: 12vh; display: flex; gap: 10px; }
 .af-thumbs button { width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; overflow: hidden; background: rgba(255, 255, 255, 0.35); color: #fff; cursor: pointer; opacity: 0.6; outline: 1px solid transparent; outline-offset: 3px; transition: opacity 0.3s ease, outline-color 0.3s ease; }
 .af-thumbs button.on, .af-thumbs button:hover { opacity: 1; }
@@ -92,7 +92,7 @@ onUnmounted(() => gsap.ticker.remove(tick))
 .af-leave-to { opacity: 0; transform: translateY(-6px); }
 
 /* the team: one word, centred */
-.at-h { margin: 0; padding: 22vh 5vw 8vh; text-align: center; font-weight: 400; font-family: var(--font-display); font-size: clamp(44px, 8vw, 150px); line-height: 1; letter-spacing: -0.06em; }
+.at-h { margin: 0; padding: 22vh 5vw 8vh; text-align: center; font-weight: 400; font-family: var(--font-display); font-size: clamp(44px, 8vw, 150px); line-height: 1; letter-spacing: -0.02em; }
 .at-band { margin: 0 0 22vh; overflow: hidden; }
 .at-band img { display: block; width: 100%; height: auto; transform-origin: 50% 60%; will-change: transform; }
 

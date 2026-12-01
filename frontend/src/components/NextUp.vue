@@ -33,7 +33,7 @@ const click = (e: MouseEvent) => { if (props.href === '#') e.preventDefault(); e
 .nu:hover .nu-line u { transform: none; }
 .nu-l { font-family: var(--font-body); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.5; }
 .nu-m { display: flex; flex-direction: column; gap: 10px; }
-.nu-t { font-weight: 400; font-family: var(--font-display); font-size: clamp(20px, 2.1vw, 38px); line-height: 1; letter-spacing: -0.05em; transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.2, 1); }
+.nu-t { font-weight: 400; font-family: var(--font-display); font-size: clamp(20px, 2.1vw, 38px); line-height: 1; letter-spacing: -0.02em; transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.2, 1); }
 .nu:hover .nu-t { transform: translateX(10px); }
 .nu-d { max-width: 30em; font-family: var(--font-body); font-size: 11px; line-height: 1.6; opacity: 0.55; transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.2, 1) 0.04s; }
 .nu:hover .nu-d { transform: translateX(10px); }

@@ -45,7 +45,7 @@ const aria = computed(() => `${props.c.title}: ${props.c.points.map((p) => `${p[
 
 <style scoped>
 .lc { margin: 0; padding: 3vw; border-radius: 22px; background: rgba(255, 255, 255, 0.55); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 30px 60px -40px rgba(13, 35, 64, 0.35); }
-.lc figcaption { margin-bottom: 2vh; font-family: var(--font-display); font-size: clamp(20px, 1.8vw, 30px); letter-spacing: -0.04em; }
+.lc figcaption { margin-bottom: 2vh; font-family: var(--font-display); font-size: clamp(20px, 1.8vw, 30px); letter-spacing: -0.02em; }
 .lc svg { display: block; width: 100%; height: auto; overflow: visible; }
 .lc-grid line { stroke: rgba(13, 35, 64, 0.12); stroke-width: 1; }
 .lc-grid line.zero { stroke: rgba(13, 35, 64, 0.5); }
@@ -56,7 +56,7 @@ const aria = computed(() => `${props.c.title}: ${props.c.points.map((p) => `${p[
 .lc-area { fill: rgba(13, 35, 64, 0.14); stroke: #0d2340; stroke-width: 2.5; stroke-linejoin: round; opacity: 0; transition: opacity 1s ease 0.2s; }
 .lc[data-in] .lc-area { opacity: 1; }
 .lc-pt circle { fill: #ff6a1a; stroke: #fff; stroke-width: 2.5; }
-.lc-pt text { font-family: var(--font-display); font-size: 17px; fill: #0d2340; letter-spacing: -0.03em; }
+.lc-pt text { font-family: var(--font-display); font-size: 17px; fill: #0d2340; letter-spacing: -0.02em; }
 .lc-pt { opacity: 0; transition: opacity 0.5s ease calc(0.5s + var(--i) * 0.14s); }
 .lc[data-in] .lc-pt { opacity: 1; }
 .lc-note { margin: 2vh 0 0; font-family: var(--font-body); font-size: 15px; opacity: 0.7; }

@@ -208,13 +208,13 @@ const extraRows = computed(() => Object.entries(props.s.extra ?? {}).map(([k, v]
 .ss-fig { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 2vw; margin: 6vh 0 0; }
 .ss-fig div { display: flex; flex-direction: column; gap: 12px; padding: 3.2vh 0; border-top: 1px solid rgba(13, 35, 64, 0.22); }
 .ss-fig dt { font-family: var(--font-body); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.7; }
-.ss-fig dd { margin: 0; font-family: var(--font-display); font-size: clamp(26px, 2.9vw, 52px); line-height: 1; letter-spacing: -0.05em; }
+.ss-fig dd { margin: 0; font-family: var(--font-display); font-size: clamp(26px, 2.9vw, 52px); line-height: 1; letter-spacing: -0.02em; }
 .ss-fig dd small { display: block; margin-top: 10px; font-family: 'Geist', sans-serif; font-size: 15px; letter-spacing: 0; opacity: 0.7; }
 
 /* 2 · the ranges */
 .ss-bars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5vh 4vw; margin-top: 7vh; }
 .ss-bar-h { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 26px; }
-.ss-bar-h b { font-weight: 400; font-family: var(--font-display); font-size: clamp(20px, 1.8vw, 30px); letter-spacing: -0.04em; }
+.ss-bar-h b { font-weight: 400; font-family: var(--font-display); font-size: clamp(20px, 1.8vw, 30px); letter-spacing: -0.02em; }
 .ss-bar-h span { font-family: 'Geist', sans-serif; font-size: 16px; }
 .ss-track { position: relative; height: 16px; border-radius: 8px; background: rgba(13, 35, 64, 0.1); margin-bottom: 38px; }
 .ss-fill, .ss-ext { position: absolute; top: 0; bottom: 0; border-radius: 8px; transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.3s cubic-bezier(0.6, 0, 0.2, 1) 0.2s; }
@@ -227,7 +227,7 @@ const extraRows = computed(() => Object.entries(props.s.extra ?? {}).map(([k, v]
 
 /* 3 · the models: Visual / Table */
 .ss-bar2 { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-top: 9vh; }
-.ss-bar2 h3 { margin: 0; font-weight: 400; font-family: var(--font-display); font-size: clamp(24px, 2.4vw, 40px); letter-spacing: -0.05em; }
+.ss-bar2 h3 { margin: 0; font-weight: 400; font-family: var(--font-display); font-size: clamp(24px, 2.4vw, 40px); letter-spacing: -0.02em; }
 .ss-views { display: inline-flex; padding: 4px; border-radius: 999px; background: rgba(13, 35, 64, 0.08); }
 .ss-views button { padding: 10px 22px; border: 0; border-radius: 999px; background: transparent; color: inherit; font-family: var(--font-body); font-size: 14px; letter-spacing: 0.04em; cursor: pointer; transition: background 0.25s ease, color 0.25s ease; }
 .ss-views button.on { background: #0d2340; color: #fff; }
@@ -236,7 +236,7 @@ const extraRows = computed(() => Object.entries(props.s.extra ?? {}).map(([k, v]
 .ss-list { display: flex; flex-direction: column; padding: 24px 14px 18px; overflow-y: auto; border-right: 1px solid rgba(13, 35, 64, 0.12); }
 .ss-list .ss-eye { padding: 0 12px; }
 .ss-list button { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 14px 14px; border: 0; border-radius: 12px; background: transparent; color: inherit; text-align: left; cursor: pointer; transition: background 0.25s ease, color 0.25s ease; }
-.ss-list button b { font-weight: 400; font-family: var(--font-display); font-size: clamp(17px, 1.4vw, 22px); letter-spacing: -0.04em; }
+.ss-list button b { font-weight: 400; font-family: var(--font-display); font-size: clamp(17px, 1.4vw, 22px); letter-spacing: -0.02em; }
 .ss-list button span { font-family: 'Geist', sans-serif; font-size: 15px; opacity: 0.65; white-space: nowrap; }
 .ss-list button:hover { background: rgba(13, 35, 64, 0.06); }
 .ss-list button.on { background: #0d2340; color: #fff; }
@@ -250,7 +250,7 @@ const extraRows = computed(() => Object.entries(props.s.extra ?? {}).map(([k, v]
 .ss-lab text { font-family: var(--font-body); font-size: 16px; fill: #0d2340; }
 .ss-lab text.sm { font-size: 13px; opacity: 0.6; letter-spacing: 0.06em; text-transform: uppercase; }
 .ss-data { display: flex; flex-direction: column; min-width: 0; padding: 24px 28px 24px 26px; border-left: 1px solid rgba(13, 35, 64, 0.12); }
-.ss-data .ss-eye { margin-bottom: 8px; font-family: var(--font-display); font-size: clamp(22px, 2vw, 32px); line-height: 1.1; letter-spacing: -0.045em; text-transform: none; opacity: 1; }
+.ss-data .ss-eye { margin-bottom: 8px; font-family: var(--font-display); font-size: clamp(22px, 2vw, 32px); line-height: 1.1; letter-spacing: -0.02em; text-transform: none; opacity: 1; }
 .ss-rows { margin: 0; }
 .ss-eye2 { display: block; margin-top: 26px; }
 .ss-in { fill: rgba(255, 106, 26, 0.07); stroke: #ff6a1a; stroke-width: 1.4; stroke-dasharray: 5 4; }
@@ -267,7 +267,7 @@ const extraRows = computed(() => Object.entries(props.s.extra ?? {}).map(([k, v]
 /* the plain table */
 .ss-tab { margin-top: 3vh; padding: 3vh 2.4vw 4vh; border-radius: 22px; background: rgba(255, 255, 255, 0.55); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 30px 60px -40px rgba(13, 35, 64, 0.35); }
 .ss-tabl + .ss-tabl { margin-top: 5vh; }
-.ss-tabl h4 { margin: 0 0 2vh; font-weight: 400; font-family: var(--font-display); font-size: clamp(20px, 1.7vw, 28px); letter-spacing: -0.045em; }
+.ss-tabl h4 { margin: 0 0 2vh; font-weight: 400; font-family: var(--font-display); font-size: clamp(20px, 1.7vw, 28px); letter-spacing: -0.02em; }
 .ss-scroll { overflow-x: auto; border-radius: 14px; background: rgba(255, 255, 255, 0.6); }
 .ss-tabl table { width: 100%; min-width: 640px; border-collapse: collapse; font-family: 'Geist', sans-serif; font-size: 16px; line-height: 1.4; }
 .ss-tabl thead th { padding: 15px 18px; background: #0d2340; color: #fff; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; text-align: left; font-weight: 500; }
@@ -296,7 +296,7 @@ const extraRows = computed(() => Object.entries(props.s.extra ?? {}).map(([k, v]
 .ss-extra dt { font-family: 'Geist', sans-serif; font-size: 15px; opacity: 0.72; }
 .ss-extra dd { margin: 0; font-family: 'Geist', sans-serif; font-size: 17px; }
 .ss-lists { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4vw; margin-top: 8vh; }
-.ss-lists h3, .ss-inc h3, .ss-pend-h b { margin: 0 0 2.2vh; font-weight: 400; font-family: var(--font-display); font-size: clamp(22px, 2vw, 34px); letter-spacing: -0.045em; display: block; }
+.ss-lists h3, .ss-inc h3, .ss-pend-h b { margin: 0 0 2.2vh; font-weight: 400; font-family: var(--font-display); font-size: clamp(22px, 2vw, 34px); letter-spacing: -0.02em; display: block; }
 .ss-lists ul, .ss-inc ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 1vh; }
 .ss-lists p { margin: 0 0 1vh; font-family: 'Geist', sans-serif; font-size: 16px; }
 .ss-lists a { color: inherit; }
@@ -312,7 +312,7 @@ const extraRows = computed(() => Object.entries(props.s.extra ?? {}).map(([k, v]
 .ss-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .ss-tbc { position: relative; padding: 3vh 1.8vw 3.4vh; border: 1.5px dashed rgba(13, 35, 64, 0.4); border-radius: 20px; background: rgba(255, 255, 255, 0.3); }
 .ss-tag { display: inline-block; margin-bottom: 14px; padding: 5px 12px; border-radius: 999px; background: rgba(255, 106, 26, 0.14); color: #b8460c; font-family: var(--font-body); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
-.ss-tbc h3 { margin: 0 0 1.6vh; font-weight: 400; font-family: var(--font-display); font-size: clamp(19px, 1.6vw, 27px); letter-spacing: -0.045em; }
+.ss-tbc h3 { margin: 0 0 1.6vh; font-weight: 400; font-family: var(--font-display); font-size: clamp(19px, 1.6vw, 27px); letter-spacing: -0.02em; }
 .ss-tbc ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 1vh; }
 .ss-tbc li { opacity: 0.85; font-size: 15px; }
 

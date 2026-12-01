@@ -80,27 +80,27 @@ function sheetHtml(series: string, d: SheetData, logo: string, brochure?: string
   const font = (f: string, w: number) => `@font-face{font-family:'${f.split('-')[0]}';src:url('${location.origin}/fonts/${f}.woff2') format('woff2');font-weight:${w}}`
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(d.code)} · data sheet · Envisys</title>
 <style>
-  ${font('Teko-SemiBold', 600)}${font('Rajdhani-Bold', 700)}${font('Rajdhani-SemiBold', 600)}
+  ${font('Geist-SemiBold', 600)}${font('Geist-Bold', 700)}
   @page { size: A4; margin: 13mm 13mm 14mm }
   * { box-sizing: border-box }
   :root { color-scheme: light; --ink: #0d2340; --line: #d5dde8; --or: #e2601a }
   body { margin: 0; background: #fff; font: 12.5px/1.5 Helvetica, Arial, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact }
   header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 2px solid var(--ink) }
-  header b { font: 600 12px Rajdhani, Helvetica, sans-serif; letter-spacing: .16em; text-transform: uppercase }
-  .crumb { margin: 16px 0 4px; font: 600 13px Rajdhani, Helvetica, sans-serif; letter-spacing: .04em; color: #5a6b82 }
+  header b { font: 600 12px Geist, Helvetica, sans-serif; letter-spacing: .16em; text-transform: uppercase }
+  .crumb { margin: 16px 0 4px; font: 600 13px Geist, Helvetica, sans-serif; letter-spacing: .04em; color: #5a6b82 }
   .crumb i { font-style: normal; margin: 0 6px; color: var(--or) }
   .hero { display: grid; grid-template-columns: 1fr 150px; gap: 18px; align-items: end }
-  h1 { margin: 0; font: 600 54px/0.95 Teko, Helvetica, sans-serif; letter-spacing: .01em }
+  h1 { margin: 0; font: 600 54px/0.95 Geist, Helvetica, sans-serif; letter-spacing: .01em }
   .mean { margin: 4px 0 0; font-size: 14px; color: #3b4d66 }
   .hero img { width: 150px; height: 190px; object-fit: contain; justify-self: end }
   .key { display: grid; grid-template-columns: repeat(4, 1fr); margin: 14px 0 16px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden }
   .key div { padding: 8px 10px; border-left: 1px solid var(--line) } .key div:first-child { border-left: 0 }
-  .key b { display: block; font: 700 20px Rajdhani, Helvetica, sans-serif; color: var(--or) } .key span { font-size: 10.5px; color: #5a6b82 }
+  .key b { display: block; font: 700 20px Geist, Helvetica, sans-serif; color: var(--or) } .key span { font-size: 10.5px; color: #5a6b82 }
   .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px }
   .tiles div { padding: 10px 12px; border-radius: 8px; background: #eef3f9 }
   .tiles span { display: block; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: #5a6b82 }
-  .tiles b { display: block; margin-top: 2px; font: 700 17px/1.2 Rajdhani, Helvetica, sans-serif }
-  h2 { margin: 16px 0 4px; padding-bottom: 4px; border-bottom: 1.5px solid var(--or); font: 600 20px Teko, Helvetica, sans-serif; letter-spacing: .02em; break-after: avoid }
+  .tiles b { display: block; margin-top: 2px; font: 700 17px/1.2 Geist, Helvetica, sans-serif }
+  h2 { margin: 16px 0 4px; padding-bottom: 4px; border-bottom: 1.5px solid var(--or); font: 600 20px Geist, Helvetica, sans-serif; letter-spacing: .02em; break-after: avoid }
   table { width: 100%; border-collapse: collapse }
   tr { break-inside: avoid }
   td { padding: 5px 4px; border-bottom: 1px solid var(--line); vertical-align: top }

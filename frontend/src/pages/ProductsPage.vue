@@ -357,17 +357,17 @@ onUnmounted(() => { document.documentElement.classList.remove('hx-dark'); gsap.t
 
 /* top left: the name, then hairline rows like film credits */
 .hx-card { left: 2.2vw; top: 12vh; width: min(380px, 27vw); pointer-events: none; }
-.hx-card h1 { margin: 0 0 1.4vh; font-weight: 400; font-family: var(--font-display); font-size: clamp(22px, 2.3vw, 40px); line-height: 0.98; letter-spacing: -0.05em; text-transform: uppercase; }
+.hx-card h1 { margin: 0 0 1.4vh; font-weight: 400; font-family: var(--font-display); font-size: clamp(22px, 2.3vw, 40px); line-height: 0.98; letter-spacing: -0.02em; text-transform: uppercase; }
 .hx-card dl { margin: 0; }
 .hx-card dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 7px 0 8px; border-top: 1px solid currentColor; }
 .hx-card dt { font-family: var(--font-body); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; }
-.hx-card dd { margin: 0; font-family: var(--font-display); font-size: clamp(16px, 1.3vw, 21px); letter-spacing: -0.03em; white-space: nowrap; }
+.hx-card dd { margin: 0; font-family: var(--font-display); font-size: clamp(16px, 1.3vw, 21px); letter-spacing: -0.02em; white-space: nowrap; }
 .hx-card dd small { margin-left: 4px; font-family: var(--font-body); font-size: 12px; opacity: 0.6; }
 
 .hx-q { right: 2.2vw; bottom: calc(6vh + 150px); display: flex; flex-direction: column; align-items: flex-end; gap: 4vh; pointer-events: none; } /* in the right column, clear of the chamber and its floor */
 .hx-q figure { margin: 0; width: min(290px, 21vw); text-align: right; }
 .hx-q figcaption { font-family: var(--font-body); font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.7; }
-.hx-q blockquote { margin: 8px 0 0; font-family: var(--font-display); font-size: clamp(16px, 1.3vw, 22px); line-height: 1.02; letter-spacing: -0.04em; text-transform: uppercase; }
+.hx-q blockquote { margin: 8px 0 0; font-family: var(--font-display); font-size: clamp(16px, 1.3vw, 22px); line-height: 1.02; letter-spacing: -0.02em; text-transform: uppercase; }
 
 /* bottom left: the five, by name */
 .hx-ix { left: 2.2vw; bottom: 6vh; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
@@ -396,22 +396,22 @@ onUnmounted(() => { document.documentElement.classList.remove('hx-dark'); gsap.t
 .ty-top button { padding: 0 0 2px; border: 0; border-bottom: 1px solid currentColor; background: none; color: inherit; font: inherit; opacity: 0.7; cursor: pointer; }
 
 .ty { padding: 26vh 2.2vw 32vh; } /* room to breathe before the photograph */
-.ty-h { margin: 11vh 0 0; max-width: 15em; font-weight: 400; font-size: clamp(28px, 4.6vw, 88px); line-height: 1.08; letter-spacing: -0.045em; }
+.ty-h { margin: 11vh 0 0; max-width: 15em; font-weight: 400; font-size: clamp(28px, 4.6vw, 88px); line-height: 1.08; letter-spacing: -0.02em; }
 .ty-row { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 1vw; margin-top: 34vh; align-items: start; }
-.ty-row h3 { grid-column: 1 / span 6; margin: 0; font-weight: 400; font-size: clamp(22px, 2.5vw, 46px); line-height: 1.14; letter-spacing: -0.04em; }
+.ty-row h3 { grid-column: 1 / span 6; margin: 0; font-weight: 400; font-size: clamp(22px, 2.5vw, 46px); line-height: 1.14; letter-spacing: -0.02em; }
 .ty-body { grid-column: 8 / span 4; display: flex; flex-direction: column; gap: 2em; }
 .ty-body p { margin: 0; font-family: var(--font-body); font-size: clamp(16px, 1.2vw, 20px); line-height: 1.7; letter-spacing: -0.01em; }
 
 .ph { position: relative; height: 100vh; overflow: hidden; background: #0b0f16; }
 .ph-media { position: absolute; left: 0; top: -9vh; width: 100%; height: 118vh; will-change: transform; }
 .ph::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.55)); }
-.ph p { position: absolute; left: 2.2vw; bottom: 8vh; z-index: 1; margin: 0; color: #fff; font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 4.6vw, 88px); line-height: 1.02; letter-spacing: -0.055em; }
+.ph p { position: absolute; left: 2.2vw; bottom: 8vh; z-index: 1; margin: 0; color: #fff; font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 4.6vw, 88px); line-height: 1.02; letter-spacing: -0.02em; }
 
 /* the smoke, scroll-driven; the statement turns light as the dark reaches it */
 .cl { position: relative; height: 240vh; }
 .cl-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 .cl-smoke { position: absolute; inset: 0; width: 100%; height: 100%; }
-.cl-h { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; margin: 0; text-align: center; font-family: var(--font-display); font-weight: 400; font-size: clamp(32px, 6vw, 112px); line-height: 1.02; letter-spacing: -0.055em; color: #0d2340; transition: color 0.5s ease; }
+.cl-h { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; margin: 0; text-align: center; font-family: var(--font-display); font-weight: 400; font-size: clamp(32px, 6vw, 112px); line-height: 1.02; letter-spacing: -0.02em; color: #0d2340; transition: color 0.5s ease; }
 .cl-h.lit { color: #eef3fa; }
 
 /* ───────── the dark page ───────── */
@@ -420,23 +420,23 @@ onUnmounted(() => { document.documentElement.classList.remove('hx-dark'); gsap.t
 .st { padding: 26vh 2.2vw 8vh; }
 .st ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3vw; }
 .st li { display: flex; flex-direction: column; gap: 22px; }
-.st-n { font-family: var(--font-display); font-size: clamp(40px, 5.4vw, 100px); line-height: 0.95; letter-spacing: -0.06em; }
+.st-n { font-family: var(--font-display); font-size: clamp(40px, 5.4vw, 100px); line-height: 0.95; letter-spacing: -0.02em; }
 .st li > i { position: relative; display: block; height: 1px; }
 .st li > i::before { content: ''; position: absolute; inset: 0; background: rgba(255, 255, 255, 0.3); transform: scaleX(var(--p, 0)); transform-origin: 0 0; }
 .st li > i u { position: absolute; left: 0; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: #ff6a1a; }
-.st h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(17px, 1.7vw, 30px); letter-spacing: -0.05em; line-height: 1.08; }
+.st h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(17px, 1.7vw, 30px); letter-spacing: -0.02em; line-height: 1.08; }
 .st p { margin: 0; max-width: 24em; font-family: var(--font-body); font-size: 16px; line-height: 1.75; opacity: 0.65; }
 
 .nm { padding: 6vh 2.2vw 30vh; }
 .nm ul { list-style: none; margin: 6vh 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4vw; }
 .nm li { display: flex; flex-direction: column; gap: 16px; }
-.nm li b { font-weight: 400; font-size: clamp(28px, 4.2vw, 80px); line-height: 0.95; letter-spacing: -0.05em; white-space: nowrap; }
+.nm li b { font-weight: 400; font-size: clamp(28px, 4.2vw, 80px); line-height: 0.95; letter-spacing: -0.02em; white-space: nowrap; }
 .nm li span { font-family: var(--font-body); font-size: 14px; letter-spacing: 0.04em; opacity: 0.55; }
 .nm-two { display: grid; grid-template-columns: 1fr 1fr; margin-top: 10vh; border-top: 1px solid rgba(255, 255, 255, 0.25); border-bottom: 1px solid rgba(255, 255, 255, 0.25); }
 .nm-two > div { display: grid; grid-template-columns: 9vw 1fr; gap: 0 2vw; padding: 7vh 3vw 10vh 0; }
 .nm-two > div + div { padding-left: 2vw; border-left: 1px solid rgba(255, 255, 255, 0.25); }
 .nm-two span { font-family: var(--font-body); font-size: 13px; letter-spacing: 0.04em; opacity: 0.55; }
-.nm-two p { margin: 0; max-width: 20em; font-size: clamp(17px, 1.5vw, 26px); line-height: 1.3; letter-spacing: -0.035em; }
+.nm-two p { margin: 0; max-width: 20em; font-size: clamp(17px, 1.5vw, 26px); line-height: 1.3; letter-spacing: -0.015em; }
 
 /* the rest of the range: light cards on the black, after intrepidautomation.com */
 .bx { position: relative; padding: 4vh 2.2vw 26vh; }
@@ -459,7 +459,7 @@ onUnmounted(() => { document.documentElement.classList.remove('hx-dark'); gsap.t
 .ix-none { margin: 0 0 4vh; font: 17px/1.5 'Geist', sans-serif; opacity: 0.8; }
 .bx-card { position: relative; display: block; aspect-ratio: 4 / 4.3; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, #e9f0f8, #dde8f4); color: #0d2340; text-decoration: none; isolation: isolate; }
 /* the name: big, behind the chamber, up from below on hover */
-.bx-name { position: absolute; left: 7%; right: 7%; top: 11%; z-index: 0; font-weight: 400; font-family: var(--font-display); font-size: clamp(26px, 3vw, 54px); line-height: 0.96; letter-spacing: -0.055em; text-align: center; opacity: 0; transform: translateY(24px); transition: opacity 0.5s ease, transform 0.8s cubic-bezier(0.2, 0.9, 0.2, 1); }
+.bx-name { position: absolute; left: 7%; right: 7%; top: 11%; z-index: 0; font-weight: 400; font-family: var(--font-display); font-size: clamp(26px, 3vw, 54px); line-height: 0.96; letter-spacing: -0.02em; text-align: center; opacity: 0; transform: translateY(24px); transition: opacity 0.5s ease, transform 0.8s cubic-bezier(0.2, 0.9, 0.2, 1); }
 .bx-img { position: absolute; left: 22%; right: 22%; top: 38%; bottom: 17%; z-index: 1; }
 .bx-img::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4%; height: 10%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(13, 35, 64, 0.32), transparent); filter: blur(4px); transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.2, 1), opacity 0.5s ease; }
 .bx-img img { width: 100%; height: 100%; object-fit: contain; object-position: bottom center; transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.2, 1); }
@@ -467,7 +467,7 @@ onUnmounted(() => { document.documentElement.classList.remove('hx-dark'); gsap.t
 .bx-card.photo .bx-img img { object-fit: contain; object-position: center; border-radius: 12px; }
 .bx-card.photo .bx-img::after { display: none; }
 .bx-cap { position: absolute; left: 22px; right: 70px; bottom: 20px; z-index: 2; display: flex; flex-direction: column; gap: 4px; transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.2, 0.9, 0.2, 1); }
-.bx-cap b { font-weight: 400; font-family: var(--font-display); font-size: 18px; letter-spacing: -0.035em; line-height: 1.1; }
+.bx-cap b { font-weight: 400; font-family: var(--font-display); font-size: 18px; letter-spacing: -0.02em; line-height: 1.1; }
 .bx-cap small { font-family: var(--font-body); font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.55; }
 .bx-plus { position: absolute; right: 18px; top: 18px; z-index: 2; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: #0d2340; color: #fff; transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.2, 1), background 0.3s ease; }
 .bx-plus svg { width: 11px; height: 11px; }

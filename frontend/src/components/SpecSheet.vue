@@ -76,13 +76,13 @@ watch(() => props.product, async (p) => {
 .sh-th img { width: 100%; height: 100%; object-fit: contain; }
 .sh-tx { min-width: 0; overflow-wrap: anywhere; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.28) transparent; overflow-y: auto; padding: 7vh 3.4vw 5vh; display: flex; flex-direction: column; gap: 2vh; overscroll-behavior: contain; }
 .sh-k { font-family: var(--font-body); font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.5; }
-.sh-tx h2 { margin: 0; font-weight: 400; font-family: var(--font-display); font-size: clamp(24px, 2.4vw, 42px); line-height: 1; letter-spacing: -0.05em; }
-.sh-tag { margin: 0; font-family: var(--font-display); font-size: clamp(13px, 1vw, 17px); letter-spacing: -0.035em; opacity: 0.55; }
+.sh-tx h2 { margin: 0; font-weight: 400; font-family: var(--font-display); font-size: clamp(24px, 2.4vw, 42px); line-height: 1; letter-spacing: -0.02em; }
+.sh-tag { margin: 0; font-family: var(--font-display); font-size: clamp(13px, 1vw, 17px); letter-spacing: -0.02em; opacity: 0.55; }
 .sh-in { margin: 0; font-family: var(--font-body); font-size: 12px; line-height: 1.7; opacity: 0.78; }
 .sh-tx dl { margin: 0; border-top: 1px solid rgba(255, 255, 255, 0.5); }
 .sh-tx dl div { display: grid; grid-template-columns: 1fr 1.5fr; gap: 1.6vw; padding: 1.3vh 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
 .sh-tx dt { font-family: var(--font-body); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.5; align-self: center; }
-.sh-tx dd { margin: 0; font-family: var(--font-display); font-size: clamp(13px, 1vw, 16px); letter-spacing: -0.03em; }
+.sh-tx dd { margin: 0; font-family: var(--font-display); font-size: clamp(13px, 1vw, 16px); letter-spacing: -0.02em; }
 .sh-tx ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
 .sh-tx li { position: relative; padding-left: 16px; font-family: var(--font-body); font-size: 11.5px; line-height: 1.55; opacity: 0.8; }
 .sh-tx li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 6px; height: 1px; background: #ff6a1a; }

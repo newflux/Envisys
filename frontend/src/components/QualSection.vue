@@ -37,7 +37,7 @@ defineProps<{ q: Qual; num: string }>()
 .ql-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 4vh; }
 .ql-facts div { padding: 14px 16px; border-radius: 14px; background: rgba(255, 255, 255, 0.6); }
 .ql-facts dt { font: 13px 'Geist', sans-serif; opacity: 0.65; }
-.ql-facts dd { margin: 4px 0 0; font: 700 19px/1.25 Rajdhani, 'Geist', sans-serif; }
+.ql-facts dd { margin: 4px 0 0; font: 700 19px/1.25 'Envisys Display', 'Geist', sans-serif; }
 .ql-parts span { display: block; margin-bottom: 12px; font: 12px 'Geist Mono', monospace; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6; }
 .ql-parts ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .ql-parts li { padding: 8px 14px; border: 1px solid rgba(13, 35, 64, 0.2); border-radius: 40px; font: 14px 'Geist', sans-serif; opacity: 0.9; }
@@ -45,7 +45,7 @@ defineProps<{ q: Qual; num: string }>()
 .ql-tests { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(13, 35, 64, 0.15); }
 .ql-tests li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 2vh 0; border-bottom: 1px solid rgba(13, 35, 64, 0.15); }
 .ql-tests i { font-style: normal; font: 13px 'Geist Mono', monospace; color: #ff6a1a; padding-top: 4px; }
-.ql-tests b { display: block; font: 700 19px Rajdhani, 'Geist', sans-serif; }
+.ql-tests b { display: block; font: 700 19px 'Envisys Display', 'Geist', sans-serif; }
 .ql-tests span { display: block; margin-top: 2px; font: 15.5px/1.5 'Geist', sans-serif; opacity: 0.8; }
 .ql-note { display: block; margin-top: 3vh; font: 13px 'Geist', sans-serif; opacity: 0.55; }
 @media (max-width: 800px) { .ql { padding: 9vh 5vw 4vh; } .ql-top { grid-template-columns: 14vw 1fr auto; } .ql-row { grid-template-columns: 1fr; gap: 5vh; } }

@@ -107,10 +107,10 @@ onUnmounted(() => gsap.ticker.remove(tick))
 
 /* statement */
 .fn-state { display: grid; grid-template-columns: 1.15fr 1fr; gap: 6vw; padding: 24vh 5vw 20vh; align-items: start; }
-.fn-h { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 5.4vw, 104px); line-height: 1.02; letter-spacing: -0.05em; }
+.fn-h { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 5.4vw, 104px); line-height: 1.02; letter-spacing: -0.02em; }
 .fn-w { display: inline-block; margin-right: 0.24em; }
 .fn-col { padding-top: 2.4vw; max-width: 30em; }
-.fn-lead { margin: 0; font-family: var(--font-display); font-size: clamp(17px, 1.5vw, 27px); line-height: 1.22; letter-spacing: -0.035em; }
+.fn-lead { margin: 0; font-family: var(--font-display); font-size: clamp(17px, 1.5vw, 27px); line-height: 1.22; letter-spacing: -0.02em; }
 .fn-grey { margin: 24px 0 0; font-family: var(--font-body); font-size: clamp(13px, 1vw, 16px); line-height: 1.55; opacity: 0.55; }
 .fn-big { margin-top: 16vh; position: relative; overflow: hidden; isolation: isolate; display: flex; align-items: center; justify-content: space-between; gap: 24px; width: min(26vw, 380px); min-width: 260px; height: clamp(96px, 12vh, 140px); padding: 0 34px; border: 0; border-radius: 60px; background: #fff; color: #090d14; font-family: var(--font-body); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; pointer-events: auto; will-change: transform; }
 .fn-big::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #cfe3f6; transform: translateY(101%); transition: transform 0.55s cubic-bezier(0.2, 0.9, 0.2, 1); }
@@ -121,7 +121,7 @@ onUnmounted(() => gsap.ticker.remove(tick))
 
 /* 2 · bento */
 .fn-needs { padding: 6vh 5vw 14vh; }
-.fn-h2 { margin: 0 auto 12vh; text-align: center; font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 4.4vw, 84px); line-height: 1.04; letter-spacing: -0.05em; }
+.fn-h2 { margin: 0 auto 12vh; text-align: center; font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 4.4vw, 84px); line-height: 1.04; letter-spacing: -0.02em; }
 .fn-bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .fn-card { position: relative; height: clamp(230px, 31vh, 320px); border-radius: 14px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; background: #0c0f15; border: 1px solid rgba(255, 255, 255, 0.08); color: #f3f6fa; transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1), background 0.4s ease, color 0.4s ease, opacity 0.9s ease var(--d, 0s); }
 .fn-card.rv.in { transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1), background 0.4s ease, color 0.4s ease, opacity 0.9s ease var(--d, 0s); }
@@ -130,9 +130,9 @@ onUnmounted(() => gsap.ticker.remove(tick))
 /* the column has pointer-events: none, so cards opt back in for hover */
 .fn-card { pointer-events: auto; }
 .fn-card:hover { background: #fff; color: #0d2340; border-color: transparent; }
-.fn-top h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(16px, 1.3vw, 22px); letter-spacing: -0.035em; }
+.fn-top h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(16px, 1.3vw, 22px); letter-spacing: -0.02em; }
 .fn-top p { margin: 6px 0 0; font-family: var(--font-body); font-size: 13px; line-height: 1.45; opacity: 0.55; max-width: 28ch; }
-.fn-card > a { color: inherit; text-decoration: none; font-family: var(--font-display); font-size: clamp(14px, 1.1vw, 18px); letter-spacing: -0.03em; pointer-events: auto; }
+.fn-card > a { color: inherit; text-decoration: none; font-family: var(--font-display); font-size: clamp(14px, 1.1vw, 18px); letter-spacing: -0.02em; pointer-events: auto; }
 .fn-card > a span { display: inline-block; transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.2, 1); }
 .fn-card > a:hover span { transform: translateX(5px); }
 .fn-ico { width: 48px; height: 48px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-dasharray: 1.5 3.2; stroke-linecap: round; opacity: 0.75; }

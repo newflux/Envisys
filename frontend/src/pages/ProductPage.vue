@@ -239,12 +239,12 @@ onUnmounted(() => gsap.ticker.remove(tick))
 
 <style scoped>
 .pd-miss { min-height: 100vh; display: grid; place-content: center; justify-items: start; gap: 3vh; padding: 0 8vw; }
-.pd-miss h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 3.4vw, 60px); letter-spacing: -0.05em; }
+.pd-miss h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 3.4vw, 60px); letter-spacing: -0.02em; }
 
 /* ───────── the hero: one chamber, credits, quotes ───────── */
 .pd-hero { position: relative; height: 100vh; min-height: 640px; overflow: hidden; color: #0d2340; }
 /* the giant name sits behind the photograph; both arrive on load, the letters rising one after another */
-.pd-giant { position: absolute; left: 50%; top: 12vh; z-index: 0; margin: 0; padding-top: 0.06em; overflow: hidden; transform: translate3d(-50%, 0, 0); white-space: nowrap; font-weight: 400; font-family: var(--font-display); line-height: 0.85; letter-spacing: -0.06em; color: #0d2340; opacity: 0.92; pointer-events: none; }
+.pd-giant { position: absolute; left: 50%; top: 12vh; z-index: 0; margin: 0; padding-top: 0.06em; overflow: hidden; transform: translate3d(-50%, 0, 0); white-space: nowrap; font-weight: 400; font-family: var(--font-display); line-height: 0.85; letter-spacing: -0.02em; color: #0d2340; opacity: 0.92; pointer-events: none; }
 .pd-giant span { display: inline-block; transform: translateY(105%); clip-path: inset(0 0 0 0); transition: transform 1.1s cubic-bezier(0.2, 0.9, 0.2, 1) calc(var(--k) * 0.03s + 0.15s); }
 .pd-hero.in .pd-giant span { transform: none; }
 .pd-shot { position: absolute; left: 50%; bottom: 7vh; z-index: 1; height: 66vh; transform: translate3d(-50%, 0, 0); will-change: transform; }
@@ -259,19 +259,19 @@ onUnmounted(() => gsap.ticker.remove(tick))
 .pd-crumb a:hover { opacity: 1; }
 .pd-crumb i { font-style: normal; opacity: 0.35; }
 .pd-crumb span { opacity: 0.6; }
-.pd-card h1 { margin: 0 0 1.4vh; font-weight: 400; font-family: var(--font-display); font-size: clamp(22px, 2.3vw, 40px); line-height: 0.98; letter-spacing: -0.05em; text-transform: uppercase; }
+.pd-card h1 { margin: 0 0 1.4vh; font-weight: 400; font-family: var(--font-display); font-size: clamp(22px, 2.3vw, 40px); line-height: 0.98; letter-spacing: -0.02em; text-transform: uppercase; }
 /* desktop shows the name giant above; this one stays for screen readers (phones show it, see below) */
 .pd-card h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .pd-card dl { margin: 0; }
 .pd-card dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 7px 0 8px; border-top: 1px solid currentColor; }
 .pd-card dt { font-family: var(--font-body); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; }
-.pd-card dd { margin: 0; font-family: var(--font-display); font-size: clamp(16px, 1.3vw, 21px); letter-spacing: -0.03em; text-align: right; }
+.pd-card dd { margin: 0; font-family: var(--font-display); font-size: clamp(16px, 1.3vw, 21px); letter-spacing: -0.02em; text-align: right; }
 .pd-card dd small { margin-left: 4px; font-family: var(--font-body); font-size: 12px; opacity: 0.6; }
 
 .pd-q { right: 2.2vw; bottom: calc(6vh + 150px); display: flex; flex-direction: column; align-items: flex-end; gap: 4vh; pointer-events: none; } /* in the right column, clear of the chamber and its floor */
 .pd-q figure { margin: 0; width: min(290px, 21vw); text-align: right; }
 .pd-q figcaption { font-family: var(--font-body); font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.7; }
-.pd-q blockquote { margin: 8px 0 0; font-family: var(--font-display); font-size: clamp(16px, 1.3vw, 22px); line-height: 1.02; letter-spacing: -0.04em; text-transform: uppercase; }
+.pd-q blockquote { margin: 8px 0 0; font-family: var(--font-display); font-size: clamp(16px, 1.3vw, 22px); line-height: 1.02; letter-spacing: -0.02em; text-transform: uppercase; }
 
 .pd-act { right: 2.2vw; bottom: 6vh; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
 .pd-act a { padding: 0 0 2px; border-bottom: 1px solid currentColor; color: inherit; text-decoration: none; font-family: var(--font-body); font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.7; transition: opacity 0.3s ease; }
@@ -283,7 +283,7 @@ onUnmounted(() => gsap.ticker.remove(tick))
 .pd-top { position: relative; display: grid; grid-template-columns: 8.333vw 1fr auto; gap: 2vw; padding-top: 14px; font-family: var(--font-body); font-size: 13px; letter-spacing: 0.04em; }
 .pd-top > span { opacity: 0.6; }
 .pd-about-row { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 1vw; margin-top: 6vh; align-items: start; }
-.pd-about h2 { grid-column: 1 / span 7; margin: 0; font-weight: 400; font-family: var(--font-display); font-size: clamp(26px, 3.2vw, 58px); line-height: 1.02; letter-spacing: -0.055em; }
+.pd-about h2 { grid-column: 1 / span 7; margin: 0; font-weight: 400; font-family: var(--font-display); font-size: clamp(26px, 3.2vw, 58px); line-height: 1.02; letter-spacing: -0.02em; }
 .pd-about p { grid-column: 9 / span 4; margin: 0.6em 0 0; font-family: 'Geist', sans-serif; font-size: clamp(16px, 1.2vw, 20px); line-height: 1.6; }
 
 /* the pinned gallery */
@@ -302,7 +302,7 @@ onUnmounted(() => gsap.ticker.remove(tick))
 .pd-spec dl div:last-child { border-bottom: 1px solid rgba(13, 35, 64, 0.18); }
 .pd-spec dl div:hover { padding-left: 0.6vw; }
 .pd-spec dt { font-family: var(--font-body); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.55; align-self: center; }
-.pd-spec dd { margin: 0; font-family: var(--font-display); font-size: clamp(18px, 1.5vw, 24px); letter-spacing: -0.035em; line-height: 1.25; overflow-wrap: anywhere; }
+.pd-spec dd { margin: 0; font-family: var(--font-display); font-size: clamp(18px, 1.5vw, 24px); letter-spacing: -0.02em; line-height: 1.25; overflow-wrap: anywhere; }
 .pd-spec ul { grid-column: 9 / span 4; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1.6vh; }
 .pd-spec li { position: relative; padding-left: 18px; font-family: 'Geist', sans-serif; font-size: 16px; line-height: 1.6; }
 .pd-spec li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 7px; height: 7px; border-radius: 50%; background: #ff6a1a; }
@@ -363,7 +363,7 @@ onUnmounted(() => gsap.ticker.remove(tick))
   .pd-keys dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; border-top: 1px solid rgba(13, 35, 64, 0.18); }
   .pd-keys dl div:last-child { border-bottom: 1px solid rgba(13, 35, 64, 0.18); }
   .pd-keys dt { font-family: var(--font-body); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; }
-  .pd-keys dd { margin: 0; font-family: var(--font-display); font-size: 20px; letter-spacing: -0.03em; }
+  .pd-keys dd { margin: 0; font-family: var(--font-display); font-size: 20px; letter-spacing: -0.02em; }
   .pd-keys dd small { margin-left: 4px; font-family: var(--font-body); font-size: 12px; opacity: 0.6; }
 }
 
@@ -382,7 +382,7 @@ onUnmounted(() => gsap.ticker.remove(tick))
 .pd-ex-list li { display: grid; grid-template-columns: 48px 1fr; gap: 14px; padding: 2.4vh 0; border-bottom: 1px solid rgba(13, 35, 64, 0.15); cursor: pointer; opacity: 0.55; transition: opacity 0.3s ease; }
 .pd-ex-list li.on { opacity: 1; }
 .pd-ex-list i { font-style: normal; font-family: 'Geist Mono', monospace; font-size: 13px; color: #ff6a1a; padding-top: 5px; }
-.pd-ex-list b { display: block; font-family: var(--font-display); font-weight: 400; font-size: clamp(18px, 1.5vw, 24px); letter-spacing: -0.03em; }
+.pd-ex-list b { display: block; font-family: var(--font-display); font-weight: 400; font-size: clamp(18px, 1.5vw, 24px); letter-spacing: -0.02em; }
 .pd-ex-list p { margin: 0; max-height: 0; overflow: hidden; font-family: 'Geist', sans-serif; font-size: 16px; line-height: 1.55; transition: max-height 0.5s cubic-bezier(0.2, 0.9, 0.2, 1), margin 0.5s ease; }
 .pd-ex-list li.on p { max-height: 9em; margin-top: 8px; }
 @media (prefers-reduced-motion: reduce) { .pd-hp::after { animation: none; } }

@@ -116,14 +116,14 @@ onUnmounted(() => gsap.ticker.remove(tick))
 .ab2-hit:focus-visible { outline: 1px dashed #fff; outline-offset: 6px; }
 .ab2-chip { position: absolute; left: calc(100% + 22px); top: 50%; translate: 8px -50%; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: max-content; max-width: 280px; padding: 12px 16px; border-radius: 10px; background: rgba(12, 12, 14, 0.82); border: 1px solid rgba(255, 255, 255, 0.16); backdrop-filter: blur(10px); color: #fff; text-align: left; opacity: 0; pointer-events: none; transition: opacity 0.35s ease, translate 0.5s var(--ease, ease); }
 .ab2-chip.on { opacity: 1; translate: 0 -50%; } /* beside the building, clear of the heading above */
-.ab2-chip b { font-weight: 400; font-family: var(--font-display); font-size: 18px; letter-spacing: -0.04em; }
+.ab2-chip b { font-weight: 400; font-family: var(--font-display); font-size: 18px; letter-spacing: -0.02em; }
 .ab2-chip em { font-style: normal; font-family: var(--font-body); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #ff8a5a; }
 .ab2-chip small { font-family: var(--font-body); font-size: 11px; line-height: 1.6; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.65; }
 
 /* small and centred, like a caption on a plate */
 .ab2-head { position: absolute; left: 50%; top: 13vh; translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 1.4vh; text-align: center; pointer-events: none; }
 .ab2-head span { font-family: var(--font-body); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.6; }
-.ab2-head p { margin: 0; font-family: var(--font-display); font-size: clamp(18px, 1.7vw, 30px); line-height: 1.2; letter-spacing: -0.045em; }
+.ab2-head p { margin: 0; font-family: var(--font-display); font-size: clamp(18px, 1.7vw, 30px); line-height: 1.2; letter-spacing: -0.02em; }
 .ab2-units { position: absolute; right: 2vw; bottom: 8vh; z-index: 3; width: min(460px, 40vw); margin: 0; padding: 0; list-style: none; }
 .ab2-units li { border-top: 1px solid rgba(255, 255, 255, 0.25); }
 .ab2-units a { display: grid; grid-template-columns: 4.6em 1fr auto; gap: 12px; align-items: baseline; padding: 9px 0; color: inherit; text-decoration: none; transition: padding 0.5s var(--ease, ease); }

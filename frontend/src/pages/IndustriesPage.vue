@@ -109,7 +109,7 @@ onUnmounted(() => { gsap.ticker.remove(tick); document.documentElement.classList
 
 <style scoped>
 .id-open { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 1vw; align-items: end; padding: 26vh 2.2vw 10vh; color: #0d2340; min-height: 78vh; } /* short of a full screen, so the first picture is already in view */
-.id-h { grid-column: 1 / span 8; margin: 0; font-weight: 400; font-family: var(--font-display); font-size: clamp(34px, 5.2vw, 100px); line-height: 1.04; letter-spacing: -0.05em; }
+.id-h { grid-column: 1 / span 8; margin: 0; font-weight: 400; font-family: var(--font-display); font-size: clamp(34px, 5.2vw, 100px); line-height: 1.04; letter-spacing: -0.02em; }
 .id-mask { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
 .id-mask i { display: block; font-style: normal; transform: translateY(105%); animation: id-rise 1.2s cubic-bezier(0.2, 0.9, 0.2, 1) var(--d) forwards; }
 @keyframes id-rise { to { transform: none; } }
@@ -125,7 +125,7 @@ onUnmounted(() => { gsap.ticker.remove(tick); document.documentElement.classList
 .id-shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(4, 8, 14, 0.7), transparent 45%); }
 .id-card { position: absolute; right: 6vw; bottom: 17vh; width: min(380px, 30vw); opacity: 0; transform: translateY(16px); transition: opacity 0.7s ease, transform 0.9s var(--ease); }
 .id-card.on { opacity: 1; transform: none; }
-.id-card b { display: block; font-weight: 400; font-family: var(--font-display); font-size: clamp(16px, 1.3vw, 22px); letter-spacing: -0.03em; }
+.id-card b { display: block; font-weight: 400; font-family: var(--font-display); font-size: clamp(16px, 1.3vw, 22px); letter-spacing: -0.02em; }
 .id-card p { margin: 10px 0 0; font-family: var(--font-body); font-size: clamp(12px, 0.95vw, 15px); line-height: 1.5; opacity: 0.8; }
 .id-next { position: absolute; left: calc(2.2vw + 18px); top: calc(89% + 14px); z-index: 6; font-family: var(--font-body); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6); pointer-events: none; }
 .id-credit { position: absolute; left: 22px; bottom: 13vh; z-index: 5; font-family: var(--font-body); font-size: 8.5px; letter-spacing: 0.1em; opacity: 0.4; }
@@ -136,7 +136,7 @@ onUnmounted(() => { gsap.ticker.remove(tick); document.documentElement.classList
 
 /* ───────── clients, close ───────── */
 .id-trust, .id-end { padding: 22vh 2.2vw 0; color: #0d2340; }
-.id-h2 { margin: 0; max-width: 14em; font-weight: 400; font-family: var(--font-display); font-size: clamp(28px, 4.2vw, 80px); line-height: 1.06; letter-spacing: -0.05em; }
+.id-h2 { margin: 0; max-width: 14em; font-weight: 400; font-family: var(--font-display); font-size: clamp(28px, 4.2vw, 80px); line-height: 1.06; letter-spacing: -0.02em; }
 .id-grid { list-style: none; margin: 12vh 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); }
 .id-grid li { display: grid; place-items: center; height: 18vh; min-height: 100px; }
 .id-grid img { max-width: 58%; max-height: 38%; object-fit: contain; filter: brightness(0) saturate(100%) invert(12%) sepia(30%) saturate(1800%) hue-rotate(190deg); opacity: 0.75; }

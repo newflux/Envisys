@@ -145,7 +145,7 @@ onUnmounted(() => {
 }
 
 .cp-head { display: flex; justify-content: space-between; gap: 6vw; margin-bottom: 7vh; }
-.cp-title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 2.4vw, 44px); letter-spacing: -0.04em; line-height: 1.05; }
+.cp-title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 2.4vw, 44px); letter-spacing: -0.02em; line-height: 1.05; }
 .cp-lede { margin: 0; max-width: 44ch; font-family: var(--font-body); font-size: clamp(12px, 1vw, 15px); line-height: 1.55; }
 
 .cp-panels { height: min(72vh, 640px); display: grid; grid-template-columns: 0.46fr 1fr; gap: 14px; }
@@ -174,7 +174,7 @@ onUnmounted(() => {
 .cp-modal { position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center; background: rgba(8, 20, 40, 0.55); backdrop-filter: blur(6px); }
 .cp-sheet { width: min(540px, 92vw); max-height: 92vh; overflow: auto; background: #f8f8f8; color: #1d1f22; border-radius: 10px; padding: 18px 20px 20px; }
 .cp-sheet header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
-.cp-sheet h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 2.6vw, 42px); letter-spacing: -0.04em; line-height: 1.05; }
+.cp-sheet h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 2.6vw, 42px); letter-spacing: -0.02em; line-height: 1.05; }
 .cp-x { flex: none; width: 38px; height: 38px; border-radius: 50%; border: 1px solid #1d1f22; background: transparent; display: grid; place-items: center; }
 .cp-x svg { width: 11px; height: 11px; stroke: #1d1f22; stroke-width: 1.2; fill: none; }
 .cp-x:hover { background: #1d1f22; }

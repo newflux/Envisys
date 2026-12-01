@@ -62,7 +62,7 @@ if (!document.querySelector('link[rel=canonical]')) document.title = s ? `${s.fa
 .st-top { position: relative; display: grid; grid-template-columns: 16vw 1fr auto; gap: 2vw; padding-top: 14px; font-family: var(--font-body); font-size: 13px; letter-spacing: 0.08em; opacity: 0.7; }
 .st-top::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: currentColor; opacity: 0.35; }
 .st-top a { color: inherit; }
-.st-h { margin: 6vh 0 3vh; font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 4.6vw, 84px); line-height: 1; letter-spacing: -0.04em; }
+.st-h { margin: 6vh 0 3vh; font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 4.6vw, 84px); line-height: 1; letter-spacing: -0.02em; }
 .st-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5vw; align-items: end; margin-top: 4vh; }
 .st-what { margin: 0; font-family: 'Geist', sans-serif; font-size: clamp(18px, 1.5vw, 24px); line-height: 1.45; }
 .st-body { margin: 0 0 4vh; font-family: 'Geist', sans-serif; font-size: 17px; line-height: 1.65; }
@@ -73,7 +73,7 @@ if (!document.querySelector('link[rel=canonical]')) document.title = s ? `${s.fa
 .st-ix { margin: 4vh 0 0; padding: 0; list-style: none; border-top: 1px solid rgba(13, 35, 64, 0.15); }
 .st-ix a { display: grid; grid-template-columns: minmax(160px, 0.7fr) 1.3fr auto; gap: 2vw; align-items: baseline; padding: 2.2vh 0; border-bottom: 1px solid rgba(13, 35, 64, 0.15); color: inherit; text-decoration: none; transition: padding 0.35s ease, color 0.3s ease; }
 .st-ix a:hover { padding-left: 12px; color: #e0560c; }
-.st-ix b { font-family: var(--font-display); font-weight: 400; font-size: clamp(18px, 1.5vw, 26px); letter-spacing: -0.03em; }
+.st-ix b { font-family: var(--font-display); font-weight: 400; font-size: clamp(18px, 1.5vw, 26px); letter-spacing: -0.02em; }
 .st-ix span { font-family: 'Geist', sans-serif; font-size: 16px; }
 .st-ix small { font-family: 'Geist Mono', monospace; font-size: 12px; opacity: 0.6; }
 .st-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-top: 5vh; }
@@ -81,7 +81,7 @@ if (!document.querySelector('link[rel=canonical]')) document.title = s ? `${s.fa
 .st-card:hover { transform: translateY(-4px); background: rgba(255, 255, 255, 0.85); }
 .st-img { height: 220px; display: grid; place-items: center; }
 .st-img img { max-height: 220px; max-width: 90%; object-fit: contain; }
-.st-card b { font-family: var(--font-display); font-weight: 400; font-size: 22px; letter-spacing: -0.03em; }
+.st-card b { font-family: var(--font-display); font-weight: 400; font-size: 22px; letter-spacing: -0.02em; }
 .st-card ul { margin: 0; padding-left: 18px; font-family: 'Geist', sans-serif; font-size: 15px; line-height: 1.5; }
 .st-note { margin: 5vh 0 0; max-width: 46em; font-family: 'Geist', sans-serif; font-size: 16px; line-height: 1.6; opacity: 0.75; }
 @media (max-width: 800px) {

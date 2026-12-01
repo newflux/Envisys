@@ -69,7 +69,7 @@ onUnmounted(() => gsap.ticker.remove(tick))
   font-weight: 400;
   font-size: clamp(22px, 2.7vw, 50px);
   line-height: 1.12;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
 }
 /* Silvered type: each word carries its own light-to-grey gradient */
 .bs-w {

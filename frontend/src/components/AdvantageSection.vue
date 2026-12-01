@@ -52,12 +52,12 @@ onUnmounted(() => gsap.ticker.remove(tick))
 <style scoped>
 .ad-root { padding: 22vh 0 22vh; color: #fff; }
 .ad-label { display: block; font-family: var(--font-body); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); margin-bottom: 28px; }
-.ad-title { margin: 0; display: flex; flex-direction: column; font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 7vw, 136px); line-height: 1.0; letter-spacing: -0.055em; }
+.ad-title { margin: 0; display: flex; flex-direction: column; font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 7vw, 136px); line-height: 1.0; letter-spacing: -0.02em; }
 .ad-line { width: max-content; max-width: 100%; background: linear-gradient(180deg, #f6f9fc 10%, #8e9aa7 105%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-bottom: 0.06em; }
 
 .ad-facts { margin: 12vh 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4vw; }
 .ad-fact { border-top: 1px solid rgba(255, 255, 255, 0.18); padding-top: 22px; opacity: 0; }
-.ad-fact dt { font-family: var(--font-display); font-size: clamp(20px, 2.2vw, 40px); letter-spacing: -0.04em; }
+.ad-fact dt { font-family: var(--font-display); font-size: clamp(20px, 2.2vw, 40px); letter-spacing: -0.02em; }
 .ad-fact dd { margin: 14px 0 0; font-family: var(--font-body); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
 
 @media (max-width: 800px) { .ad-facts { grid-template-columns: 1fr; gap: 28px; } }

@@ -381,7 +381,7 @@ defineExpose({
   font-size: clamp(20px, 2.15vw, 38px);
   font-weight: 400;
   line-height: 1.12;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
   color: #FFFFFF;
   margin: 0;
   display: flex;

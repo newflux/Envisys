@@ -56,7 +56,7 @@ const config = {
   font-family: var(--font-display);
   font-size: clamp(13px, 1.15vw, 19px);
   line-height: 1.25;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
 }
 .p4-copy-title span { display: block; }
 .p4-rule { width: 28px; height: 1px; background: #fff; margin: 20px 0; }

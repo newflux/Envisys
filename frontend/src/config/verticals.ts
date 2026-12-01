@@ -63,7 +63,7 @@ export const verticals: Vertical[] = [
   {
     id: 'express', name: 'Express Factory', short: 'Standard models, from stock.', motif: 'route',
     img: '/media/verticals/express.jpg', img2: '', tags: [[38, 42, 'standard.model'], [64, 55, 'ready.to.ship'], [84, 72, 'dispatch.lane']], cta: 'Order a standard model',
-    text: 'Dedicated lines and supply chain for standard models, kept in stock and shipped fast.',
+    text: 'Dedicated lines and supply chain for standard models, kept in stock and delivered in 10–15 days.',
     offer: [], steps: [], facts: []
   },
   {

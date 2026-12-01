@@ -111,7 +111,9 @@ function go(i: number) {
 
 .so-find { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 4vh; }
 .so-lab { font-family: var(--font-body); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.5; }
-.so-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.so-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 10px; max-width: 900px; margin: 0 auto; }
+/* the template's global reset gives every button a -0.4rem margin, which ate the gap between the chips */
+.so-chips button, .so-try button { margin: 0; }
 .so-chips button { padding: 11px 18px; border-radius: 40px; border: 1px solid rgba(255, 255, 255, 0.22); background: transparent; color: inherit; font: 15px 'Geist', sans-serif; cursor: pointer; transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
 .so-chips button:hover { border-color: rgba(255, 255, 255, 0.6); }
 .so-chips button.on { background: #ff6a1a; border-color: #ff6a1a; color: #0a0a0c; }

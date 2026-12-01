@@ -6,7 +6,7 @@
       <div class="ex-copy">
         <span class="ex-badge"><i></i>Express Factory</span>
         <h1 class="ex-h"><span v-for="(l, k) in ['Quick commerce,', 'for test chambers.']" :key="k" class="ex-ln"><span :style="{ '--k': k }">{{ l }}</span></span></h1>
-        <p class="ex-sub">Standard models. Built ahead, kept in stock, shipped fast.</p>
+        <p class="ex-sub">Standard models, built ahead and kept in stock. <b>Delivered in 10–15 days.</b></p>
         <div class="ex-act">
           <button class="ex-cta" data-cursor="" @click="contact()"><span>Order a standard model</span><svg viewBox="0 0 10 10"><path d="M1 9L9 1M3 1h6v6" fill="none" stroke="currentColor" stroke-width="1.4" /></svg></button>
           <a href="#ex-board" data-cursor="" @click.prevent="go('ex-board')">See what’s in stock ↓</a>
@@ -30,7 +30,7 @@
     </section>
 
     <!-- the floor: standard units on the move -->
-    <section class="ex-film" ref="filmRef"><figure ref="filmPicRef"><img src="/media/verticals/express.jpg" alt="Standard chambers moved across the express factory floor" /></figure><p>Built for speed.<br />Ready for the world.</p></section>
+    <section class="ex-film" ref="filmRef"><figure ref="filmPicRef"><img src="/p/et/g5.webp" alt="A standard ET chamber on the Envisys factory floor in Bengaluru" /></figure><p>Built for speed.<br />Ready for the world.</p></section>
 
     <!-- 2 · two factories: the project factory keeps the complex custom work; the express factory only does standard models, fast -->
     <section class="ex-two">
@@ -120,7 +120,7 @@ import { products } from '../config/products'
 const points: [string, string][] = [
   ['In stock', 'Built ahead, not after the order.'],
   ['Own lines', 'Apart from custom work.'],
-  ['Quick delivery', 'On standard models.'],
+  ['10–15 days', 'Delivery on standard models.'],
   ['Global', 'India and 10+ countries.']
 ]
 const howTo: [string, string][] = [
@@ -134,7 +134,7 @@ const stages = [
   { t: 'Order placed', d: 'Confirmed by an engineer' },
   { t: 'Picked from stock', d: 'A standard model, already built' },
   { t: 'Tested before dispatch', d: 'Run and checked at the factory' },
-  { t: 'Packed and on the way', d: 'Dispatched from Bengaluru' },
+  { t: 'Packed and on the way', d: 'Dispatched from Bengaluru, delivered in 10–15 days' },
   { t: 'Installed at your lab', d: 'Set up, and your team trained' }
 ]
 const demos = [{ model: 'ET300', city: 'To Pune' }, { model: 'EM64-30T-D', city: 'To Hyderabad' }, { model: 'ETS100', city: 'To Faridabad' }]

@@ -178,7 +178,7 @@
           <div class="Nav_megaIn">
             <div class="mg-groups">
               <span class="mg-eye">Products by test</span>
-              <button v-for="g in groups" :key="g" :class="{ on: g === megaGroup }" @mouseenter="megaGroup = g" @focus="megaGroup = g" @click="megaGroup = g">
+              <button v-for="g in groups" :key="g" :class="{ on: g === megaGroup }" @mouseenter="aimGroup(g)" @mouseleave="cancelAim" @focus="megaGroup = g" @click="megaGroup = g">
                 <span>{{ g }}</span><small>{{ products.filter((q) => q.group === g).length }}</small>
               </button>
               <a class="mg-all" href="/products">All {{ products.length }} series <i>→</i></a>
@@ -366,6 +366,11 @@ function openProductsMenu() {
   if (window.matchMedia('(max-width: 768px)').matches) return // phones use the plain list
   openTimer = setTimeout(() => { isProductsOpen.value = true }, 110)
 }
+// a category switches only once the pointer rests on it (150 ms): crossing the others on the way to a chamber on the right no
+// longer swaps the list under the pointer. A click or keyboard focus switches at once.
+let groupTimer: any = null
+function aimGroup(g: Group) { clearTimeout(groupTimer); groupTimer = setTimeout(() => { megaGroup.value = g }, 150) }
+const cancelAim = () => clearTimeout(groupTimer)
 function keepProductsMenu() { clearTimeout(closeTimer); isProductsOpen.value = true; activeIndex.value = 1 }
 function onMegaLeave() {
   clearTimeout(closeTimer)

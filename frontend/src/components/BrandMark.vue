@@ -73,9 +73,10 @@ defineExpose({ play, root })
 .lg.full { aspect-ratio: 2130 / 676; }
 .lg svg { display: block; width: 100%; height: auto; overflow: visible; }
 .lg-blue { position: absolute; left: 0; top: 0; }
-/* the registered mark, in its official colours only: navy ENVI, block, tagline and (R); cyan SYS and two blocks. Never recoloured,
-   inverted or blended by the page (!important also beats inline styles). */
-.lg-ink { fill: #002868 !important; filter: none !important; mix-blend-mode: normal !important; }
+/* the registered mark, in its official colours: navy ENVI, block, tagline and (R); cyan SYS and two blocks. Never inverted or blended
+   by the page (!important also beats inline styles). The one approved variant is the reverse logo on dark sections (client, Dec 2026):
+   the navy parts turn white, cyan stays (Navbar.vue, html[data-logo-reverse]). */
+.lg-ink { fill: #002868 !important; filter: none !important; mix-blend-mode: normal !important; transition: fill 0.35s ease; }
 .lg-blue { fill: #08d0e0 !important; filter: none !important; mix-blend-mode: normal !important; }
 /* the blocks and the (R) scale about their own centres */
 .lg-dot, .lg-reg { transform-box: fill-box; transform-origin: center; }

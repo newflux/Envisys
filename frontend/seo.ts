@@ -215,21 +215,21 @@ const STYLE = `<style>#app>.seo{max-width:900px;margin:0 auto;padding:120px 24px
 const POSTER = `<div id="poster"><style>
 html:has(#poster:not(.pz-off)){overflow:hidden}#poster{position:fixed;inset:0;overflow:hidden;background:#050609;color:#fff;z-index:2147482000}#poster.pz-off{opacity:0;transition:opacity .8s ease;pointer-events:none;will-change:opacity}
 #poster picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.pz-logo{position:absolute;left:22px;top:22px;width:118px;padding:7px 10px;border-radius:12px;background:#fff;box-shadow:0 6px 26px rgba(0,0,0,.35)}
+.pz-logo{position:absolute;left:22px;top:22px;width:118px}
 .pz-eye{position:absolute;left:72px;top:100px;display:flex;gap:12px;align-items:center;font:11px/1 AkkuratMono,ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.85)}
 .pz-eye i{width:6px;height:6px;background:#ff6a1a}.pz-eye b{width:28px;height:1px;background:rgba(255,255,255,.5)}
 .pz-h{position:absolute;left:24px;bottom:28px;margin:0;font:400 clamp(20px,1.9vw,30px)/1.1 'Envisys Display',Helvetica,Arial,sans-serif;letter-spacing:-.02em}
 .pz-t{position:absolute;right:66px;top:52%;max-width:390px;margin:0;font:13px/1.35 AkkuratMono,ui-monospace,monospace;color:#fff}.pz-t span{display:block;margin-top:12px;color:rgba(255,255,255,.6)}
-.pz-in{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse 110% 85% at 50% 40%,#fff 0%,#f5f6f8 35%,#d7dae0 60%,#7a7e87 82%,#25272c 94%,#050505 100%);animation:pz-lift .55s ease 2.4s forwards}
+.pz-in{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse 110% 85% at 50% 40%,#fff 0%,#f5f6f8 35%,#d7dae0 60%,#7a7e87 82%,#25272c 94%,#050505 100%);animation:pz-lift .5s ease 2.55s forwards}
 #poster.pz-live .pz-in{animation:none}#poster.pz-live .pz-in img{display:none}
-.pz-in img{width:min(320px,60vw);clip-path:inset(0 0 100% 0);transform:translateY(18px);animation:pz-rise 1.1s cubic-bezier(.2,.9,.2,1) .6s forwards}
+.pz-in img{width:min(320px,60vw);clip-path:inset(0 0 100% 0);transform:translateY(18px);animation:pz-rise 1.1s cubic-bezier(.2,.9,.2,1) .6s forwards,pz-lift .3s ease 2.2s forwards}
 .pz-bar{position:absolute;left:50%;bottom:22px;width:160px;height:2px;margin-left:-80px;background:rgba(255,255,255,.18);opacity:0;transition:opacity .3s}.pz-bar b{display:block;height:100%;width:30%;background:#ff6a1a;animation:pz-load 1.2s ease-in-out infinite;will-change:transform}
 #poster.pz-wait .pz-bar{opacity:1}
 @keyframes pz-rise{to{clip-path:inset(0);transform:none}}@keyframes pz-lift{to{opacity:0;visibility:hidden}}@keyframes pz-load{0%,100%{transform:none}50%{transform:translateX(233%)}}
 @media (max-width:800px){.pz-logo{width:104px}.pz-eye{left:24px;top:96px}.pz-t{display:none}.pz-h{font-size:24px;bottom:40px}}
 @media (prefers-reduced-motion:reduce){.pz-in{display:none}}
 </style><picture><source media="(max-width: 800px)" srcset="/media/poster-phone.webp" type="image/webp"><img src="/media/poster-1600.webp" srcset="/media/poster-1600.webp 1600w, /media/poster-2560.webp 2560w" sizes="(min-aspect-ratio: 32/27) calc(100vh * 2.37), 100vw" width="2560" height="1080" alt="An Envisys ET950 environmental test chamber in a dark test hall" fetchpriority="high" decoding="async"></picture>
-<img class="pz-logo" src="/brand/envisys-logo.svg" width="118" height="44" alt="Envisys">
+<img class="pz-logo" src="/brand/envisys-logo-reverse.svg" width="118" height="44" alt="Envisys">
 <div class="pz-eye"><i></i>01<b></b>Environmental test systems</div>
 <p class="pz-t">Pioneering environmental test chambers and simulation systems engineered for extreme reliability.<span>Empowering aerospace, automotive, and defense to test without limits.</span></p>
 <p class="pz-h">Reimagining<br>the environment.</p>
@@ -238,7 +238,7 @@ html:has(#poster:not(.pz-off)){overflow:hidden}#poster{position:fixed;inset:0;ov
 
 // The device tier, decided before anything paints (the same rules as src/utils/device.ts, which reads data-gl instead of testing the
 // graphics again): html.tier-low on the weakest devices and Google's test machines. Allowed in the CSP by its hash (checked at build).
-const TIER = `<script>(function(){var d=document.documentElement,n=navigator,sw=1;try{var g=document.createElement('canvas').getContext('webgl');if(g){var e=g.getExtension('WEBGL_debug_renderer_info'),r=e?String(g.getParameter(e.UNMASKED_RENDERER_WEBGL)):'';sw=/swiftshader|llvmpipe|softpipe|software|basic render/i.test(r)?1:0;var l=g.getExtension('WEBGL_lose_context');l&&l.loseContext()}}catch(x){}d.dataset.gl=sw?'sw':'hw';if(sw||(n.hardwareConcurrency||8)<=2||(n.deviceMemory||8)<=2||(n.connection&&n.connection.saveData))d.classList.add('tier-low')})()</script>`
+const TIER = `<script>(function(){var d=document.documentElement,n=navigator,sw=1;try{var g=document.createElement('canvas').getContext('webgl');if(g){var e=g.getExtension('WEBGL_debug_renderer_info'),r=e?String(g.getParameter(e.UNMASKED_RENDERER_WEBGL)):'';sw=/swiftshader|llvmpipe|softpipe|software|basic render/i.test(r)?1:0;var l=g.getExtension('WEBGL_lose_context');l&&l.loseContext()}}catch(x){}d.dataset.gl=sw?'sw':'hw';var f=(location.search.match(/[?&]tier=(low|mid|high)/)||[])[1];if(f?f==='low':sw||(n.hardwareConcurrency||8)<=2||(n.deviceMemory||8)<=2||(n.connection&&n.connection.saveData))d.classList.add('tier-low')})()</script>`
 // Inner pages on the weakest tier: the first screen comes straight from the HTML (logo, the page's title, a product's photo, laid out
 // like the real hero) while the app starts; main.ts fades it out once the app has drawn. Every other device never shows it.
 const shell = (p: Page) => {
@@ -247,11 +247,11 @@ const shell = (p: Page) => {
   const dark = p.path === '/about'
   const giant = product ? `<p class="sh-giant" style="font-size:min(13vw,${(92 / Math.max(6, h1.length)).toFixed(2)}vw)">${esc(h1.toUpperCase())}</p><img class="sh-photo" src="${p.hero}" alt="" fetchpriority="high">` : `<p class="sh-h">${esc(h1)}</p>`
   return `<div id="shell" aria-hidden="true"${dark ? ' class="dark"' : ''}><style>#shell{display:none}html.tier-low #shell{display:block;position:fixed;inset:0;z-index:2147482000;background:linear-gradient(180deg,#e4eef9,#d3e3f4 60%,#c9dcf0);color:#0d2340;transition:opacity .35s ease}html.tier-low #shell.dark{background:#08090c;color:#f3f6fa}#shell.off{opacity:0;pointer-events:none}
-#shell .sh-logo{position:absolute;left:22px;top:22px;width:118px;border-radius:12px}#shell.dark .sh-logo{padding:7px 10px;background:#fff}
+#shell .sh-logo{position:absolute;left:22px;top:22px;width:118px;border-radius:12px}
 #shell .sh-h{position:absolute;left:5vw;top:22vh;max-width:14em;margin:0;font:400 clamp(34px,5vw,92px)/1.02 'Envisys Display',Helvetica,Arial,sans-serif;letter-spacing:-.02em}
 #shell .sh-giant{position:absolute;left:50%;top:12vh;margin:0;transform:translateX(-50%);white-space:nowrap;font-family:'Envisys Display',Helvetica,Arial,sans-serif;line-height:.85;letter-spacing:-.02em;opacity:.92}
 #shell .sh-photo{position:absolute;left:50%;bottom:7vh;height:66vh;max-width:46vw;transform:translateX(-50%);object-fit:contain;filter:drop-shadow(0 34px 34px rgba(13,35,64,.3))}
-@media (max-width:800px){#shell .sh-giant{display:none}#shell .sh-photo{bottom:24svh;height:36svh;max-width:80vw}#shell .sh-logo{width:104px}}</style><img class="sh-logo" src="/brand/envisys-logo.svg" width="118" height="44" alt="">${giant}</div>`
+@media (max-width:800px){#shell .sh-giant{display:none}#shell .sh-photo{bottom:24svh;height:36svh;max-width:80vw}#shell .sh-logo{width:104px}}</style><img class="sh-logo" src="${dark ? '/brand/envisys-logo-reverse.svg' : '/brand/envisys-logo.svg'}" width="118" height="44" alt="">${giant}</div>`
 }
 
 /** The page: its head (title, description, canonical, share tags, structured data) and its content, swapped into the built index.html. */

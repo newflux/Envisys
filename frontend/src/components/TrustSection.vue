@@ -19,7 +19,7 @@
           <div class="tr-clients">
             <div class="tr-label">Clientele</div>
             <div class="tr-grid">
-              <div v-for="c in clients" :key="c.n" class="tr-logo"><img decoding="async" :src="`/clients/${c.f}.png`" :alt="c.n" /></div>
+              <div v-for="c in clients" :key="c.n" class="tr-logo" :class="{ dk: c.dk }"><img decoding="async" :src="`/clients/color/${c.f}`" :alt="c.n" /></div>
             </div>
           </div>
 
@@ -98,9 +98,9 @@ const sectors = [
   { name: 'Aerospace', line: 'Altitude, thermal shock and climatic runs for flight hardware.' }
 ]
 const clients = [
-  { n: 'TVS', f: 'tvs' }, { n: 'Tata Motors', f: 'tatamotors' }, { n: 'Mahindra', f: 'mahindra' }, { n: 'Royal Enfield', f: 'royalenfield' }, { n: 'Kia', f: 'kia' }, { n: 'Ather', f: 'ather' },
-  { n: 'Ola Electric', f: 'ola' }, { n: 'Bosch', f: 'bosch' }, { n: 'Schneider Electric', f: 'schneider' }, { n: 'Tejas Networks', f: 'tejas' }, { n: 'SEG Automotive', f: 'seg' }, { n: 'APAR', f: 'apar' },
-  { n: 'Honeywell Aerospace', f: 'honeywell' }, { n: 'GE Aerospace', f: 'geaero' }, { n: 'CSIR-NAL', f: 'csirnal' }, { n: 'Tata Power SED', f: 'tatapower' }, { n: 'Bharat Electronics', f: 'bel' }, { n: 'HAL', f: 'hal' }
+  { n: 'TVS', f: 'tvs.png' }, { n: 'Tata Motors', f: 'tatamotors.png' }, { n: 'Mahindra', f: 'mahindra.png' }, { n: 'Royal Enfield', f: 'royalenfield.png' }, { n: 'Kia', f: 'kia.png' }, { n: 'Ather', f: 'ather.png', dk: true },
+  { n: 'Ola Electric', f: 'ola.png' }, { n: 'Bosch', f: 'bosch.png' }, { n: 'Schneider Electric', f: 'schneider.png' }, { n: 'Tejas Networks', f: 'tejas.png' }, { n: 'SEG Automotive', f: 'seg.svg' }, { n: 'APAR', f: 'apar.png' },
+  { n: 'Honeywell Aerospace', f: 'honeywell.png' }, { n: 'GE Aerospace', f: 'geaero.png' }, { n: 'CSIR-NAL', f: 'csirnal.png' }, { n: 'Tata Power SED', f: 'tatapower.png' }, { n: 'Bharat Electronics', f: 'bel.png' }, { n: 'HAL', f: 'hal.png' }
 ]
 
 const rootRef = ref<HTMLElement | null>(null)
@@ -201,7 +201,6 @@ function tick() {
   // ink: white over the cold chamber → deep navy on the light
   const k = smooth(clamp01((rise - 0.35) / 0.5))
   colRef.value!.style.setProperty('--ink', `rgb(${lerp(255, 13, k)},${lerp(255, 35, k)},${lerp(255, 64, k)})`)
-  colRef.value!.style.setProperty('--logo', String(1 - 0.9 * k))
 }
 
 onMounted(() => gsap.ticker.add(tick))
@@ -243,7 +242,6 @@ onUnmounted(() => gsap.ticker.remove(tick))
 .tr-wrap { position: absolute; inset: 0; }
 .tr-scroll {
   --ink: #fff;
-  --logo: 1;
   position: absolute;
   left: 5vw;
   right: 5vw;
@@ -264,9 +262,12 @@ onUnmounted(() => gsap.ticker.remove(tick))
 }
 
 .tr-label { font-family: var(--font-body); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.7; margin-bottom: 26px; }
-.tr-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 30px 18px; align-items: center; }
-.tr-logo { height: 52px; display: flex; align-items: center; justify-content: flex-start; }
-.tr-logo img { max-width: 118px; max-height: 46px; object-fit: contain; display: block; opacity: 0.92; filter: brightness(var(--logo)); }
+/* the clients' own logos in their own colours, each on a white tile (Ather's is white on black, so its tile is black) */
+.tr-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; align-items: stretch; }
+.tr-logo { height: 92px; display: flex; align-items: center; justify-content: center; padding: 16px 20px; border-radius: 16px; background: #fff; box-shadow: 0 10px 30px rgba(13, 35, 64, 0.12); transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.2, 1), box-shadow 0.4s ease; }
+.tr-logo:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(13, 35, 64, 0.18); }
+.tr-logo.dk { background: #000; }
+.tr-logo img { max-width: 100%; max-height: 50px; object-fit: contain; display: block; }
 
 
 .tr-dim { position: absolute; inset: 0; background: #000; opacity: 0; }
@@ -298,8 +299,8 @@ onUnmounted(() => gsap.ticker.remove(tick))
 
 @media (max-width: 900px) {
   .tr-trust { width: auto; margin-left: 0; }
-  .tr-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 14px; }
-  .tr-logo { min-width: 0; justify-content: center; }
-  .tr-logo img { max-width: 100%; max-height: 34px; }
+  .tr-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .tr-logo { min-width: 0; height: 68px; padding: 10px 12px; border-radius: 12px; }
+  .tr-logo img { max-height: 34px; }
 }
 </style>

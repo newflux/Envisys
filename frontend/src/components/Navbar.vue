@@ -543,8 +543,8 @@ function updateBand(y: number) {
   const rgb = pick(6) || pick(window.innerWidth - 6)
   document.documentElement.style.setProperty('--band', rgb || '5, 6, 9')
 }
-// The logo is navy and may not be recoloured (registered trademark). Over a dark section it sits on a white plate instead
-// (html[data-logo-plate], CSS below): the colour behind the logo is read from the first element under it that is not the header.
+// The logo is navy, unreadable over a dark section; there it switches to the approved reverse version (navy parts white,
+// html[data-logo-reverse], CSS below): the colour behind the logo is read from the first element under it that is not the header.
 let toneY = -1e9
 function logoTone(y: number, force = false) {
   if (!force && Math.abs(y - toneY) < 60) return
@@ -565,7 +565,7 @@ function logoTone(y: number, force = false) {
     return null // nothing readable (inner pages paint their cover in a pseudo-element): the page's theme decides
   })()
   const dark = lum === null ? !!document.querySelector('.ps-cover.dark') : lum < 0.4
-  document.documentElement.toggleAttribute('data-logo-plate', dark)
+  document.documentElement.toggleAttribute('data-logo-reverse', dark)
 }
 function watchScroll() {
   const sc = document.getElementById('scroller')
@@ -603,7 +603,7 @@ onMounted(() => {
   toneTimer = window.setInterval(() => logoTone(toneY, true), 1000) // scenes change without scrolling (preloader, films)
 })
 let toneTimer = 0
-onUnmounted(() => { gsap.ticker.remove(watchScroll); clearInterval(toneTimer); document.documentElement.removeAttribute('data-scrolled'); document.documentElement.removeAttribute('data-navhid'); document.documentElement.removeAttribute('data-logo-plate') })
+onUnmounted(() => { gsap.ticker.remove(watchScroll); clearInterval(toneTimer); document.documentElement.removeAttribute('data-scrolled'); document.documentElement.removeAttribute('data-navhid'); document.documentElement.removeAttribute('data-logo-reverse') })
 
 defineExpose({
   animIn,
@@ -1156,10 +1156,9 @@ defineExpose({
 @media (min-width: 801px) { html[data-navhid] .Header_brandLogo__AXo7t { opacity: 0; transform: translateY(-14px); pointer-events: none; } }  /* phones keep it: their colour band already sits behind it */
 .Header_brandLogo__AXo7t .lg { filter: drop-shadow(0 0 0.6px rgba(255, 255, 255, 0.55)) drop-shadow(0 0 10px rgba(255, 255, 255, 0.22)); }
 /* over a dark section: the unchanged logo on a white plate (set by logoTone in the script) */
-/* the plate sits on the link, never on the logo itself: the logo is two stacked layers (ENVI / SYS) and padding on it shifts one */
-.Header_brandLogo__AXo7t { border-radius: 12px; transition: background-color 0.35s ease, box-shadow 0.35s ease; }
-html[data-logo-plate] .Header_brandLogo__AXo7t { background: #fff; box-shadow: 0 0 0 8px #fff, 0 6px 26px 8px rgba(0, 0, 0, 0.35); }
-html[data-logo-plate] .Header_brandLogo__AXo7t .lg { filter: none; }
+/* over a dark section: the reverse logo (navy parts white, cyan unchanged), the international treatment for dark backgrounds */
+html[data-logo-reverse] .Header_brandLogo__AXo7t .lg .lg-ink { fill: #fff !important; }
+html[data-logo-reverse] .Header_brandLogo__AXo7t .lg { filter: none; }
 
 
 /* In stock is live inventory: a small orange dot that breathes */

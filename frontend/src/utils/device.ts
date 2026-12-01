@@ -18,7 +18,9 @@ const cores = nav.hardwareConcurrency ?? 8, mem = nav.deviceMemory ?? 8
 // low: no graphics chip, 2 cores, 2 GB or Data Saver: the landing opens on its still and starts the 3D on the first interaction.
 // mid: 4 cores or 4 GB (or reduced motion): the full experience at once, with the lighter chamber model and lighter settings.
 // high: everything as designed.
-export const tier: 'low' | 'mid' | 'high' = softwareGl || cores <= 2 || mem <= 2 || nav.connection?.saveData ? 'low'
+// ?tier=low|mid|high on any address previews that tier (testing on a fast machine); the same switch is read by seo.ts's head check
+const forced = new URLSearchParams(location.search).get('tier') as 'low' | 'mid' | 'high' | null
+export const tier: 'low' | 'mid' | 'high' = forced && ['low', 'mid', 'high'].includes(forced) ? forced : softwareGl || cores <= 2 || mem <= 2 || nav.connection?.saveData ? 'low'
   : cores <= 4 || mem <= 4 || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'mid' : 'high'
 export const lowEnd = tier !== 'high'
 /** the chamber model: the lighter build (same parts and materials, 37 % of the geometry) below the high tier */

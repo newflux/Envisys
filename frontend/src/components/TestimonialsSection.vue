@@ -36,15 +36,12 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
 import gsap from 'gsap'
+import { reviews } from '../config/reviews'
 import { scrollColumnTo } from '../utils/columnScroll'
 
 // Real Google reviews, supplied by Envisys (Envisys Testimonials.pdf). Quotes are trimmed and lightly copy-edited for grammar; the meaning is untouched.
 const items = [
-  { sector: 'Since day one', quote: 'We have been using the products from Envisys since the inception of the company. Unique about this company is service support, quality of products and innovation every time we procure a new product.', who: 'PRAKASH RATHOD · GOOGLE REVIEW' },
-  { sector: 'Ten years on', quote: 'We are using the ECS 300 chamber for the last 10 years, and now one more order. Quality wise, very good.', who: 'VR PRABU · GOOGLE REVIEW' },
-  { sector: 'Built to order', quote: 'Envisys is one of the best options for climatic chambers built with customized features. Their technical know-how gives them an edge over other competitors. Their service support is excellent.', who: 'VENU GOPAL · GOOGLE REVIEW' },
-  { sector: 'Testing lab', quote: 'Their recent NABL accreditation confirms their high testing standards. The lab is well equipped, organized and delivers clear, reliable reports with reasonable turnaround times.', who: 'BAIKUNTHANATH KHUNTIA · GOOGLE REVIEW' },
-  { sector: 'After sales', quote: 'We have been using their chambers for the last 7 years. There has not been a single issue on these. Their maintenance is also excellent.', who: 'SUNIL NAMBIAR · GOOGLE REVIEW' }
+  ...reviews.map((r) => ({ sector: r.sector, quote: r.text, who: `${r.name.toUpperCase()} · GOOGLE REVIEW` }))
 ]
 const N = items.length
 const titleLines = ['Our customers', 'have no margin', 'for error.']

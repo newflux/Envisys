@@ -60,6 +60,7 @@
 
         <!-- Black from here on, straight out of the disc: the factory, the industries full screen, the close -->
         <div class="tr-black tr-black3 tr-cont">
+          <ReviewsSection />
           <StepsSection />
           <IndustriesSection />
         </div>
@@ -75,6 +76,7 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import gsap from 'gsap'
 import FinaleSection from './FinaleSection.vue'
+import ReviewsSection from './ReviewsSection.vue'
 import FilmSection from './FilmSection.vue'
 import CompareSection from './CompareSection.vue'
 import AdvantageSection from './AdvantageSection.vue'
@@ -115,7 +117,7 @@ let sheets: HTMLElement[] = []
 const chapters = [
   { sel: '.tr-trust', name: 'Trust' }, { sel: '.cp-root', name: 'Autonomy' }, { sel: '.fm-root', name: 'Film' },
   { sel: '.bs-root', name: 'Build' }, { sel: '.an-root', name: 'Anatomy' }, { sel: '.pr-root', name: 'Range' },
-  { sel: '.ts-root', name: 'Customers' }, { sel: '.st-root', name: 'Factory' }, { sel: '.in-root', name: 'Industries' },
+  { sel: '.ts-root', name: 'Customers' }, { sel: '.gr-root', name: 'Reviews' }, { sel: '.st-root', name: 'Factory' }, { sel: '.in-root', name: 'Industries' },
   { sel: '.fn-root', name: 'Contact' }
 ]
 const chapter = ref(0)

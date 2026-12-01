@@ -271,7 +271,7 @@ onUnmounted(() => { gsap.ticker.remove(tick); document.documentElement.classList
 
 .vp-care { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5vw; align-items: center; }
 .vp-24 { display: flex; align-items: flex-end; gap: 2vw; }
-.vp-24 b { font-family: var(--font-display); font-weight: 400; font-size: clamp(140px, 22vw, 400px); line-height: 0.8; letter-spacing: -0.02em; background: linear-gradient(180deg, #0d2340, #3a6aa8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.vp-24 b { font-family: var(--font-brand); font-weight: 400; font-size: clamp(140px, 22vw, 400px); line-height: 0.8; letter-spacing: -0.08em; background: linear-gradient(180deg, #0d2340, #3a6aa8); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .vp-24 span { padding-bottom: 2vh; font-family: 'Geist', sans-serif; font-size: clamp(18px, 1.5vw, 26px); line-height: 1.35; }
 .vp-offices { display: flex; flex-direction: column; gap: 3vh; }
 .vp-offices ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(13, 35, 64, 0.14); }

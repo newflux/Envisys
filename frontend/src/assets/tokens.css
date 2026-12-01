@@ -2,6 +2,7 @@
 :root {
   --font-display: 'Envisys Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-body: 'AkkuratMono', ui-monospace, monospace;
+  --font-brand: 'Monument Extended', var(--font-display);
   --ember: #ff6a1a;
 }
 

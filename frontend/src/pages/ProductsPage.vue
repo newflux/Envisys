@@ -420,7 +420,7 @@ onUnmounted(() => { document.documentElement.classList.remove('hx-dark'); gsap.t
 .st { padding: 26vh 2.2vw 8vh; }
 .st ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3vw; }
 .st li { display: flex; flex-direction: column; gap: 22px; }
-.st-n { font-family: var(--font-display); font-size: clamp(40px, 5.4vw, 100px); line-height: 0.95; letter-spacing: -0.02em; }
+.st-n { font-family: var(--font-brand); font-size: clamp(40px, 5.4vw, 100px); line-height: 0.95; letter-spacing: -0.06em; }
 .st li > i { position: relative; display: block; height: 1px; }
 .st li > i::before { content: ''; position: absolute; inset: 0; background: rgba(255, 255, 255, 0.3); transform: scaleX(var(--p, 0)); transform-origin: 0 0; }
 .st li > i u { position: absolute; left: 0; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: #ff6a1a; }

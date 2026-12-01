@@ -14,6 +14,10 @@
    so weights up to 650 map to Geist SemiBold and heavier ones to Geist Bold (no faux bold). Geist is OFL (public/fonts/Geist-OFL.txt). */
 @font-face { font-display: swap; font-family: 'Envisys Display'; font-weight: 100 650; src: url('/fonts/Geist-SemiBold.woff2') format('woff2'); }
 @font-face { font-display: swap; font-family: 'Envisys Display'; font-weight: 651 900; src: url('/fonts/Geist-Bold.woff2') format('woff2'); }
+/* Brand face (client): the wide Monument Extended stays on the brand moments only (--font-brand): the 3D word, the temperature
+   readout, the footer wordmark and the giant numerals. Headings and text use the display face above. */
+@font-face { font-display: swap; font-family: 'Monument Extended'; font-weight: 400; src: url('/fonts/MonumentExtended-Regular.woff') format('woff'); }
+@font-face { font-display: swap; font-family: 'Monument Extended'; font-weight: 800 900; src: url('/fonts/MonumentExtended-Ultrabold.woff') format('woff'); }
 
 @font-face {
   font-family: 'Geist';

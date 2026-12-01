@@ -72,11 +72,11 @@ defineExpose({ setTemp })
 .tg-num {
   display: flex;
   align-items: flex-start;
-  font-family: var(--font-display);
+  font-family: var(--font-brand);
   font-weight: 400;
   font-size: clamp(44px, 5.4vw, 104px);
   line-height: 0.95;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.04em;
   transition: color 0.2s linear;
   text-shadow: 0 2px 30px rgba(0, 0, 0, 0.25);
 }

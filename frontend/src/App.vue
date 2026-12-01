@@ -87,13 +87,13 @@
         <Lightformer :intensity="5.0" :position="[3.8, 1, -1.5]" :scale="[0.4, 7, 1]" :rotation="[0, -Math.PI/3, 0]" color="#bccbe2" />
       </Environment>
 
-      <!-- Background 3D Text Effect (ENVISYS in the display face with Seamless Looping Video Inside) -->
+      <!-- Background 3D Text Effect (ENVISYS in Monument Extended, the brand face with Seamless Looping Video Inside) -->
       <TresGroup ref="bgTextGroupRef" :position="[0, 5.1, -15]" :scale="scrollProxy.textScale * textK">
         <!-- Solid white base text for guaranteed legibility -->
         <TresText
           ref="bgTextRef"
           text="ENVISYS"
-          font="/fonts/Geist-Bold.ttf"
+          font="/fonts/MonumentExtended-Ultrabold.woff"
           :fontSize="9.5"
           :letterSpacing="0.02"
           color="white"
@@ -108,7 +108,7 @@
           v-if="textVideoMatA"
           ref="bgTextVideoRefA"
           text="ENVISYS"
-          font="/fonts/Geist-Bold.ttf"
+          font="/fonts/MonumentExtended-Ultrabold.woff"
           :fontSize="9.5"
           :letterSpacing="0.02"
           :material="textVideoMatA"
@@ -121,7 +121,7 @@
           v-if="textVideoMatB"
           ref="bgTextVideoRefB"
           text="ENVISYS"
-          font="/fonts/Geist-Bold.ttf"
+          font="/fonts/MonumentExtended-Ultrabold.woff"
           :fontSize="9.5"
           :letterSpacing="0.02"
           :material="textVideoMatB"
@@ -138,7 +138,7 @@
           v-for="w in p4Words"
           :key="w.text"
           :text="w.text"
-          font="/fonts/Geist-Bold.ttf"
+          font="/fonts/MonumentExtended-Regular.woff"
           :fontSize="0.9"
           :letterSpacing="-0.035"
           :material="w.mat"

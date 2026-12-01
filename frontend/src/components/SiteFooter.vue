@@ -219,7 +219,7 @@ onUnmounted(() => gsap.ticker.remove(tick))
 .fn-a:hover::after { transform: scaleX(1); transform-origin: left; }
 
 /* wordmark: a hairline outline across the full width, filled with the cold → hot ramp only where the probe is */
-.fn-mark { position: relative; z-index: 1; margin: auto -0.5vw 0; padding-top: 4vh; font-family: var(--font-display); font-size: min(17.2vw, 38vh); line-height: 0.74; letter-spacing: -0.02em; white-space: nowrap; user-select: none; transform: translateY(calc((1 - var(--rp)) * 50%)); }
+.fn-mark { position: relative; z-index: 1; margin: auto -0.5vw 0; padding-top: 4vh; font-family: var(--font-brand); font-size: min(17.2vw, 38vh); line-height: 0.74; letter-spacing: -0.03em; white-space: nowrap; user-select: none; transform: translateY(calc((1 - var(--rp)) * 50%)); }
 .fn-mark span { display: block; }
 .fn-mark-line { color: transparent; -webkit-text-stroke: 1px rgba(214, 226, 238, 0.32); }
 .fn-mark-heat { position: absolute; inset: 0; color: transparent; background: linear-gradient(90deg, #7fb2e8 0%, #d6e2ee 50%, #ff6a1a 100%); -webkit-background-clip: text; background-clip: text;

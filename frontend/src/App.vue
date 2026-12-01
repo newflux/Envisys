@@ -1109,7 +1109,20 @@ onMounted(() => {
   videoElA = setupVideoEl()
   videoElB = setupVideoEl()
   // the two smoke videos (2 MB) are only seen much later; they load once the scene is up, so a phone's bandwidth goes to the model first
-  const giveSmoke = () => { for (const v of [videoElA!, videoElB!]) v.src = '/videos/smoke.webm'; videoElA!.play().catch(e => console.warn('Video A play:', e)) }
+  // B starts loading once A can play (from the cache, not a second download of the same file at the same moment), and a failed load
+  // gets one retry with a fresh request: after quick reloads the two parallel requests could leave both videos with "no supported
+  // source" and the ENVISYS letters without their smoke
+  const SMOKE = '/videos/smoke.webm'
+  const giveSmoke = () => {
+    for (const v of [videoElA!, videoElB!]) v.addEventListener('error', () => {
+      if (v.dataset.retry) return
+      v.dataset.retry = '1'; v.src = `${SMOKE}?r=${Date.now()}`
+      if (v === videoElA) v.play().catch(() => {})
+    })
+    videoElA!.addEventListener('canplaythrough', () => { if (!videoElB!.src) videoElB!.src = SMOKE }, { once: true })
+    videoElA!.src = SMOKE
+    videoElA!.play().catch(e => console.warn('Video A play:', e))
+  }
   ;(window as any).__sceneReady ? giveSmoke() : window.addEventListener('scene:ready', giveSmoke, { once: true })
 
   const videoTexA = new THREE.VideoTexture(videoElA)

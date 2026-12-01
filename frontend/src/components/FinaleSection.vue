@@ -126,7 +126,7 @@ onUnmounted(() => gsap.ticker.remove(tick))
 .fn-card { position: relative; height: clamp(230px, 31vh, 320px); border-radius: 14px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; background: #0c0f15; border: 1px solid rgba(255, 255, 255, 0.08); color: #f3f6fa; transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1), background 0.4s ease, color 0.4s ease, opacity 0.9s ease var(--d, 0s); }
 .fn-card.rv.in { transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1), background 0.4s ease, color 0.4s ease, opacity 0.9s ease var(--d, 0s); }
 .fn-card:hover { transform: translateY(-6px); }
-.fn-card.dark { background: #e9eef4; color: #0d2340; border-color: transparent; }
+/* every card starts dark and turns white on hover (the two 'dark' cards used to start light) */
 /* the column has pointer-events: none, so cards opt back in for hover */
 .fn-card { pointer-events: auto; }
 .fn-card:hover { background: #fff; color: #0d2340; border-color: transparent; }

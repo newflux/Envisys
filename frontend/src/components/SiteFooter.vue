@@ -238,8 +238,8 @@ onUnmounted(() => gsap.ticker.remove(tick))
 .fn-credit a { color: rgba(233, 238, 245, 0.5); text-decoration: none; }
 .fn-credit a:hover { color: rgba(233, 238, 245, 0.85); }
 .fn-base-r .fn-a { color: rgba(233, 238, 245, 0.6); }
-.fn-social { display: inline-flex; gap: 14px; }
-.fn-social a { display: block; width: 14px; height: 14px; color: rgba(233, 238, 245, 0.6); transition: color 0.3s ease, transform 0.4s cubic-bezier(0.2, 0.9, 0.2, 1); }
+.fn-social { display: inline-flex; align-items: center; gap: 10px; }
+.fn-social a { display: block; box-sizing: content-box; width: 22px; height: 22px; padding: 6px; margin: 0; color: rgba(233, 238, 245, 0.72); transition: color 0.3s ease, transform 0.4s cubic-bezier(0.2, 0.9, 0.2, 1); }
 .fn-social a:hover { color: #fff; transform: translateY(-2px); }
 .fn-social svg { width: 100%; height: 100%; fill: currentColor; }
 

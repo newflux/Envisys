@@ -213,7 +213,7 @@ const STYLE = `<style>#app>.seo{max-width:900px;margin:0 auto;padding:120px 24px
 // page loads, the look unchanged. It is a fixed overlay (removing it shifts nothing); scrolling waits for the live page; without
 // JavaScript the plain content shows (noscript).
 const POSTER = `<div id="poster"><style>
-html:has(#poster:not(.pz-off)){overflow:hidden}#poster{position:fixed;inset:0;overflow:hidden;background:#050609;color:#fff;z-index:2147482000}#poster.pz-off{opacity:0;transition:opacity .8s ease;pointer-events:none}
+html:has(#poster:not(.pz-off)){overflow:hidden}#poster{position:fixed;inset:0;overflow:hidden;background:#050609;color:#fff;z-index:2147482000}#poster.pz-off{opacity:0;transition:opacity .8s ease;pointer-events:none;will-change:opacity}
 #poster picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pz-logo{position:absolute;left:22px;top:22px;width:118px;padding:7px 10px;border-radius:12px;background:#fff;box-shadow:0 6px 26px rgba(0,0,0,.35)}
 .pz-eye{position:absolute;left:72px;top:100px;display:flex;gap:12px;align-items:center;font:11px/1 AkkuratMono,ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.85)}
@@ -223,9 +223,9 @@ html:has(#poster:not(.pz-off)){overflow:hidden}#poster{position:fixed;inset:0;ov
 .pz-in{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse 110% 85% at 50% 40%,#fff 0%,#f5f6f8 35%,#d7dae0 60%,#7a7e87 82%,#25272c 94%,#050505 100%);animation:pz-lift .55s ease 2.4s forwards}
 #poster.pz-live .pz-in{animation:none}#poster.pz-live .pz-in img{display:none}
 .pz-in img{width:min(320px,60vw);clip-path:inset(0 0 100% 0);transform:translateY(18px);animation:pz-rise 1.1s cubic-bezier(.2,.9,.2,1) .6s forwards}
-.pz-bar{position:absolute;left:50%;bottom:22px;width:160px;height:2px;margin-left:-80px;background:rgba(255,255,255,.18);opacity:0;transition:opacity .3s}.pz-bar b{display:block;height:100%;width:30%;background:#ff6a1a;animation:pz-load 1.2s ease-in-out infinite}
+.pz-bar{position:absolute;left:50%;bottom:22px;width:160px;height:2px;margin-left:-80px;background:rgba(255,255,255,.18);opacity:0;transition:opacity .3s}.pz-bar b{display:block;height:100%;width:30%;background:#ff6a1a;animation:pz-load 1.2s ease-in-out infinite;will-change:transform}
 #poster.pz-wait .pz-bar{opacity:1}
-@keyframes pz-rise{to{clip-path:inset(0);transform:none}}@keyframes pz-lift{to{opacity:0;visibility:hidden}}@keyframes pz-load{0%{margin-left:0}50%{margin-left:70%}100%{margin-left:0}}
+@keyframes pz-rise{to{clip-path:inset(0);transform:none}}@keyframes pz-lift{to{opacity:0;visibility:hidden}}@keyframes pz-load{0%,100%{transform:none}50%{transform:translateX(233%)}}
 @media (max-width:800px){.pz-logo{width:104px}.pz-eye{left:24px;top:96px}.pz-t{display:none}.pz-h{font-size:24px;bottom:40px}}
 @media (prefers-reduced-motion:reduce){.pz-in{display:none}}
 </style><picture><source media="(max-width: 800px)" srcset="/media/poster-phone.webp" type="image/webp"><img src="/media/poster-1600.webp" srcset="/media/poster-1600.webp 1600w, /media/poster-2560.webp 2560w" sizes="(min-aspect-ratio: 32/27) calc(100vh * 2.37), 100vw" width="2560" height="1080" alt="An Envisys ET950 environmental test chamber in a dark test hall" fetchpriority="high" decoding="async"></picture>

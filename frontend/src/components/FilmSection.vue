@@ -12,7 +12,14 @@
             <small>Drop the file at public{{ src }}</small>
           </div>
         </div>
-        <div class="fm-cap" ref="capRef"><span>Envisys</span><span>{{ caption }}</span></div>
+        <div class="fm-cap" ref="capRef">
+          <!-- what the film shows: the insulated wall every chamber is built from (an illustration, not a photograph) -->
+          <div class="fm-say">
+            <b>The wall that holds −70 to +180 °C.</b>
+            <p>Every Envisys chamber is lined with panels like this one: a stainless-steel test space, dense mineral-wool insulation with no air pockets, and conduction-free mounts between the inner and outer skins. The test space can swing from deep cold to dry heat while the outside stays at room temperature.</p>
+          </div>
+          <span>Envisys</span><span>{{ caption }}</span>
+        </div>
       </div>
     </div>
   </section>
@@ -23,7 +30,7 @@ import { ref, onMounted, onUnmounted } from 'vue'
 import gsap from 'gsap'
 
 // the landing film is public/media/film.mp4 (the tile assembly film, tools/tile-reveal, at its original speed); the hero composite below only stands in if that file is ever missing
-const props = withDefaults(defineProps<{ src?: string; fallback?: string; caption?: string }>(), { src: '/media/film.mp4', fallback: '/videos/composites/A02.mp4', caption: 'In the lab' })
+const props = withDefaults(defineProps<{ src?: string; fallback?: string; caption?: string }>(), { src: '/media/film.mp4', fallback: '/videos/composites/A02.mp4', caption: 'Chamber wall, illustrated' })
 const cur = ref(props.src)
 const missing = ref(false)
 const dev = import.meta.env.DEV
@@ -88,6 +95,10 @@ onUnmounted(() => gsap.ticker.remove(tick))
 }
 .fm-placeholder span { font-family: var(--font-display); font-size: clamp(28px, 4vw, 72px); letter-spacing: -0.02em; color: rgba(255, 255, 255, 0.85); }
 .fm-placeholder small { font-family: var(--font-body); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+.fm-say { position: absolute; left: 0; bottom: calc(100% + 4vh); max-width: 34em; text-transform: none; letter-spacing: 0; color: #fff; }
+.fm-say b { display: block; font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 2.6vw, 46px); line-height: 1.08; letter-spacing: -0.02em; }
+.fm-say p { margin: 2vh 0 0; font-family: 'Geist', sans-serif; font-size: clamp(15px, 1.1vw, 18px); line-height: 1.6; color: rgba(255, 255, 255, 0.78); }
+@media (max-width: 800px) { .fm-say { right: 0; } .fm-say b { font-size: 24px; } .fm-say p { font-size: 15px; } }
 .fm-cap { position: absolute; left: 5vw; right: 5vw; bottom: 5vh; display: flex; justify-content: space-between; font-family: var(--font-body); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); opacity: 0; }
 /* phones: a shorter pin, so the page never feels stuck under a thumb */
 @media (max-width: 800px) { .fm-root { height: 160vh; } }

@@ -463,13 +463,13 @@ onUnmounted(() => { offSwipe(); document.documentElement.classList.remove('hx-da
 .ix-filt > button, .ix-none button { padding: 0; border: 0; background: none; color: #ff8a4a; font: 15px 'Geist', sans-serif; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .ix-filt > button { padding-bottom: 12px; }
 .ix-none { margin: 0 0 4vh; font: 17px/1.5 'Geist', sans-serif; opacity: 0.8; }
-.bx-card { position: relative; display: block; aspect-ratio: 4 / 4.3; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, #e9f0f8, #dde8f4); color: #0d2340; text-decoration: none; isolation: isolate; }
+.bx-card { position: relative; display: block; aspect-ratio: 4 / 4; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, #e9f0f8, #dde8f4); color: #0d2340; text-decoration: none; isolation: isolate; }
 /* the name: big, behind the chamber, up from below on hover */
 .bx-name { position: absolute; left: 7%; right: 7%; top: 11%; z-index: 0; font-weight: 400; font-family: var(--font-brand); font-size: clamp(26px, 3vw, 54px); line-height: 0.96; letter-spacing: -0.055em; text-align: center; opacity: 0; transform: translateY(24px); transition: opacity 0.5s ease, transform 0.8s cubic-bezier(0.2, 0.9, 0.2, 1); }
-.bx-img { position: absolute; left: 22%; right: 22%; top: 38%; bottom: 17%; z-index: 1; }
+.bx-img { position: absolute; left: 14%; right: 14%; top: 24%; bottom: 18%; z-index: 1; } /* the chamber fills the card (the client found it too empty) */
 .bx-img::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4%; height: 10%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(13, 35, 64, 0.32), transparent); filter: blur(4px); transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.2, 1), opacity 0.5s ease; }
 .bx-img img { width: 100%; height: 100%; object-fit: contain; object-position: bottom center; transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.2, 1); }
-.bx-card.photo .bx-img { left: 8%; right: 8%; top: 30%; } /* a photograph is shown whole, never cropped */
+.bx-card.photo .bx-img { left: 7%; right: 7%; top: 20%; } /* a photograph is shown whole, never cropped */
 .bx-card.photo .bx-img img { object-fit: contain; object-position: center; border-radius: 12px; }
 .bx-card.photo .bx-img::after { display: none; }
 .bx-cap { position: absolute; left: 22px; right: 70px; bottom: 20px; z-index: 2; display: flex; flex-direction: column; gap: 4px; transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.2, 0.9, 0.2, 1); }

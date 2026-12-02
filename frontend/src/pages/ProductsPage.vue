@@ -146,6 +146,7 @@ import NextUp from '../components/NextUp.vue'
 import VideoSlot from '../components/VideoSlot.vue'
 import { createChamberScene } from '../utils/chamberScene'
 import { tier, lowEnd } from '../utils/device'
+import { onSwipe } from '../utils/swipe'
 ;(window as any).__pagePending = true // the smoke preloader holds until the 3D scene is ready (see Preloader)
 import { createSmoke } from '../utils/smokeWave'
 import { products, mainProducts, catalogue, img, models, quotesFor, stdFamilies, stdFamily, searchProducts, type Product } from '../config/products'
@@ -248,11 +249,7 @@ function onUp(e: PointerEvent) {
   const d = down
   down = null
   chambers?.release(cur.value)
-  if (phone && d?.moved) {
-    const t = e.clientX - d.x0
-    if (e.type === 'pointerup' && Math.abs(t) > 40) jump(Math.min(mainProducts.length - 1, Math.max(0, cur.value - Math.sign(t))))
-    return
-  }
+  if (phone && d?.moved) return // the swipe itself is handled by onSwipe (touch events; a pointer is cancelled once the page starts panning)
   if (!d || d.moved || e.type !== 'pointerup' || !chambers) return
   const i = chambers.pick(e.clientX, e.clientY)
   if (i === cur.value) location.href = `/products/${active.value.slug}`
@@ -329,7 +326,9 @@ function splitWords(el: HTMLElement) {
   }
   reveal.push({ el, words })
 }
+let offSwipe = () => {}
 onMounted(() => {
+  if (showRef.value) offSwipe = onSwipe(showRef.value, (d) => jump(Math.min(mainProducts.length - 1, Math.max(0, cur.value + d))))
   small = window.matchMedia('(max-width: 800px)').matches
   if (plDone.value) setTimeout(onLoaded, 0) // weakest tier: no smoke, the page is ready at once
   else setTimeout(() => (window as any).lenisInstance?.stop(), 0) // held while the smoke plays; the page shell creates its scroller just after this runs
@@ -348,7 +347,7 @@ onMounted(() => {
   window.addEventListener('pointermove', onMove, { passive: true })
   gsap.ticker.add(tick)
 })
-onUnmounted(() => { document.documentElement.classList.remove('hx-dark'); gsap.ticker.remove(tick); window.removeEventListener('pointermove', onMove); chambers?.dispose() })
+onUnmounted(() => { offSwipe(); document.documentElement.classList.remove('hx-dark'); gsap.ticker.remove(tick); window.removeEventListener('pointermove', onMove); chambers?.dispose() })
 </script>
 
 <style scoped>

@@ -32,7 +32,7 @@ export async function POST(request) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
       body: JSON.stringify({
-        from: process.env.QUOTE_FROM || 'Envisys website <onboarding@resend.dev>',
+        from: process.env.QUOTE_FROM || 'Envisys website <website@envisystech.com>', // envisystech.com is verified in Resend
         to: [process.env.QUOTE_TO || 'enquiry@envisystech.com'],
         reply_to: v.email,
         subject: `Quote request · ${v.company || v.name}`,

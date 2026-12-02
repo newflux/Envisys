@@ -3,7 +3,7 @@
        The idea is the test itself: the cursor is a probe. Isotherm lines warm and lift around it, the hairline
        wordmark heats where it passes, and the readout maps its position onto the real range, −70 to +180°C.
        Contact details are from envisystech.com/contact-us; page links are placeholders. -->
-  <footer class="fn-foot" data-footer ref="footRef" @pointermove="onProbe" @pointerleave="probeOff">
+  <footer class="fn-foot" data-footer data-no-dock ref="footRef" @pointermove="onProbe" @pointerleave="probeOff">
     <canvas class="fn-lines" ref="linesRef" aria-hidden="true"></canvas>
 
     <div class="fn-ftop">

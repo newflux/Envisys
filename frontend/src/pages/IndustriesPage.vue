@@ -33,7 +33,7 @@
     <section class="id-trust">
       <h2 class="id-h2 rv">Trusted by teams who can’t afford a failure.</h2>
       <ul class="id-grid">
-        <li v-for="(l, i) in logos" :key="l" class="rv hl" :style="{ '--d': i * 0.06 + 's' }"><img :src="`/clients/${l}.png`" :alt="l" /></li>
+        <li v-for="(l, i) in logos" :key="l" class="rv hl" :style="{ '--d': i * 0.06 + 's' }"><img :src="`/clients/color/${l}.png`" :alt="l" :class="{ dk: l === 'ather' }" /></li>
       </ul>
     </section>
 
@@ -139,7 +139,8 @@ onUnmounted(() => { gsap.ticker.remove(tick); document.documentElement.classList
 .id-h2 { margin: 0; max-width: 14em; font-weight: 400; font-family: var(--font-display); font-size: clamp(28px, 4.2vw, 80px); line-height: 1.06; letter-spacing: -0.02em; }
 .id-grid { list-style: none; margin: 12vh 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); }
 .id-grid li { display: grid; place-items: center; height: 18vh; min-height: 100px; }
-.id-grid img { max-width: 58%; max-height: 38%; object-fit: contain; filter: brightness(0) saturate(100%) invert(12%) sepia(30%) saturate(1800%) hue-rotate(190deg); opacity: 0.75; }
+.id-grid img { max-width: 58%; max-height: 38%; object-fit: contain; } /* the brands' own colours */
+.id-grid img.dk { padding: 8px 14px; border-radius: 6px; background: #000; } /* Ather's colour mark is white: it sits on black, as on the landing */
 .id-end { padding-bottom: 22vh; }
 .id-end .ps-pill { margin-top: 6vh; }
 .id-end .ps-pill:hover { background: #ff6a1a; }

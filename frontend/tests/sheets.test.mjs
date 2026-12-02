@@ -40,9 +40,11 @@ test('a missing value reads "On request", never blank', () => {
   assert.deepEqual(s.sections, [['Sec', [['Row', 'On request']]]])
 })
 
-test('swipe: a clear sideways flick counts, a vertical scroll does not', () => {
+test('swipe: a clear sideways flick counts, a vertical scroll does not', async () => {
   const h = {}
-  const el = { addEventListener: (k, f) => (h[k] = f), removeEventListener: (k) => delete h[k] }
+  globalThis.addEventListener = (k, f) => (h[k] = f) // the detector listens on the window
+  globalThis.removeEventListener = (k) => delete h[k]
+  const el = { getBoundingClientRect: () => ({ left: 0, right: 390, top: 100, bottom: 800 }) }
   const got = []
   const off = onSwipe(el, (d) => got.push(d))
   const flick = (x0, y0, x1, y1) => { h.touchstart({ touches: [{ clientX: x0, clientY: y0 }] }); h.touchend({ changedTouches: [{ clientX: x1, clientY: y1 }] }) }
@@ -51,6 +53,9 @@ test('swipe: a clear sideways flick counts, a vertical scroll does not', () => {
   flick(200, 600, 210, 200) // a scroll
   flick(200, 600, 270, 200) // a scroll that drifts 70 px sideways: still a scroll, mostly vertical
   flick(200, 400, 230, 400) // too short
+  flick(300, 50, 100, 50) // starts outside the section
+  assert.deepEqual(got, []) // the move waits until every other touchend handler has run
+  await new Promise((r) => setTimeout(r))
   assert.deepEqual(got, [1, -1])
   off(); assert.equal(Object.keys(h).length, 0)
 })

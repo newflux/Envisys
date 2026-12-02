@@ -518,6 +518,8 @@ onUnmounted(() => { document.documentElement.classList.remove('hx-dark'); gsap.t
   .ph p { left: 5vw; bottom: 14px; font-size: 26px; }
   .cl { height: 170vh; }
   .ty { padding: 18vh 5vw 18vh; } .ty-row { margin-top: 18vh; } .ty-h { margin-top: 7vh; }
+  /* the factory rows: label above its sentence (side by side, the 9vw label column was too narrow and the words ran together) */
+  .nm-two > div { grid-template-columns: 1fr; gap: 10px; padding: 4vh 0 5vh; }
   .ty-top { grid-template-columns: 14vw 1fr auto; }
   .st { padding: 18vh 5vw 6vh; } .nm { padding: 6vh 5vw 18vh; }
   .bx { padding: 4vh 4vw 18vh; }

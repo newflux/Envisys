@@ -36,6 +36,7 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import gsap from 'gsap'
 import { scrollColumnTo } from '../utils/columnScroll'
+import { onSwipe } from '../utils/swipe'
 import { vMagnetic } from '../utils/magnetic'
 
 // Five of the range; the rest live on the products page. Images are cut-outs from envisystech.com (placeholders for now).
@@ -127,8 +128,12 @@ onMounted(() => {
   window.addEventListener('resize', fit)
   window.addEventListener('pointermove', onMove, { passive: true })
   gsap.ticker.add(tick)
+  // phones: swipe sideways for the next or previous chamber (scrolling still steps through them too)
+  if (stageRef.value) offSwipe = onSwipe(stageRef.value, (d) => go(Math.min(N - 1, Math.max(0, Math.round(t.value) + d))))
 })
+let offSwipe = () => {}
 onUnmounted(() => {
+  offSwipe()
   window.removeEventListener('resize', fit)
   window.removeEventListener('pointermove', onMove)
   gsap.ticker.remove(tick)

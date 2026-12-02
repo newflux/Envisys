@@ -101,5 +101,6 @@ onUnmounted(() => gsap.ticker.remove(tick))
 @media (max-width: 800px) { .fm-say { right: 0; } .fm-say b { font-size: 24px; } .fm-say p { font-size: 15px; } }
 .fm-cap { position: absolute; left: 5vw; right: 5vw; bottom: 5vh; display: flex; justify-content: space-between; font-family: var(--font-body); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); opacity: 0; }
 /* phones: a shorter pin, so the page never feels stuck under a thumb */
-@media (max-width: 800px) { .fm-root { height: 160vh; } }
+/* phones: the landscape film is shown whole (letterboxed on black, not cropped to a sliver of a tall screen) and held as long as on desktop */
+@media (max-width: 800px) { .fm-root { height: 260vh; } .fm-vid { background: #000; } .fm-video { object-fit: contain; } }
 </style>

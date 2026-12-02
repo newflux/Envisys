@@ -19,6 +19,8 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
 import gsap from 'gsap'
+import { onSwipe } from '../utils/swipe'
+import { scrollColumnTo } from '../utils/columnScroll'
 
 // Captions describe what each photo shows (sources/photos/shoot → public/media)
 const steps = [
@@ -86,8 +88,18 @@ onMounted(() => {
   window.addEventListener('resize', measure)
   document.fonts?.ready.then(measure)
   gsap.ticker.add(tick)
+  // phones: swipe sideways moves the strip one photo along (scrolling still moves it too)
+  if (stageRef.value) offSwipe = onSwipe(stageRef.value, (d) => {
+    const root = rootRef.value
+    if (!root || !travelX || cardEls.length < 2) return
+    const r = root.getBoundingClientRect(), travel = r.height - window.innerHeight
+    const step = (cardEls[1].offsetLeft - cardEls[0].offsetLeft) / travelX // one photo, as a share of the strip's travel
+    scrollColumnTo(root, -travel * clamp01(clamp01(-r.top / travel) + d * step), 0.9)
+  })
 })
+let offSwipe = () => {}
 onUnmounted(() => {
+  offSwipe()
   window.removeEventListener('resize', measure)
   gsap.ticker.remove(tick)
 })

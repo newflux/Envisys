@@ -568,7 +568,12 @@ onUnmounted(() => {
   .ab-bento { grid-auto-rows: 30vw; grid-template-columns: repeat(2, 1fr); gap: 2vw; }
   .ab-bt { grid-column: auto !important; grid-row: auto !important; }
   .ab-ruler { display: none; }
-  .ab-statgrid { grid-template-columns: 1fr; }
+  /* phone: the numbers two to a row, full strength (they only darken on hover, which a phone has none of), and less air around them */
+  .ab-statgrid { grid-template-columns: 1fr 1fr; gap: 4vh 5vw; }
+  .ab-stat b { font-size: 38px; }
+  .ab-stat.in b { color: var(--ink); }
+  .ab-split { margin-bottom: 10vh; }
+  .ab-quote { padding: 14vh 6vw 12vh; gap: 3vh; }
   .ab-certs, .ab-awards { grid-template-columns: 1fr; gap: 12px; }
   .ab-certs li { min-height: 0; padding: 22px; }
   .ab-frame { width: 80vw; }

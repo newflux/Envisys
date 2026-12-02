@@ -11,7 +11,7 @@
         <figure class="vp-photo" ref="photoRef"><img :src="v.img" :alt="v.name" fetchpriority="high" :style="{ '--fx': focus + '%' }" /></figure>
         <nav class="vp-crumb"><a href="/verticals" data-cursor="">Verticals</a><i>/</i><span>0{{ i + 1 }}</span></nav>
         <div class="vp-hl">
-          <h1 class="vp-h" :class="{ long: lines.some((l) => l.length > 11) }"><span v-for="(w, k) in lines" :key="k" class="vp-ln"><span :style="{ '--k': k }" v-html="hy(w)"></span></span></h1>
+          <h1 class="vp-h" :class="{ long: lines.some((l) => l.length > 11) }"><span v-for="(w, k) in lines" :key="k" class="vp-ln"><span :style="{ '--k': k }" v-html="hy(w)"></span></span><span v-if="copy?.h1" class="vp-kw">{{ copy.h1 }}</span></h1>
           <div class="vp-row">
             <p class="vp-short">{{ v.short }}</p>
             <button class="ps-pill light" data-cursor="" @click="contact()"><span>{{ v.cta }}</span><svg viewBox="0 0 10 10"><path d="M1 9L9 1M3 1h6v6" fill="none" stroke="currentColor" stroke-width="1.3" /></svg></button>
@@ -96,7 +96,7 @@
       <!-- 3b · the company's own detail for this vertical: what is covered, the options, the scope -->
       <section v-for="(b, bi) in v.blocks ?? []" :key="b.h" class="vp-blk">
         <span class="vp-tag rv">{{ b.eye }}</span>
-        <h2 class="rv" style="--d: 0.05s">{{ b.h }}</h2>
+        <h2 class="rv" style="--d: 0.05s">{{ b.h }}<span v-if="bi === 0 && copy?.h2" class="vp-kw">{{ copy.h2 }}</span></h2>
         <p v-if="b.p" class="vp-blk-p rv" style="--d: 0.1s">{{ b.p }}</p>
         <div class="vp-grid" :class="{ wide: b.items.some((x) => x.li) }">
           <div v-for="(o, k) in b.items" :key="o.t" class="vp-test rv" :style="{ '--d': k * 0.05 + 's' }">
@@ -144,9 +144,11 @@ import PageShell from '../components/PageShell.vue'
 import NextUp from '../components/NextUp.vue'
 import VMotif from '../components/VMotif.vue'
 import { verticals, vertical, offices, to, hy } from '../config/verticals'
+import { seoCopy } from '../config/seoCopy'
 
 const id = location.pathname.replace(/\/+$/, '').split('/').pop() ?? ''
 const v = vertical(id)
+const copy = seoCopy[`/verticals/${id}`] // keyword lines under the name and the first heading (SEO plan)
 const i = verticals.findIndex((x) => x.id === id)
 const next = verticals[(i + 1) % verticals.length]
 // the name breaks at the ampersand, so 'Refurbishment & Buy-back' sits on two lines
@@ -204,6 +206,8 @@ onUnmounted(() => { gsap.ticker.remove(tick); document.documentElement.classList
 .vp-hl { position: absolute; left: 5vw; right: 5vw; bottom: 9vh; z-index: 2; display: flex; flex-direction: column; gap: 3vh; }
 .vp-h { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(44px, 7.4vw, 144px); line-height: 0.92; letter-spacing: -0.02em; }
 .vp-h.long { font-size: clamp(38px, 5.6vw, 108px); }
+/* the SEO plan's keyword line: small, under the giant name and under the first block's heading */
+.vp-kw { display: block; max-width: 34em; margin-top: 0.9em; font: 400 clamp(14px, 1.05vw, 18px)/1.4 'Geist', sans-serif; letter-spacing: 0; text-transform: none; opacity: 0.78; }
 .vp-ln { display: block; overflow: hidden; padding-bottom: 0.07em; }
 .vp-ln > span { display: block; animation: vp-up 1.3s cubic-bezier(0.2, 0.9, 0.2, 1) both; animation-delay: calc(0.5s + var(--k) * 0.12s); }
 @keyframes vp-up { from { transform: translateY(110%); } }

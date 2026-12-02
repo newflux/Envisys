@@ -15,6 +15,7 @@ import { units, lines, regional, distributors, socials } from './src/config/cont
 import { rowsFrom, STOCK_CSV, type StockRow } from './src/utils/stock'
 import { legal } from './src/config/legal'
 import { standards, chambersFor, standardUrl } from './src/config/standards'
+import { seoCopy } from './src/config/seoCopy'
 
 const SITE = 'https://envisystech.com' // the canonical address: canonicals, share links, structured data, sitemap, robots
 const BRAND = 'Envisys Technologies'
@@ -194,6 +195,13 @@ export function pages(blogDir: string): Page[] {
     list.push({ type: 'article', hero: b.img, path: `/blog/${b.slug}`, title: fit(...[`${b.title} | Envisys`, b.title, b.title.split(/[:?]/)[0].trim()].filter((t) => t.length >= 30)), desc: clip(b.metaDesc || b.excerpt || b.html), crumbs: [['Resources', '/resources'], [b.title, `/blog/${b.slug}`]], date,
       ld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: b.title, description: clip(b.excerpt || b.html), image: [SITE + b.img], datePublished: date, dateModified: date, mainEntityOfPage: `${SITE}/blog/${b.slug}`, author: orgRef, publisher: { ...orgRef, logo: { '@type': 'ImageObject', url: org.logo } } }],
       body: `<article><h1>${esc(b.title)}</h1><p><time datetime="${date}">${date}</time></p>${html}</article>` })
+  }
+  // the SEO team's keyword plan (src/config/seoCopy.ts): title and description, and the keyword line inside the page's <h1>
+  for (const p of list) {
+    const c = seoCopy[p.path]
+    if (!c) continue
+    p.title = c.title; p.desc = c.desc
+    if (c.h1) p.body = p.body.replace(/<h1>([\s\S]*?)<\/h1>/, (_, h) => `<h1>${h} <small>${esc(c.h1!)}</small></h1>`)
   }
   return list
 }

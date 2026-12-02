@@ -9,15 +9,15 @@
       <!-- 1 · the product: its photograph standing over its own name in giant type (after intrepidautomation.com),
            credits on the left, two lines from clients on the right (after a24.raviklaassens.com) -->
       <section class="pd-hero" :class="{ in: ready }" ref="heroRef">
-        <h2 class="pd-giant" ref="giantRef" aria-hidden="true" :style="{ fontSize: giantSize }">
+        <div class="pd-giant" ref="giantRef" aria-hidden="true" :style="{ fontSize: giantSize }">
           <span v-for="(ch, k) in p.name.toUpperCase()" :key="k" :style="{ '--k': k }">{{ ch === ' ' ? '\u00a0' : ch }}</span>
-        </h2>
+        </div>
         <div class="pd-shot" ref="shotRef"><img class="pd-photo" :class="{ photo: p.photo }" :src="img(p, 'hero')" :alt="p.name" fetchpriority="high" />
         </div>
 
         <div class="pd-card">
           <nav class="pd-crumb"><a href="/products" data-cursor="">Products</a><i>/</i><span>{{ p.group }}</span></nav>
-          <h1>{{ p.name }}</h1>
+          <h1><span class="pd-h1-name">{{ p.name }}</span><span v-if="copy?.h1" class="pd-kw">{{ copy.h1 }}</span></h1>
           <dl>
             <div><dt>Series</dt><dd>{{ p.code }}</dd></div>
             <div v-for="c in credits" :key="c[0]"><dt>{{ c[0] }}</dt><dd>{{ c[1] }}<small v-if="c[2]">{{ c[2] }}</small></dd></div>
@@ -50,7 +50,7 @@
       <section id="overview" class="pd-sec pd-about">
         <div class="pd-top rv hl"><span>(01)</span><span>About</span><span>{{ p.group }}</span></div>
         <div class="pd-about-row">
-          <h2 class="rv">{{ p.tagline }}</h2>
+          <h2 class="rv">{{ p.tagline }}<span v-if="copy?.h2" class="pd-kw">{{ copy.h2 }}</span></h2>
           <p class="rv" style="--d: 0.08s">{{ p.intro }}</p>
         </div>
       </section>
@@ -150,9 +150,11 @@ import EnvelopeChart from '../components/EnvelopeChart.vue'
 import MeasuredChart from '../components/MeasuredChart.vue'
 import QualSection from '../components/QualSection.vue'
 import { products, bySlug, img, quotesFor, scenePhotos } from '../config/products'
+import { seoCopy } from '../config/seoCopy'
 
 const slug = decodeURIComponent(location.pathname.replace(/\/+$/, '').split('/').pop() ?? '')
 const p = bySlug(slug)
+const copy = seoCopy[`/products/${slug}`] // the keyword lines under the name and the first heading (SEO plan)
 const i = p ? products.indexOf(p) : 0
 const next = products[(i + 1) % products.length]
 // the credits: a main chamber's headline figures, otherwise the first lines of its specification
@@ -260,8 +262,12 @@ onUnmounted(() => gsap.ticker.remove(tick))
 .pd-crumb i { font-style: normal; opacity: 0.35; }
 .pd-crumb span { opacity: 0.6; }
 .pd-card h1 { margin: 0 0 1.4vh; font-weight: 400; font-family: var(--font-display); font-size: clamp(22px, 2.3vw, 40px); line-height: 0.98; letter-spacing: -0.02em; text-transform: uppercase; }
-/* desktop shows the name giant above; this one stays for screen readers (phones show it, see below) */
-.pd-card h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* desktop shows the name giant above, so the name here stays for screen readers (phones show it, see below); the keyword line
+   under it is visible, small, at the top of the card */
+.pd-card h1 .pd-h1-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.pd-card h1:not(:has(.pd-kw)) { margin: 0; }
+.pd-kw { display: block; margin-top: 0.7em; font: 400 clamp(14px, 1vw, 17px)/1.4 'Geist', sans-serif; letter-spacing: 0; text-transform: none; opacity: 0.72; }
+.pd-card h1 .pd-kw { margin: 0 0 0.4em; }
 .pd-card dl { margin: 0; }
 .pd-card dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 7px 0 8px; border-top: 1px solid currentColor; }
 .pd-card dt { font-family: var(--font-body); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; }
@@ -327,7 +333,9 @@ onUnmounted(() => gsap.ticker.remove(tick))
 @media (max-width: 900px) {
   .pd-hero { height: 100svh; min-height: 0; }
   .pd-card { left: 5vw; right: 5vw; top: 11svh; bottom: auto; width: auto; }
-  .pd-card h1 { position: static; width: auto; height: auto; overflow: visible; clip-path: none; font-size: 26px; }
+  .pd-card h1 .pd-h1-name { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+  .pd-card h1 { font-size: 26px; }
+  .pd-card h1 .pd-kw { margin-top: 0.5em; }
   .pd-card dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
   .pd-card dd { font-size: 15px; }
   .pd-giant { display: none; } /* the credits carry the name on phones */

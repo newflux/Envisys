@@ -279,7 +279,7 @@
                 <div class="CompanySubmenuItem_submenuItemBackgroundInner__MIdIG"></div>
               </div>
               <div class="CompanySubmenuItem_left__OLqdH">
-                <img v-if="navSeen" decoding="async" src="/media/site-aerial.jpg" alt="" aria-hidden="true" style="object-position: 52% 50%" />
+                <img v-if="navSeen" decoding="async" src="/media/site-map-480.webp" alt="" aria-hidden="true" style="object-position: 50% 30%" />
                 <span class="CompanySubmenuItem_link__ZOT0M">
                   <div class="line-mask"><div class="line">contact</div></div>
                   <small class="CompanySubmenuItem_sub">Peenya, Bengaluru</small>

@@ -29,17 +29,21 @@ const KEY = 'envisys-cookies'
 const choice = () => { try { return localStorage.getItem(KEY) } catch { return null } }
 let clarityOn = false
 const applyConsent = () => { if (clarityOn && choice()) Clarity.consentV2({ ad_Storage: 'denied', analytics_Storage: choice() === 'yes' ? 'granted' : 'denied' }) }
-// Google Analytics 4: only on the real domain and only after "Accept" (Decline keeps Google out entirely). It loads with Clarity on
-// the first interaction, or at the moment of Accept. Enhanced measurement (GA settings) records WhatsApp/outbound clicks and PDF
-// downloads by itself; the site adds generate_lead (quote sent) and ai_question.
+// Google Analytics 4 with Consent Mode (advanced): on the real domain it loads with Clarity on the first interaction. Until the
+// visitor accepts, consent stays denied and Google gets only cookieless pings (no cookies, no identifiers: counts and modelled
+// visitors); Accept switches analytics cookies on. Ads storage is never granted. Enhanced measurement (GA settings) records
+// WhatsApp/outbound clicks and PDF downloads; the site adds generate_lead (quote sent) and ai_question.
 const GA = 'G-3YSRG149JE'
 let gaOn = false
+const analytics = () => (choice() === 'yes' ? 'granted' : 'denied')
 const ga = () => {
-  if (gaOn || !location.hostname.endsWith('envisystech.com') || choice() !== 'yes') return
-  gaOn = true
   const w = window as any
+  if (gaOn) { w.gtag('consent', 'update', { analytics_storage: analytics() }); return }
+  if (!location.hostname.endsWith('envisystech.com')) return
+  gaOn = true
   w.dataLayer = w.dataLayer || []
   w.gtag = function () { w.dataLayer.push(arguments) } // gtag.js reads the arguments object itself, not an array
+  w.gtag('consent', 'default', { analytics_storage: analytics(), ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' })
   w.gtag('js', new Date()); w.gtag('config', GA)
   const s = document.createElement('script'); s.async = true; s.src = `https://www.googletagmanager.com/gtag/js?id=${GA}`; document.head.appendChild(s)
 }

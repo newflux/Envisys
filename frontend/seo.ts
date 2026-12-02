@@ -16,8 +16,7 @@ import { rowsFrom, STOCK_CSV, type StockRow } from './src/utils/stock'
 import { legal } from './src/config/legal'
 import { standards, chambersFor, standardUrl } from './src/config/standards'
 
-// shortcut: the site's address is the Vercel one; change SITE when the site moves to its own domain (and index.html's og tags)
-const SITE = 'https://envisys.vercel.app'
+const SITE = 'https://envisystech.com' // the canonical address: canonicals, share links, structured data, sitemap, robots
 const BRAND = 'Envisys Technologies'
 const ADDRESS = { street: 'SB-58, 2nd Cross Road, 1st Stage, Peenya Industrial Estate', city: 'Bengaluru', region: 'Karnataka', zip: '560058' }
 const PHONE = '+91 99000 14150', EMAIL = 'enquiry@envisystech.com'

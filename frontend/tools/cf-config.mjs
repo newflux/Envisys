@@ -9,6 +9,7 @@ const dist = new URL('../dist/', import.meta.url)
 // its target plus a slash is dropped: Pages strips trailing slashes itself, and the rule would loop.
 const lines = []
 for (const r of v.redirects) {
+  if (r.has) continue // host-conditioned: the Vercel copy forwarding to the real domain, nothing to do on Pages
   const src = r.source.replace(/:\w+\*/g, '*')
   const to = r.destination.replace(/:\w+\*/g, ':splat')
   if (src.replace(/\/$/, '') === to) continue
@@ -31,6 +32,9 @@ const out = [
   block('/*', [...all, { key: 'Strict-Transport-Security', value: 'max-age=63072000' /* not includeSubDomains: crm, webmail and the cPanel hosts may not all serve HTTPS */ }]),
   block('/assets/*', v.headers.find((h) => h.source === '/assets/(.*)').headers),
   ...dirs.map((d) => block(`/${d}/*`, media.headers)),
+  // the pages.dev address is a working copy, not a second site for search engines (the real one is envisystech.com)
+  block('https://:project.pages.dev/*', [{ key: 'X-Robots-Tag', value: 'noindex' }]),
+  block('https://:version.:project.pages.dev/*', [{ key: 'X-Robots-Tag', value: 'noindex' }]),
 ]
 writeFileSync(new URL('_headers', dist), out.join('\n'))
 console.log(`cf-config: ${lines.length} redirects, ${out.length} header rules`)

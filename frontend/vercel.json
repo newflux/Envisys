@@ -2,6 +2,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    {"source": "/:path*", "has": [{"type": "host", "value": "envisys.vercel.app"}], "destination": "https://envisystech.com/:path*", "permanent": true},
     {"source": "/contact-us/", "destination": "/contact", "permanent": true},
     {"source": "/contact-us", "destination": "/contact", "permanent": true},
     {"source": "/about-us/", "destination": "/about", "permanent": true},

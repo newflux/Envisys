@@ -229,7 +229,7 @@
                 <div class="CompanySubmenuItem_submenuItemBackgroundInner__MIdIG"></div>
               </div>
               <div class="CompanySubmenuItem_left__OLqdH">
-                <img v-if="navSeen" decoding="async" src="/media/team.jpg" alt="" aria-hidden="true" style="object-position: 58% 40%" />
+                <img v-if="navSeen" decoding="async" src="/media/team.webp" alt="" aria-hidden="true" style="object-position: 58% 40%" />
                 <span class="CompanySubmenuItem_link__ZOT0M">
                   <div class="line-mask"><div class="line">about us</div></div>
                   <small class="CompanySubmenuItem_sub">Our story, our team, our sites</small>
@@ -254,7 +254,7 @@
                 <div class="CompanySubmenuItem_submenuItemBackgroundInner__MIdIG"></div>
               </div>
               <div class="CompanySubmenuItem_left__OLqdH">
-                <img v-if="navSeen" decoding="async" src="/media/step-3.jpg" alt="" aria-hidden="true" />
+                <img v-if="navSeen" decoding="async" src="/media/step-3.webp" alt="" aria-hidden="true" />
                 <span class="CompanySubmenuItem_link__ZOT0M">
                   <div class="line-mask"><div class="line">resources</div></div>
                   <small class="CompanySubmenuItem_sub">Guides and documents</small>

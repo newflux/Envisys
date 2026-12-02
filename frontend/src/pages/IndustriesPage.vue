@@ -54,11 +54,11 @@ const heroLines = ['Proving the products', 'that move India forward.']
 // Photographs show products being built or tested, from Wikimedia Commons (licences in public/media/industries/SOURCES.txt).
 // shortcut: not yet pictures of Envisys's own clients; replace them as better ones come in.
 const list = [
-  { id: 'automotive', name: 'Automotive', img: '/media/industries/automotive.jpg', credit: 'NHTSA / Calspan, public domain', line: 'Lamps, harnesses and cabin parts, proven through years of weather in weeks.' },
-  { id: 'ev', name: 'Electric mobility', img: '/media/industries/ev.jpg', credit: 'Bill Abbott, CC BY-SA 2.0', line: 'Cells, packs and motors held through heat, cold and abuse, on record.' },
-  { id: 'aerospace', name: 'Aerospace', img: '/media/industries/aerospace.jpg', credit: 'NASA/JPL, public domain', line: 'From −70 °C to +180 °C, and altitude chambers down to 1 mbar.' },
-  { id: 'defence', name: 'Defence', img: '/media/industries/defence.jpg', credit: 'Rahuldevnath, CC BY 3.0', line: 'Qualification to the standard, fully logged from start to finish.' },
-  { id: 'electronics', name: 'Electronics', img: '/media/industries/electronics.jpg', credit: 'Retired electrician, CC0', line: 'Boards, networking and silicon through thermal and humidity cycling.' }
+  { id: 'automotive', name: 'Automotive', img: '/media/industries/automotive.webp', credit: 'NHTSA / Calspan, public domain', line: 'Lamps, harnesses and cabin parts, proven through years of weather in weeks.' },
+  { id: 'ev', name: 'Electric mobility', img: '/media/industries/ev.webp', credit: 'Bill Abbott, CC BY-SA 2.0', line: 'Cells, packs and motors held through heat, cold and abuse, on record.' },
+  { id: 'aerospace', name: 'Aerospace', img: '/media/industries/aerospace.webp', credit: 'NASA/JPL, public domain', line: 'From −70 °C to +180 °C, and altitude chambers down to 1 mbar.' },
+  { id: 'defence', name: 'Defence', img: '/media/industries/defence.webp', credit: 'Rahuldevnath, CC BY 3.0', line: 'Qualification to the standard, fully logged from start to finish.' },
+  { id: 'electronics', name: 'Electronics', img: '/media/industries/electronics.webp', credit: 'Retired electrician, CC0', line: 'Boards, networking and silicon through thermal and humidity cycling.' }
 ]
 const logos = ['tatamotors', 'mahindra', 'hal', 'bel', 'ather', 'nvidia']
 

@@ -24,14 +24,14 @@ import { scrollColumnTo } from '../utils/columnScroll'
 
 // Captions describe what each photo shows (sources/photos/shoot → public/media)
 const steps = [
-  { n: '01', src: '/media/step-1.jpg', cap: 'Fabrication · brazing and joining' },
-  { n: '02', src: '/media/step-2.jpg', cap: 'Refrigeration circuits' },
-  { n: '03', src: '/media/step-6.jpg', cap: 'Wiring the test rack' },
-  { n: '04', src: '/media/step-3.jpg', cap: 'Control panel wiring' },
-  { n: '05', src: '/media/step-7.jpg', cap: 'Finished units, ready for test' },
-  { n: '06', src: '/media/step-4.jpg', cap: 'Pressure and calibration' },
-  { n: '07', src: '/media/step-5.jpg', cap: 'Operator controls' },
-  { n: '08', src: '/media/step-8.jpg', cap: 'The test floor, final checks' }
+  { n: '01', src: '/media/step-1.webp', cap: 'Fabrication · brazing and joining' },
+  { n: '02', src: '/media/step-2.webp', cap: 'Refrigeration circuits' },
+  { n: '03', src: '/media/step-6.webp', cap: 'Wiring the test rack' },
+  { n: '04', src: '/media/step-3.webp', cap: 'Control panel wiring' },
+  { n: '05', src: '/media/step-7.webp', cap: 'Finished units, ready for test' },
+  { n: '06', src: '/media/step-4.webp', cap: 'Pressure and calibration' },
+  { n: '07', src: '/media/step-5.webp', cap: 'Operator controls' },
+  { n: '08', src: '/media/step-8.webp', cap: 'The test floor, final checks' }
 ]
 
 const headWords = 'End-to-end production'.split(' ')

@@ -24,7 +24,7 @@
 
     <h2 class="at-h rv">Team</h2>
     <figure class="at-band" ref="bandRef">
-      <img decoding="async" ref="bandImg" src="/media/about/team-group.jpg" alt="The Envisys team" />
+      <img decoding="async" ref="bandImg" src="/media/about/team-group.webp" alt="The Envisys team" />
     </figure>
   </section>
 </template>

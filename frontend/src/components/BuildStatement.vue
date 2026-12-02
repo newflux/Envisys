@@ -21,8 +21,8 @@ const copy = 'How we build. Every Envisys chamber is engineered, built and teste
 const words = copy.split(' ')
 // Photos from the Envisys shoot (sources/photos/shoot), resized to public/media
 const images = [
-  { src: '/media/floor.jpg', pos: '50% 50%', caption: 'The test floor' },
-  { src: '/media/eye.jpg', pos: '42% 52%', caption: 'Every detail watched' }
+  { src: '/media/floor.webp', pos: '50% 50%', caption: 'The test floor' },
+  { src: '/media/eye.webp', pos: '42% 52%', caption: 'Every detail watched' }
 ]
 
 const figEls: HTMLElement[] = []

@@ -33,7 +33,7 @@ export interface Vertical {
 export const verticals: Vertical[] = [
   {
     id: 'design', name: 'Design & Build', short: 'Your chamber, engineered.', motif: 'blueprint',
-    img: '/media/verticals/design.jpg', img2: '', tags: [[28, 38, 'designed.to.spec'], [54, 20, 'envisys.system'], [52, 47, 'control.panel']], cta: 'Start a project',
+    img: '/media/verticals/design.webp', img2: '', tags: [[28, 38, 'designed.to.spec'], [54, 20, 'envisys.system'], [52, 47, 'control.panel']], cta: 'Start a project',
     text: 'Choose a proven standard chamber, or work with us on one engineered around your application, specimen, performance range, safety needs and factory workflow.',
     offer: [
       { t: 'Temperature & humidity', d: '150 to 3000 L', href: '/products/et' },
@@ -68,7 +68,7 @@ export const verticals: Vertical[] = [
   },
   {
     id: 'testing', name: 'Testing Services', short: 'An accredited lab, next door.', motif: 'instrument',
-    img: '/media/verticals/testing.jpg', img2: '/media/verticals/testing-2.jpg', tags: [[16, 32, 'ipx.spray.rig'], [46, 36, 'test.chamber'], [65, 56, 'water.circuit']], external: VISTARA_URL, cta: 'Book a test',
+    img: '/media/verticals/testing.webp', img2: '/media/verticals/testing-2.webp', tags: [[16, 32, 'ipx.spray.rig'], [46, 36, 'test.chamber'], [65, 56, 'water.circuit']], external: VISTARA_URL, cta: 'Book a test',
     text: 'Vistara – Envisys Test Lab, our lab in Peenya, is NABL-accredited for environmental testing.',
     // from the company catalogue (Vistara page) and the lab's opening announcement (August 2024)
     blocks: [
@@ -89,7 +89,7 @@ export const verticals: Vertical[] = [
   },
   {
     id: 'rentals', name: 'Rentals', short: 'Short test? Rent the chamber.', motif: 'calendar',
-    img: '/media/verticals/rentals.jpg', img2: '', tags: [[74, 26, 'chamber.ready'], [50, 42, 'short.term'], [32, 52, 'project.budget']], cta: 'Ask about a rental',
+    img: '/media/verticals/rentals.webp', img2: '', tags: [[74, 26, 'chamber.ready'], [50, 42, 'short.term'], [32, 52, 'project.budget']], cta: 'Ask about a rental',
     text: 'Rent temperature, humidity and climatic chambers across India for short, periodic or project testing, without the upfront cost of owning one.',
     offer: [
       { t: 'Renting a climatic chamber', d: 'Short-term testing', href: '/blog/where-can-i-rent-a-climatic-test-chamber-for-short-term-testing' },
@@ -116,7 +116,7 @@ export const verticals: Vertical[] = [
   },
   {
     id: 'aftersales', name: 'After Sales & AMCs', short: 'Answered within 24 hours.', motif: 'dial',
-    img: '/media/verticals/aftersales.jpg', img2: '', tags: [[38, 26, 'response.24h'], [52, 50, 'engineer.onsite'], [76, 62, 'refrigeration.unit']], cta: 'Set up an AMC',
+    img: '/media/verticals/aftersales.webp', img2: '', tags: [[38, 26, 'response.24h'], [52, 50, 'engineer.onsite'], [76, 62, 'refrigeration.unit']], cta: 'Set up an AMC',
     text: 'From installation to preventive maintenance, breakdowns, calibration and upgrades, we keep your chamber running and your testing on schedule.',
     offer: [
       { t: 'Annual maintenance', d: 'AMCs' },
@@ -143,11 +143,11 @@ export const verticals: Vertical[] = [
   },
   {
     id: 'refurb', name: 'Refurbishment & Buy-back', short: 'A second life for chambers.', motif: 'loop',
-    img: '/media/verticals/refurb.jpg', img2: '', tags: [[73, 62, 'refrigeration'], [50, 44, 'second.life'], [30, 64, 'restored']], cta: 'Discuss your chamber',
+    img: '/media/verticals/refurb.webp', img2: '', tags: [[73, 62, 'refrigeration'], [50, 44, 'second.life'], [30, 64, 'restored']], cta: 'Discuss your chamber',
     text: 'Turn an idle chamber into recovered value, or keep it and give it a longer working life through refurbishment and feasible upgrades.',
     offer: [
-      { t: 'Refurbishment', d: 'Restored to working order', img: '/media/verticals/refurb-3.jpg' },
-      { t: 'Modernisation', d: 'Controls brought up to date', img: '/media/verticals/refurb-2.jpg' },
+      { t: 'Refurbishment', d: 'Restored to working order', img: '/media/verticals/refurb-3.webp' },
+      { t: 'Modernisation', d: 'Controls brought up to date', img: '/media/verticals/refurb-2.webp' },
       { t: 'Buy-back', d: 'Trade in the old one' }
     ],
     steps: ['Identify', 'Share', 'Review', 'Choose the direction', 'Connect'],

@@ -63,8 +63,8 @@ const cards = [
 ]
 const headWords = 'Built around the test you have to pass.'.split(' ')
 const tiles = [
-  { name: 'Products', href: '/products', img: '/media/tile-products.jpg' },
-  { name: 'Industries', href: '/industries', img: '/media/tile-industries.jpg' }
+  { name: 'Products', href: '/products', img: '/media/tile-products.webp' },
+  { name: 'Industries', href: '/industries', img: '/media/tile-industries.webp' }
 ]
 
 // Reveals: things rise in as they enter and reset when they leave, so scrolling back replays them.

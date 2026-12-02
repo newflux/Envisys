@@ -61,7 +61,7 @@
 
     <!-- a photograph, as it is -->
     <section class="ph" ref="phRef" aria-hidden="true">
-      <VideoSlot ref="phImg" class="ph-media" src="/media/film-lab.mp4" poster="/media/step-1.jpg" label="lab film" />
+      <VideoSlot ref="phImg" class="ph-media" src="/media/film-lab.mp4" poster="/media/step-1.webp" label="lab film" />
       <p data-words>Built in Peenya,<br />Bengaluru.</p>
     </section>
 

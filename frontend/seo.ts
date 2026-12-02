@@ -235,9 +235,9 @@ html:has(#poster:not(.pz-off)){overflow:hidden}#poster{position:fixed;inset:0;ov
 <i class="pz-bar"><b></b></i>
 <div class="pz-in" aria-hidden="true"><img src="/brand/envisys-logo.svg" alt=""></div></div>`
 
-// The device tier, decided before anything paints (the same rules as src/utils/device.ts, which reads data-gl instead of testing the
-// graphics again): html.tier-low on the weakest devices and Google's test machines. Allowed in the CSP by its hash (checked at build).
-const TIER = `<script>(function(){var d=document.documentElement,n=navigator,sw=1;try{var g=document.createElement('canvas').getContext('webgl');if(g){var e=g.getExtension('WEBGL_debug_renderer_info'),r=e?String(g.getParameter(e.UNMASKED_RENDERER_WEBGL)):'';sw=/swiftshader|llvmpipe|softpipe|software|basic render/i.test(r)?1:0;var l=g.getExtension('WEBGL_lose_context');l&&l.loseContext()}}catch(x){}d.dataset.gl=sw?'sw':'hw';var f=(location.search.match(/[?&]tier=(low|mid|high)/)||[])[1];if(f?f==='low':sw||(n.hardwareConcurrency||8)<=2||(n.deviceMemory||8)<=2||(n.connection&&n.connection.saveData))d.classList.add('tier-low')})()</script>`
+// The device tier, decided before anything paints (the same rules as src/utils/device.ts, which reads data-gl and data-gpu instead of
+// testing the graphics again): html.tier-low on the weakest devices and Google's test machines. Allowed in the CSP by its hash (checked at build).
+const TIER = `<script>(function(){var d=document.documentElement,n=navigator,sw=1,r='';try{var g=document.createElement('canvas').getContext('webgl');if(g){var e=g.getExtension('WEBGL_debug_renderer_info');r=e?String(g.getParameter(e.UNMASKED_RENDERER_WEBGL)):'';sw=/swiftshader|llvmpipe|softpipe|software|basic render/i.test(r)?1:0;var l=g.getExtension('WEBGL_lose_context');l&&l.loseContext()}}catch(x){}d.dataset.gl=sw?'sw':'hw';d.dataset.gpu=r;var f=(location.search.match(/[?&]tier=(low|mid|high)/)||[])[1];if(f?f==='low':sw||(n.hardwareConcurrency||8)<=2||(n.deviceMemory||8)<=2||(n.connection&&n.connection.saveData))d.classList.add('tier-low')})()</script>`
 // Inner pages on the weakest tier: the first screen comes straight from the HTML (logo, the page's title, a product's photo, laid out
 // like the real hero) while the app starts; main.ts fades it out once the app has drawn. Every other device never shows it.
 const shell = (p: Page) => {

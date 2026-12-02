@@ -37,7 +37,7 @@
             <h2 class="ab-h2 rv">Built for every kind of stress.</h2>
             <div class="ab-frame" ref="frameRef" aria-hidden="true">
               <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
-              <div class="ab-frame-img" ref="frameImgRef"><img decoding="async" src="/media/step-4.jpg" alt="" /></div>
+              <div class="ab-frame-img" ref="frameImgRef"><img decoding="async" src="/media/step-4.webp" alt="" /></div>
             </div>
             <div class="ab-two">
               <span class="ab-label rv">What we make</span>
@@ -80,7 +80,7 @@
           <!-- 6 · the floor -->
           <figure class="ab-fig" ref="figRef">
             <div class="ab-fig-in" ref="figInRef">
-              <img decoding="async" src="/media/step-7.jpg" alt="Finished Envisys units" ref="figImgRef" />
+              <img decoding="async" src="/media/step-7.webp" alt="Finished Envisys units" ref="figImgRef" />
               <div class="ab-cap"><span>Manufacturing unit</span><span>Peenya Industrial Estate, Bengaluru</span></div>
             </div>
           </figure>
@@ -158,18 +158,18 @@ const heroLines = ['Test chambers, built', 'end to end in Bengaluru.']
 const beats = [
   { t: 'Envisys is run by engineers and managers with over forty years of combined experience in environmental test chambers.' },
   { t: 'Our mission: to design, manufacture and supply reliable test chambers, together with our clients.' },
-  { t: 'So we build every one end to end, in Bengaluru. Our own R&D centre. Our own test lab.', img: '/media/assembly.jpg' }
+  { t: 'So we build every one end to end, in Bengaluru. Our own R&D centre. Our own test lab.', img: '/media/assembly.webp' }
 ]
 const slogan = ['Integrity, first.', 'Clients, always.', 'Results, together.']
 const visionWords = '“Our vision is to be the most preferred brand, and the supplier of choice, in every industry we serve.”'.split(' ')
 
 // A bento on a 12-column grid: c/r are the start column and row, w/h the spans. Captions say only what the photo shows.
 const tiles = [
-  { img: '/media/step-1.jpg', cap: 'Brazing', c: 1, w: 5, r: 1, h: 4 }, { img: '/media/step-3.jpg', cap: 'Control panel', c: 6, w: 3, r: 1, h: 2 },
-  { img: '/media/shackle.jpg', cap: 'Shackle', c: 9, w: 4, r: 1, h: 3 }, { img: '/media/step-6.jpg', cap: 'Rack wiring', c: 6, w: 3, r: 3, h: 2 },
-  { img: '/media/eye.jpg', cap: 'Detail', c: 9, w: 4, r: 4, h: 2 }, { img: '/media/step-2.jpg', cap: 'Refrigeration', c: 1, w: 3, r: 5, h: 4 },
-  { img: '/media/floor.jpg', cap: 'Test floor', c: 4, w: 5, r: 5, h: 2 }, { img: '/media/step-5.jpg', cap: 'Controls', c: 9, w: 4, r: 6, h: 3 },
-  { img: '/media/step-4.jpg', cap: 'Gauge', c: 4, w: 3, r: 7, h: 2 }, { img: '/media/readout.jpg', cap: 'Readout', c: 7, w: 2, r: 7, h: 2 }
+  { img: '/media/step-1.webp', cap: 'Brazing', c: 1, w: 5, r: 1, h: 4 }, { img: '/media/step-3.webp', cap: 'Control panel', c: 6, w: 3, r: 1, h: 2 },
+  { img: '/media/shackle.webp', cap: 'Shackle', c: 9, w: 4, r: 1, h: 3 }, { img: '/media/step-6.webp', cap: 'Rack wiring', c: 6, w: 3, r: 3, h: 2 },
+  { img: '/media/eye.webp', cap: 'Detail', c: 9, w: 4, r: 4, h: 2 }, { img: '/media/step-2.webp', cap: 'Refrigeration', c: 1, w: 3, r: 5, h: 4 },
+  { img: '/media/floor.webp', cap: 'Test floor', c: 4, w: 5, r: 5, h: 2 }, { img: '/media/step-5.webp', cap: 'Controls', c: 9, w: 4, r: 6, h: 3 },
+  { img: '/media/step-4.webp', cap: 'Gauge', c: 4, w: 3, r: 7, h: 2 }, { img: '/media/readout.webp', cap: 'Readout', c: 7, w: 2, r: 7, h: 2 }
 ]
 
 // Every figure is from envisystech.com. "40+" is the founders' combined experience, not the company's age.

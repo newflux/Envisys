@@ -59,3 +59,11 @@ test('swipe: a clear sideways flick counts, a vertical scroll does not', async (
   assert.deepEqual(got, [1, -1])
   off(); assert.equal(Object.keys(h).length, 0)
 })
+
+test('tier: only a dedicated graphics chip counts as strong', async () => {
+  const { isStrongGpu } = await import('../src/utils/gpu.ts')
+  for (const g of ['ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU Direct3D11 vs_5_0 ps_5_0, D3D11)', 'ANGLE (AMD, AMD Radeon RX 6600 Direct3D11 vs_5_0 ps_5_0, D3D11)', 'ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)', 'Apple GPU', 'ANGLE (Intel, Intel(R) Arc(TM) A370M Graphics Direct3D11 vs_5_0 ps_5_0, D3D11)'])
+    assert.equal(isStrongGpu(g), true, g)
+  for (const g of ['ANGLE (Intel, Intel(R) UHD Graphics 620 Direct3D11 vs_5_0 ps_5_0, D3D11)', 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics Direct3D11 vs_5_0 ps_5_0, D3D11)', 'ANGLE (AMD, AMD Radeon(TM) Graphics Direct3D11 vs_5_0 ps_5_0, D3D11)', 'Adreno (TM) 650', 'Mali-G78', ''])
+    assert.equal(isStrongGpu(g), false, g)
+})

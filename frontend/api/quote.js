@@ -2,10 +2,14 @@
 // Vercel env: RESEND_API_KEY (required), QUOTE_TO (default enquiry@envisystech.com), QUOTE_FROM (a sender on a domain verified in
 // Resend, e.g. "Envisys website <website@envisystech.com>"; until the domain is verified Resend only delivers to its account owner).
 // Not configured: 501, and the form falls back to the visitor's email app (the old behaviour).
+import { refuse } from './_guard.js'
+
 const LIMITS = { name: 120, company: 160, email: 160, phone: 40, range: 200, message: 4000, chambers: 300, page: 300 }
 const hits = new Map()
 
 export async function POST(request) {
+  const no = refuse(request)
+  if (no) return no
   const key = process.env.RESEND_API_KEY
   if (!key) return Response.json({ error: 'not configured' }, { status: 501 })
 

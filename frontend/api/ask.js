@@ -1,10 +1,14 @@
 // POST /api/ask {question} -> {summary, links, in_scope}: the site's search box asks Envisys AI (envisys.ai/api/ask) through here,
 // so the API key stays on the server (Vercel env ENVISYS_AI_KEY, never in the browser or the repo).
 // Links to the old site (envisystech.com/...) come back as paths on this site: its redirects take each one to the new page.
+import { refuse } from './_guard.js'
+
 const ENDPOINT = 'https://envisys.ai/api/ask'
 const hits = new Map() // ip -> recent request times (per server instance: a light brake, the API has its own limits)
 
 export async function POST(request) {
+  const no = refuse(request)
+  if (no) return no
   const key = process.env.ENVISYS_AI_KEY
   if (!key) return Response.json({ error: 'not configured' }, { status: 501 })
 

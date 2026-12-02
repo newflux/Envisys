@@ -1,0 +1,55 @@
+// The data-sheet builder shared by the page and the PDF generator (src/utils/officialSheets.ts), against the company's real sheets,
+// and the swipe detector (src/utils/swipe.ts).
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync, existsSync } from 'node:fs'
+import { meaning, short, sheetFor, everySheet, sheetFile } from '../src/utils/officialSheets.ts'
+import { onSwipe } from '../src/utils/swipe.ts'
+
+const et = JSON.parse(readFileSync(new URL('../src/data/et-specs.json', import.meta.url), 'utf8'))
+
+test('model codes read in plain words', () => {
+  assert.equal(meaning('ET150-40H-5K'), '150 litres · down to −40 °C · temperature and humidity · 5 °C/min')
+  assert.equal(meaning('EM64-30T-D'), '64 litres · down to −30 °C · temperature only · bench top')
+  assert.equal(meaning('EVS-090-450-W-96K'), '90 kN sine force · 450 mm armature · water-cooled')
+  assert.equal(meaning('ETC7.5'), '7.5 TR cooling · 75 LPM of water')
+  assert.equal(meaning('nonsense'), '')
+  assert.equal(short('ET150-40H-10K'), 'ET150')
+})
+
+test('every ET model gets exactly one sheet, and each has a PDF on disk', () => {
+  const all = everySheet('et', et, {})
+  const codes = all.map((s) => s.code)
+  assert.equal(new Set(codes).size, codes.length)
+  assert.equal(codes.length, 96)
+  for (const c of codes) assert.ok(existsSync(new URL(`../public${sheetFile(c)}`, import.meta.url)), `missing PDF for ${c}`)
+})
+
+test('a T model never shows humidity rows; its H twin does', () => {
+  const sheet = Object.values(Object.values(et)[0])[0]
+  const t = sheetFor('et', sheet, 0, false, {})
+  const h = sheetFor('et', sheet, 0, true, {})
+  const rows = (s) => s.sections.flatMap(([title, r]) => r.map(([l]) => `${title} ${l}`))
+  assert.equal(rows(t).some((r) => /humidity/i.test(r)), false)
+  assert.equal(rows(h).some((r) => /humidity/i.test(r)), true)
+  assert.notEqual(t.code, h.code)
+})
+
+test('a missing value reads "On request", never blank', () => {
+  const s = sheetFor('et', { models: ['X1'], hmodels: [], sections: [['Sec', [['Row', ['']]]]], notes: [] }, 0, false, {})
+  assert.deepEqual(s.sections, [['Sec', [['Row', 'On request']]]])
+})
+
+test('swipe: a clear sideways flick counts, a vertical scroll does not', () => {
+  const h = {}
+  const el = { addEventListener: (k, f) => (h[k] = f), removeEventListener: (k) => delete h[k] }
+  const got = []
+  const off = onSwipe(el, (d) => got.push(d))
+  const flick = (x0, y0, x1, y1) => { h.touchstart({ touches: [{ clientX: x0, clientY: y0 }] }); h.touchend({ changedTouches: [{ clientX: x1, clientY: y1 }] }) }
+  flick(300, 400, 150, 410) // left: next
+  flick(100, 400, 260, 395) // right: previous
+  flick(200, 600, 210, 200) // a scroll
+  flick(200, 400, 230, 400) // too short
+  assert.deepEqual(got, [1, -1])
+  off(); assert.equal(Object.keys(h).length, 0)
+})

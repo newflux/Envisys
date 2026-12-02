@@ -48,7 +48,7 @@ for (const p of posts) {
         image: ({ value }) => { const i = imgs.get(value._key); return i ? `<figure><img src="${i.src}" width="${i.w}" height="${i.h}" alt="${escapeHTML(value.alt ?? '')}" loading="lazy">${value.caption ? `<figcaption>${escapeHTML(value.caption)}</figcaption>` : ''}</figure>` : '' },
         table: ({ value }) => { const [head, ...rows] = value.rows ?? []; const cells = (r, t) => (r?.cells ?? []).map((c) => `<${t}>${escapeHTML(c)}</${t}>`).join(''); return `<table>${head ? `<thead><tr>${cells(head, 'th')}</tr></thead>` : ''}<tbody>${rows.map((r) => `<tr>${cells(r, 'td')}</tr>`).join('')}</tbody></table>` },
       },
-      marks: { link: ({ children, value }) => { const href = escapeHTML(value?.href ?? '#'); const ext = /^https?:/.test(href) && !href.includes('envisystech.com'); return `<a href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}>${children}</a>` } },
+      marks: { link: ({ children, value }) => { const raw = String(value?.href ?? ''); const href = escapeHTML(/^(https?:|mailto:|tel:|\/(?!\/)|#)/i.test(raw) ? raw : '#'); /* never a javascript: or other scheme, whatever the editor allowed */ const ext = /^https?:/.test(href) && !href.includes('envisystech.com'); return `<a href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}>${children}</a>` } },
     },
   })
   const entry = { title: p.title, url: `/blog/${p.slug}`, date: date(p.publishedAt), cat: p.category, excerpt: p.excerpt, img: hero?.src ?? '' }

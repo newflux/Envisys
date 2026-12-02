@@ -132,7 +132,7 @@ onUnmounted(() => {
   position: fixed;
   left: 0;
   top: 0;
-  z-index: 9998;
+  z-index: 2147483647; /* above everything, the cookie notice included (it sits over the intro): the pointer is never hidden */
   pointer-events: none;
   mix-blend-mode: difference;
   opacity: 1;

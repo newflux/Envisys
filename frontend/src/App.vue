@@ -17,9 +17,9 @@
 
     <!-- The chamber's spec card: opens on the right when a chamber is clicked, so the chamber itself stays in view on the left -->
     <div class="info-block" ref="textPanelRef" @pointerenter="isPointerInPanel = true" @pointerleave="isPointerInPanel = false">
-      <div class="info-close-btn" @click="closePanel" @keydown.enter="closePanel" data-cursor="" role="button" tabindex="0" aria-label="Close">
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1L13 13M1 13L13 1" stroke="currentColor" stroke-width="1.5"/></svg>
-      </div>
+      <button class="info-close-btn" type="button" data-cursor="" aria-label="Close" @click="closePanel">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1 1L11 11M1 11L11 1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
       <div class="info-index"><i></i>{{ activeChamberData.index }} <span>/ 03 · {{ activeChamberData.subtitle }}</span></div>
       <h2 class="info-title"><small>ENVISYS</small><span v-html="hy(activeChamberData.model)"></span></h2>
       <div class="info-stat"><small>Temperature range</small><b>{{ activeChamberData.tempRange }}</b></div>
@@ -322,6 +322,7 @@ import { MathUtils, Box3, Vector3, CanvasTexture, RepeatWrapping } from 'three'
 import * as THREE from 'three'
 import { screenUI } from './utils/chamberScene'
 import { sliceWarm } from './utils/warm'
+import { defaultFleetConfig } from './config/fleetConfig'
 import { hy } from './config/verticals'
 import { Environment, Lightformer, ContactShadows, MeshReflectionMaterial } from '@tresjs/cientos'
 import { extend } from '@tresjs/core'
@@ -510,38 +511,10 @@ interface ChamberModalData {
   href: string
 }
 
-const chamberModalList: Record<number, ChamberModalData> = {
-  0: {
-    index: '01',
-    model: 'ET-350',
-    subtitle: 'ENVIRONMENTAL TEST CHAMBER',
-    tempRange: '-70°C to +180°C',
-    desc: 'Compact precision simulation chamber engineered for high-frequency thermal cycling and sensor qualification in tight laboratory footprints.',
-    spec1: 'HUMIDITY: 10% to 95% RH',
-    spec2: 'CONTROLLER: ET-Touch 5.7" HMI',
-    href: '/products/et'
-  },
-  1: {
-    index: '02',
-    model: 'ET-950',
-    subtitle: 'ENVIRONMENTAL TEST CHAMBER',
-    tempRange: '-70°C to +180°C',
-    desc: 'Simulates extreme environmental conditions flawlessly for the next generation of testing. Designed for precision and reliability.',
-    spec1: 'HUMIDITY: 10% to 95% RH',
-    spec2: 'CONTROLLER: ET-Touch 5.7" HMI',
-    href: '/products/et'
-  },
-  2: {
-    index: '03',
-    model: 'EO-1000',
-    subtitle: 'HIGH-CAPACITY WALK-IN CHAMBER',
-    tempRange: '-60°C to +150°C',
-    desc: 'Heavy-capacity walk-in environmental suite designed for large automotive battery assemblies, aerospace structures, and long-duration endurance validation.',
-    spec1: 'HUMIDITY: 10% to 95% RH',
-    spec2: 'CONTROLLER: ET-Touch 10.4" Multi-Zone HMI',
-    href: '/products/walk-in'
-  }
-}
+// the card is built from the same fleet data as the tags and spec strips (config/fleetConfig.ts), so they can never disagree
+const SERIES_PAGE = ['/products/ets', '/products/et', '/products/mini']
+const chamberModalList: Record<number, ChamberModalData> = Object.fromEntries(defaultFleetConfig.chambers.map((c, i) => [i,
+  { index: c.order, model: c.model, subtitle: c.subtitle, tempRange: c.tempRange, desc: c.desc, spec1: c.spec1, spec2: c.spec2, href: SERIES_PAGE[i] }]))
 
 const activeChamberData = ref<ChamberModalData>(chamberModalList[1])
 
@@ -2440,8 +2413,11 @@ html.ci-open .Hero_text__cn7Li { opacity: 0 !important; transition: opacity 0.25
   padding-left: 2.2vw;
   border-left: 1px solid rgba(238, 243, 250, 0.18);
 }
-.info-close-btn { position: absolute; top: -9px; right: 0; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(238, 243, 250, 0.3); cursor: pointer; opacity: 0.8; transition: opacity 0.2s, background 0.3s, color 0.3s; }
-.info-close-btn:hover { opacity: 1; background: #eef3fa; color: #0a0a0c; }
+.info-close-btn { position: absolute; top: -12px; right: -6px; z-index: 2; margin: 0; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgba(238, 243, 250, 0.1); color: #eef3fa; cursor: pointer; transition: background 0.3s ease, color 0.3s ease; }
+.info-close-btn svg { transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.2, 1); }
+.info-close-btn:hover { background: #eef3fa; color: #0a0a0c; }
+.info-close-btn:hover svg { transform: rotate(90deg); }
+.info-close-btn:focus-visible { outline: 2px solid #ff6a1a; outline-offset: 3px; }
 .info-index { max-width: calc(100% - 56px); display: flex; align-items: center; gap: 10px; font-family: 'Geist Mono', monospace; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 2.4vh; }
 .info-index i { width: 8px; height: 8px; border-radius: 50%; background: #ff6a1a; box-shadow: 0 0 0 5px rgba(255, 106, 26, 0.2); }
 .info-index span { opacity: 0.6; }

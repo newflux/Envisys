@@ -23,7 +23,7 @@
     </svg>
 
     <!-- Zone: Top-Left Title Block (Strictly above 34% viewport height) -->
-    <div class="fleet-header-block">
+    <div class="fleet-header-block" ref="headerRef">
       <div class="fleet-eyebrow fleet-fade"><i></i><span>03</span><span class="fleet-eyebrow-sep"></span><span>The Fleet</span></div>
       <h2 class="fleet-headline">
         <div class="fleet-line-mask">
@@ -158,11 +158,18 @@ const cachedAnchors = [
   { x: 0.80 * winW.value, y: 0.36 * winH.value }
 ]
 
+// the heading block's box (measured on resize): a tag that lands under it is pushed down below it, so a tall chamber's name
+// plate never sits on the heading
+const headerRef = ref<HTMLElement | null>(null)
+let head = { l: 0, r: 0, b: 0 }
+const TAG_H = 52 // the name plate and its hairline, above the anchor point
 function handleResize() {
   if (typeof window !== 'undefined') {
     winW.value = window.innerWidth
     winH.value = window.innerHeight
   }
+  const el = headerRef.value
+  if (el) head = { l: el.offsetLeft - 60, r: el.offsetLeft + el.offsetWidth + 60, b: el.offsetTop + el.offsetHeight }
 }
 
 onMounted(() => {
@@ -192,8 +199,9 @@ const anchor3 = computed(() => getChamberAnchor(2))
  * High-performance direct DOM anchor updater
  * Bypasses Vue virtual DOM reconciliation completely during the 120 FPS render loop!
  */
-function setProjectedAnchors(anchors: { x: number; y: number }[]) {
-  if (!anchors || anchors.length < 3) return
+function setProjectedAnchors(raw: { x: number; y: number }[]) {
+  if (!raw || raw.length < 3) return
+  const anchors = raw.map((a) => (a.x > head.l && a.x < head.r ? { x: a.x, y: Math.max(a.y, head.b + TAG_H + 12) } : a))
 
   for (let i = 0; i < 3; i++) {
     cachedAnchors[i] = anchors[i]

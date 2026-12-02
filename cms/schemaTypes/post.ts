@@ -29,7 +29,7 @@ export const post = defineType({
       fields: [defineField({ name: 'alt', title: 'Alternative text', type: 'string', description: 'What the image shows, for screen readers and Google Images.', validation: (r) => r.required() })],
       validation: (r) => r.required(),
     }),
-    defineField({ name: 'excerpt', title: 'Summary', type: 'text', rows: 3, group: 'content', description: 'One or two sentences shown on the blog list.', validation: (r) => r.required().max(300) }),
+    defineField({ name: 'excerpt', title: 'Summary', type: 'text', rows: 3, group: 'content', description: 'One or two sentences shown on the blog list.', validation: (r) => [r.required(), r.max(300).warning('Long for a summary: the list shows about two lines.')] }),
     defineField({
       name: 'body', title: 'Text', type: 'array', group: 'content', validation: (r) => r.required(),
       of: [

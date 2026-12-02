@@ -13,11 +13,15 @@ import { schemaTypes } from '../schemaTypes'
 
 const client = getCliClient({ apiVersion: '2025-01-01' })
 const PUB = resolve(process.cwd(), '../frontend/public')
-const blockType = Schema.compile({ name: 'envisys', types: schemaTypes }).get('post').fields.find((f: any) => f.name === 'body').type
+// Sanity's own image types are not in schemaTypes; stand-ins are enough here, the compiled schema only drives HTML-to-blocks
+const builtIns = ['sanity.imageHotspot', 'sanity.imageCrop'].map((name) => ({ name, type: 'object', fields: [{ name: 'x', type: 'number' }] }))
+const blockType = Schema.compile({ name: 'envisys', types: [...schemaTypes, ...builtIns] }).get('post').fields.find((f: any) => f.name === 'body').type
 
 const MONTHS: Record<string, string> = { jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06', jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12' }
 const isoDate = (d: string) => { const m = d.match(/(\d{1,2})\s+([A-Za-z]{3})\w*\s+(\d{4})/); return m ? `${m[3]}-${MONTHS[m[2].toLowerCase()]}-${m[1].padStart(2, '0')}` : new Date().toISOString().slice(0, 10) }
 const key = () => Math.random().toString(36).slice(2, 12)
+// a table cell as text; a line break inside it stays one (the site build turns \n back into <br>)
+const cellText = (c: any) => { c.querySelectorAll('br').forEach((br: any) => br.replaceWith('\n')); return c.textContent.split('\n').map((l: string) => l.replace(/\s+/g, ' ').trim()).join('\n') }
 
 const uploaded = new Map<string, string>()
 async function upload(src: string) {
@@ -29,7 +33,7 @@ async function upload(src: string) {
 
 const rules = [{
   deserialize(el: any, _next: any, block: any) {
-    if (el.tagName === 'TABLE') return block({ _type: 'table', rows: [...el.querySelectorAll('tr')].map((tr: any) => ({ _type: 'row', _key: key(), cells: [...tr.children].map((c: any) => c.textContent.replace(/\s+/g, ' ').trim()) })) })
+    if (el.tagName === 'TABLE') return block({ _type: 'table', rows: [...el.querySelectorAll('tr')].map((tr: any) => ({ _type: 'row', _key: key(), cells: [...tr.children].map(cellText) })) })
     if (el.tagName === 'IMG') return block({ _type: 'image', src: el.getAttribute('src'), alt: el.getAttribute('alt') || '' })
     return undefined
   },

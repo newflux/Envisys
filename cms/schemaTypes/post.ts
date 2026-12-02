@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from 'sanity'
+import { isApprover } from './approvers'
 
 // The categories the site already uses (frontend/public/blog); add one here and it appears in the editor
 const CATEGORIES = ['Environmental Test Chambers', 'Altitude Test Chambers', 'Battery Testing Chambers', 'Aerospace Industry', 'Test Chambers Rental', 'R&D- TECHNICAL PAPERS']
@@ -25,7 +26,8 @@ export const post = defineType({
     defineField({ name: 'category', title: 'Category', type: 'string', group: 'content', options: { list: CATEGORIES }, validation: (r) => r.required() }),
     defineField({
       name: 'heroImage', title: 'Main image', type: 'image', group: 'content', options: { hotspot: true },
-      description: 'Shown at the top of the post and when the post is shared. Landscape, at least 1400 px wide.',
+      description: 'Shown at the top of the post, on the blog list and when the post is shared. Landscape, at least 1400 px wide. Set by an approver.',
+      readOnly: ({ currentUser }) => !isApprover(currentUser),
       fields: [defineField({ name: 'alt', title: 'Alternative text', type: 'string', description: 'What the image shows, for screen readers and Google Images.', validation: (r) => r.required() })],
       validation: (r) => r.required(),
     }),

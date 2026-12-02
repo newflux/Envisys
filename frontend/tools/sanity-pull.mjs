@@ -8,8 +8,8 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const ID = process.env.SANITY_PROJECT_ID, DS = process.env.SANITY_DATASET || 'production'
-if (!ID) { console.log('sanity: no SANITY_PROJECT_ID, using the blog files in the repo'); process.exit(0) }
+const ID = process.env.SANITY_PROJECT_ID ?? 'jlrkowzd', DS = process.env.SANITY_DATASET || 'production'
+if (!ID) { console.log('sanity: SANITY_PROJECT_ID empty, using the blog files in the repo'); process.exit(0) }
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const BLOG = join(ROOT, 'public/blog'), IMG = join(BLOG, 'cms'), INDEX = join(ROOT, 'src/data/blogs.json')
 
@@ -17,7 +17,7 @@ const Q = `*[_type == "post" && defined(slug.current) && !(_id in path("drafts.*
   title, "slug": slug.current, publishedAt, category, excerpt, metaDescription, heroImage{alt, asset->{_id, metadata{dimensions}}},
   body[]{..., _type == "image" => {..., asset->{_id, metadata{dimensions}}}}
 }`
-const res = await fetch(`https://${ID}.apicdn.sanity.io/v2025-01-01/data/query/${DS}?query=${encodeURIComponent(Q)}`,
+const res = await fetch(`https://${ID}.api.sanity.io/v2025-01-01/data/query/${DS}?query=${encodeURIComponent(Q)}`,
   { headers: process.env.SANITY_READ_TOKEN ? { Authorization: `Bearer ${process.env.SANITY_READ_TOKEN}` } : {} })
 if (!res.ok) throw new Error(`sanity: ${res.status} ${await res.text()}`) // a failed pull stops the build rather than publishing an empty blog
 const posts = (await res.json()).result
@@ -46,7 +46,7 @@ for (const p of posts) {
     components: {
       types: {
         image: ({ value }) => { const i = imgs.get(value._key); return i ? `<figure><img src="${i.src}" width="${i.w}" height="${i.h}" alt="${escapeHTML(value.alt ?? '')}" loading="lazy">${value.caption ? `<figcaption>${escapeHTML(value.caption)}</figcaption>` : ''}</figure>` : '' },
-        table: ({ value }) => { const [head, ...rows] = value.rows ?? []; const cells = (r, t) => (r?.cells ?? []).map((c) => `<${t}>${escapeHTML(c)}</${t}>`).join(''); return `<table>${head ? `<thead><tr>${cells(head, 'th')}</tr></thead>` : ''}<tbody>${rows.map((r) => `<tr>${cells(r, 'td')}</tr>`).join('')}</tbody></table>` },
+        table: ({ value }) => { const [head, ...rows] = value.rows ?? []; const cells = (r, t) => (r?.cells ?? []).map((c) => `<${t}>${escapeHTML(c).replace(/\n/g, '<br>')}</${t}>`).join(''); return `<table>${head ? `<thead><tr>${cells(head, 'th')}</tr></thead>` : ''}<tbody>${rows.map((r) => `<tr>${cells(r, 'td')}</tr>`).join('')}</tbody></table>` },
       },
       marks: { link: ({ children, value }) => { const raw = String(value?.href ?? ''); const href = escapeHTML(/^(https?:|mailto:|tel:|\/(?!\/)|#)/i.test(raw) ? raw : '#'); /* never a javascript: or other scheme, whatever the editor allowed */ const ext = /^https?:/.test(href) && !href.includes('envisystech.com'); return `<a href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}>${children}</a>` } },
     },

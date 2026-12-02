@@ -338,7 +338,7 @@ import PhaseFourText from './components/PhaseFourText.vue'
 import ChamberStatement from './components/ChamberStatement.vue'
 import TempGauge from './components/TempGauge.vue'
 import TrustSection from './components/TrustSection.vue'
-import { Cursor, lowEnd, chamberModel } from './utils/device'
+import { Cursor, lowEnd, chamberModel, tier } from './utils/device'
 import { CH_FROM, chCascade } from './utils/splitChars'
 
 extend({ Text })
@@ -2060,6 +2060,8 @@ function buildScrollTimeline() {
 // behind a wall of synchronous compiles. The preloader waits for 'scene:ready' before it lifts.
 let warmRuns = 0
 let holdTimer = 0, origRender: any = null, warming = false
+const capFps = tier !== 'high'
+let frameAt = 0, drawnAt = 0, drawFrame = true
 let reflList: any[] | null = null, reflAge = 0 // meshes the mirror pass may hide (rebuilt every ~1.5 s)
 if (location.pathname === '/' || !location.pathname.replace(/\/+$/, '')) (window as any).__sceneReady = false
 function holdRender() {
@@ -2069,10 +2071,20 @@ function holdRender() {
     const ctx = tresCanvasRef.value?.context, r = ctx?.renderer?.instance
     if (!r) { if (++tries < 1200) requestAnimationFrame(grab); return }
     // Tres restarts its own loop once its renderer is ready, so keep it stopped until releaseRender()
+    // three asks the driver for each program's link status right after compiling it, which waits for the compile on the page's
+    // thread; without the check, drivers that compile in parallel (Mac, Android) do it in the background. Errors still show in dev.
+    r.debug.checkShaderErrors = import.meta.env.DEV
     origRender = r.render
     r.render = function (this: any, sc: any, cam: any) {
       // once the sections cover the screen the landing scene is invisible: draw nothing, mirror pass included (it kept ~2000 calls/s going)
       if (document.documentElement.dataset.covered === '1') return
+      // below the high tier the scene draws at most 60 times a second: a 120/144 Hz laptop screen drew it twice as often on a chip that
+      // was already the bottleneck. Every call in one frame (mirror pass, then the screen) follows the frame's decision.
+      if (capFps && !warming) {
+        const now = performance.now()
+        if (now - frameAt > 4) { frameAt = now; drawFrame = now - drawnAt >= 15.5; if (drawFrame) drawnAt = now }
+        if (!drawFrame) return
+      }
       const rt = this.getRenderTarget()
       if (!(window as any).__sceneReady && !warming) return // held: no draw at all, the mirror's render-target pass included
       // The mirror pass draws the scene into a render target, which would compile every material a second time (a different shader
@@ -2132,11 +2144,21 @@ async function warmShaders() {
   await new Promise(res => setTimeout(res, 1200))
   for (const g of [...sc.children]) {
     if (g.visible) continue
+    await stillFor(400) // each compile freezes the page a few hundred ms: never in the middle of a scroll or a move
     await sliceWarm(r, sc, cam, (s2: any, c2: any) => origRender.call(r, s2, c2), undefined, { only: g, rt, rtSkip: (m: any) => !m.name, show: (on) => { g.visible = on } })
     await new Promise(res => setTimeout(res, 250))
   }
   rt.dispose()
   window.dispatchEvent(new Event('shaders:warm'))
+}
+
+// resolves once the visitor has not scrolled, moved, touched or typed for `ms` (checked every 100 ms; gives up waiting after 8 s, so
+// the later sections still get their shaders before anyone could reach them)
+let inputAt = 0
+for (const e of ['wheel', 'pointermove', 'pointerdown', 'touchmove', 'keydown', 'scroll']) addEventListener(e, () => { inputAt = performance.now() }, { passive: true, capture: true })
+function stillFor(ms: number) {
+  const t0 = performance.now()
+  return new Promise<void>((res) => { const check = () => (performance.now() - inputAt >= ms || performance.now() - t0 > 8000 ? res() : setTimeout(check, 100)); check() })
 }
 
 // Weak GPU (integrated graphics): keep the mirrored floor but render it smaller, then drop the pixel ratio if still slow.

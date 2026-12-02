@@ -465,7 +465,7 @@ onUnmounted(() => { offSwipe(); document.documentElement.classList.remove('hx-da
 .ix-none { margin: 0 0 4vh; font: 17px/1.5 'Geist', sans-serif; opacity: 0.8; }
 .bx-card { position: relative; display: block; aspect-ratio: 4 / 4; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, #e9f0f8, #dde8f4); color: #0d2340; text-decoration: none; isolation: isolate; }
 /* the name: big, behind the chamber, up from below on hover */
-.bx-name { position: absolute; left: 7%; right: 7%; top: 11%; z-index: 0; font-weight: 400; font-family: var(--font-brand); font-size: clamp(26px, 3vw, 54px); line-height: 0.96; letter-spacing: -0.055em; text-align: center; opacity: 0; transform: translateY(24px); transition: opacity 0.5s ease, transform 0.8s cubic-bezier(0.2, 0.9, 0.2, 1); }
+.bx-name { position: absolute; left: 13%; right: 13%; top: 7%; z-index: 0; font-weight: 400; font-family: var(--font-brand); font-size: clamp(20px, 2.1vw, 38px); line-height: 0.96; letter-spacing: -0.055em; text-align: center; opacity: 0; transform: translateY(24px); transition: opacity 0.5s ease, transform 0.8s cubic-bezier(0.2, 0.9, 0.2, 1); }
 .bx-img { position: absolute; left: 14%; right: 14%; top: 24%; bottom: 18%; z-index: 1; } /* the chamber fills the card (the client found it too empty) */
 .bx-img::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4%; height: 10%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(13, 35, 64, 0.32), transparent); filter: blur(4px); transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.2, 1), opacity 0.5s ease; }
 .bx-img img { width: 100%; height: 100%; object-fit: contain; object-position: bottom center; transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.2, 1); }

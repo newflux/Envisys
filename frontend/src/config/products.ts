@@ -22,6 +22,7 @@ export interface Product {
   keywords: string[]         // extra words people type that are not in the name
   gallery: number            // how many g1..gN images exist
   photo?: boolean            // the hero is a photograph, not a cut-out
+  v?: number                 // bump when a hero image is replaced: a new address, so browsers holding the old one fetch it again
   hud?: [string, string, string][]    // main products only: the readouts on the showcase, [label, value, unit], all taken from `specs` or `models`
   brochure?: string
   hotspots?: [number, number, string, string][] // points on the hero photo: [x %, y %, title, text] (chambers with a 3D model first)
@@ -240,7 +241,7 @@ export const products: Product[] = [
     keywords: ['chip', 'cooler', 'temperature forcing', 'etfs', 'probe', 'thermal head', 'semiconductor', 'ic', 'device', 'forcing']
   },
   {
-    slug: 'utm', name: 'Chambers for UTMs', code: 'UTM', tier: 'catalog', group: 'Vibration & mechanical', gallery: 1, photo: true,
+    slug: 'utm', name: 'Chambers for UTMs', code: 'UTM', tier: 'catalog', group: 'Vibration & mechanical', gallery: 1, v: 2, // hero cut out from its white background
     tagline: 'Load, at temperature.',
     intro: 'ETU-series environmental chambers made to fit universal testing machines, so a specimen can be pulled, pressed or bent while it is frozen, heated, humid or in salt fog. Each one is sized to the machine and the specimen.',
     features: ['Built in custom sizes to fit the UTM frame and grips', 'Freeze and elevated temperatures, humidity, and salt fog in combined versions', 'Opens around the load string so the specimen is tested in place', 'Control features to suit the test: the chamber can run on its own or with the machine'],
@@ -267,7 +268,7 @@ export const products: Product[] = [
     keywords: ['motor', 'e-motor', 'electric motor', 'ev', 'traction', 'dyno', 'dynamometer', 'ete', 'kw'],
   },
   {
-    slug: 'fogging', name: 'Fogging Test Chambers', code: 'EFG', tier: 'catalog', group: 'Ingress, corrosion & light', gallery: 0, photo: true,
+    slug: 'fogging', name: 'Fogging Test Chambers', code: 'EFG', tier: 'catalog', group: 'Ingress, corrosion & light', gallery: 0, v: 2, // hero cut out from its white background
     tagline: 'Headlamps, tested on both sides.',
     intro: 'Fogging test chambers recreate the conditions that make automotive headlamps fog up. In a car the two sides of a lamp live in different climates: the back faces the engine’s heat and the humid air, the lens faces the outside air, sunlight and rain. The chamber reproduces both at once, with heat, humidity, infrared radiation and rain simulation.',
     features: ['Separate conditions on the engine side and the lens side of the lamp', 'High temperature and high humidity', 'Infrared radiation to simulate sunlight on the lens', 'Rain simulation on the lens side', 'Built around the lamp and the test the OEM specifies'],
@@ -442,7 +443,7 @@ export const groups: Group[] = ['Climatic & thermal', 'Shock, altitude & vacuum'
 export const bySlug = (s: string) => products.find((p) => p.slug === s)
 // the few gallery pictures that are real scenes (not cut-outs): shown as photographs in a rounded frame, the rest stand free
 export const scenePhotos = new Set(['/p/rain/g5.webp', '/p/uv/g2.webp', '/p/salt-spray/g6.webp', '/p/mini/g5.webp', '/p/mini/g6.webp', '/p/et/g5.webp', '/p/et/g6.webp', '/p/eta/g3.webp', '/p/rain/g1.webp', '/p/temperature-forcing/g2.webp', '/p/temperature-forcing/g3.webp'])
-export const img = (p: Product, f: 'hero' | 'lines' | `g${number}`) => `/p/${p.slug}/${f}.webp`
+export const img = (p: Product, f: 'hero' | 'lines' | `g${number}`) => `/p/${p.slug}/${f}.webp${f === 'hero' && p.v ? `?v=${p.v}` : ''}`
 
 // the 3D model for each main chamber (phones load the `_m.glb` cut), dressed in Blender (tools/step_to_obj.py + tools/dress_step.py) and Draco-compressed.
 // Only series with their own model are listed; the others show their photograph in the same place, so no page ever

@@ -1,0 +1,5 @@
+# Cloudflare Pages project. Build: npm run build:cf, deploy: npx wrangler pages deploy
+name = "envisys"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]

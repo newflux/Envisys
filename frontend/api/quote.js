@@ -13,7 +13,7 @@ export async function POST(request) {
   const key = process.env.RESEND_API_KEY
   if (!key) return Response.json({ error: 'not configured' }, { status: 501 })
 
-  const ip = (request.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown'
+  const ip = (request.headers.get('cf-connecting-ip') || request.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown'
   const now = Date.now(), recent = (hits.get(ip) || []).filter((t) => now - t < 10 * 60_000)
   if (recent.length >= 5) return Response.json({ error: 'too many requests, please call or email us' }, { status: 429 })
   hits.set(ip, [...recent, now])

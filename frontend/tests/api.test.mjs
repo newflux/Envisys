@@ -17,6 +17,7 @@ const reply = (body, status = 200) => { globalThis.fetch = async (url, init) => 
 test('guard: another site, a cross-site fetch, or a non-JSON body is refused before any work', async () => {
   reply({})
   assert.equal((await ask(req({ question: 'thermal shock chambers' }, { origin: 'https://evil.example' }))).status, 403)
+  assert.equal((await ask(req({ question: 'thermal shock chambers' }, { origin: 'https://envisys.pages.dev.evil.example' }))).status, 403) // our name inside someone else's domain
   assert.equal((await ask(req({ question: 'thermal shock chambers' }, { 'sec-fetch-site': 'cross-site' }))).status, 403)
   assert.equal((await ask(req('{"question":"thermal shock chambers"}', { 'content-type': 'text/plain' }))).status, 415)
   assert.equal((await quote(req({ name: 'a', email: 'a@b.co' }, { origin: 'https://evil.example' }))).status, 403)
@@ -25,7 +26,7 @@ test('guard: another site, a cross-site fetch, or a non-JSON body is refused bef
 
 test('guard: our own pages and localhost are let through', async () => {
   reply({ summary: 's', links: [], in_scope: true })
-  for (const origin of ['https://envisys.vercel.app', 'https://www.envisystech.com', 'https://envisystech.com', 'https://envisys-abc123-team.vercel.app', 'http://localhost:5173'])
+  for (const origin of ['https://envisys.vercel.app', 'https://www.envisystech.com', 'https://envisystech.com', 'https://envisys-abc123-team.vercel.app', 'https://envisys.pages.dev', 'https://1a2b3c.envisys.pages.dev', 'http://localhost:5173'])
     assert.equal((await ask(req({ question: 'thermal shock chambers' }, { origin }))).status, 200, origin)
 })
 

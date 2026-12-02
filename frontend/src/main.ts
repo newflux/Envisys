@@ -34,7 +34,7 @@ if (live) {
   const start = () => { ev.forEach((e) => removeEventListener(e, start)); Clarity.init('zdlb48i7f7'); clarityOn = true; applyConsent() }
   ev.forEach((e) => addEventListener(e, start, { passive: true, once: true }))
   // real visitors' load times (Core Web Vitals) per page, in the Vercel dashboard; cookieless, served from this site
-  import('@vercel/speed-insights').then(({ injectSpeedInsights }) => injectSpeedInsights())
+  if (location.hostname.endsWith('vercel.app')) import('@vercel/speed-insights').then(({ injectSpeedInsights }) => injectSpeedInsights()) // Vercel only: elsewhere its endpoint does not exist
 }
 function cookieNotice() {
   if (document.getElementById('ck')) return

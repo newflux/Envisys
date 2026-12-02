@@ -2,7 +2,7 @@
 // the body must be sent as JSON (415 otherwise): a plain-text POST skips the browser's cross-site check, so without this another
 // site could make its visitors' browsers spend our AI quota or send spam to the sales inbox. (Scripts outside a browser are held
 // back by the per-IP limits in each function.) Files starting with _ are not routes on Vercel.
-const OWN = /^https:\/\/((www\.)?envisystech\.com|envisys(-[a-z0-9-]+)?\.vercel\.app)$|^http:\/\/localhost(:\d+)?$/
+const OWN = /^https:\/\/((www\.)?envisystech\.com|envisys(-[a-z0-9-]+)?\.vercel\.app|([a-z0-9-]+\.)?envisys(-[a-z0-9]+)?\.pages\.dev)$|^http:\/\/localhost(:\d+)?$/
 
 export function refuse(request) {
   const origin = request.headers.get('origin')

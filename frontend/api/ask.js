@@ -12,7 +12,7 @@ export async function POST(request) {
   const key = process.env.ENVISYS_AI_KEY
   if (!key) return Response.json({ error: 'not configured' }, { status: 501 })
 
-  const ip = (request.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown'
+  const ip = (request.headers.get('cf-connecting-ip') || request.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown'
   const now = Date.now(), recent = (hits.get(ip) || []).filter((t) => now - t < 60_000)
   if (recent.length >= 20) return Response.json({ error: 'too many questions, try again in a minute' }, { status: 429 })
   hits.set(ip, [...recent, now])

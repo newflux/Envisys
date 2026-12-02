@@ -104,7 +104,7 @@ async function submit() {
   sending.value = true
   try {
     const r = await fetch('/api/quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...form, chambers: picked.value.join(', '), page: location.pathname, website: trap.value }) })
-    if (r.ok) { sentBy.value = 'server'; sent.value = true; return }
+    if (r.ok) { sentBy.value = 'server'; sent.value = true; (window as any).gtag?.('event', 'generate_lead', { method: 'form' }); return }
     if (r.status === 400 || r.status === 429) { failed.value = (await r.json().catch(() => ({}))).error || 'Please check the form.'; return }
   } catch { /* offline or not deployed: the email app below */ } finally { sending.value = false }
   mailApp()
@@ -116,7 +116,7 @@ function mailApp() {
   ].join('\n')
   const subject = `Quote request${form.company ? ` · ${form.company}` : ''}`
   window.location.href = `mailto:enquiry@envisystech.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-  sentBy.value = 'mail'; sent.value = true
+  sentBy.value = 'mail'; sent.value = true; (window as any).gtag?.('event', 'generate_lead', { method: 'email_app' })
 }
 
 function close() {

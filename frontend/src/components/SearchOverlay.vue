@@ -104,6 +104,7 @@ async function ask(question: string) {
   ai.value = { state: 'loading', q: question, summary: '', links: [], inScope: true }
   try {
     const d: Answer = asked.get(question) ?? await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question }) }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    if (!asked.has(question)) (window as any).gtag?.('event', 'ai_question', { search_term: question.slice(0, 100) })
     asked.set(question, d)
     if (id !== seq) return
     ai.value = { state: 'done', q: question, summary: d.summary, links: d.links ?? [], inScope: d.in_scope !== false }

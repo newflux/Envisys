@@ -49,6 +49,7 @@ test('swipe: a clear sideways flick counts, a vertical scroll does not', () => {
   flick(300, 400, 150, 410) // left: next
   flick(100, 400, 260, 395) // right: previous
   flick(200, 600, 210, 200) // a scroll
+  flick(200, 600, 270, 200) // a scroll that drifts 70 px sideways: still a scroll, mostly vertical
   flick(200, 400, 230, 400) // too short
   assert.deepEqual(got, [1, -1])
   off(); assert.equal(Object.keys(h).length, 0)

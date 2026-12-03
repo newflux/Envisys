@@ -35,8 +35,8 @@ import gsap from 'gsap'
 
 const founders: { name: string; role: string; img?: string }[] = [
   { name: 'Anil Kumar Kottani', role: 'Director', img: '/media/about/anil-kumar-kottani.webp' },
-  { name: 'Basavaraju Malleshappa', role: 'Director', img: '/media/about/basavaraju-malleshappa.webp' },
-  { name: 'Mahantesh Gowda Patel', role: 'Director', img: '/media/about/mahantesh-gowda-patel.webp' }
+  { name: 'Mahantesh Gowda Patel', role: 'Director', img: '/media/about/mahantesh-gowda-patel.webp' },
+  { name: 'Basavaraju Malleshappa', role: 'Director', img: '/media/about/basavaraju-malleshappa.webp' }
 ]
 const pinRef = ref<HTMLElement | null>(null)
 const bandRef = ref<HTMLElement | null>(null)

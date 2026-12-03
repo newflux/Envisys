@@ -80,7 +80,7 @@
           <!-- 6 · the floor -->
           <figure class="ab-fig" ref="figRef">
             <div class="ab-fig-in" ref="figInRef">
-              <img decoding="async" src="/media/step-7.webp" alt="Finished Envisys units" ref="figImgRef" />
+              <img decoding="async" src="/media/about/boardroom.webp" alt="The Envisys team in the boardroom at the Peenya head office, Bengaluru" ref="figImgRef" />
               <div class="ab-cap"><span>Manufacturing unit</span><span>Peenya Industrial Estate, Bengaluru</span></div>
             </div>
           </figure>

@@ -4,7 +4,7 @@
        CIN U74900KA2014PTC073998); portraits from the company's own shoot, cropped 4:5 (originals in company-data/originals/directors).
        Then the team: one word, centred, and the photograph edge to edge. -->
   <section class="ad lt">
-    <div class="af" ref="pinRef" :style="{ height: 100 + (founders.length - 1) * 80 + 'vh' }">
+    <div class="af" ref="pinRef" data-no-dock :style="{ height: 100 + (founders.length - 1) * 80 + 'vh' }">
       <div class="af-stage">
         <div v-for="(f, i) in founders" :key="i" class="af-shot" :class="{ on: i === at }">
           <img decoding="async" v-if="f.img" :src="f.img" :alt="f.name" />
@@ -24,7 +24,7 @@
 
     <h2 class="at-h rv">Team</h2>
     <figure class="at-band" ref="bandRef">
-      <img decoding="async" ref="bandImg" src="/media/about/team-boardroom.webp" alt="The Envisys team in the boardroom at Peenya, Bengaluru" />
+      <img decoding="async" ref="bandImg" src="/media/about/team-group.webp" alt="The Envisys team" />
     </figure>
   </section>
 </template>
@@ -71,11 +71,12 @@ onUnmounted(() => gsap.ticker.remove(tick))
 .rv { opacity: 0; transform: translateY(24px); transition: opacity 1s ease var(--d, 0s), transform 1.2s var(--ease, cubic-bezier(0.2, 0.9, 0.2, 1)) var(--d, 0s); }
 .rv.in { opacity: 1; transform: none; }
 
-/* the founders: a grey studio backdrop, the portrait filling it */
+/* the directors: each photograph fills the screen, office and all; soft shade at the top and bottom keeps the white text readable */
 .af-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: linear-gradient(180deg, #c9ccd1, #b9bdc3); color: #fff; }
 .af-shot { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transition: opacity 0.8s ease; }
 .af-shot.on { opacity: 1; }
-.af-shot img { position: absolute; left: 50%; bottom: 0; height: 100%; width: auto; translate: -50% 0; object-fit: contain; object-position: bottom; }
+.af-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.af-shot::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0) 58%, rgba(0, 0, 0, 0.62)); }
 .af-shot span { font-family: var(--font-body); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.6; }
 .af-lead { position: absolute; left: 2.2vw; top: 12vh; margin: 0; font-family: var(--font-display); font-size: clamp(20px, 2.1vw, 38px); line-height: 1.1; letter-spacing: -0.02em; }
 .af-thumbs { position: absolute; left: 2.2vw; bottom: 12vh; display: flex; gap: 10px; }
@@ -85,8 +86,10 @@ onUnmounted(() => gsap.ticker.remove(tick))
 .af-thumbs img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
 .af-thumbs i { font-style: normal; font-family: var(--font-body); font-size: 10px; letter-spacing: 0.1em; }
 .af-bar { position: absolute; left: 2.2vw; right: 2.2vw; bottom: 4vh; display: grid; grid-template-columns: 1fr 1fr 1fr; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.6); font-family: var(--font-body); font-size: 12px; letter-spacing: 0.06em; }
-.af-bar span:nth-child(2) { text-align: center; }
-.af-bar span:last-child { text-align: right; }
+.af-bar { align-items: end; }
+.af-bar span:first-child { font-family: var(--font-display); font-size: clamp(24px, 2.4vw, 44px); line-height: 1.05; letter-spacing: -0.02em; } /* the name, large */
+.af-bar span:nth-child(2) { text-align: center; font-size: 14px; }
+.af-bar span:last-child { text-align: right; font-size: 14px; }
 .af-enter-active, .af-leave-active { transition: opacity 0.35s ease, transform 0.5s var(--ease, ease); }
 .af-enter-from { opacity: 0; transform: translateY(8px); }
 .af-leave-to { opacity: 0; transform: translateY(-6px); }
@@ -101,7 +104,10 @@ onUnmounted(() => gsap.ticker.remove(tick))
   .af-stage { position: relative; height: 100svh; }
   .af-lead { left: 5vw; right: 5vw; font-size: 20px; }
   .af-thumbs { left: 5vw; }
-  .af-bar { left: 5vw; right: 5vw; font-size: 10px; }
+  .af-bar { left: 5vw; right: 5vw; font-size: 12px; }
+  .af-bar span:first-child { font-size: 22px; grid-column: 1 / -1; margin-bottom: 6px; }
+  .af-bar span:nth-child(2) { text-align: left; }
+  .af-bar span:nth-child(2), .af-bar span:last-child { font-size: 12px; }
   .at-h { padding: 14vh 5vw 5vh; }
   .at-band { margin-bottom: 14vh; }
 }

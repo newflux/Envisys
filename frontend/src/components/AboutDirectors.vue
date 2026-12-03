@@ -1,7 +1,7 @@
 <template>
   <!-- The founders, after pragmatica.ru's team page: one person fills the screen, a row of round thumbnails along the bottom, and a
-       hairline bar with name, role and since. Scrolling moves from one to the next. PLACEHOLDER: the portraits are blank until the
-       professional photographs arrive (drop them in `founders[].img`); only Ramesh is named.
+       hairline bar with name, role and since. Scrolling moves from one to the next. The directors as on the company register (MCA,
+       CIN U74900KA2014PTC073998); portraits from the company's own shoot, cropped 4:5 (originals in company-data/originals/directors).
        Then the team: one word, centred, and the photograph edge to edge. -->
   <section class="ad lt">
     <div class="af" ref="pinRef" :style="{ height: 100 + (founders.length - 1) * 80 + 'vh' }">
@@ -24,7 +24,7 @@
 
     <h2 class="at-h rv">Team</h2>
     <figure class="at-band" ref="bandRef">
-      <img decoding="async" ref="bandImg" src="/media/about/team-group.webp" alt="The Envisys team" />
+      <img decoding="async" ref="bandImg" src="/media/about/team-boardroom.webp" alt="The Envisys team in the boardroom at Peenya, Bengaluru" />
     </figure>
   </section>
 </template>
@@ -34,9 +34,9 @@ import { ref, onMounted, onUnmounted } from 'vue'
 import gsap from 'gsap'
 
 const founders: { name: string; role: string; img?: string }[] = [
-  { name: 'Ramesh', role: 'Director' },
-  { name: 'Name to be added', role: 'Director' },
-  { name: 'Name to be added', role: 'Director' }
+  { name: 'Anil Kumar Kottani', role: 'Director', img: '/media/about/anil-kumar-kottani.webp' },
+  { name: 'Basavaraju Malleshappa', role: 'Director', img: '/media/about/basavaraju-malleshappa.webp' },
+  { name: 'Mahantesh Gowda Patel', role: 'Director', img: '/media/about/mahantesh-gowda-patel.webp' }
 ]
 const pinRef = ref<HTMLElement | null>(null)
 const bandRef = ref<HTMLElement | null>(null)

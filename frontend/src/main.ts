@@ -99,7 +99,10 @@ const preload3d = () => {
     const l = document.createElement('link'); l.rel = 'preload'; l.href = href; l.as = as; l.crossOrigin = ''; if (type) l.type = type; document.head.appendChild(l)
   }
 }
-if (poster && tier !== 'low' || location.search.includes('noposter')) {
+// Phones skip the smoke preloader too: they open on the hero's still at once and start the 3D on the first touch or scroll (the
+// same path as the weakest tier), instead of waiting through the intro while the scene loads on a phone's slower chip.
+const phone = matchMedia('(pointer: coarse)').matches
+if (poster && tier !== 'low' && !phone || location.search.includes('noposter')) {
   preload3d() // then the usual preloader takes the screen
   poster?.classList.add('pz-live') // the white stage only, no static logo: the preloader draws the logo itself
   boot().then(() => requestAnimationFrame(() => poster?.remove()))

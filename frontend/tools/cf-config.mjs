@@ -17,9 +17,11 @@ for (const r of v.redirects) {
   lines.push(`${src} ${to} ${r.permanent ? 308 : 307}`)
 }
 if (lines.length > 2000) throw new Error('Pages allows 2000 redirects')
-// pattern rules first: Pages ignored them further down the file (tested: line 29 worked, 651+ did not). None overlaps an exact rule.
+// exact rules first, pattern rules (* or :name) last: Pages counts every rule after the first pattern rule against its 100-rule
+// dynamic budget and ignores the rest (Cloudflare docs: static before dynamic). With the patterns first only ~100 rules worked.
 const dyn = (l) => /[:*]/.test(l.split(' ')[0])
-writeFileSync(new URL('_redirects', dist), [...lines.filter(dyn), ...lines.filter((l) => !dyn(l))].join('\n') + '\n')
+if (lines.filter(dyn).length > 100) throw new Error('Pages allows 100 pattern redirects')
+writeFileSync(new URL('_redirects', dist), [...lines.filter((l) => !dyn(l)), ...lines.filter(dyn)].join('\n') + '\n')
 
 // headers: the security headers on every path, the year-long cache on hashed build files, the month cache on media folders.
 // shortcut: /products and /blog hold both pages and images, and Pages rules cannot match by file extension, so they keep the default

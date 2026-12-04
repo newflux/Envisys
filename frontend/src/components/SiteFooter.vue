@@ -36,7 +36,7 @@
       <span>&copy; 2026 Envisys Technologies &middot; ISO 9001 &middot; 14001 &middot; 45001 &middot; CE</span>
       <span class="fn-probe" :class="{ on: probe !== null }">Probe <b :style="{ color: probeColor }">{{ probeText }}</b></span>
       <div class="fn-base-r">
-        <a class="fn-a" href="/contact">Contact</a>
+        <a class="fn-a" href="/contact-us">Contact</a>
         <a class="fn-a" href="/terms">Terms</a>
         <a class="fn-a" href="/privacy">Privacy</a>
         <a class="fn-a" href="#cookies" @click.prevent="cookieSettings">Cookies</a>

@@ -135,7 +135,7 @@
               <div class="mnav-sub" :class="{ on: isCompanyOpen }">
                 <a href="/about">About us <small>Story, team, sites</small></a>
                 <a href="/resources">Resources <small>Guides and documents</small></a>
-                <a href="/contact">Contact <small>Peenya, Bengaluru</small></a>
+                <a href="/contact-us">Contact <small>Peenya, Bengaluru</small></a>
               </div>
             </li>
 
@@ -271,7 +271,7 @@
             <a 
               class="CompanySubmenuItem_submenuItem__irMc_" 
               :class="{ 'is-hovered-white': hoveredSubIndex === 2 }"
-              href="/contact"
+              href="/contact-us"
               @mouseenter="hoveredSubIndex = 2"
               @mouseleave="hoveredSubIndex = null"
             >

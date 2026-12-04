@@ -10,12 +10,14 @@ const redirects = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.
 test('every moved address forwards to its keyword URL, with and without a trailing slash', () => {
   for (const [from, to] of MOVED) for (const src of [from, `${from}/`]) {
     const r = redirects.find((x) => x.source === src)
-    assert.ok(r, `no redirect for ${src}`); assert.equal(r.destination, to); assert.equal(r.permanent, true)
+    // a moved page that itself now lives elsewhere (testing -> the lab's own site) forwards straight there
+    const end = redirects.find((x) => x.source === to)?.destination ?? to
+    assert.ok(r, `no redirect for ${src}`); assert.equal(r.destination, end); assert.equal(r.permanent, true)
   }
 })
 
-test('no redirect ends on an address that moved (one hop only)', () => {
-  const old = new Set(MOVED.map(([f]) => f))
+test('no redirect ends on another redirect (one hop only)', () => {
+  const old = new Set(redirects.map((r) => r.source))
   assert.deepEqual(redirects.filter((r) => old.has(r.destination.split('#')[0])).map((r) => r.source), [])
 })
 

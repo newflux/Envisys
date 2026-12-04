@@ -5,7 +5,7 @@
       <div class="hero-eyebrow"><i></i><span>01</span><span class="hero-eyebrow-sep"></span><span>Environmental test systems</span></div>
 
       <!-- Bottom-Left Title -->
-      <h1 class="Hero_title__FZMTC Hero_medium__iqLWV">
+      <div class="h1 Hero_title__FZMTC Hero_medium__iqLWV">
         <div class="line-mask">
           <div class="line"><span>Reimagining</span></div>
         </div>
@@ -14,9 +14,9 @@
             <span>the environment.</span>
           </div>
         </div>
-        <!-- the SEO plan's keyword, small, part of the heading; it rises in with the two lines above -->
-        <div class="line-mask hero-kw"><div class="line">Environmental test chamber manufacturers in India</div></div>
-      </h1>
+        <!-- the SEO plan's keyword, small: the page's one H1 (the big words above look the same but are not a heading); it rises in with them -->
+        <h1 class="line-mask hero-kw"><div class="line">Environmental test chamber manufacturers in India</div></h1>
+      </div>
 
       <!-- Middle-Right Text Block -->
       <div class="Hero_text__cn7Li">
@@ -316,5 +316,5 @@ defineExpose({
   }
 }
 /* a caption in the hero's small type (as the copy on the right), not a second title */
-.hero-kw { margin-top: calc(14 * var(--vr, 1px)); font-family: var(--font-body); font-weight: 400; font-size: max(13px, calc(13 * var(--vr, 1px))); line-height: 1.4; letter-spacing: -0.01em; text-transform: none; color: rgba(248, 248, 248, 0.62); }
+.hero-kw { margin-bottom: 0; margin-top: calc(14 * var(--vr, 1px)); font-family: var(--font-body); font-weight: 400; font-size: max(13px, calc(13 * var(--vr, 1px))); line-height: 1.4; letter-spacing: -0.01em; text-transform: none; color: rgba(248, 248, 248, 0.62); }
 </style>

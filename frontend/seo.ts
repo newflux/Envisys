@@ -26,15 +26,18 @@ const PHONE = '+91 99000 14150', EMAIL = 'enquiry@envisystech.com'
 const e164 = (t: string) => t.replace(/[^\d+]/g, '')
 const LAB = 'Vistara – Envisys Test Lab'
 const org = {
-  '@type': 'Organization', '@id': `${SITE}/#org`, name: BRAND, legalName: 'Envisys Technologies Private Limited', alternateName: ['Envisys', 'Envisys Technologies Pvt. Ltd.'], url: SITE, logo: `${SITE}/brand/envisys-logo.png`, email: EMAIL, telephone: e164(PHONE),
+  // LocalBusiness (a kind of Organization), with the map point and hours from the SEO team's schema doc (Dec 2026); home page only
+  '@type': 'LocalBusiness', '@id': `${SITE}/#org`, name: BRAND, legalName: 'Envisys Technologies Private Limited', alternateName: ['Envisys', 'Envisys Technologies Pvt. Ltd.'], url: SITE, logo: `${SITE}/brand/envisys-logo.png`, email: EMAIL, telephone: e164(PHONE),
   // from the company register (CIN U74900KA2014PTC073998, RoC Bangalore)
   foundingDate: '2014-03-06', identifier: { '@type': 'PropertyValue', propertyID: 'CIN', value: 'U74900KA2014PTC073998' },
   description: 'Envisys designs, builds and services environmental test chambers in Peenya, Bengaluru, India, and runs Vistara, its NABL-accredited (ISO/IEC 17025) environmental test lab.',
   knowsAbout: ['Environmental test chambers', 'Temperature and humidity testing', 'Thermal shock testing', 'Altitude testing', 'Salt spray corrosion testing', 'Vibration testing', 'Ingress protection (IP) testing', 'Battery safety testing', 'UV and xenon weathering', 'Walk-in environmental rooms'],
-  department: { '@type': 'Organization', name: LAB, url: `${SITE}/verticals/testing`, telephone: '+917337872579', email: 'testlab@envisystech.com', address: { '@type': 'PostalAddress', streetAddress: 'SB-118, 3rd Cross Road, 1st Stage, Peenya Industrial Estate', addressLocality: 'Bengaluru', addressRegion: 'Karnataka', postalCode: '560058', addressCountry: 'IN' } },
+  department: { '@type': 'Organization', name: LAB, url: 'https://envisyslab.com/', telephone: '+917337872579', email: 'testlab@envisystech.com', address: { '@type': 'PostalAddress', streetAddress: 'SB-118, 3rd Cross Road, 1st Stage, Peenya Industrial Estate', addressLocality: 'Bengaluru', addressRegion: 'Karnataka', postalCode: '560058', addressCountry: 'IN' } },
   address: { '@type': 'PostalAddress', streetAddress: ADDRESS.street, addressLocality: ADDRESS.city, addressRegion: ADDRESS.region, postalCode: ADDRESS.zip, addressCountry: 'IN' },
+  image: `${SITE}/brand/envisys-logo.png`, geo: { '@type': 'GeoCoordinates', latitude: 13.03412, longitude: 77.520535 },
+  openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '18:00' },
   contactPoint: lines.slice(0, 4).map((l, i) => ({ '@type': 'ContactPoint', contactType: ['sales', 'technical support', 'customer service', 'customer service'][i], name: l.what, telephone: e164(l.phone!), email: l.email, areaServed: i ? 'IN' : 'Worldwide', availableLanguage: ['en'] })),
-  sameAs: socials.filter((x) => x.n !== 'WhatsApp').map((x) => x.href),
+  sameAs: [...socials.filter((x) => x.n !== 'WhatsApp').map((x) => x.href), 'https://in.pinterest.com/EnvisysTechPvtLtd/'], // Pinterest: listed in the SEO team's schema, not linked on the site
   award: ['CII National Shining MSME Awards 2026, Gold category', 'ELCINA Awards 2021–22, Business Excellence certificate of merit (SME)', 'ELCINA Awards 2020–21, Business Excellence certificate of merit (SME)', 'India 5000 Best MSME Award 2020, Quality Excellence', 'defEnnovation Award 2019, Excellence in Manufacturing (MSME)', 'ELCINA Awards 2018–19, Entrepreneurial Excellence'],
   hasCredential: [...['ISO 9001:2015', 'ISO 14001:2015', 'ISO 45001:2018', 'CE'].map((n) => ({ '@type': 'EducationalOccupationalCredential', credentialCategory: 'certification', name: n })),
     { '@type': 'EducationalOccupationalCredential', credentialCategory: 'accreditation', name: 'NABL accreditation to ISO/IEC 17025:2017 (TC-16215)', recognizedBy: { '@type': 'Organization', name: 'National Accreditation Board for Testing and Calibration Laboratories (NABL)' } }],
@@ -163,7 +166,7 @@ export function pages(blogDir: string): Page[] {
       body: `<h1>About Envisys</h1>${intro('Envisys Technologies Private Limited (incorporated in 2014) designs, builds and services environmental test chambers from its manufacturing units in Peenya Industrial Estate, Bengaluru, with Vistara, its NABL-accredited test lab, next door and engineers across India. Its founders bring more than forty years of combined experience in designing, building and servicing test chambers.')}${sec('Directors', ul(['Anil Kumar Kottani, Director', 'Mahantesh Gowda Patel, Director', 'Basavaraju Malleshappa, Director'].map(esc)))}${sec('Certified', ul([['ISO 9001:2015, quality management', '/certificates/iso-9001-2015.pdf'], ['ISO 14001:2015, environmental management', '/certificates/iso-14001-2015.pdf'], ['ISO 45001:2018, occupational health and safety', '/certificates/iso-45001-2018.pdf'], ['CE statement of compliance (TÜV Intercert)', '/certificates/ce.jpg'], ['NABL accreditation to ISO/IEC 17025:2017 for Vistara – Envisys Test Lab (TC-16215)', '/certificates/nab-certificate-envisys.jpg']].map(([t, h]) => a(h, t))))}${sec('Awarded', ul(['CII National Shining MSME Awards 2026: Gold category', 'ELCINA Awards 2021–22 and 2020–21: Business Excellence certificate of merit, SME category', 'India 5000 Best MSME Award 2020: Quality Excellence', 'defEnnovation Award 2019: Excellence in Manufacturing, MSME category', 'ELCINA Awards 2018–19: Entrepreneurial Excellence', 'HCL Technologies 2019: Best Supplier Award'].map(esc)))}${sec('Offices', ul([...units.map((u) => `${esc(u.name)}: ${esc(u.addr)}`), ...regional.map((r) => `${esc(r.city)} (${esc(r.region)}): ${esc(r.addr)}`)]))}${sec('Ways to work with us', ul(verticals.map((v) => a(to(v), `${v.name}: ${v.short}`))))}${range()}` },
     { path: '/environmental-test-chambers-in-stock', title: `Test chambers in stock, ready to ship | ${BRAND}`, desc: 'Standard Envisys test chambers in stock in Bengaluru, delivered across India in 10–15 days: live list of models, sizes and dispatch times.', crumbs: [['In stock', '/environmental-test-chambers-in-stock']],
       body: `<h1>Test chambers in stock, ready to ship</h1>${intro('Standard models kept in stock in Bengaluru and delivered across India in 10–15 days, and shipped abroad.')}${stockTable()}<p>${a('/verticals/express', 'The express factory')}</p>${range()}` },
-    { path: '/contact', title: 'Contact Envisys: sales, testing, service, rentals', desc: 'Envisys Technologies, SB-58 Peenya, Bengaluru: phone and email for sales, testing, after-sales service and rentals, plus regional offices and distributors.', crumbs: [['Contact', '/contact']], ld: [webPage('ContactPage', '/contact', 'Contact Envisys', { mainEntity: org })],
+    { path: '/contact-us', title: 'Contact Envisys: sales, testing, service, rentals', desc: 'Envisys Technologies, SB-58 Peenya, Bengaluru: phone and email for sales, testing, after-sales service and rentals, plus regional offices and distributors.', crumbs: [['Contact', '/contact-us']], ld: [webPage('ContactPage', '/contact', 'Contact Envisys', { mainEntity: org })],
       body: `<h1>Contact Envisys</h1>${sec('Bengaluru', ul(units.map((u) => `<strong>${esc(u.name)}</strong>: ${esc(u.addr)}`)))}${sec('Who to call', ul(lines.map((l) => `<strong>${esc(l.what)}</strong>: ${l.phone ? `${a(`tel:${l.phone.replace(/\s/g, '')}`, l.phone)} · ` : ''}${a(`mailto:${l.email}`, l.email)}`)))}${sec('Regional offices', ul(regional.map((r) => `<strong>${esc(r.city)}, ${esc(r.region)}</strong>: ${esc(r.addr)}, ${esc(r.phone)}`)))}${sec('Distributors', ul(distributors.map((d) => `<strong>${esc(d.area)}</strong>: ${d.phone ? `${esc(d.phone)} · ` : ''}${a(`mailto:${d.email}`, d.email)}`)))}${sec('Follow', ul(socials.map((x) => a(x.href, x.n))))}` },
     ...legal.map((d) => ({ path: d.path, title: `${d.title} | ${BRAND}, Bengaluru`, desc: descOf(d.lead, `${d.title} for the Envisys Technologies website, Bengaluru.`), crumbs: [[d.title, d.path]] as [string, string][],
       body: `<h1>${esc(d.title)}</h1><p>${esc(d.lead)}</p><p>Last updated ${esc(d.updated)}</p>${d.sections.map((x) => sec(x.h, x.p.map((t) => `<p>${esc(t)}</p>`).join(''))).join('')}` })),
@@ -197,18 +200,19 @@ export function pages(blogDir: string): Page[] {
       ld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: b.title, description: clip(b.excerpt || b.html), image: [SITE + b.img], datePublished: date, dateModified: date, mainEntityOfPage: `${SITE}/blog/${b.slug}`, author: orgRef, publisher: { ...orgRef, logo: { '@type': 'ImageObject', url: org.logo } } }],
       body: `<article><h1>${esc(b.title)}</h1><p><time datetime="${date}">${date}</time></p>${html}</article>` })
   }
-  // the SEO team's keyword plan (src/config/seoCopy.ts): title and description, and the keyword line inside the page's <h1>
+  // the SEO team's keyword plan (src/config/seoCopy.ts): title and description; its heading line is the page's one <h1>, the page's
+  // name stays above it as a plain line (class pn), as on the live page
   for (const p of list) {
     const c = seoCopy[p.path]
     if (!c) continue
     p.title = c.title; p.desc = c.desc
-    if (c.h1) p.body = p.body.replace(/<h1>([\s\S]*?)<\/h1>/, (_, h) => `<h1>${h} <small>${esc(c.h1!)}</small></h1>`)
+    if (c.h1) p.body = p.body.replace(/<h1>([\s\S]*?)<\/h1>/, (_, h) => `<p class="pn">${h}</p><h1>${esc(c.h1!)}</h1>`)
   }
   return list
 }
 
 // the frame round every page's content: site navigation, breadcrumbs, and the company's name, address and phone
-const nav = `<header><p>${a('/', BRAND)}</p><nav aria-label="Site">${ul([['Products', '/products'], ['Test standards', '/standards'], ['Ways to work with us', '/verticals'], ['Industries', '/industries'], ['In stock', '/environmental-test-chambers-in-stock'], ['Resources', '/resources'], ['About', '/about'], ['Contact', '/contact']].map(([t, h]) => a(h, t)))}</nav></header>`
+const nav = `<header><p>${a('/', BRAND)}</p><nav aria-label="Site">${ul([['Products', '/products'], ['Test standards', '/standards'], ['Ways to work with us', '/verticals'], ['Industries', '/industries'], ['In stock', '/environmental-test-chambers-in-stock'], ['Resources', '/resources'], ['About', '/about'], ['Contact', '/contact-us']].map(([t, h]) => a(h, t)))}</nav></header>`
 const foot = `<footer><p><strong>${BRAND} Pvt Ltd</strong>, ${ADDRESS.street}, ${ADDRESS.city} ${ADDRESS.zip}, India. Phone ${a(`tel:${PHONE.replace(/\s/g, '')}`, PHONE)} · ${a(`mailto:${EMAIL}`, EMAIL)} · ${a('/privacy', 'Privacy')} · ${a('/terms', 'Terms')}</p><nav aria-label="All products">${ul(products.map((p) => a(`${productPath(p.slug)}`, p.name)))}</nav></footer>`
 const crumbNav = (c?: [string, string][]) => (c ? `<nav aria-label="Breadcrumb"><ol>${[['Home', '/'], ...c].map(([t, h]) => `<li>${a(h, t)}</li>`).join('')}</ol></nav>` : '')
 // prefetch an internal page when the visitor hovers its link (not prerender: the 3D pages should not start drawing unseen)
@@ -250,7 +254,7 @@ const TIER = `<script>(function(){var d=document.documentElement,n=navigator,sw=
 // Inner pages on the weakest tier: the first screen comes straight from the HTML (logo, the page's title, a product's photo, laid out
 // like the real hero) while the app starts; main.ts fades it out once the app has drawn. Every other device never shows it.
 const shell = (p: Page) => {
-  const h1 = (p.body.match(/<h1>([\s\S]*?)<\/h1>/)?.[1] ?? '').replace(/<[^>]+>/g, '')
+  const h1 = ((p.body.match(/<p class="pn">([\s\S]*?)<\/p>/) ?? p.body.match(/<h1>([\s\S]*?)<\/h1>/))?.[1] ?? '').replace(/<[^>]+>/g, '') // the page's name
   const product = p.path.startsWith('/products/') && p.hero
   const dark = p.path === '/about'
   const giant = product ? `<p class="sh-giant" style="font-size:min(13vw,${(92 / Math.max(6, h1.length)).toFixed(2)}vw)">${esc(h1.toUpperCase())}</p><img class="sh-photo" src="${p.hero}" alt="" fetchpriority="high">`

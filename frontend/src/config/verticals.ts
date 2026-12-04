@@ -7,7 +7,7 @@ import { verticalPath } from './urls'
 // animated drawing that says what the vertical is at a glance (components/VMotif.vue), shown on the hub and on the page.
 // Testing Services is Vistara's own website: paste the address the company gives here and every Testing link on the site
 // (hub, menus, footer, next-vertical links) opens it in a new tab instead of our own page. Empty until then.
-export const VISTARA_URL = ''
+export const VISTARA_URL = 'https://envisyslab.com/'
 
 export type Motif = 'blueprint' | 'route' | 'instrument' | 'calendar' | 'dial' | 'loop'
 

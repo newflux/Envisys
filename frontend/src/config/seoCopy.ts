@@ -211,7 +211,7 @@ export const seoCopy: Record<string, { title: string; desc: string; h1?: string;
     "title": "Environmental Testing Resources, Blogs & Insights | Envisys",
     "desc": "Explore Envisys resources featuring expert insights, blogs, technical guides and updates on environmental testing, test chambers and industry applications."
   },
-  "/contact": {
+  "/contact-us": {
     "title": "Contact Envisys Technologies | Test Chamber Enquiries",
     "desc": "Contact Envisys Technologies for environmental test chamber enquiries, product information, custom testing solutions, rental options, technical support and more."
   }

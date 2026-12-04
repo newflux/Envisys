@@ -14,7 +14,7 @@ const pages: Record<string, () => Promise<typeof import('./App.vue')>> = {
   '/resources': () => import('./pages/ResourcesPage.vue'),
   '/environmental-test-chambers-in-stock': () => import('./pages/InStockPage.vue'),
   '/standards': () => import('./pages/StandardsPage.vue'),
-  '/contact': () => import('./pages/ContactPage.vue'),
+  '/contact-us': () => import('./pages/ContactPage.vue'),
   '/privacy': () => import('./pages/LegalPage.vue'),
   '/terms': () => import('./pages/LegalPage.vue')
 }

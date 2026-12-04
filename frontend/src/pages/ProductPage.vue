@@ -17,7 +17,7 @@
 
         <div class="pd-card">
           <nav class="pd-crumb"><a href="/products" data-cursor="">Products</a><i>/</i><span>{{ p.group }}</span></nav>
-          <h1><span class="pd-h1-name">{{ p.name }}</span><span v-if="copy?.h1" class="pd-kw">{{ copy.h1 }}</span></h1>
+          <component :is="copy?.h1 ? 'div' : 'h1'" class="pd-h"><span class="pd-h1-name">{{ p.name }}</span><h1 v-if="copy?.h1" class="pd-kw">{{ copy.h1 }}</h1></component>
           <dl>
             <div><dt>Series</dt><dd>{{ p.code }}</dd></div>
             <div v-for="c in credits" :key="c[0]"><dt>{{ c[0] }}</dt><dd>{{ c[1] }}<small v-if="c[2]">{{ c[2] }}</small></dd></div>
@@ -50,7 +50,7 @@
       <section id="overview" class="pd-sec pd-about">
         <div class="pd-top rv hl"><span>(01)</span><span>About</span><span>{{ p.group }}</span></div>
         <div class="pd-about-row">
-          <h2 class="rv">{{ p.tagline }}<span v-if="copy?.h2" class="pd-kw">{{ copy.h2 }}</span></h2>
+          <component :is="copy?.h2 ? 'div' : 'h2'" class="pd-tag rv">{{ p.tagline }}<h2 v-if="copy?.h2" class="pd-kw">{{ copy.h2 }}</h2></component>
           <p class="rv" style="--d: 0.08s">{{ p.intro }}</p>
         </div>
       </section>
@@ -262,13 +262,13 @@ onUnmounted(() => gsap.ticker.remove(tick))
 .pd-crumb a:hover { opacity: 1; }
 .pd-crumb i { font-style: normal; opacity: 0.35; }
 .pd-crumb span { opacity: 0.6; }
-.pd-card h1 { margin: 0 0 1.4vh; font-weight: 400; font-family: var(--font-display); font-size: clamp(22px, 2.3vw, 40px); line-height: 0.98; letter-spacing: -0.02em; text-transform: uppercase; }
+.pd-card .pd-h { margin: 0 0 1.4vh; font-weight: 400; font-family: var(--font-display); font-size: clamp(22px, 2.3vw, 40px); line-height: 0.98; letter-spacing: -0.02em; text-transform: uppercase; }
 /* desktop shows the name giant above, so the name here stays for screen readers (phones show it, see below); the keyword line
    under it is visible, small, at the top of the card */
-.pd-card h1 .pd-h1-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.pd-card h1:not(:has(.pd-kw)) { margin: 0; }
-.pd-kw { display: block; margin-top: 0.7em; font: 400 clamp(14px, 1vw, 17px)/1.4 'Geist', sans-serif; letter-spacing: 0; text-transform: none; opacity: 0.72; }
-.pd-card h1 .pd-kw { margin: 0 0 0.4em; }
+.pd-card .pd-h .pd-h1-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.pd-card .pd-h:not(:has(.pd-kw)) { margin: 0; }
+.pd-kw { display: block; margin: 0.7em 0 0; font: 400 clamp(14px, 1vw, 17px)/1.4 'Geist', sans-serif; letter-spacing: 0; text-transform: none; opacity: 0.72; }
+.pd-card .pd-h .pd-kw { margin: 0 0 0.4em; }
 .pd-card dl { margin: 0; }
 .pd-card dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 7px 0 8px; border-top: 1px solid currentColor; }
 .pd-card dt { font-family: var(--font-body); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; }
@@ -290,7 +290,7 @@ onUnmounted(() => gsap.ticker.remove(tick))
 .pd-top { position: relative; display: grid; grid-template-columns: 8.333vw 1fr auto; gap: 2vw; padding-top: 14px; font-family: var(--font-body); font-size: 13px; letter-spacing: 0.04em; }
 .pd-top > span { opacity: 0.6; }
 .pd-about-row { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 1vw; margin-top: 6vh; align-items: start; }
-.pd-about h2 { grid-column: 1 / span 7; margin: 0; font-weight: 400; font-family: var(--font-display); font-size: clamp(26px, 3.2vw, 58px); line-height: 1.02; letter-spacing: -0.02em; }
+.pd-about .pd-tag { grid-column: 1 / span 7; margin: 0; font-weight: 400; font-family: var(--font-display); font-size: clamp(26px, 3.2vw, 58px); line-height: 1.02; letter-spacing: -0.02em; }
 .pd-about p { grid-column: 9 / span 4; margin: 0.6em 0 0; font-family: 'Geist', sans-serif; font-size: clamp(16px, 1.2vw, 20px); line-height: 1.6; }
 
 /* the pinned gallery */
@@ -334,9 +334,9 @@ onUnmounted(() => gsap.ticker.remove(tick))
 @media (max-width: 900px) {
   .pd-hero { height: 100svh; min-height: 0; }
   .pd-card { left: 5vw; right: 5vw; top: 11svh; bottom: auto; width: auto; }
-  .pd-card h1 .pd-h1-name { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
-  .pd-card h1 { font-size: 26px; }
-  .pd-card h1 .pd-kw { margin-top: 0.5em; }
+  .pd-card .pd-h .pd-h1-name { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+  .pd-card .pd-h { font-size: 26px; }
+  .pd-card .pd-h .pd-kw { margin-top: 0.5em; }
   .pd-card dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
   .pd-card dd { font-size: 15px; }
   .pd-giant { display: none; } /* the credits carry the name on phones */
@@ -350,7 +350,7 @@ onUnmounted(() => gsap.ticker.remove(tick))
   .pd-act { display: none; }
   .pd-sec { padding: 10vh 5vw 0; }
   .pd-top { grid-template-columns: 14vw 1fr auto; }
-  .pd-about h2, .pd-about p, .pd-spec dl, .pd-spec ul, .pd-note { grid-column: 1 / -1; }
+  .pd-about .pd-tag, .pd-about p, .pd-spec dl, .pd-spec ul, .pd-note { grid-column: 1 / -1; }
   .pd-about p, .pd-spec ul { margin-top: 4vh; }
   /* phones: no pin, a strip to swipe */
   .pd-gal { height: auto !important; margin-top: 10vh; }

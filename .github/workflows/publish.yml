@@ -1,5 +1,6 @@
 # Rebuilds and deploys envisystech.com (Cloudflare Pages) when a post is published in Sanity, or by hand from the Actions tab.
-# Code pushes do not deploy by themselves: those still go out when someone deploys on purpose.
+# It builds the `live` branch (the code now on the site, set by `npm run deploy`), never main, so work in progress pushed to main
+# does not go live with a blog post. Code pushes do not deploy by themselves.
 # Needs repository secrets CLOUDFLARE_API_TOKEN (Account > Cloudflare Pages > Edit) and CLOUDFLARE_ACCOUNT_ID.
 # Sanity's webhook calls POST https://api.github.com/repos/newflux/Envisys/dispatches with {"event_type":"sanity-publish"}.
 name: Publish site
@@ -15,6 +16,7 @@ jobs:
     defaults: { run: { working-directory: frontend } }
     steps:
       - uses: actions/checkout@v4
+        with: { ref: live }
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm, cache-dependency-path: frontend/package-lock.json }
       - run: npm ci

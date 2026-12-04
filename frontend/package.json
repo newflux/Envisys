@@ -8,6 +8,7 @@
     "build": "node tools/sanity-pull.mjs && vite build",
     "typecheck": "vue-tsc -b",
     "build:cf": "npm run build && node tools/cf-config.mjs",
+    "deploy": "node tools/deploy.mjs",
     "test": "node --test \"tests/*.test.mjs\"",
     "preview": "vite preview"
   },

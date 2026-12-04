@@ -512,7 +512,7 @@ interface ChamberModalData {
 }
 
 // the card is built from the same fleet data as the tags and spec strips (config/fleetConfig.ts), so they can never disagree
-const SERIES_PAGE = ['/products/ets', '/products/et', '/products/mini']
+const SERIES_PAGE = ['/products/thermal-shock-chambers', '/products/environmental-test-chambers', '/products/benchtop-environmental-chamber']
 const chamberModalList: Record<number, ChamberModalData> = Object.fromEntries(defaultFleetConfig.chambers.map((c, i) => [i,
   { index: c.order, model: c.model, subtitle: c.subtitle, tempRange: c.tempRange, desc: c.desc, spec1: c.spec1, spec2: c.spec2, href: SERIES_PAGE[i] }]))
 

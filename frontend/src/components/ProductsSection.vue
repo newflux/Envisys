@@ -41,11 +41,11 @@ import { vMagnetic } from '../utils/magnetic'
 
 // Five of the range; the rest live on the products page. Images are cut-outs from envisystech.com (placeholders for now).
 const products = [
-  { name: 'Environmental', short: 'Environmental', tag: '−70 to +180°C · 10–95% RH', img: '/products/env.png', href: '/products/et' },
-  { name: 'Thermal Shock', short: 'Thermal Shock', tag: 'Rapid temperature transitions', img: '/products/thermal.png', href: '/products/ets' },
-  { name: 'Altitude', short: 'Altitude', tag: 'Down to 1 mbar', img: '/products/altitude.png', href: '/products/eta' },
-  { name: 'Salt Spray', short: 'Salt Spray', tag: 'Corrosion testing', img: '/products/salt.png', href: '/products/salt-spray' },
-  { name: 'Walk-in', short: 'Walk-in', tag: 'Large-format chambers', img: '/products/walkin.png', href: '/products/walk-in' }
+  { name: 'Environmental', short: 'Environmental', tag: '−70 to +180°C · 10–95% RH', img: '/products/env.png', href: '/products/environmental-test-chambers' },
+  { name: 'Thermal Shock', short: 'Thermal Shock', tag: 'Rapid temperature transitions', img: '/products/thermal.png', href: '/products/thermal-shock-chambers' },
+  { name: 'Altitude', short: 'Altitude', tag: 'Down to 1 mbar', img: '/products/altitude.png', href: '/products/altitude-test-chambers' },
+  { name: 'Salt Spray', short: 'Salt Spray', tag: 'Corrosion testing', img: '/products/salt.png', href: '/products/salt-spray-test-chamber' },
+  { name: 'Walk-in', short: 'Walk-in', tag: 'Large-format chambers', img: '/products/walkin.png', href: '/products/walk-in-environmental-chamber' }
 ]
 const N = products.length
 

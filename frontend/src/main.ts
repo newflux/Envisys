@@ -12,7 +12,7 @@ const pages: Record<string, () => Promise<typeof import('./App.vue')>> = {
   '/verticals': () => import('./pages/VerticalsPage.vue'),
   '/industries': () => import('./pages/IndustriesPage.vue'),
   '/resources': () => import('./pages/ResourcesPage.vue'),
-  '/in-stock': () => import('./pages/InStockPage.vue'),
+  '/environmental-test-chambers-in-stock': () => import('./pages/InStockPage.vue'),
   '/standards': () => import('./pages/StandardsPage.vue'),
   '/contact': () => import('./pages/ContactPage.vue'),
   '/privacy': () => import('./pages/LegalPage.vue'),

@@ -98,7 +98,7 @@
               :class="{ 'is-dimmed': activeIndex !== null && activeIndex !== 5 }"
               @mouseenter="onItemEnter(5)"
             >
-              <a class="Nav_link__Vx_8M" href="/in-stock">
+              <a class="Nav_link__Vx_8M" href="/environmental-test-chambers-in-stock">
                 <i class="nav-live" role="img" aria-label="Live"></i>
                 <span class="Nav_label__EHdHO">
                   <div class="line-mask"><div class="line">in stock</div></div>
@@ -186,7 +186,7 @@
             <div class="mg-list">
               <div class="mg-head"><b>{{ megaGroup }}</b><span>{{ groupLine[megaGroup] }}</span></div>
               <div class="mg-grid">
-                <a v-for="p in products.filter((q) => q.group === megaGroup)" :key="p.slug" class="mg-item" :href="`/products/${p.slug}`">
+                <a v-for="p in products.filter((q) => q.group === megaGroup)" :key="p.slug" class="mg-item" :href="`${productPath(p.slug)}`">
                   <span class="mg-th"><img v-if="navSeen" :src="img(p, 'hero')" alt="" /></span>
                   <span class="mg-tx"><b>{{ p.name }}</b><small>{{ p.tagline }}</small></span>
                 </a>
@@ -195,10 +195,10 @@
             <div class="mg-side">
               <span class="mg-eye">Find a chamber</span>
               <button @click="isProductsOpen = false; searchOpen = true">Search by model or test</button>
-              <a href="/in-stock">In stock, ready to ship</a>
+              <a href="/environmental-test-chambers-in-stock">In stock, ready to ship</a>
               <span class="mg-eye">Services</span>
-              <a :href="VISTARA_URL || '/verticals/testing'" :target="VISTARA_URL ? '_blank' : undefined" rel="noopener">Vistara testing lab (NABL)</a>
-              <a href="/verticals/rentals">Rentals</a>
+              <a :href="VISTARA_URL || '/verticals/environmental-testing-services'" :target="VISTARA_URL ? '_blank' : undefined" rel="noopener">Vistara testing lab (NABL)</a>
+              <a href="/verticals/environmental-test-chamber-rental">Rentals</a>
               <a href="/verticals/refurb">Refurbishment and buy-back</a>
               <a href="/verticals/aftersales">After-sales and AMC</a>
               <span class="mg-eye">Documents</span>
@@ -299,6 +299,7 @@
 </template>
 
 <script setup lang="ts">
+import { productPath } from '../config/urls'
 import { ref, watch, onMounted, onUnmounted, defineAsyncComponent } from 'vue'
 import gsap from 'gsap'
 import { scrollToTop } from '../utils/scrollTop'

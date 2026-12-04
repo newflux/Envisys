@@ -33,7 +33,7 @@
       <section class="st-sec">
         <div class="st-top rv"><span>(02)</span><span>Chambers that run it</span><span></span></div>
         <div class="st-grid">
-          <a v-for="c in list" :key="c.p.slug" class="st-card rv" :href="`/products/${c.p.slug}`" data-cursor="OPEN">
+          <a v-for="c in list" :key="c.p.slug" class="st-card rv" :href="`${productPath(c.p.slug)}`" data-cursor="OPEN">
             <div class="st-img"><img :src="img(c.p, 'hero')" :alt="c.p.name" /></div>
             <b>{{ c.p.name }}</b>
             <ul><li v-for="t in c.parts" :key="t">{{ t }}</li></ul>
@@ -46,6 +46,7 @@
 </template>
 
 <script setup lang="ts">
+import { productPath } from '../config/urls'
 import PageShell from '../components/PageShell.vue'
 import { standards, standardBySlug, chambersFor } from '../config/standards'
 import { img } from '../config/products'

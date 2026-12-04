@@ -38,7 +38,7 @@
         <p v-if="phone" class="hx-hint hx-swipe">‹ {{ cur + 1 }} of {{ mainProducts.length }} · swipe ›</p>
         <p v-else class="hx-hint" :class="{ gone: dragged || !models[active.slug] }">Drag to turn</p>
         <div class="hx-act">
-          <a class="ps-pill" :href="`/products/${active.slug}`" data-cursor=""><span>View chamber</span><svg viewBox="0 0 10 10"><path d="M1 9L9 1M3 1h6v6" fill="none" stroke="currentColor" stroke-width="1.3" /></svg></a>
+          <a class="ps-pill" :href="`${productPath(active.slug)}`" data-cursor=""><span>View chamber</span><svg viewBox="0 0 10 10"><path d="M1 9L9 1M3 1h6v6" fill="none" stroke="currentColor" stroke-width="1.3" /></svg></a>
           <button data-cursor="" @click="contact()">Get a quote</button>
           <a v-if="active.brochure" :href="active.brochure" target="_blank" rel="noopener" data-cursor="">Brochure</a>
         </div>
@@ -112,7 +112,7 @@
         </div>
         <p v-if="!pool.some((p) => (grp === 'All' || p.group === grp) && match(p))" class="ix-none">Nothing in the range matches that yet. We build chambers to order: <button data-cursor="" @click="contact()">tell us the test</button>.</p>
         <div class="bx-grid" ref="ixList">
-          <a v-for="p in pool" v-show="(grp === 'All' || p.group === grp) && match(p)" :key="p.slug" class="bx-card" :class="{ photo: p.photo }" :href="`/products/${p.slug}`" data-cursor="OPEN">
+          <a v-for="p in pool" v-show="(grp === 'All' || p.group === grp) && match(p)" :key="p.slug" class="bx-card" :class="{ photo: p.photo }" :href="`${productPath(p.slug)}`" data-cursor="OPEN">
             <b class="bx-name" aria-hidden="true">{{ p.name }}</b>
             <div class="bx-img"><img :src="img(p, 'hero')" :alt="p.name" /></div>
             <span class="bx-cap"><b>{{ p.name }}</b><small>{{ p.group }}</small></span>
@@ -126,7 +126,7 @@
         <h2 class="ty-h" data-words>Don't see your test in the range? We'll build the chamber for it.</h2>
         <div class="en-cta rv" style="--d: 0.1s">
           <button class="ps-pill light" data-cursor="" @click="contact()"><span>Start a project</span><svg viewBox="0 0 10 10"><path d="M1 9L9 1M3 1h6v6" fill="none" stroke="currentColor" stroke-width="1.3" /></svg></button>
-          <a href="/verticals/rentals" data-cursor="">Or rent one for a short test →</a>
+          <a href="/verticals/environmental-test-chamber-rental" data-cursor="">Or rent one for a short test →</a>
         </div>
       </section>
 
@@ -137,6 +137,7 @@
 </template>
 
 <script setup lang="ts">
+import { productPath } from '../config/urls'
 import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
 import gsap from 'gsap'
 import { Flip } from 'gsap/Flip'
@@ -252,7 +253,7 @@ function onUp(e: PointerEvent) {
   if (phone && d?.moved) return // the swipe itself is handled by onSwipe (touch events; a pointer is cancelled once the page starts panning)
   if (!d || d.moved || e.type !== 'pointerup' || !chambers) return
   const i = chambers.pick(e.clientX, e.clientY)
-  if (i === cur.value) location.href = `/products/${active.value.slug}`
+  if (i === cur.value) location.href = `${productPath(active.value.slug)}`
   else if (i >= 0) jump(i)
 }
 

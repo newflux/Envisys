@@ -66,6 +66,7 @@
 </template>
 
 <script setup lang="ts">
+import { productPath } from '../config/urls'
 import { ref, computed, watch, nextTick } from 'vue'
 import { searchProducts, suggestions, img, products, stdFamilies, stdFamily } from '../config/products'
 
@@ -139,7 +140,7 @@ const move = (d: number) => { if (hits.value.length) sel.value = (sel.value + d 
 function go(i: number) {
   const h = hits.value[i]
   if (!h) return
-  location.href = `/products/${h.product.slug}${h.models[0] ? `?m=${encodeURIComponent(h.models[0])}` : ''}`
+  location.href = `${productPath(h.product.slug)}${h.models[0] ? `?m=${encodeURIComponent(h.models[0])}` : ''}`
 }
 </script>
 

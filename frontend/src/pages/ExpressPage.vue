@@ -59,7 +59,7 @@
     <section id="ex-board" class="ex-board">
       <div class="ex-board-top">
         <div><span class="ex-eye rv"><i></i>In stock</span><h2 class="rv" style="--d: 0.05s">Ready when you are.</h2></div>
-        <span class="ex-demo rv">Live from our stock sheet · <a href="/in-stock" data-cursor="">full list</a></span>
+        <span class="ex-demo rv">Live from our stock sheet · <a href="/environmental-test-chambers-in-stock" data-cursor="">full list</a></span>
       </div>
       <div class="ex-tools rv">
         <div class="ex-chips"><button v-for="s in ['All', ...series]" :key="s" :class="{ on: sf === s }" data-cursor="" @click="sf = s">{{ s }}</button></div>

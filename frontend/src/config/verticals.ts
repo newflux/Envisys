@@ -1,4 +1,5 @@
 import { products } from './products'
+import { verticalPath } from './urls'
 // The six business verticals: the hub (/verticals) and one page each (/verticals/<id>; Express Factory has its own page).
 // Copy comes from the CII National Shining MSME Awards 2026 deck, envisystech.com, the About page and the company's own vertical
 // pages (envisys-<vertical>.creativebizdev.chatgpt.site: blocks, steps and FAQs); nothing is invented.
@@ -36,10 +37,10 @@ export const verticals: Vertical[] = [
     img: '/media/verticals/design.webp', img2: '', tags: [[28, 38, 'designed.to.spec'], [54, 20, 'envisys.system'], [52, 47, 'control.panel']], cta: 'Start a project',
     text: 'Choose a proven standard chamber, or work with us on one engineered around your application, specimen, performance range, safety needs and factory workflow.',
     offer: [
-      { t: 'Temperature & humidity', d: '150 to 3000 L', href: '/products/et' },
-      { t: 'Thermal shock', d: 'Hot to cold in under 10 s', href: '/products/ets' },
-      { t: 'Altitude', d: 'Low pressure and temperature', href: '/products/eta' },
-      { t: 'Walk-in rooms', d: 'Built to order', href: '/products/walk-in' }
+      { t: 'Temperature & humidity', d: '150 to 3000 L', href: '/products/environmental-test-chambers' },
+      { t: 'Thermal shock', d: 'Hot to cold in under 10 s', href: '/products/thermal-shock-chambers' },
+      { t: 'Altitude', d: 'Low pressure and temperature', href: '/products/altitude-test-chambers' },
+      { t: 'Walk-in rooms', d: 'Built to order', href: '/products/walk-in-environmental-chamber' }
     ],
     steps: ['Share the requirement', 'Technical review', 'Choose the path', 'Feasibility and concept', 'Proposal', 'Approval and design freeze', 'Detailed engineering', 'Fabrication and integration', 'Testing and FAT', 'Delivery and commissioning'],
     stepText: ['Application, standard, specimen, chamber type, workspace, range and site', 'Operating conditions, utilities, safety needs and workflow', 'A standard Envisys platform, or a custom build', 'Configuration, major systems, interfaces and limits', 'Scope, specification, inclusions, exclusions and terms in writing', 'Requirements and deviations confirmed before engineering starts', 'Mechanical, refrigeration, electrical, controls and software', 'Fabricated, assembled and integrated with its control and safety systems', 'Functional and agreed performance checks before dispatch', 'Installed and commissioned to the approved scope'],
@@ -174,8 +175,8 @@ export const verticals: Vertical[] = [
 export const offices = ['Faridabad', 'Pune', 'Hyderabad', 'Coimbatore']
 export const vertical = (id: string) => verticals.find((v) => v.id === id)
 // where a vertical's link goes: Vistara's site for Testing once it is set, otherwise the vertical's own page
-export const to = (v: Vertical) => v.external || `/verticals/${v.id}`
-export const attrs = (v: Vertical) => (v.external ? { href: v.external, target: '_blank', rel: 'noopener' } : { href: `/verticals/${v.id}` })
+export const to = (v: Vertical) => v.external || `${verticalPath(v.id)}`
+export const attrs = (v: Vertical) => (v.external ? { href: v.external, target: '_blank', rel: 'noopener' } : { href: `${verticalPath(v.id)}` })
 
 // the display face draws its hyphen as a long dash: set hyphens in the reading face (class .hy, styled where it is used)
 export const hy = (s: string) => s.replace(/-/g, '<i class="hy">-</i>')

@@ -7,6 +7,10 @@ import { toHTML, escapeHTML } from '@portabletext/to-html'
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { MOVED } from '../src/config/urls.ts'
+
+// a link to an address that moved (keyword URLs) points straight at the new one, so no post sends readers through a redirect
+const relink = (h) => MOVED.reduce((s, [from, to]) => s.replaceAll(`href="${from}"`, `href="${to}"`).replaceAll(`href="${from}#`, `href="${to}#`), h)
 
 const ID = process.env.SANITY_PROJECT_ID ?? 'jlrkowzd', DS = process.env.SANITY_DATASET || 'production'
 if (!ID) { console.log('sanity: SANITY_PROJECT_ID empty, using the blog files in the repo'); process.exit(0) }
@@ -52,7 +56,7 @@ for (const p of posts) {
     },
   })
   const entry = { title: p.title, url: `/blog/${p.slug}`, date: date(p.publishedAt), cat: p.category, excerpt: p.excerpt, img: hero?.src ?? '' }
-  writeFileSync(join(BLOG, `${p.slug}.json`), JSON.stringify({ ...entry, slug: p.slug, src: `/blog/${p.slug}`, html, imgW: String(hero?.w ?? ''), imgH: String(hero?.h ?? ''), ...(p.metaDescription ? { metaDesc: p.metaDescription } : {}) }))
+  writeFileSync(join(BLOG, `${p.slug}.json`), JSON.stringify({ ...entry, slug: p.slug, src: `/blog/${p.slug}`, html: relink(html), imgW: String(hero?.w ?? ''), imgH: String(hero?.h ?? ''), ...(p.metaDescription ? { metaDesc: p.metaDescription } : {}) }))
   const at = index.findIndex((e) => e.url === entry.url)
   at >= 0 ? (index[at] = entry) : index.push(entry)
 }

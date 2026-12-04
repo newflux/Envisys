@@ -138,6 +138,7 @@
 </template>
 
 <script setup lang="ts">
+import { verticalIdOf, verticalPath } from '../config/urls'
 import { ref, onMounted, onUnmounted } from 'vue'
 import gsap from 'gsap'
 import PageShell from '../components/PageShell.vue'
@@ -146,9 +147,9 @@ import VMotif from '../components/VMotif.vue'
 import { verticals, vertical, offices, to, hy } from '../config/verticals'
 import { seoCopy } from '../config/seoCopy'
 
-const id = location.pathname.replace(/\/+$/, '').split('/').pop() ?? ''
+const id = verticalIdOf(location.pathname.replace(/\/+$/, '').split('/').pop() ?? '') // keyword address -> the vertical's id
 const v = vertical(id)
-const copy = seoCopy[`/verticals/${id}`] // keyword lines under the name and the first heading (SEO plan)
+const copy = seoCopy[verticalPath(id)] // keyword lines under the name and the first heading (SEO plan)
 const i = verticals.findIndex((x) => x.id === id)
 const next = verticals[(i + 1) % verticals.length]
 // the name breaks at the ampersand, so 'Refurbishment & Buy-back' sits on two lines

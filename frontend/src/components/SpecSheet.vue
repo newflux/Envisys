@@ -36,7 +36,7 @@
             <div class="sh-act">
               <button class="ps-pill" data-cursor="" @click="$emit('quote')"><span>Get a quote</span><svg viewBox="0 0 10 10"><path d="M1 9L9 1M3 1h6v6" fill="none" stroke="currentColor" stroke-width="1.3" /></svg></button>
               <a v-if="product.brochure" :href="product.brochure" target="_blank" rel="noopener" data-cursor="">Brochure ↗</a>
-              <a :href="`/products/${product.slug}`" data-cursor="">Full page →</a>
+              <a :href="`${productPath(product.slug)}`" data-cursor="">Full page →</a>
             </div>
           </div>
         </article>
@@ -46,6 +46,7 @@
 </template>
 
 <script setup lang="ts">
+import { productPath } from '../config/urls'
 import { ref, watch, nextTick } from 'vue'
 import { img, type Product } from '../config/products'
 

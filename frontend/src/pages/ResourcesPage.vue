@@ -76,6 +76,7 @@
 </template>
 
 <script setup lang="ts">
+import { productPath } from '../config/urls'
 import { ref, computed, onMounted } from 'vue'
 import PageShell from '../components/PageShell.vue'
 import NextUp from '../components/NextUp.vue'
@@ -97,7 +98,7 @@ const sheetSlugs = new Set(['et', 'mini', 'vibration-shakers', 'temperature-forc
 const byGroup = (pick: (p: (typeof products)[number]) => { url: string; name: string; tag: string } | null) =>
   groups.map((group) => ({ group, items: products.filter((p) => p.group === group).map(pick).filter((x) => x !== null) })).filter((g) => g.items.length)
 const brochureGroups = byGroup((p) => p.brochure ? { url: p.brochure, name: p.name, tag: `Page ${p.brochure.split('page=')[1]} ↗` } : null)
-const sheetGroups = byGroup((p) => details[p.slug]?.studio || sheetSlugs.has(p.slug) ? { url: `/products/${p.slug}#specification`, name: p.name, tag: 'Per model →' } : null)
+const sheetGroups = byGroup((p) => details[p.slug]?.studio || sheetSlugs.has(p.slug) ? { url: `${productPath(p.slug)}#specification`, name: p.name, tag: 'Per model →' } : null)
 const shown = computed(() => (tab.value === 'Brochures' ? brochureGroups : sheetGroups))
 </script>
 

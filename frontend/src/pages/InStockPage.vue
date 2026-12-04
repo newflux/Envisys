@@ -28,7 +28,7 @@
         </div>
         <template v-if="state === 'load'"><div v-for="k in 6" :key="k" class="is-tr is-skel" role="row" aria-hidden="true"><span v-for="c in 8" :key="c"><i></i></span></div></template>
         <div v-for="r in shown" :key="r.model" class="is-tr" role="row">
-          <span role="cell" class="is-m"><a v-if="r.slug" :href="`/products/${r.slug}`" data-cursor="">{{ r.model }}</a><template v-else>{{ r.model }}</template></span>
+          <span role="cell" class="is-m"><a v-if="r.slug" :href="`${productPath(r.slug)}`" data-cursor="">{{ r.model }}</a><template v-else>{{ r.model }}</template></span>
           <span role="cell" data-k="Type">{{ r.product }}</span>
           <span role="cell" data-k="Volume">{{ r.volume ? `${r.volume} L` : '—' }}</span>
           <span role="cell" data-k="Temperature">{{ r.temp ? `${r.temp} °C` : '—' }}</span>
@@ -47,6 +47,7 @@
 </template>
 
 <script setup lang="ts">
+import { productPath } from '../config/urls'
 import { ref, computed, onMounted } from 'vue'
 import PageShell from '../components/PageShell.vue'
 import { loadStock, type StockRow } from '../utils/stock'

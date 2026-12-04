@@ -34,7 +34,7 @@
         <div class="pd-act">
           <button class="ps-pill" data-cursor="" @click="contact(ask())"><span>{{ sel ? `Ask about ${sel}` : 'Request a quote' }}</span><svg viewBox="0 0 10 10"><path d="M1 9L9 1M3 1h6v6" fill="none" stroke="currentColor" stroke-width="1.3" /></svg></button>
           <a v-if="p.brochure" :href="p.brochure" target="_blank" rel="noopener" data-cursor="">Brochure</a>
-          <a :href="`/products/${next.slug}`" data-cursor="">Next · {{ next.name }}</a>
+          <a :href="`${productPath(next.slug)}`" data-cursor="">Next · {{ next.name }}</a>
         </div>
       </section>
 
@@ -120,7 +120,7 @@
 
       <ProductFaq :p="p" :num="num(2)" />
 
-      <NextUp label="Next chamber" :title="next.name" :text="next.tagline" :href="`/products/${next.slug}`" />
+      <NextUp label="Next chamber" :title="next.name" :text="next.tagline" :href="`${productPath(next.slug)}`" />
 
       <!-- the sections, a pill at the foot of the screen once the hero has gone (after the "Explore" bar on nvidia.com) -->
       <nav class="pd-nav" :class="{ on: navOn }" aria-label="On this page">
@@ -135,6 +135,7 @@
 </template>
 
 <script setup lang="ts">
+import { productIdOf, productPath } from '../config/urls'
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import gsap from 'gsap'
 import PageShell from '../components/PageShell.vue'
@@ -153,8 +154,8 @@ import { products, bySlug, img, quotesFor, scenePhotos } from '../config/product
 import { seoCopy } from '../config/seoCopy'
 
 const slug = decodeURIComponent(location.pathname.replace(/\/+$/, '').split('/').pop() ?? '')
-const p = bySlug(slug)
-const copy = seoCopy[`/products/${slug}`] // the keyword lines under the name and the first heading (SEO plan)
+const p = bySlug(productIdOf(slug)) // the address carries the keyword slug; the product keeps its short id
+const copy = p ? seoCopy[productPath(p.slug)] : undefined // the keyword lines under the name and the first heading (SEO plan)
 const i = p ? products.indexOf(p) : 0
 const next = products[(i + 1) % products.length]
 // the credits: a main chamber's headline figures, otherwise the first lines of its specification

@@ -33,7 +33,8 @@ const applyConsent = () => { if (clarityOn && choice()) Clarity.consentV2({ ad_S
 // visitor accepts, consent stays denied and Google gets only cookieless pings (no cookies, no identifiers: counts and modelled
 // visitors); Accept switches analytics cookies on. Ads storage is never granted. Enhanced measurement (GA settings) records
 // WhatsApp/outbound clicks and PDF downloads; the site adds generate_lead (quote sent) and ai_question.
-const GA = 'G-3YSRG149JE'
+// GA_OLD: the property the WordPress site used (SEO team's, holds the history); every page view and event goes to both
+const GA = 'G-3YSRG149JE', GA_OLD = 'G-L9B9QZHH4K'
 let gaOn = false
 const analytics = () => (choice() === 'yes' ? 'granted' : 'denied')
 const ga = () => {
@@ -44,7 +45,7 @@ const ga = () => {
   w.dataLayer = w.dataLayer || []
   w.gtag = function () { w.dataLayer.push(arguments) } // gtag.js reads the arguments object itself, not an array
   w.gtag('consent', 'default', { analytics_storage: analytics(), ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' })
-  w.gtag('js', new Date()); w.gtag('config', GA)
+  w.gtag('js', new Date()); w.gtag('config', GA); w.gtag('config', GA_OLD)
   const s = document.createElement('script'); s.async = true; s.src = `https://www.googletagmanager.com/gtag/js?id=${GA}`; document.head.appendChild(s)
 }
 if (live) {

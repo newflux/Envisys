@@ -52,6 +52,7 @@ if (live) {
   const ev = ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart', 'scroll'] as const
   const start = () => { ev.forEach((e) => removeEventListener(e, start)); Clarity.init('zdlb48i7f7'); clarityOn = true; applyConsent(); ga() }
   ev.forEach((e) => addEventListener(e, start, { passive: true, once: true }))
+  if (location.search.includes('gtm_debug=')) start() // Google Tag Assistant opens the page with ?gtm_debug and expects the tags at once
   // real visitors' load times (Core Web Vitals) per page, in the Vercel dashboard; cookieless, served from this site
   if (location.hostname.endsWith('vercel.app')) import('@vercel/speed-insights').then(({ injectSpeedInsights }) => injectSpeedInsights()) // Vercel only: elsewhere its endpoint does not exist
 }

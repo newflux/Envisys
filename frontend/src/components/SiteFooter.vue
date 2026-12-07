@@ -51,7 +51,7 @@
     <!-- company identity as Indian companies show it (Companies Act s.12; registered office as on the MCA register) -->
     <div class="fn-sub">
       <p class="fn-legal">Envisys Technologies Pvt. Ltd. &middot; CIN U74900KA2014PTC073998 &middot; Regd. office: SB-58, 2nd Cross Road, 1st Stage, Peenya Industrial Estate, Bengaluru 560058</p>
-      <p class="fn-credit">Designed by <a href="https://santosh-v-portfolio.vercel.app/" target="_blank" rel="noopener">Santosh V</a></p>
+      <p class="fn-credit">Designed by <a href="https://santoshv.cogniwire.tech/" target="_blank" rel="noopener">Santosh V</a></p>
     </div>
   </footer>
 </template>

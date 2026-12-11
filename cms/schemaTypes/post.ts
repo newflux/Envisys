@@ -2,7 +2,9 @@ import { defineArrayMember, defineField, defineType } from 'sanity'
 import { isApprover } from './approvers'
 
 // The categories the site already uses (frontend/public/blog); add one here and it appears in the editor
-const CATEGORIES = ['Environmental Test Chambers', 'Altitude Test Chambers', 'Battery Testing Chambers', 'Aerospace Industry', 'Test Chambers Rental', 'R&D- TECHNICAL PAPERS']
+const CATEGORIES = ['Environmental Test Chambers', 'Altitude Test Chambers', 'Battery Testing Chambers', 'Aerospace Industry', 'Test Chambers Rental', 'R&D- TECHNICAL PAPERS',
+  // the old site's categories for the posts of Nov 2026 (restored from WordPress)
+  'Thermal Shock Chamber', 'Automotive Industry', 'Electronics Industry', 'Defense Industry', 'News & Events']
 
 // A blog post as the website shows it at /blog/<slug>. SEO fields give warnings (length targets), never hard blocks, except where a
 // page cannot exist without them (title, address, date, category, image with its alt text, summary, text).

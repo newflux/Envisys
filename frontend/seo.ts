@@ -295,7 +295,7 @@ export function headFor(html: string, p: Page, opts: { noindex?: boolean } = {})
   else if (p.path !== '/404') set(/<body>/, `<body>${shell(p)}`)
   set(/<head[^>]*>/, `<head>\n${TIER}`)
   set(/<div id="app"><\/div>/, `<div id="app"><div class="seo">${nav}${crumbNav(p.crumbs)}<main>${p.body}</main>${foot}</div></div>`)
-  const head = opts.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">\n${ld.map((o) => `<script type="application/ld+json" data-seo>${ldJson(o)}</script>`).join('\n')}`
+  const head = opts.noindex ? '<meta name="robots" content="noindex">' : `<meta name="robots" content="index, follow, max-image-preview:large">\n<link rel="canonical" href="${url}">\n${ld.map((o) => `<script type="application/ld+json" data-seo>${ldJson(o)}</script>`).join('\n')}`
   // the page's main photo starts downloading with the HTML, before the app asks for it
   // a smaller copy where the page shows the photo small (the range page): phones fetch a fifth of the bytes
   const hero = p.heroSm ? `<link rel="preload" as="image" href="${p.hero}" imagesrcset="${p.heroSm} 408w, ${p.hero} 816w" imagesizes="(max-width: 800px) 40vw, 28vw" fetchpriority="high">\n` : p.hero ? `<link rel="preload" as="image" href="${p.hero}" fetchpriority="high">\n` : ''

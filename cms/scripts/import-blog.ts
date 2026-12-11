@@ -39,7 +39,9 @@ const rules = [{
   },
 }]
 
-for (const f of readdirSync(join(PUB, 'blog')).filter((f) => f.endsWith('.json'))) {
+// slugs on the command line (npm run import-blog -- a b): only those posts, so edits made in Sanity to the others are kept
+const only = process.argv.slice(2).filter((a) => !a.startsWith('-'))
+for (const f of readdirSync(join(PUB, 'blog')).filter((f) => f.endsWith('.json') && (!only.length || only.includes(f.slice(0, -5))))) {
   const b = JSON.parse(readFileSync(join(PUB, 'blog', f), 'utf8'))
   console.log(b.slug)
   const body: any[] = htmlToBlocks(b.html || '', blockType, { parseHtml: (h: string) => new JSDOM(h).window.document, rules })

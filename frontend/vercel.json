@@ -150,6 +150,8 @@
     {"source": "/blog/drip-test-equipment-ipx1-ipx2/", "destination": "/products/rain-test-chamber", "permanent": true},
     {"source": "/blog/sub-zero-chamber/", "destination": "/products/sub-zero-chamber", "permanent": true},
     {"source": "/blog/combined-vibration-and-climatic-cvc-test-system/", "destination": "/products/vibration-test-chamber", "permanent": true},
+    {"source": "/combined-vibration-and-climatic-cvc-test-system/", "destination": "/products/vibration-test-chamber", "permanent": true},
+    {"source": "/combined-vibration-and-climatic-cvc-test-system", "destination": "/products/vibration-test-chamber", "permanent": true},
     {"source": "/blog/new-age-industrial-oven-different-types-its-functions-and-manufacturers-india/", "destination": "/products/industrial-oven-dryer", "permanent": true},
     {"source": "/blog/walk-environmental-test-chambers-features-and-benefits-you-need-know/", "destination": "/products/walk-in-environmental-chamber", "permanent": true},
     {"source": "/blog/ip-water-spray-test-chamber/", "destination": "/products/rain-test-chamber", "permanent": true},

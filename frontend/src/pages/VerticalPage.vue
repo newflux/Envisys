@@ -173,8 +173,8 @@ function tick() {
   const l = leadRef.value!.getBoundingClientRect()
   leadP.value = clamp((H * 0.85 - l.top) / (H * 0.6))
   const w = howRef.value!.getBoundingClientRect()
-  stepP.value = clamp((H * 0.75 - w.top) / (w.height * 0.8))
-  stepOn.value = Math.floor(stepP.value * 4 + 0.3)
+  stepP.value = clamp((H * 0.75 - w.top) / (w.height * 0.6))
+  stepOn.value = Math.floor(stepP.value * v!.steps.length + 0.3) // every step lights by the end (pages have 4 to 10 steps)
   document.documentElement.classList.toggle('hx-dark', under(heroRef.value))
 }
 onMounted(() => { if (v) gsap.ticker.add(tick) })

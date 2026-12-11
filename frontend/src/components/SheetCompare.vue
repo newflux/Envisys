@@ -51,7 +51,7 @@
         </tbody>
       </table>
     </div>
-    <p v-if="cur" class="sc-note">{{ cur.notes.join(' ') }}</p>
+    <div v-if="cur" class="sc-note"><p v-for="n in cur.notes.join(' ').split(/\s(?=\*)/).filter(Boolean)" :key="n">{{ n }}</p></div><!-- one footnote per line, as on the PDF data sheet -->
   </section>
 </template>
 
@@ -127,6 +127,7 @@ td.na { opacity: 0.45; }
 .sc-dl:hover { background: #ff6a1a; }
 .sc-dl svg { width: 10px; height: 10px; }
 .sc-note { margin: 2.4vh 0 0; max-width: 70em; font: 13px/1.6 'Geist', sans-serif; opacity: 0.6; }
+.sc-note p { margin: 0 0 4px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 @media (max-width: 640px) {
   .sc { padding: 9vh 4vw 4vh; } .sc-top { grid-template-columns: 14vw 1fr; } .sc-top span:nth-child(3) { display: none; }

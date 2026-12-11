@@ -4,7 +4,7 @@
        listed at the foot as "still to come"; it is worked out from what is missing (config/details.ts → pendingCards), so filling a
        value in puts it in its place and takes it off the list. -->
   <section id="specification" class="ss">
-    <div class="ss-top rv hl"><span>(02)</span><span>Specification</span><span>{{ group }}</span></div>
+    <div class="ss-top rv hl"><span>{{ num ?? '(02)' }}</span><span>Specification</span><span>{{ group }}</span></div>
 
     <dl class="ss-fig">
       <div v-for="(h, i) in s.headline" :key="h[0]" class="rv" :style="{ '--d': i * 0.06 + 's' }"><dt>{{ h[0] }}</dt><dd>{{ h[1] }}<small>{{ h[2] }}</small></dd></div>
@@ -53,7 +53,7 @@
             <text :transform="`translate(${fx - 28} ${(ft + BASE) / 2}) rotate(-90)`" text-anchor="middle">{{ outer.h }} mm</text>
             <text class="sm" :x="fx + fw / 2" :y="BASE + 62" text-anchor="middle">Front view</text>
             <text class="sm" :x="sx + sw / 2" :y="BASE + 62" text-anchor="middle">Side view</text>
-            <text v-if="useExt && iw > 70" class="in" :x="ix + iw / 2" :y="it + ih / 2 + 4" text-anchor="middle">{{ model.w }} × {{ model.h }}</text>
+            <text v-if="useExt && iw > 34" class="in" :x="ix + iw / 2" :y="it + ih / 2 + 4" text-anchor="middle">{{ iw > 70 ? `${model.w} × ${model.h}` : model.w }}</text>
             <text v-if="useExt && isw > 34" class="in" :x="isx + isw / 2" :y="it + ih / 2 + 4" text-anchor="middle">{{ model.d }}</text>
             <text v-if="person" class="sm" :x="px" :y="BASE + 40" text-anchor="middle">1.75 m</text>
             <text v-if="person" class="sm" :x="px" :y="BASE + 62" text-anchor="middle">for scale</text>
@@ -141,7 +141,7 @@ import { PER_MODEL, pendingCards } from '../config/details'
 import type { Studio, Lineup } from '../config/details'
 import { openSheetPdf } from '../utils/dataSheet'
 
-const props = defineProps<{ s: Studio; lineup?: Lineup[]; features: string[]; group: string; series: string; brochure?: string; sel: string }>()
+const props = defineProps<{ s: Studio; lineup?: Lineup[]; features: string[]; group: string; series: string; brochure?: string; sel: string; num?: string }>()
 const emit = defineEmits<{ (e: 'pick', name: string): void; (e: 'ask'): void }>()
 
 const view = ref<'visual' | 'table'>('visual')

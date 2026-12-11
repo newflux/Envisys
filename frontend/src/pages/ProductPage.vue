@@ -57,7 +57,7 @@
 
       <!-- explore: the chamber with numbered points beside a list of what they are (one point highlighted at a time) -->
       <section v-if="p.hotspots" id="explore" class="pd-sec pd-ex">
-        <div class="pd-top rv hl"><span>(00)</span><span>Explore the chamber</span><span>{{ p.hotspots.length }} details</span></div>
+        <div class="pd-top rv hl"><span>(02)</span><span>Explore the chamber</span><span>{{ p.hotspots.length }} details</span></div>
         <div class="pd-ex-row">
           <div class="pd-ex-pic rv">
             <div class="pd-ex-img">
@@ -80,9 +80,9 @@
       <QualSection v-if="studio?.qual" :q="studio.qual" num="(QA)" />
 
       <!-- 3 · the specification, straight after what it is -->
-      <SpecStudio v-if="studio" :s="studio" :lineup="detail?.lineup" :features="p.features" :group="p.group" :series="p.name" :brochure="p.brochure" :sel="sel" @pick="sel = $event" @ask="contact(ask())" />
+      <SpecStudio v-if="studio" :s="studio" :lineup="detail?.lineup" :features="p.features" :group="p.group" :series="p.name" :brochure="p.brochure" :num="two(0)" :sel="sel" @pick="sel = $event" @ask="contact(ask())" />
       <section v-else id="specification" class="pd-sec pd-spec">
-        <div class="pd-top rv hl"><span>(02)</span><span>Specification</span><span></span></div>
+        <div class="pd-top rv hl"><span>{{ two(0) }}</span><span>Specification</span><span></span></div>
         <div class="pd-spec-row">
           <dl v-if="p.specs.length">
             <div v-for="(s, k) in p.specs" :key="s[0]" class="rv hl" :style="{ '--d': k * 0.06 + 's' }"><dt>{{ s[0] }}</dt><dd>{{ s[1] }}</dd></div>
@@ -101,9 +101,9 @@
         </div>
       </section>
 
-      <SheetCompare v-if="sheetSrc" :src="sheetSrc" :series="p.name" :brochure="p.brochure" num="(03)" />
-      <SpecCompare v-else-if="studio && studio.models.length > 1" :s="studio" :series="p.name" :brochure="p.brochure" num="03" />
-      <SpecDetail v-if="detail" :d="detail" :brochure="p.brochure" :start="sheetSrc ? 4 : 3" @ask="contact(ask())" />
+      <SheetCompare v-if="sheetSrc" :src="sheetSrc" :series="p.name" :brochure="p.brochure" :num="two(1)" />
+      <SpecCompare v-else-if="studio && studio.models.length > 1" :s="studio" :series="p.name" :brochure="p.brochure" :num="two(1).slice(1, -1)" />
+      <SpecDetail v-if="detail" :d="detail" :brochure="p.brochure" :start="3 + cmp + ex" @ask="contact(ask())" />
       <ProductFacts :p="p" :num="num(0)" />
 
       <!-- last · the photographs (after the specification, which is what buyers come for): the section pins and slides them sideways as you scroll, each moving a little inside its
@@ -177,7 +177,13 @@ const sheetSrc = ({ et: 'et', mini: 'em', 'vibration-shakers': 'vib', 'temperatu
 const navs = [{ id: 'overview', t: 'Overview' }, { id: 'specification', t: 'Specification' }, ...(sheetSrc === 'vib' || sheetSrc === 'etfs' || sheetSrc === 'etc' ? [{ id: 'official', t: 'Models' }] : []), ...(detail?.headline || detail?.chart ? [{ id: 'performance', t: 'Performance' }] : []), ...(detail?.lineup ? [{ id: 'models', t: 'Models' }] : []), ...(detail?.tables ? [{ id: 'data', t: 'Data' }] : []), ...(detail?.build ? [{ id: 'build', t: 'Build' }] : []), ...(shots.length > 1 ? [{ id: 'photographs', t: 'Photographs' }] : []), { id: 'faq', t: 'FAQ' }]
 // the photographs come last, numbered after the technical sections
 // sections after the specification count on from it: uses and standards, photographs, questions
-const num = (k: number) => `(${String(3 + k + (sheetSrc ? 1 : 0) + (detail ? [detail.headline || detail.chart, detail.lineup, detail.tables, detail.build].filter(Boolean).length : 0)).padStart(2, '0')})`
+// section numbers run (00), (01), ... down the page: Explore the chamber (02) only where a product has hotspots, then the rest
+// shift by one. The SpecDetail count mirrors SpecDetail's own sections (its model list is hidden when the spec studio shows models).
+const ex = p?.hotspots ? 1 : 0
+const cmp = sheetSrc || (studio && studio.models.length > 1) ? 1 : 0 // a model comparison follows the specification
+const two = (k: number) => `(${String(2 + ex + k).padStart(2, '0')})`
+const shown = [!!(p?.uses?.length || p?.standards?.length || p?.options?.length), shots.length > 1] // uses and standards, photographs: either can be missing
+const num = (k: number) => `(${String(3 + ex + shown.slice(0, k).filter(Boolean).length + cmp + (detail ? [detail.headline || detail.chart, detail.lineup && !detail.studio, detail.tables, detail.build].filter(Boolean).length : 0)).padStart(2, '0')})`
 const photoNum = num(1)
 const navAt = ref('')
 const navOn = ref(false)

@@ -134,7 +134,7 @@ export const products: Product[] = [
     brochure: B + '28'
   },
   {
-    slug: 'vibration-chambers', name: 'Vibration Chambers', code: 'ETV', tier: 'catalog', group: 'Vibration & mechanical', gallery: 2,
+    slug: 'vibration-chambers', name: 'Vibration Interface', code: 'ETV', tier: 'catalog', group: 'Vibration & mechanical', gallery: 2,
     tagline: 'Climate around a shaker.',
     intro: 'A vibration assembly with an environmental chamber, designed and built to the customer’s requirement and the international standard it must meet: chamber, shaker interface, and an HMI / PLC control system.',
     features: ['Environmental chamber with a vibration shaker interface', 'High-density, low-conduction mineral wool insulation to avoid thermal loss', 'Chamber moves vertically on hydraulic cylinders, or horizontally on rails', 'HMI / PC PLC based control'],

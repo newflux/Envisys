@@ -2,7 +2,7 @@
   <section class="cp-root" ref="rootRef">
     <div class="cp-head">
       <h2 class="cp-title">The autonomy difference</h2>
-      <p class="cp-lede">Manual testing needs someone beside the chamber. Envisys runs the whole profile on its own, so the test never waits for a shift.</p>
+      <p class="cp-lede">With manual testing, someone has to stay beside the chamber. An Envisys chamber runs the whole test profile by itself, day and night, so your test never waits for a shift change.</p>
     </div>
 
     <!-- RTS-style morph, driven by scroll position: the left panel opens up from a sliver while the
